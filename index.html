@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="dark" />
-<title>Sona — Sales AI</title>
+<title>Sona — Sales AI (PLG 2.0 MVP)</title>
 
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,10 +38,9 @@ tailwind.config = {
 </script>
 
 <style>
-  html, body { background: #0A0B0D; }
+  html, body { background: #0A0B0D; color: #ECEDEF; }
   body {
     font-family: Inter, system-ui, sans-serif;
-    color: #ECEDEF;
     -webkit-font-smoothing: antialiased;
     background:
       radial-gradient(1100px 520px at 8% -12%, rgba(155,140,255,.10), transparent 60%),
@@ -52,26 +51,27 @@ tailwind.config = {
   ::selection { background: rgba(155,140,255,.35); }
   .scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
   .scrollbar-thin::-webkit-scrollbar-thumb { background: #232831; border-radius: 99px; }
-  .glass { background: rgba(17,19,24,.72); backdrop-filter: blur(16px); }
+  .glass { background: rgba(17,19,24,.78); backdrop-filter: blur(16px); }
   .ai-border {
-    border: 1px solid rgba(155,140,255,.22);
-    background: linear-gradient(180deg, rgba(155,140,255,.07), rgba(155,140,255,.015));
+    border: 1px solid rgba(155,140,255,.24);
+    background: linear-gradient(180deg, rgba(155,140,255,.065), rgba(155,140,255,.015));
   }
-  .card-hover { transition: transform .18s ease, border-color .18s ease, background .18s ease; }
-  .card-hover:hover { transform: translateY(-2px); }
-  @keyframes pulse-dot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.8); } }
+  .card-hover { transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease; }
+  .card-hover:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -12px rgba(0,0,0,.6); }
+  @keyframes pulse-dot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.75); } }
   .live-dot { animation: pulse-dot 1.4s ease-in-out infinite; }
-  @keyframes wave { 0%,100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+  @keyframes wave { 0%,100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
   .wave-bar { animation: wave 1s ease-in-out infinite; transform-origin: center; }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-  .rise { animation: rise .35s ease both; }
+  .rise { animation: rise .28s ease both; }
   @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
   .shimmer {
-    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.06) 50%, rgba(255,255,255,0) 100%);
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.07) 50%, rgba(255,255,255,0) 100%);
     background-size: 200% 100%;
-    animation: shimmer 1.6s linear infinite;
+    animation: shimmer 1.3s linear infinite;
   }
   .focus-ring:focus { outline: none; box-shadow: 0 0 0 2px #0A0B0D, 0 0 0 3.5px rgba(155,140,255,.55); }
+  [contenteditable="true"]:focus { outline: none; border-color: rgba(155,140,255,.5); background: rgba(155,140,255,.03); }
 </style>
 </head>
 
@@ -93,7 +93,7 @@ tailwind.config = {
       <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-faint" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
         <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
       </svg>
-      <input class="focus-ring w-full h-10 pl-10 pr-16 rounded-xl bg-panel/70 border border-line text-sm placeholder:text-faint transition" placeholder="Tìm khách hàng, task, tóm tắt cũ…">
+      <input id="searchInput" oninput="onSearch(this.value)" class="focus-ring w-full h-10 pl-10 pr-16 rounded-xl bg-panel/70 border border-line text-sm placeholder:text-faint transition" placeholder="Tìm khách hàng, task, tóm tắt cũ…">
       <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono text-faint border border-line rounded-md px-1.5 py-0.5">⌘K</span>
     </div>
 
@@ -101,7 +101,7 @@ tailwind.config = {
       <span class="hidden md:inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-line bg-panel/60 text-[11px] text-muted">
         <span class="w-1.5 h-1.5 rounded-full bg-[#3DD68C]"></span> Dùng thử · còn 12 ngày
       </span>
-      <button class="w-9 h-9 rounded-xl border border-line bg-panel/60 grid place-items-center text-muted hover:text-ink transition">
+      <button onclick="showToast('Không có thông báo mới')" class="w-9 h-9 rounded-xl border border-line bg-panel/60 grid place-items-center text-muted hover:text-ink transition" title="Thông báo">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
         </svg>
@@ -113,7 +113,7 @@ tailwind.config = {
 
 <!-- ================= HOME (TẦNG NGOÀI) ================= -->
 <main id="home" class="max-w-[1320px] mx-auto px-5 sm:px-8 py-10">
-  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-9">
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8">
     <div>
       <p class="text-sm text-muted mb-2 flex items-center gap-2">
         <span class="inline-block w-1.5 h-1.5 rounded-full bg-accent"></span>
@@ -127,6 +127,26 @@ tailwind.config = {
     </button>
   </div>
 
+  <!-- PLG 2.0 value strip -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-7">
+    <div class="rounded-2xl border border-line bg-panel/45 px-4 py-3.5">
+      <p class="text-[11px] text-muted mb-1">Deal đang mở</p>
+      <p id="statOpen" class="text-lg font-semibold tracking-tight">6</p>
+    </div>
+    <div class="rounded-2xl border border-line bg-panel/45 px-4 py-3.5">
+      <p class="text-[11px] text-muted mb-1">Chờ duyệt sau họp</p>
+      <p id="statDraft" class="text-lg font-semibold tracking-tight text-[#B9ADFF]">1</p>
+    </div>
+    <div class="rounded-2xl border border-line bg-panel/45 px-4 py-3.5">
+      <p class="text-[11px] text-muted mb-1">Giờ tiết kiệm tuần này</p>
+      <p class="text-lg font-semibold tracking-tight text-[#3DD68C]">3.5h</p>
+    </div>
+    <div class="rounded-2xl border border-line bg-panel/45 px-4 py-3.5">
+      <p class="text-[11px] text-muted mb-1">Bảo mật audio</p>
+      <p class="text-[13px] font-medium mt-1.5 text-ink/90">Xóa vĩnh viễn sau xử lý</p>
+    </div>
+  </div>
+
   <div id="chips" class="flex gap-2 overflow-x-auto scrollbar-thin pb-1 mb-6"></div>
   <div id="dealGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
 </main>
@@ -135,8 +155,8 @@ tailwind.config = {
 <section id="workspace" class="hidden">
   <div class="max-w-[1320px] mx-auto px-5 sm:px-8 py-8">
 
-    <div class="flex items-center gap-4 mb-8">
-      <button onclick="goHome()" class="w-9 h-9 rounded-xl border border-line bg-panel/60 grid place-items-center text-muted hover:text-ink transition shrink-0">
+    <div class="flex items-center gap-4 mb-7">
+      <button onclick="goHome()" class="w-9 h-9 rounded-xl border border-line bg-panel/60 grid place-items-center text-muted hover:text-ink transition shrink-0" title="Quay lại Home">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
       </button>
       <div class="w-11 h-11 rounded-2xl bg-panel2 border border-line grid place-items-center font-semibold shrink-0" id="wsInitials">NT</div>
@@ -145,15 +165,15 @@ tailwind.config = {
         <p id="wsMeta" class="text-sm text-muted truncate">SaaS Logistics · Sắp gặp</p>
       </div>
       <div class="ml-auto flex items-center gap-2 shrink-0">
-        <button class="hidden sm:inline-flex h-9 px-3.5 rounded-xl border border-line bg-panel/60 text-[13px] text-muted hover:text-ink transition items-center gap-2">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
-          Chia sẻ
-        </button>
+        <span class="hidden md:inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-[#3DD68C]/25 bg-[#3DD68C]/10 text-[11px] text-[#3DD68C]">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Audio tự xóa sau xử lý
+        </span>
         <span id="wsPill"></span>
       </div>
     </div>
 
-    <div class="grid lg:grid-cols-[248px_1fr] gap-8 items-start">
+    <div class="grid lg:grid-cols-[256px_1fr] gap-8 items-start">
       <nav id="stageNav" class="grid grid-cols-2 lg:grid-cols-1 gap-2 lg:sticky lg:top-24"></nav>
       <div id="stagePanel" class="min-w-0"></div>
     </div>
@@ -163,75 +183,117 @@ tailwind.config = {
 <!-- ================= MODAL: KHÁCH HÀNG MỚI ================= -->
 <div id="newModal" class="fixed inset-0 z-[65] hidden">
   <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeNewModal()"></div>
-  <div class="relative h-full grid place-items-center p-5">
+  <div class="relative h-full grid place-items-center p-5 overflow-y-auto">
     <div class="w-full max-w-[720px] rounded-3xl border border-line bg-[#0E1014] p-6 sm:p-8 shadow-2xl rise">
-      <div class="flex items-start justify-between mb-6">
+      <div class="flex items-start justify-between mb-5">
         <div>
           <h2 class="text-xl font-semibold tracking-tight mb-1">Bắt đầu với khách hàng mới</h2>
-          <p class="text-sm text-muted">Chọn cách bạn muốn bắt đầu — có thể đổi chặng bất cứ lúc nào.</p>
+          <p class="text-sm text-muted">Chọn 1 trong 2 lối vào nhanh — có thể chuyển chặng tự do sau đó.</p>
         </div>
         <button onclick="closeNewModal()" class="w-8 h-8 rounded-lg grid place-items-center text-muted hover:text-ink hover:bg-white/5 transition">✕</button>
       </div>
 
+      <div class="mb-4">
+        <label class="block text-[12px] text-muted mb-1.5">Tên công ty / khách hàng (tùy chọn)</label>
+        <input id="newDealName" class="focus-ring w-full h-10 px-3.5 rounded-xl bg-panel2/70 border border-line text-sm placeholder:text-faint" placeholder="VD: Minh Phát Logistics…">
+      </div>
+
       <div class="grid sm:grid-cols-2 gap-4">
-        <button onclick="startPath('research')" class="group text-left rounded-2xl border border-line bg-panel/70 p-5 hover:border-white/15 hover:bg-panel2/70 transition">
+        <button onclick="startPath('research')" class="group text-left rounded-2xl border border-line bg-panel/70 p-5 hover:border-[#9B8CFF]/40 hover:bg-panel2/70 transition">
           <div class="w-11 h-11 rounded-xl bg-[#9B8CFF]/12 border border-[#9B8CFF]/25 grid place-items-center mb-4">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B9ADFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
             </svg>
           </div>
-          <p class="font-semibold mb-1.5">Soi khách từ đầu</p>
+          <p class="font-semibold mb-1.5">Lối 1: Soi khách từ đầu</p>
           <p class="text-[13px] text-muted leading-relaxed">Research công ty, tìm nổi đau & soạn kịch bản tiếp cận bằng AI.</p>
           <span class="inline-flex items-center gap-1 mt-4 text-[12px] text-[#B9ADFF]">
-            Bắt đầu Research
+            Mở Chặng 1: Research & Tiếp cận
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </span>
         </button>
 
-        <button onclick="startPath('instant')" class="group text-left rounded-2xl border border-line bg-panel/70 p-5 hover:border-white/15 hover:bg-panel2/70 transition">
+        <button onclick="startPath('instant')" class="group text-left rounded-2xl border border-line bg-panel/70 p-5 hover:border-[#FF7A45]/40 hover:bg-panel2/70 transition">
           <div class="w-11 h-11 rounded-xl bg-[#FF7A45]/12 border border-[#FF7A45]/25 grid place-items-center mb-4">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFA57A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/>
             </svg>
           </div>
-          <p class="font-semibold mb-1.5">Gặp khách ngay / Tải ghi âm</p>
-          <p class="text-[13px] text-muted leading-relaxed">Nhảy thẳng vào chặng ghi âm — dành cho cuộc hẹn gấp.</p>
+          <p class="font-semibold mb-1.5">Lối 2: Gặp khách ngay / Tải ghi âm</p>
+          <p class="text-[13px] text-muted leading-relaxed">Nhảy thẳng vào Chặng 3 — dành cho cuộc hẹn gấp.</p>
           <span class="inline-flex items-center gap-1 mt-4 text-[12px] text-[#FFA57A]">
-            Vào ghi âm ngay
+            Mở Chặng 3: Ghi âm ngay
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </span>
         </button>
       </div>
 
-      <p class="text-[12px] text-faint mt-5 text-center">Bạn có thể quay lại bổ sung Research sau — không bị khóa tuần tự.</p>
+      <p class="text-[12px] text-faint mt-5 text-center">Mọi chặng đều mở khóa tự do — không bắt buộc đi tuần tự.</p>
     </div>
   </div>
 </div>
 
-<!-- ================= AMBIENT MODE (GHI ÂM) ================= -->
+<!-- ================= AMBIENT MODE (GHI ÂM TỐI GIẢN) ================= -->
 <div id="ambient" class="fixed inset-0 z-[70] hidden bg-[#060709]">
   <div class="h-full flex flex-col">
-    <div class="px-6 py-5 flex items-center justify-between">
+    <div class="px-6 py-5 flex items-center justify-between border-b border-white/[0.04]">
       <div class="flex items-center gap-3">
         <span class="live-dot w-2 h-2 rounded-full bg-[#FF7A45]"></span>
-        <span class="text-sm text-muted">Đang ghi âm · <span class="text-ink/80" id="ambName">Nova Tech</span></span>
+        <span class="text-sm text-muted">Đang ghi âm · <span class="text-ink/90 font-medium" id="ambName">Nova Tech</span></span>
       </div>
-      <div class="text-sm font-mono text-muted" id="ambTimer">00:00</div>
+      <div class="flex items-center gap-4">
+        <button onclick="toggleQuickScript()" class="h-8 px-3 rounded-lg border border-white/10 bg-white/[0.03] text-[12px] text-muted hover:text-ink transition">Xem nhanh kịch bản</button>
+        <div class="text-sm font-mono text-muted" id="ambTimer">00:00</div>
+      </div>
+    </div>
+
+    <div id="quickScriptBar" class="hidden mx-6 mt-4 rounded-2xl border border-white/10 bg-white/[0.025] p-4 text-[13px] text-ink/80">
+      <p class="text-[11px] uppercase tracking-wide text-muted mb-2">Agenda rút gọn</p>
+      <div class="flex flex-wrap gap-2">
+        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">1. Xác nhận nổi đau ghi biên bản</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">2. Demo luồng 1 chạm</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">3. Chốt báo giá trước thứ Năm</span>
+      </div>
     </div>
 
     <div class="flex-1 grid place-items-center px-6">
-      <div class="text-center w-full">
-        <div id="wave" class="flex items-end justify-center gap-1 h-24 mb-8"></div>
+      <div class="text-center w-full max-w-[560px]">
+        <div id="wave" class="flex items-end justify-center gap-1 h-20 mb-7"></div>
         <p class="text-2xl font-semibold tracking-tight mb-2">Cuộc gặp đang diễn ra</p>
-        <p class="text-sm text-muted max-w-sm mx-auto">Ghi chú nhanh bên dưới nếu cần. Kết thúc để AI xử lý.</p>
-        <textarea class="focus-ring mt-6 w-[min(520px,90vw)] min-h-[84px] resize-none rounded-2xl bg-white/[0.03] border border-white/10 p-4 text-sm placeholder:text-faint" placeholder="Ghi chú nhanh…"></textarea>
+        <p class="text-sm text-muted mb-6">Chấm báo nhỏ ở góc, không phát âm thanh cảnh báo gây ngại.</p>
+        <textarea id="ambNotes" class="focus-ring w-full min-h-[90px] resize-none rounded-2xl bg-white/[0.03] border border-white/10 p-4 text-sm placeholder:text-faint" placeholder="Ghi chú nhanh trong lúc nói chuyện…"></textarea>
       </div>
     </div>
 
-    <div class="px-6 py-6 flex items-center justify-center gap-3">
+    <div class="px-6 py-6 flex items-center justify-center gap-3 border-t border-white/[0.04]">
       <button onclick="stopAmbient()" class="h-12 px-7 rounded-2xl bg-[#FF7A45] text-[#1A0D06] font-semibold text-sm hover:brightness-110 transition shadow-lg shadow-[#FF7A45]/20">
-        Kết thúc & Xử lý
+        Kết thúc & Xử lý bằng AI
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL: XEM LẠI SAU ĐỒNG BỘ ================= -->
+<div id="syncedModal" class="fixed inset-0 z-[75] hidden">
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeSyncedModal()"></div>
+  <div class="relative h-full grid place-items-center p-5 overflow-y-auto">
+    <div id="syncedModalBody" class="w-full max-w-[640px] rounded-3xl border border-line bg-[#0E1014] p-6 sm:p-7 shadow-2xl rise"></div>
+  </div>
+</div>
+
+<!-- ================= MODAL: CHỌN QUÁN CAFE ================= -->
+<div id="cafeModal" class="fixed inset-0 z-[75] hidden">
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeCafeModal()"></div>
+  <div class="relative h-full grid place-items-center p-5 overflow-y-auto">
+    <div class="w-full max-w-[560px] rounded-3xl border border-line bg-[#0E1014] p-6 shadow-2xl rise">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-lg font-semibold">Chọn quán cafe đối tác (100+)</h3>
+          <p class="text-xs text-muted">Giữ bàn tự động, gửi lời mời lịch cho khách</p>
+        </div>
+        <button onclick="closeCafeModal()" class="w-8 h-8 rounded-lg grid place-items-center text-muted hover:text-ink">✕</button>
+      </div>
+      <div id="cafeList" class="space-y-2 max-h-[300px] overflow-y-auto scrollbar-thin pr-1"></div>
     </div>
   </div>
 </div>
@@ -246,51 +308,195 @@ tailwind.config = {
 
 <script>
 /* ============================================================
-   DATA
+   1. DATA & STATE
 ============================================================ */
 const STATUS = {
-  1: { name: 'Đang Research',      short: 'Research',   color: '#9AA3B2', bg: 'rgba(154,163,178,0.12)' },
-  2: { name: 'Đang tiếp cận',      short: 'Tiếp cận',   color: '#7DA2FF', bg: 'rgba(125,162,255,0.12)' },
-  3: { name: 'Sắp gặp',            short: 'Sắp gặp',    color: '#FFC24B', bg: 'rgba(255,194,75,0.12)' },
-  4: { name: 'Đang tới giờ gặp',   short: 'Đang gặp',   color: '#FF7A45', bg: 'rgba(255,122,69,0.12)', live: true },
-  5: { name: 'Chờ duyệt sau họp',  short: 'Chờ duyệt',  color: '#9B8CFF', bg: 'rgba(155,140,255,0.12)' },
-  6: { name: 'Đã đồng bộ',         short: 'Hoàn tất',   color: '#3DD68C', bg: 'rgba(61,214,140,0.12)' },
+  1: { name: 'Mới / Đang Research', short: 'Research',  color: '#9AA3B2', bg: 'rgba(154,163,178,0.12)' },
+  2: { name: 'Đang tiếp cận',       short: 'Tiếp cận',  color: '#7DA2FF', bg: 'rgba(125,162,255,0.12)' },
+  3: { name: 'Sắp gặp (Đã chốt lịch)', short: 'Sắp gặp', color: '#FFC24B', bg: 'rgba(255,194,75,0.12)' },
+  4: { name: 'Đang tới giờ gặp',    short: 'Đang gặp',  color: '#FF7A45', bg: 'rgba(255,122,69,0.12)', live: true },
+  5: { name: 'Chờ duyệt sau họp',   short: 'Chờ duyệt', color: '#9B8CFF', bg: 'rgba(155,140,255,0.12)' },
+  6: { name: 'Đã đồng bộ (Hoàn tất)', short: 'Hoàn tất', color: '#3DD68C', bg: 'rgba(61,214,140,0.12)' },
 };
-
-const DEALS = [
-  { id: 'lumia',  name: 'Lumia Studio',    industry: 'Thiết kế & Branding', status: 4, info: 'Sẵn sàng ghi âm / Tải file',            action: 'Check-in & Ghi âm',           initials: 'LS' },
-  { id: 'nova',   name: 'Nova Tech',       industry: 'SaaS Logistics',      status: 3, info: '14:30 hôm nay · The Coffee House, Q1', action: 'Xem kịch bản đàm phán',       initials: 'NT' },
-  { id: 'green',  name: 'Green Logistics', industry: 'Vận tải',             status: 5, info: '1 Biên bản • 3 Task • Email',          action: 'Duyệt & Đồng bộ',             initials: 'GL' },
-  { id: 'anphat', name: 'An Phát',         industry: 'Sản xuất',            status: 1, info: 'Đã có Insight & Kịch bản tiếp cận',   action: 'Xem Insight & Kịch bản',      initials: 'AP' },
-  { id: 'beta',   name: 'Beta Corp',       industry: 'Fintech',             status: 2, info: 'Tiếp cận lần cuối 2 ngày trước',       action: 'Tạo lịch hẹn & Đặt quán',     initials: 'BC' },
-  { id: 'hanoi',  name: 'Hanoi Retail',    industry: 'Bán lẻ',              status: 6, info: '✓ Đã đồng bộ · 2 task còn mở',         action: 'Xem Task & Email',            initials: 'HR' },
-];
 
 const DEFAULT_STAGE = { 1: 1, 2: 1, 3: 2, 4: 3, 5: 4, 6: 4 };
 
-const STAGES = [
-  { n: 1, title: 'Research & Tiếp cận',   sub: 'Tùy chọn · có thể bỏ qua' },
-  { n: 2, title: 'Chốt lịch & Chuẩn bị',  sub: 'Đã có ngày giờ' },
-  { n: 3, title: 'Trong buổi gặp',        sub: 'Ambient mode' },
-  { n: 4, title: 'Sau buổi gặp',          sub: 'Review & Đồng bộ' },
+const CAFES = [
+  { name: 'The Coffee House — Q1', addr: 'Nguyễn Du, Quận 1 · Còn bàn 2 người · Cách 1.2km' },
+  { name: 'Katinat Saigon Kafe — Đồng Khởi', addr: 'Đồng Khởi, Quận 1 · Còn bàn 4 người · Cách 1.8km' },
+  { name: 'Highlands Coffee — Bitexco', addr: 'Hải Triều, Quận 1 · Còn bàn 2 người · Cách 2.1km' },
+  { name: 'Là Việt Coffee — Thảo Điền', addr: 'Thảo Điền, TP. Thủ Đức · Yên tĩnh, còn bàn 2 người' },
+  { name: 'Owl Coffee — Quận 3', addr: 'Nguyễn Đình Chiểu, Quận 3 · Còn bàn 2 người · Cách 2.6km' },
 ];
 
-/* ============================================================
-   STATE
-============================================================ */
+function createInitialDeals() {
+  return [
+    {
+      id: 'lumia',
+      name: 'Lumia Studio',
+      initials: 'LS',
+      industry: 'Thiết kế & Branding',
+      status: 4,
+      info: 'Tên khách + Trạng thái "Sẵn sàng ghi âm / Tải file"',
+      action: 'Check-in & Ghi âm',
+      meetType: 'offline',
+      cafe: 'The Coffee House — Q1',
+      time: '15:00 hôm nay',
+      context: 'Studio thiết kế 15 người, nhiều cuộc họp brief khách hàng hằng tuần.',
+      insight: [
+        'Mỗi tuần có 6–8 buổi brief với khách, founder phải tự ghi chú rồi viết lại biên bản.',
+        'Nổi đau: sót yêu cầu sửa thiết kế và chậm gửi báo giá follow-up.'
+      ],
+      pitch: 'Chào anh/chị, em thấy Lumia Studio có nhiều buổi brief khách hàng mỗi tuần. Bên em giúp ghi âm tối giản tại quán cafe, AI xuất biên bản + task ngay sau khi kết thúc và tự xóa audio. Anh/chị có 15 phút cà phê tuần này để xem demo không ạ?',
+      outreachSent: true,
+      tasks: [],
+      followup: '',
+      synced: false,
+      stageData: {}
+    },
+    {
+      id: 'nova',
+      name: 'Nova Tech',
+      initials: 'NT',
+      industry: 'SaaS Logistics',
+      status: 3,
+      info: '14:30 hôm nay · The Coffee House, Q1',
+      action: 'Xem Kịch bản đàm phán',
+      meetType: 'offline',
+      cafe: 'The Coffee House — Q1',
+      time: '14:30 hôm nay',
+      context: 'Nova Tech — SaaS logistics, vừa gọi vốn Series A, đang mở rộng đội sales ra miền Nam.',
+      insight: [
+        'Vừa gọi vốn Series A 3M USD, ưu tiên tăng trưởng doanh thu Q1.',
+        'Đội sales 12 người, đang quản lý pipeline bằng Google Sheets → dễ sót follow-up.',
+        'Nổi đau: không có biên bản cuộc họp tự động, mất 3–4h/tuần để tổng hợp.'
+      ],
+      pitch: 'Chào anh/chị, em thấy Nova Tech vừa gọi vốn Series A và đang mở rộng đội sales. Bên em giúp đội sales tự động ghi biên bản cuộc họp, tạo task follow-up ngay sau cuộc gọi — tiết kiệm 3–4h/tuần. Anh/chị có 15 phút cà phê tuần này để em demo nhanh không ạ?',
+      outreachSent: true,
+      tasks: [],
+      followup: '',
+      synced: false,
+      stageData: {}
+    },
+    {
+      id: 'green',
+      name: 'Green Logistics',
+      initials: 'GL',
+      industry: 'Vận tải',
+      status: 5,
+      info: '1 Biên bản • 3 Task • Email',
+      action: 'Duyệt & Đồng bộ',
+      meetType: 'offline',
+      cafe: 'Highlands Coffee — Bitexco',
+      time: '10:00 hôm nay',
+      context: 'Green Logistics — đội điều phối vận tải, họp khách hàng B2B hằng ngày.',
+      insight: [
+        'Đội điều phối 20 người, xử lý cuộc gọi đối tác liên tục.',
+        'Nổi đau: thông tin chốt cước và thời gian giao bị thất lạc trong ghi chú giấy.'
+      ],
+      pitch: 'Chào anh/chị, bên em giúp đội điều phối ghi nhận nhanh nội dung trao đổi với đối tác, tự động tạo task và gửi email xác nhận ngay sau cuộc gặp.',
+      outreachSent: true,
+      tasks: [
+        { text: 'Gửi bảng báo giá cước tuyến Bắc–Nam', due: 'Google Tasks · Hạn 18/12', done: true },
+        { text: 'Đặt lịch demo bản đội nhóm cho 20 điều phối', due: 'Google Tasks · Hạn 19/12', done: true },
+        { text: 'Gửi biên bản & transcript chi tiết về email khách', due: 'Email · Ngay hôm nay', done: false }
+      ],
+      followup: 'Chào anh, cảm ơn anh đã dành thời gian. Em gửi lại biên bản tóm tắt buổi trao đổi hôm nay và bảng báo giá cước như đã trao đổi. Em sẽ theo dõi và phản hồi trước thứ Năm ạ.',
+      synced: false,
+      stageData: {}
+    },
+    {
+      id: 'anphat',
+      name: 'An Phát',
+      initials: 'AP',
+      industry: 'Sản xuất',
+      status: 1,
+      info: 'Đã có Insight & Kịch bản tiếp cận',
+      action: 'Xem Insight & Kịch bản',
+      meetType: 'offline',
+      cafe: '',
+      time: '',
+      context: 'An Phát — nhà máy sản xuất bao bì tại Bình Dương, đội kinh doanh 8 người.',
+      insight: [
+        'Đang mở rộng kênh đại lý phía Nam, đội sales phải gọi điện & gặp trực tiếp đại lý mỗi ngày.',
+        'Nổi đau: không lưu lại cam kết chiết khấu trong các cuộc gặp, dễ tranh chấp sau này.'
+      ],
+      pitch: 'Chào anh/chị, em thấy An Phát đang mở rộng kênh đại lý. Bên em giúp ghi âm nhanh cuộc gặp, xuất biên bản có mốc thời gian & câu nói nguyên văn để đối chiếu cam kết chiết khấu. Mình có 15 phút trao đổi không ạ?',
+      outreachSent: false,
+      tasks: [],
+      followup: '',
+      synced: false,
+      stageData: {}
+    },
+    {
+      id: 'beta',
+      name: 'Beta Corp',
+      initials: 'BC',
+      industry: 'Fintech',
+      status: 2,
+      info: 'Tiếp cận lần cuối 2 ngày trước',
+      action: 'Tạo lịch hẹn & Đặt quán',
+      meetType: 'online',
+      cafe: '',
+      time: '',
+      context: 'Beta Corp — Fintech, đội Partnership đang đàm phán nhiều hợp đồng tích hợp.',
+      insight: [
+        'Đội Partnership 6 người, mỗi tuần họp 3–4 cuộc với đối tác ngân hàng.',
+        'Nổi đau: mất nhiều thời gian viết lại email follow-up sau mỗi cuộc họp.'
+      ],
+      pitch: 'Chào anh/chị, em gửi lời chào từ Sona. Bên em giúp đội Partnership tự động hóa biên bản và email follow-up sau cuộc họp. Anh/chị có lịch trống 20 phút online tuần này không?',
+      outreachSent: true,
+      tasks: [],
+      followup: '',
+      synced: false,
+      stageData: {}
+    },
+    {
+      id: 'hanoi',
+      name: 'Hanoi Retail',
+      initials: 'HR',
+      industry: 'Bán lẻ',
+      status: 6,
+      info: '✓ Đã đồng bộ · 2 task còn mở',
+      action: 'Xem Task & Email gốc',
+      meetType: 'online',
+      cafe: '',
+      time: '09:00 15/12',
+      context: 'Hanoi Retail — chuỗi bán lẻ 25 cửa hàng, đang tối ưu vận hành khu vực phía Bắc.',
+      insight: [
+        'Quản lý vùng họp cửa hàng trưởng mỗi tuần.',
+        'Nổi đau: action items sau họp không được theo dõi tập trung.'
+      ],
+      pitch: 'Chào anh/chị, bên em giúp chuỗi bán lẻ chuyển toàn bộ biên bản họp thành task tự động, đồng bộ Google Tasks / Trello ngay sau cuộc họp.',
+      outreachSent: true,
+      tasks: [
+        { text: 'Pilot 5 cửa hàng khu vực Hà Nội', due: 'Google Tasks · Hạn 20/12', done: true },
+        { text: 'Gửi tài liệu hướng dẫn cho cửa hàng trưởng', due: 'Trello · Hạn 22/12', done: false },
+        { text: 'Lên lịch review sau 2 tuần', due: 'Google Tasks · Hạn 30/12', done: false }
+      ],
+      followup: 'Chào anh, em gửi biên bản cuộc họp sáng nay cùng checklist triển khai pilot 5 cửa hàng. Em sẽ cập nhật tiến độ trên Trello ạ.',
+      synced: true,
+      stageData: {}
+    }
+  ];
+}
+
+let DEALS = createInitialDeals();
 let curFilter = 'all';
+let searchQuery = '';
 let curStage = 1;
 let currentDeal = null;
+let undoSnapshot = null;
 
 /* ============================================================
-   HELPERS
+   2. HELPERS
 ============================================================ */
 function pillHTML(status) {
   const s = STATUS[status];
   const dot = s.live
     ? `<span class="live-dot w-1.5 h-1.5 rounded-full" style="background:${s.color}"></span>`
     : `<span class="w-1.5 h-1.5 rounded-full" style="background:${s.color}"></span>`;
-  return `<span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium" style="color:${s.color};background:${s.bg}">${dot}${s.name}</span>`;
+  return `<span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium shrink-0" style="color:${s.color};background:${s.bg}">${dot}${s.name}</span>`;
 }
 
 function showToast(msg) {
@@ -301,8 +507,16 @@ function showToast(msg) {
   window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
 }
 
+function escapeHTML(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 /* ============================================================
-   HOME — CHIPS + DEAL CARDS
+   3. HOME: SEARCH, CHIPS, DEAL CARDS
 ============================================================ */
 const FILTERS = [
   { key: 'all', label: 'Tất cả' },
@@ -314,8 +528,23 @@ const FILTERS = [
   { key: '6',   label: 'Hoàn tất' },
 ];
 
+function onSearch(val) {
+  searchQuery = val.trim().toLowerCase();
+  renderDeals();
+}
+
+function renderStats() {
+  const open = DEALS.filter(d => d.status !== 6).length;
+  const drafts = DEALS.filter(d => d.status === 5).length;
+  const elOpen = document.getElementById('statOpen');
+  const elDraft = document.getElementById('statDraft');
+  if (elOpen) elOpen.textContent = open;
+  if (elDraft) elDraft.textContent = drafts;
+}
+
 function renderChips() {
   const wrap = document.getElementById('chips');
+  if (!wrap) return;
   wrap.innerHTML = FILTERS.map(f => {
     const count = f.key === 'all' ? DEALS.length : DEALS.filter(d => String(d.status) === f.key).length;
     const active = curFilter === f.key;
@@ -328,25 +557,35 @@ function renderChips() {
 
 function renderDeals() {
   const grid = document.getElementById('dealGrid');
-  const list = curFilter === 'all' ? DEALS : DEALS.filter(d => String(d.status) === curFilter);
+  if (!grid) return;
+
+  let list = curFilter === 'all' ? DEALS : DEALS.filter(d => String(d.status) === curFilter);
+  if (searchQuery) {
+    list = list.filter(d =>
+      d.name.toLowerCase().includes(searchQuery) ||
+      d.industry.toLowerCase().includes(searchQuery) ||
+      d.info.toLowerCase().includes(searchQuery) ||
+      STATUS[d.status].name.toLowerCase().includes(searchQuery)
+    );
+  }
 
   if (!list.length) {
-    grid.innerHTML = `<div class="col-span-full rounded-2xl border border-dashed border-line bg-panel/40 p-10 text-center text-sm text-muted">Không có deal nào ở trạng thái này.</div>`;
+    grid.innerHTML = `<div class="col-span-full rounded-2xl border border-dashed border-line bg-panel/40 p-10 text-center text-sm text-muted">Không tìm thấy Deal phù hợp. Thử xóa bộ lọc hoặc bấm “+ Khách hàng mới”.</div>`;
     return;
   }
 
   grid.innerHTML = list.map(d => {
     const s = STATUS[d.status];
     return `
-    <article onclick="openWorkspace('${d.id}')" class="card-hover group relative rounded-2xl border border-line bg-panel/60 p-5 cursor-pointer hover:border-white/10 hover:bg-panel">
+    <article onclick="openWorkspace('${d.id}')" class="card-hover group relative rounded-2xl border border-line bg-panel/60 p-5 cursor-pointer hover:border-white/15 hover:bg-panel">
       <div class="absolute inset-x-0 top-0 h-[2px] rounded-t-2xl opacity-0 group-hover:opacity-100 transition" style="background:linear-gradient(90deg,transparent,${s.color},transparent)"></div>
 
       <div class="flex items-start justify-between gap-3 mb-4">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-panel2 border border-line grid place-items-center text-[13px] font-semibold text-muted shrink-0">${d.initials}</div>
+          <div class="w-10 h-10 rounded-xl bg-panel2 border border-line grid place-items-center text-[13px] font-semibold text-muted shrink-0">${escapeHTML(d.initials)}</div>
           <div class="min-w-0">
-            <h3 class="font-medium leading-tight truncate">${d.name}</h3>
-            <p class="text-xs text-faint truncate">${d.industry}</p>
+            <h3 class="font-medium leading-tight truncate">${escapeHTML(d.name)}</h3>
+            <p class="text-xs text-faint truncate">${escapeHTML(d.industry)}</p>
           </div>
         </div>
         <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium shrink-0" style="color:${s.color};background:${s.bg}">
@@ -355,10 +594,10 @@ function renderDeals() {
         </span>
       </div>
 
-      <p class="text-[13px] text-muted leading-relaxed mb-5 min-h-[38px]">${d.info}</p>
+      <p class="text-[13px] text-muted leading-relaxed mb-5 min-h-[40px]">${escapeHTML(d.info)}</p>
 
-      <button class="w-full h-10 rounded-xl border border-line bg-panel2/60 text-[13px] font-medium text-ink/90 hover:bg-white/5 hover:border-white/15 transition flex items-center justify-center gap-1.5">
-        ${d.action}
+      <button onclick="event.stopPropagation(); handleCardAction('${d.id}')" class="w-full h-10 rounded-xl border border-line bg-panel2/60 text-[13px] font-medium text-ink/90 hover:bg-white/5 hover:border-white/15 transition flex items-center justify-center gap-1.5">
+        ${escapeHTML(d.action)}
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
     </article>`;
@@ -371,16 +610,32 @@ function setFilter(key) {
   renderDeals();
 }
 
-/* ============================================================
-   WORKSPACE
-============================================================ */
-function openWorkspace(id, stage) {
-  const d = DEALS.find(x => x.id === id) || DEALS[0];
-  openWorkspaceFor(d, stage);
+function handleCardAction(id) {
+  const d = DEALS.find(x => x.id === id);
+  if (!d) return;
+  if (d.status === 6) {
+    openWorkspace(id, 4);
+    openSyncedModal(d);
+  } else {
+    openWorkspace(id);
+  }
 }
 
-function openWorkspaceFor(d, stage) {
+/* ============================================================
+   4. WORKSPACE & STAGE NAV
+============================================================ */
+const STAGES = [
+  { n: 1, title: 'Research & Tiếp cận',  sub: 'Tùy chọn · có thể bỏ qua' },
+  { n: 2, title: 'Chốt lịch & Chuẩn bị', sub: 'Đã có ngày giờ' },
+  { n: 3, title: 'Trong buổi gặp',       sub: 'Ambient mode' },
+  { n: 4, title: 'Sau buổi gặp',         sub: 'Review & Đồng bộ 1 chạm' },
+];
+
+function openWorkspace(id, forceStage) {
+  const d = DEALS.find(x => x.id === id) || DEALS[0];
   currentDeal = d;
+  undoSnapshot = null;
+
   const s = STATUS[d.status];
   document.getElementById('wsName').textContent = d.name;
   document.getElementById('wsMeta').textContent = `${d.industry} · ${s.name}`;
@@ -392,22 +647,35 @@ function openWorkspaceFor(d, stage) {
   document.getElementById('workspace').classList.remove('hidden');
   window.scrollTo(0, 0);
 
-  setStage(stage || DEFAULT_STAGE[d.status] || 1);
+  const defaultStg = DEFAULT_STAGE[d.status] || 1;
+  setStage(forceStage || defaultStg);
 }
 
 function goHome() {
   document.getElementById('workspace').classList.add('hidden');
   document.getElementById('home').classList.remove('hidden');
+  renderChips();
+  renderDeals();
+  renderStats();
   window.scrollTo(0, 0);
+}
+
+function refreshWorkspaceHeader() {
+  if (!currentDeal) return;
+  const s = STATUS[currentDeal.status];
+  document.getElementById('wsMeta').textContent = `${currentDeal.industry} · ${s.name}`;
+  document.getElementById('wsPill').innerHTML = pillHTML(currentDeal.status);
 }
 
 function renderStageNav() {
   const nav = document.getElementById('stageNav');
+  if (!nav) return;
   nav.innerHTML = STAGES.map(s => {
     const active = s.n === curStage;
+    const done = currentDeal && currentDeal.status >= 6 && s.n === 4;
     return `
-    <button onclick="setStage(${s.n})" class="w-full text-left rounded-xl border px-4 py-3.5 transition flex items-start gap-3 ${active ? 'border-white/15 bg-panel2' : 'border-line bg-panel/40 hover:bg-panel/70 hover:border-white/10'}">
-      <span class="w-6 h-6 rounded-lg grid place-items-center text-[11px] font-semibold shrink-0 ${active ? 'bg-ink text-bg' : 'bg-panel2 text-muted border border-line'}">${s.n}</span>
+    <button onclick="setStage(${s.n})" class="w-full text-left rounded-xl border px-4 py-3.5 transition flex items-start gap-3 ${active ? 'border-white/20 bg-panel2 shadow-md' : 'border-line bg-panel/40 hover:bg-panel/70 hover:border-white/10'}">
+      <span class="w-6 h-6 rounded-lg grid place-items-center text-[11px] font-semibold shrink-0 ${active ? 'bg-ink text-bg' : done ? 'bg-[#3DD68C]/20 text-[#3DD68C]' : 'bg-panel2 text-muted border border-line'}">${done ? '✓' : s.n}</span>
       <span class="min-w-0">
         <span class="block text-[13px] font-medium ${active ? 'text-ink' : 'text-ink/80'}">${s.title}</span>
         <span class="block text-[11px] text-muted mt-0.5">${s.sub}</span>
@@ -419,126 +687,129 @@ function renderStageNav() {
 function setStage(n) {
   curStage = n;
   renderStageNav();
-  document.getElementById('stagePanel').innerHTML = STAGE_HTML[n]();
+  const panel = document.getElementById('stagePanel');
+  if (!panel || !currentDeal) return;
+
+  const renderer = STAGE_HTML[n];
+  panel.innerHTML = renderer ? renderer(currentDeal) : '';
 }
 
 /* ============================================================
-   STAGE CONTENT
+   5. STAGE CONTENT RENDERERS
 ============================================================ */
 const STAGE_HTML = {
-  1: () => `
+  /* ---------------- CHẶNG 1 ---------------- */
+  1: (d) => `
   <div class="space-y-4 rise">
     <div class="rounded-2xl border border-line bg-panel/60 p-5">
-      <label class="text-[13px] font-medium text-ink/80 block mb-2">Nhập tên công ty / website / mã số thuế / bối cảnh</label>
-      <textarea class="focus-ring w-full min-h-[84px] resize-none rounded-xl bg-panel2/70 border border-line p-3.5 text-sm placeholder:text-faint" placeholder="VD: Nova Tech — SaaS logistics, vừa gọi vốn Series A…">Nova Tech — SaaS logistics, vừa gọi vốn Series A, đang mở rộng đội sales ra miền Nam.</textarea>
-      <div class="flex items-center gap-3 mt-3">
-        <button class="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-gradient-to-r from-[#9B8CFF] to-[#C7BFFF] text-[#141018] text-[13px] font-semibold hover:brightness-110 transition">
+      <div class="flex items-center justify-between mb-2">
+        <label class="text-[13px] font-medium text-ink/80">Nhập tên công ty / website / mã số thuế / bối cảnh</label>
+        <span class="text-[11px] text-faint">Bước 1.1</span>
+      </div>
+      <textarea id="researchContext" class="focus-ring w-full min-h-[84px] resize-none rounded-xl bg-panel2/70 border border-line p-3.5 text-sm placeholder:text-faint" placeholder="VD: Nova Tech — SaaS logistics, vừa gọi vốn Series A…">${escapeHTML(d.context || '')}</textarea>
+      <div class="flex flex-wrap items-center gap-3 mt-3">
+        <button onclick="runAiResearch()" class="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-gradient-to-r from-[#9B8CFF] to-[#C7BFFF] text-[#141018] text-[13px] font-semibold hover:brightness-110 transition">
           ✦ Phân tích với AI
         </button>
-        <span class="text-xs text-faint">AI sẽ trích dẫn nguồn</span>
+        <span class="text-xs text-faint">AI xuất bản nháp kèm trích dẫn nguồn</span>
       </div>
     </div>
 
-    <div class="ai-border rounded-2xl p-5">
-      <div class="flex items-center justify-between mb-3">
-        <div class="flex items-center gap-2">
-          <span class="text-[11px] font-semibold tracking-wide uppercase text-[#B9ADFF]">✦ Bản nháp AI</span>
-          <span class="text-[11px] text-faint">Insight & Nổi đau</span>
-        </div>
-        <button class="text-[12px] text-muted hover:text-ink transition">Chỉnh sửa</button>
-      </div>
-      <ul class="space-y-2 text-sm text-ink/85 leading-relaxed">
-        <li class="flex gap-2"><span class="text-[#9B8CFF] mt-0.5">•</span> Vừa gọi vốn Series A 3M USD, ưu tiên tăng trưởng doanh thu Q1.</li>
-        <li class="flex gap-2"><span class="text-[#9B8CFF] mt-0.5">•</span> Đội sales 12 người, đang quản lý pipeline bằng Google Sheets → dễ sót follow-up.</li>
-        <li class="flex gap-2"><span class="text-[#9B8CFF] mt-0.5">•</span> Nổi đau: không có biên bản cuộc họp tự động, mất 3–4h/tuần để tổng hợp.</li>
-      </ul>
-      <div class="flex flex-wrap gap-1.5 mt-4">
-        <span class="text-[11px] px-2 py-1 rounded-md bg-white/5 border border-line text-muted">techcrunch.com</span>
-        <span class="text-[11px] px-2 py-1 rounded-md bg-white/5 border border-line text-muted">LinkedIn</span>
-        <span class="text-[11px] px-2 py-1 rounded-md bg-white/5 border border-line text-muted">website</span>
-      </div>
+    <div id="researchOutput" class="space-y-4">
+      ${d.insight && d.insight.length ? renderInsightCard(d) : renderInsightPlaceholder()}
+      ${d.pitch ? renderPitchCard(d) : renderPitchPlaceholder()}
     </div>
 
-    <div class="ai-border rounded-2xl p-5">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-[11px] font-semibold tracking-wide uppercase text-[#B9ADFF]">✦ Bản nháp AI</span>
-        <button class="text-[12px] text-muted hover:text-ink transition">Chỉnh sửa</button>
-      </div>
-      <p class="text-sm text-ink/85 leading-relaxed">Chào anh/chị, em thấy Nova Tech vừa gọi vốn Series A và đang mở rộng đội sales. Bên em giúp đội sales tự động ghi biên bản cuộc họp, tạo task follow-up ngay sau cuộc gọi — tiết kiệm 3–4h/tuần. Anh/chị có 15 phút cà phê tuần này để em demo nhanh không ạ?</p>
-      <div class="flex items-center gap-2 mt-4">
-        <button class="h-9 px-3.5 rounded-lg border border-line bg-panel2/60 text-[12px] hover:bg-white/5 transition">Copy</button>
-        <button class="h-9 px-3.5 rounded-lg border border-line bg-panel2/60 text-[12px] hover:bg-white/5 transition">Đánh dấu đã gửi</button>
-      </div>
-    </div>
-
-    <div class="flex justify-end">
-      <button onclick="setStage(2)" class="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-ink text-bg text-[13px] font-semibold hover:bg-white transition">
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+      <span class="text-[12px] text-muted">Có thể bỏ qua chặng này nếu khách đã đồng ý gặp.</span>
+      <button onclick="goToScheduleStage()" class="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-ink text-bg text-[13px] font-semibold hover:bg-white transition">
         Chốt được lịch hẹn → Đặt lịch & Quán cafe
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
     </div>
   </div>`,
 
-  2: () => `
+  /* ---------------- CHẶNG 2 ---------------- */
+  2: (d) => `
   <div class="space-y-4 rise">
     <div class="rounded-2xl border border-line bg-panel/60 p-5">
-      <div class="flex items-center justify-between mb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
         <div>
-          <p class="text-[13px] font-medium">Hình thức gặp</p>
-          <p class="text-xs text-muted">Chọn offline (đặt bàn quán cafe) hoặc online</p>
+          <p class="text-[13px] font-medium">Bước 2.1: Hình thức gặp</p>
+          <p class="text-xs text-muted">Chọn Offline (đặt bàn 100+ quán cafe đối tác) hoặc Online</p>
         </div>
-        <div class="inline-flex rounded-xl border border-line bg-panel2/70 p-1">
-          <button class="h-8 px-4 rounded-lg bg-ink text-bg text-[12px] font-semibold">Offline</button>
-          <button class="h-8 px-4 rounded-lg text-[12px] text-muted hover:text-ink transition">Online</button>
+        <div class="inline-flex rounded-xl border border-line bg-panel2/70 p-1 self-start">
+          <button onclick="setMeetType('offline')" class="h-8 px-4 rounded-lg text-[12px] font-semibold transition ${d.meetType !== 'online' ? 'bg-ink text-bg' : 'text-muted hover:text-ink'}">Offline</button>
+          <button onclick="setMeetType('online')" class="h-8 px-4 rounded-lg text-[12px] font-semibold transition ${d.meetType === 'online' ? 'bg-ink text-bg' : 'text-muted hover:text-ink'}">Online</button>
         </div>
       </div>
 
-      <div class="rounded-xl border border-line bg-panel2/50 p-4 flex items-center gap-4">
-        <div class="w-12 h-12 rounded-xl bg-[#1E2A22] border border-line grid place-items-center text-xl">☕</div>
-        <div class="min-w-0">
-          <p class="text-sm font-medium">The Coffee House — Q1</p>
-          <p class="text-xs text-muted">14:30 hôm nay · Còn bàn 2 người · Cách khách 1.2km</p>
+      ${d.meetType === 'online' ? `
+        <div class="rounded-xl border border-line bg-panel2/50 p-4 space-y-3">
+          <div>
+            <label class="block text-[12px] text-muted mb-1.5">Link Meet / Zoom / Teams</label>
+            <input id="onlineLink" value="${escapeHTML(d.stageData.onlineLink || 'https://meet.google.com/abc-defg-hij')}" class="focus-ring w-full h-10 px-3.5 rounded-xl bg-panel border border-line text-sm" placeholder="Dán link phòng họp online…">
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="flex-1">
+              <label class="block text-[12px] text-muted mb-1.5">Ngày giờ hẹn</label>
+              <input id="meetTimeInput" value="${escapeHTML(d.time || '14:30 hôm nay')}" class="focus-ring w-full h-10 px-3.5 rounded-xl bg-panel border border-line text-sm">
+            </div>
+            <button onclick="confirmOnlineSchedule()" class="mt-5 h-10 px-4 rounded-xl bg-ink text-bg text-[12px] font-semibold hover:bg-white transition shrink-0">Xác nhận lịch Online</button>
+          </div>
         </div>
-        <button class="ml-auto h-9 px-4 rounded-lg bg-ink text-bg text-[12px] font-semibold hover:bg-white transition shrink-0">Đặt bàn</button>
-      </div>
-
-      <div class="mt-3 flex gap-2">
-        <button class="text-[12px] text-muted hover:text-ink transition">Xem 100+ quán khác →</button>
-      </div>
+      ` : `
+        <div class="rounded-xl border border-line bg-panel2/50 p-4 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#1E2A22] border border-line grid place-items-center text-xl shrink-0">☕</div>
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-medium">${escapeHTML(d.cafe || 'Chưa chọn quán cafe')}</p>
+            <p class="text-xs text-muted">${escapeHTML(d.time || 'Chọn khung giờ hẹn')} · Giữ bàn tự động</p>
+          </div>
+          <button onclick="openCafeModal()" class="h-9 px-4 rounded-lg bg-ink text-bg text-[12px] font-semibold hover:bg-white transition shrink-0">
+            ${d.cafe ? 'Đổi quán / Giờ' : 'Đặt bàn cafe'}
+          </button>
+        </div>
+        <button onclick="openCafeModal()" class="mt-3 text-[12px] text-[#B9ADFF] hover:underline">Xem 100+ quán cafe đối tác →</button>
+      `}
     </div>
 
     <div class="ai-border rounded-2xl p-5">
       <div class="flex items-center justify-between mb-3">
-        <span class="text-[11px] font-semibold tracking-wide uppercase text-[#B9ADFF]">✦ Bản nháp AI</span>
-        <span class="text-[11px] text-faint">Agenda & Kịch bản đàm phán</span>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-semibold tracking-wide uppercase text-[#B9ADFF]">✦ Bản nháp AI</span>
+          <span class="text-[11px] text-faint">Bước 2.2 · Agenda & Kịch bản tư vấn/đàm phán</span>
+        </div>
+        <button onclick="showToast('Đã lưu chỉnh sửa kịch bản')" class="text-[12px] text-muted hover:text-ink transition">Lưu nháp</button>
       </div>
       <div class="space-y-4 text-sm">
         <div>
           <p class="text-[12px] font-semibold text-ink/70 uppercase tracking-wide mb-1.5">Câu hỏi gợi ý</p>
-          <ul class="space-y-1.5 text-ink/85 leading-relaxed">
+          <ul class="space-y-1.5 text-ink/85 leading-relaxed" contenteditable="true">
             <li>• Hiện đội sales đang ghi lại biên bản họp thế nào?</li>
             <li>• Thời gian trung bình để follow-up sau cuộc họp là bao lâu?</li>
-            <li>• Nếu tiết kiệm 3h/tuần/người thì tiền tiết kiệm được bao nhiêu?</li>
+            <li>• Nếu tiết kiệm 3h/tuần/người thì tiết kiệm được bao nhiêu chi phí?</li>
           </ul>
         </div>
         <div>
           <p class="text-[12px] font-semibold text-ink/70 uppercase tracking-wide mb-1.5">Xử lý phản đối</p>
-          <div class="rounded-xl bg-panel2/60 border border-line p-3.5 text-[13px] text-ink/80 leading-relaxed">
-            <span class="text-muted">“Bên anh đang dùng CRM rồi”</span> → “Dạ, Sona không thay thế CRM — bên em tự động hóa bước ghi biên bản & tạo task ngay sau cuộc gọi, đồng bộ sang CRM anh đang dùng.”
+          <div class="rounded-xl bg-panel2/60 border border-line p-3.5 text-[13px] text-ink/80 leading-relaxed" contenteditable="true">
+            <span class="text-muted">“Bên anh đang dùng CRM rồi”</span> → “Dạ, Sona không thay thế CRM — bên em tự động hóa bước ghi biên bản & tạo task ngay sau cuộc gọi, đồng bộ sang công cụ anh đang dùng.”
           </div>
         </div>
       </div>
     </div>
 
-    <div class="flex justify-end">
-      <button onclick="setStage(3)" class="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-ink text-bg text-[13px] font-semibold hover:bg-white transition">
-        Đến giờ gặp → Vào ghi âm
+    <div class="flex flex-wrap items-center justify-end gap-3">
+      <button onclick="setStage(1)" class="h-11 px-4 rounded-xl border border-line bg-panel/60 text-[13px] text-muted hover:text-ink transition">← Về Research</button>
+      <button onclick="goToMeetingStage()" class="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-ink text-bg text-[13px] font-semibold hover:bg-white transition">
+        Đến giờ gặp → Vào Chặng 3
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
     </div>
   </div>`,
 
-  3: () => `
+  /* ---------------- CHẶNG 3 ---------------- */
+  3: (d) => `
   <div class="space-y-4 rise">
     <div class="rounded-2xl border border-line bg-panel/60 p-6 text-center">
       <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-[#FF7A45]/20 to-[#FF7A45]/5 border border-[#FF7A45]/25 grid place-items-center mb-4">
@@ -546,143 +817,644 @@ const STAGE_HTML = {
           <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/>
         </svg>
       </div>
-      <h3 class="text-lg font-semibold mb-1">Sẵn sàng ghi âm</h3>
-      <p class="text-sm text-muted max-w-md mx-auto mb-5 leading-relaxed">Bấm để bắt đầu. Giao diện sẽ tối giản, không phát âm thanh gây ngại. File ghi âm được xóa vĩnh viễn sau khi AI xử lý.</p>
-      <button onclick="startAmbient()" class="inline-flex items-center gap-2 h-12 px-6 rounded-2xl bg-gradient-to-r from-[#FF7A45] to-[#FF5C2B] text-[#1A0D06] font-semibold text-sm hover:brightness-110 transition shadow-lg shadow-[#FF7A45]/20">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/>
-        </svg>
-        Check-in & Bắt đầu ghi âm
-      </button>
-      <div class="mt-4 flex items-center justify-center gap-3 text-[12px] text-muted">
-        <button class="hover:text-ink transition">Tải file audio có sẵn</button>
-        <span class="text-faint">·</span>
-        <button class="hover:text-ink transition">Check-in tại quán</button>
+      <h3 class="text-lg font-semibold mb-1">Trong buổi gặp · Ambient Mode</h3>
+      <p class="text-sm text-muted max-w-lg mx-auto mb-5 leading-relaxed">
+        Offline: Check-in tại quán cafe → Bật Ghi âm hoặc Tải file audio có sẵn.<br>
+        Online: Vào phòng họp → Bật Ghi âm / Tải file.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button onclick="startAmbient()" class="inline-flex items-center gap-2 h-12 px-6 rounded-2xl bg-gradient-to-r from-[#FF7A45] to-[#FF5C2B] text-[#1A0D06] font-semibold text-sm hover:brightness-110 transition shadow-lg shadow-[#FF7A45]/20">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/>
+          </svg>
+          Check-in & Bật ghi âm
+        </button>
+        <button onclick="simulateUploadAudio()" class="h-12 px-5 rounded-2xl border border-line bg-panel2/60 text-[13px] font-medium text-ink/85 hover:bg-white/5 transition">
+          Tải file audio có sẵn
+        </button>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-3 gap-3">
+      <div class="rounded-2xl border border-line bg-panel/40 p-4">
+        <p class="text-[12px] font-medium mb-1">Giao diện số tay tối giản</p>
+        <p class="text-xs text-muted leading-relaxed">Màu trầm dịu mắt, chấm báo thu âm nhỏ ở góc, không phát âm thanh cảnh báo gây ngại.</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-panel/40 p-4">
+        <p class="text-[12px] font-medium mb-1">Thanh rút gọn kịch bản</p>
+        <p class="text-xs text-muted leading-relaxed">Xem nhanh agenda & câu hỏi đàm phán ngay trong lúc ghi âm.</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-panel/40 p-4">
+        <p class="text-[12px] font-medium mb-1">Xóa audio sau xử lý</p>
+        <p class="text-xs text-muted leading-relaxed">Không lưu file ghi âm trên Cloud; chỉ trích mốc thời gian & câu nói nguyên văn.</p>
       </div>
     </div>
   </div>`,
 
-  4: () => `
-  <div class="space-y-4 rise">
-    <div class="rounded-2xl border border-[#3DD68C]/20 bg-[#3DD68C]/[0.04] p-4 flex items-center gap-3">
-      <span class="w-9 h-9 rounded-xl bg-[#3DD68C]/15 grid place-items-center text-[#3DD68C] shrink-0">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      </span>
-      <div>
-        <p class="text-[13px] font-medium text-ink/90">File ghi âm đã được xóa vĩnh viễn</p>
-        <p class="text-xs text-muted">AI đã trích xuất biên bản & task — không lưu audio trên Cloud.</p>
-      </div>
-    </div>
+  /* ---------------- CHẶNG 4 ---------------- */
+  4: (d) => {
+    const isSynced = d.status === 6;
+    const tasks = d.tasks && d.tasks.length ? d.tasks : [
+      { text: 'Gửi báo giá gói Đội nhóm trước thứ Năm', due: 'Google Tasks · Hạn 18/12', done: true },
+      { text: 'Đặt lịch demo bản đội nhóm cho 12 sales', due: 'Google Tasks · Hạn 19/12', done: true },
+      { text: 'Gửi biên bản & transcript chi tiết về email khách', due: 'Email · Ngay hôm nay', done: false }
+    ];
 
-    <div class="ai-border rounded-2xl p-5">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-[11px] font-semibold tracking-wide uppercase text-[#B9ADFF]">✦ Bản nháp AI</span>
-        <span class="text-[11px] text-faint">Biên bản tóm tắt</span>
+    return `
+    <div class="space-y-4 rise">
+      <div class="rounded-2xl border border-[#3DD68C]/25 bg-[#3DD68C]/[0.05] p-4 flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-[#3DD68C]/15 grid place-items-center text-[#3DD68C] shrink-0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </span>
+        <div>
+          <p class="text-[13px] font-medium text-ink/90">File ghi âm đã được xóa vĩnh viễn sau khi AI xử lý</p>
+          <p class="text-xs text-muted">Không lưu trên Cloud · Biên bản trích mốc thời gian & câu nói nguyên văn</p>
+        </div>
       </div>
-      <div class="space-y-3 text-sm text-ink/85 leading-relaxed">
-        <p><span class="font-mono text-[12px] text-[#9B8CFF]">[04:12]</span> Khách: “Bên anh cần triển khai trước tháng 2, budget khoảng 150 triệu/năm.”</p>
-        <p><span class="font-mono text-[12px] text-[#9B8CFF]">[11:40]</span> Khách: “Đội sales 12 người, hiện mất khoảng 3 tiếng/tuần để làm biên bản.”</p>
-        <p class="text-muted">→ Chốt: demo bản đội nhóm, gửi báo giá trước thứ Năm.</p>
-      </div>
-    </div>
 
-    <div class="rounded-2xl border border-line bg-panel/60 p-5">
-      <div class="flex items-center justify-between mb-3">
-        <p class="text-[13px] font-medium">Task chờ duyệt</p>
-        <span class="text-[11px] text-muted">3 task</span>
-      </div>
-      <div class="space-y-2">
-        <label class="flex items-start gap-3 rounded-xl border border-line bg-panel2/50 p-3 cursor-pointer hover:border-white/10 transition">
-          <input type="checkbox" checked class="mt-0.5 accent-[#FF7A45]">
-          <div>
-            <p class="text-[13px]">Gửi báo giá gói Đội nhóm trước thứ Năm</p>
-            <p class="text-[11px] text-muted">Google Tasks · Hạn 18/12</p>
+      <!-- Biên bản tóm tắt -->
+      <div class="ai-border rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-semibold tracking-wide uppercase text-[#B9ADFF]">✦ Bản nháp AI</span>
+            <span class="text-[11px] text-faint">Biên bản tóm tắt (kèm mốc thời gian & câu nói nguyên văn)</span>
           </div>
-        </label>
-        <label class="flex items-start gap-3 rounded-xl border border-line bg-panel2/50 p-3 cursor-pointer hover:border-white/10 transition">
-          <input type="checkbox" checked class="mt-0.5 accent-[#FF7A45]">
+          <button onclick="showToast('Đã lưu chỉnh sửa biên bản')" class="text-[12px] text-muted hover:text-ink transition">Lưu</button>
+        </div>
+        <div class="space-y-3 text-sm text-ink/85 leading-relaxed" contenteditable="${isSynced ? 'false' : 'true'}" id="minutesDraft">
+          <p><span class="font-mono text-[12px] text-[#9B8CFF]">[04:12]</span> Khách: “Bên anh cần triển khai trước tháng 2, budget khoảng 150 triệu/năm.”</p>
+          <p><span class="font-mono text-[12px] text-[#9B8CFF]">[11:40]</span> Khách: “Đội sales 12 người, hiện mất khoảng 3 tiếng/tuần để làm biên bản.”</p>
+          <p><span class="font-mono text-[12px] text-[#9B8CFF]">[14:20]</span> Khách: “Nếu demo mượt thì bên anh cho pilot 5 người trước.”</p>
+          <p class="text-muted">→ Chốt: gửi báo giá gói Đội nhóm & đặt lịch demo trước thứ Năm.</p>
+        </div>
+      </div>
+
+      <!-- Danh sách Task -->
+      <div class="rounded-2xl border border-line bg-panel/60 p-5">
+        <div class="flex items-center justify-between mb-3">
           <div>
-            <p class="text-[13px]">Đặt lịch demo bản đội nhóm cho 12 sales</p>
-            <p class="text-[11px] text-muted">Google Tasks · Hạn 19/12</p>
+            <p class="text-[13px] font-medium">Gói hành động chờ duyệt · Task</p>
+            <p class="text-xs text-muted">Đẩy sang Google Tasks / Trello</p>
           </div>
-        </label>
-        <label class="flex items-start gap-3 rounded-xl border border-line bg-panel2/50 p-3 cursor-pointer hover:border-white/10 transition">
-          <input type="checkbox" class="mt-0.5 accent-[#FF7A45]">
-          <div>
-            <p class="text-[13px]">Gửi biên bản & transcript chi tiết về email khách</p>
-            <p class="text-[11px] text-muted">Email · Ngay hôm nay</p>
-          </div>
+          <span class="text-[11px] text-muted">${tasks.filter(t => !t.done).length} task còn mở</span>
+        </div>
+        <div class="space-y-2" id="taskList">
+          ${tasks.map((t, idx) => `
+            <label class="flex items-start gap-3 rounded-xl border border-line bg-panel2/50 p-3.5 cursor-pointer hover:border-white/15 transition">
+              <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${idx}, this.checked)" class="mt-0.5 accent-[#FF7A45]">
+              <div class="min-w-0 flex-1">
+                <p class="text-[13px] ${t.done ? 'line-through text-muted' : 'text-ink'}">${escapeHTML(t.text)}</p>
+                <p class="text-[11px] text-muted mt-0.5">${escapeHTML(t.due)}</p>
+              </div>
+            </label>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- Email follow-up -->
+      <div class="ai-border rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-semibold tracking-wide uppercase text-[#B9ADFF]">✦ Bản nháp AI</span>
+          <span class="text-[11px] text-faint">Email / Tin nhắn follow-up</span>
+        </div>
+        <textarea id="followupDraft" ${isSynced ? 'disabled' : ''} class="focus-ring w-full min-h-[92px] resize-none rounded-xl bg-panel2/50 border border-line p-3.5 text-sm text-ink/90 leading-relaxed">${escapeHTML(d.followup || 'Chào anh, cảm ơn anh đã dành thời gian. Em gửi lại biên bản tóm tắt buổi trao đổi và báo giá gói Đội nhóm như đã trao đổi. Em sẽ theo dõi và phản hồi trước thứ Năm ạ.')}</textarea>
+        <label class="flex items-center gap-2.5 mt-3 text-[12px] text-muted cursor-pointer">
+          <input type="checkbox" checked class="accent-[#FF7A45]">
+          Gửi trọn bộ Biên bản & Transcript chi tiết về Email cá nhân
         </label>
       </div>
-    </div>
 
-    <div class="ai-border rounded-2xl p-5">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-[11px] font-semibold tracking-wide uppercase text-[#B9ADFF]">✦ Bản nháp AI</span>
-        <span class="text-[11px] text-faint">Email follow-up</span>
+      <!-- Ô lệnh tinh chỉnh nhanh AI (15% quick command) -->
+      ${!isSynced ? `
+      <div class="rounded-2xl border border-line bg-panel/50 p-4">
+        <label class="block text-[12px] text-muted mb-2">Tinh chỉnh nhanh bằng AI (tùy chọn)</label>
+        <div class="flex gap-2">
+          <input id="quickRefineInput" class="focus-ring flex-1 h-10 px-3.5 rounded-xl bg-panel2/70 border border-line text-sm placeholder:text-faint" placeholder="VD: Ngắn gọn hơn, nhấn mạnh mốc thời gian tháng 2…">
+          <button onclick="applyQuickRefine()" class="h-10 px-4 rounded-xl border border-[#9B8CFF]/40 bg-[#9B8CFF]/15 text-[12px] font-medium text-[#CFC6FF] hover:bg-[#9B8CFF]/25 transition shrink-0">✦ Áp dụng</button>
+        </div>
       </div>
-      <p class="text-sm text-ink/85 leading-relaxed">Chào anh, cảm ơn anh đã dành thời gian. Em gửi lại tóm tắt buổi trao đổi và báo giá gói Đội nhóm như đã trao đổi. Em sẽ theo dõi và phản hồi trước thứ Năm ạ.</p>
-    </div>
+      ` : ''}
 
-    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 justify-end pt-2">
-      <button onclick="showToast('Đã hoàn tác thay đổi')" class="h-11 px-4 rounded-xl border border-line bg-panel/60 text-[13px] text-muted hover:text-ink transition">Hoàn tác</button>
-      <button onclick="syncAll()" class="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-ink text-bg text-[13px] font-semibold hover:bg-white transition">
-        ✓ Xác nhận & Đồng bộ tất cả
-      </button>
-    </div>
-  </div>`,
+      <!-- Action bar -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 justify-end pt-2">
+        ${!isSynced ? `
+          <button onclick="undoDraft()" class="h-11 px-4 rounded-xl border border-line bg-panel/60 text-[13px] text-muted hover:text-ink transition">↩ Hoàn tác (Undo)</button>
+          <button onclick="syncAll()" class="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-ink text-bg text-[13px] font-semibold hover:bg-white transition">
+            ✓ Xác nhận & Đồng bộ tất cả
+          </button>
+        ` : `
+          <span class="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#3DD68C]/15 border border-[#3DD68C]/30 text-[#3DD68C] text-[13px] font-medium">
+            ✓ Đã đồng bộ tất cả
+          </span>
+          <button onclick="openSyncedModal(currentDeal)" class="h-11 px-4 rounded-xl border border-line bg-panel/60 text-[13px] text-ink hover:bg-white/5 transition">
+            Xem Task & Email gốc
+          </button>
+          <button onclick="startNextCycle()" class="h-11 px-5 rounded-xl bg-ink text-bg text-[13px] font-semibold hover:bg-white transition">
+            Tạo buổi gặp tiếp theo
+          </button>
+        `}
+      </div>
+    </div>`;
+  }
 };
 
 /* ============================================================
-   MODAL + PATHS
+   6. SUB-RENDERERS CHO CHẶNG 1
 ============================================================ */
-function openNewModal() {
-  document.getElementById('newModal').classList.remove('hidden');
-}
-function closeNewModal() {
-  document.getElementById('newModal').classList.add('hidden');
+function renderInsightPlaceholder() {
+  return `
+  <div class="ai-border rounded-2xl p-5">
+    <div class="flex items-center gap-2 mb-2">
+      <span class="text-[11px] font-semibold tracking-wide uppercase text-[#B9ADFF]">✦ Bản nháp AI</span>
+      <span class="text-[11px] text-faint">Insight & Nổi đau</span>
+    </div>
+    <p class="text-sm text-muted">Bấm <span class="text-ink">“Phân tích với AI”</span> để xuất bản nháp Insight & Nổi đau kèm trích dẫn nguồn.</p>
+  </div>`;
 }
 
-function startPath(path) {
-  closeNewModal();
-  const newDeal = {
-    id: 'new',
-    name: 'Khách hàng mới',
-    industry: 'Chưa xác định',
-    status: 1,
-    info: '',
-    action: '',
-    initials: '+',
-  };
-  openWorkspaceFor(newDeal, path === 'research' ? 1 : 3);
+function renderPitchPlaceholder() {
+  return `
+  <div class="ai-border rounded-2xl p-5">
+    <div class="flex items-center gap-2 mb-2">
+      <span class="text-[11px] font-semibold tracking-wide uppercase text-[#B9ADFF]">✦ Bản nháp AI</span>
+      <span class="text-[11px] text-faint">Kịch bản tiếp cận (Outreach Pitch)</span>
+    </div>
+    <p class="text-sm text-muted">AI sẽ gợi ý kịch bản tiếp cận dựa trên Insight của khách hàng.</p>
+  </div>`;
+}
+
+function renderInsightCard(d) {
+  return `
+  <div class="ai-border rounded-2xl p-5">
+    <div class="flex items-center justify-between mb-3">
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] font-semibold tracking-wide uppercase text-[#B9ADFF]">✦ Bản nháp AI</span>
+        <span class="text-[11px] text-faint">Insight & Nổi đau</span>
+      </div>
+      <span class="text-[11px] text-muted">Sửa trực tiếp được</span>
+    </div>
+    <ul class="space-y-2 text-sm text-ink/85 leading-relaxed" contenteditable="true" oninput="saveInsightEdits(this)">
+      ${d.insight.map(item => `<li class="flex gap-2"><span class="text-[#9B8CFF] mt-0.5">•</span><span>${escapeHTML(item)}</span></li>`).join('')}
+    </ul>
+    <div class="flex flex-wrap gap-1.5 mt-4">
+      <span class="text-[11px] px-2 py-1 rounded-md bg-white/5 border border-line text-muted">techcrunch.com</span>
+      <span class="text-[11px] px-2 py-1 rounded-md bg-white/5 border border-line text-muted">LinkedIn</span>
+      <span class="text-[11px] px-2 py-1 rounded-md bg-white/5 border border-line text-muted">website</span>
+    </div>
+  </div>`;
+}
+
+function renderPitchCard(d) {
+  return `
+  <div class="ai-border rounded-2xl p-5">
+    <div class="flex items-center justify-between mb-3">
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] font-semibold tracking-wide uppercase text-[#B9ADFF]">✦ Bản nháp AI</span>
+        <span class="text-[11px] text-faint">Kịch bản tiếp cận (Outreach Pitch)</span>
+      </div>
+      <button onclick="copyPitch()" class="text-[12px] text-muted hover:text-ink transition">Copy</button>
+    </div>
+    <p id="pitchText" contenteditable="true" oninput="savePitchEdit(this)" class="text-sm text-ink/85 leading-relaxed">${escapeHTML(d.pitch)}</p>
+    <div class="flex flex-wrap items-center gap-2 mt-4">
+      <button onclick="copyPitch()" class="h-9 px-3.5 rounded-lg border border-line bg-panel2/60 text-[12px] hover:bg-white/5 transition">Copy kịch bản</button>
+      <button onclick="markOutreachSent()" class="h-9 px-3.5 rounded-lg bg-ink text-bg text-[12px] font-semibold hover:bg-white transition">Đánh dấu đã gửi tiếp cận</button>
+    </div>
+  </div>`;
 }
 
 /* ============================================================
-   AMBIENT MODE
+   7. INTERACTIONS CHẶNG 1 -> 2
+============================================================ */
+function runAiResearch() {
+  const textarea = document.getElementById('researchContext');
+  if (!currentDeal) return;
+  currentDeal.context = textarea ? textarea.value.trim() : '';
+
+  const out = document.getElementById('researchOutput');
+  if (!out) return;
+
+  out.innerHTML = `
+    <div class="ai-border rounded-2xl p-5">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-[11px] font-semibold tracking-wide uppercase text-[#B9ADFF]">✦ AI đang phân tích…</span>
+      </div>
+      <div class="space-y-2.5">
+        <div class="h-3.5 rounded shimmer bg-white/5 w-11/12"></div>
+        <div class="h-3.5 rounded shimmer bg-white/5 w-9/12"></div>
+        <div class="h-3.5 rounded shimmer bg-white/5 w-10/12"></div>
+      </div>
+    </div>`;
+
+  setTimeout(() => {
+    if (!currentDeal) return;
+    if (!currentDeal.insight || !currentDeal.insight.length) {
+      currentDeal.insight = [
+        'Doanh nghiệp đang mở rộng đội sales/kênh phân phối trong quý tới.',
+        'Đội ngũ xử lý nhiều cuộc họp khách hàng mỗi tuần nhưng chưa có công cụ tự động ghi biên bản.',
+        'Nổi đau: mất 3–4h/tuần tổng hợp ghi chú và dễ sót follow-up sau cuộc gặp.'
+      ];
+    }
+    if (!currentDeal.pitch) {
+      const name = currentDeal.name || 'công ty mình';
+      currentDeal.pitch = `Chào anh/chị, em thấy ${name} đang đẩy mạnh đội sales. Bên em giúp đội sales tự động ghi biên bản cuộc họp, tạo task follow-up ngay sau cuộc gọi và xóa audio để bảo mật — tiết kiệm 3–4h/tuần. Anh/chị có 15 phút cà phê tuần này để em demo nhanh không ạ?`;
+    }
+    if (currentDeal.status === 1) {
+      currentDeal.status = 1;
+      currentDeal.info = 'Đã có Insight & Kịch bản tiếp cận';
+      currentDeal.action = 'Xem Insight & Kịch bản';
+    }
+
+    const outNow = document.getElementById('researchOutput');
+    if (outNow) {
+      outNow.innerHTML = renderInsightCard(currentDeal) + renderPitchCard(currentDeal);
+      outNow.classList.remove('rise');
+      void outNow.offsetWidth;
+      outNow.classList.add('rise');
+    }
+    refreshWorkspaceHeader();
+    showToast('AI đã xuất bản nháp Insight & Kịch bản tiếp cận');
+  }, 650);
+}
+
+function saveInsightEdits(el) {
+  if (!currentDeal) return;
+  const lines = Array.from(el.querySelectorAll('li')).map(li => li.innerText.replace(/^•\s*/, '').trim()).filter(Boolean);
+  if (lines.length) currentDeal.insight = lines;
+}
+
+function savePitchEdit(el) {
+  if (!currentDeal) return;
+  currentDeal.pitch = el.innerText.trim();
+}
+
+function copyPitch() {
+  if (!currentDeal) return;
+  const text = currentDeal.pitch || document.getElementById('pitchText')?.innerText || '';
+  if (navigator.clipboard && text) {
+    navigator.clipboard.writeText(text).catch(() => {});
+  }
+  showToast('Đã copy kịch bản tiếp cận');
+}
+
+function markOutreachSent() {
+  if (!currentDeal) return;
+  currentDeal.outreachSent = true;
+  currentDeal.status = 2;
+  currentDeal.info = 'Tiếp cận lần cuối: vừa xong';
+  currentDeal.action = 'Tạo lịch hẹn & Đặt quán';
+  refreshWorkspaceHeader();
+  showToast('Đã đánh dấu gửi tiếp cận · Chuyển trạng thái Đang tiếp cận');
+}
+
+function goToScheduleStage() {
+  if (!currentDeal) return;
+  if (currentDeal.status < 2) {
+    currentDeal.status = 2;
+    currentDeal.info = 'Đang chờ chốt lịch hẹn';
+    currentDeal.action = 'Tạo lịch hẹn & Đặt quán';
+  }
+  refreshWorkspaceHeader();
+  setStage(2);
+}
+
+/* ============================================================
+   8. CHẶNG 2: CHỌN HÌNH THỨC, ĐẶT QUÁN / ONLINE
+============================================================ */
+function setMeetType(type) {
+  if (!currentDeal) return;
+  currentDeal.meetType = type;
+  setStage(2);
+}
+
+function openCafeModal() {
+  const list = document.getElementById('cafeList');
+  if (!list) return;
+  list.innerHTML = CAFES.map((c, idx) => `
+    <button onclick="selectCafe(${idx})" class="w-full text-left rounded-xl border border-line bg-panel2/50 p-3.5 hover:border-white/20 hover:bg-panel2 transition flex items-center gap-3">
+      <span class="w-9 h-9 rounded-lg bg-[#1E2A22] border border-line grid place-items-center shrink-0">☕</span>
+      <span class="min-w-0 flex-1">
+        <span class="block text-sm font-medium">${escapeHTML(c.name)}</span>
+        <span class="block text-xs text-muted truncate">${escapeHTML(c.addr)}</span>
+      </span>
+      <span class="text-[12px] text-[#B9ADFF] shrink-0">Chọn →</span>
+    </button>
+  `).join('');
+  document.getElementById('cafeModal').classList.remove('hidden');
+}
+
+function closeCafeModal() {
+  document.getElementById('cafeModal').classList.add('hidden');
+}
+
+function selectCafe(idx) {
+  if (!currentDeal) return;
+  const c = CAFES[idx];
+  currentDeal.meetType = 'offline';
+  currentDeal.cafe = c.name;
+  if (!currentDeal.time) currentDeal.time = '14:30 hôm nay';
+  currentDeal.status = 3;
+  currentDeal.info = `${currentDeal.time} · ${currentDeal.cafe}`;
+  currentDeal.action = 'Xem Kịch bản đàm phán';
+  closeCafeModal();
+  refreshWorkspaceHeader();
+  setStage(2);
+  showToast(`Đã giữ bàn tại ${c.name}`);
+}
+
+function confirmOnlineSchedule() {
+  if (!currentDeal) return;
+  const link = document.getElementById('onlineLink')?.value.trim() || 'https://meet.google.com/abc-defg-hij';
+  const time = document.getElementById('meetTimeInput')?.value.trim() || '14:30 hôm nay';
+  currentDeal.meetType = 'online';
+  currentDeal.stageData.onlineLink = link;
+  currentDeal.cafe = 'Phòng họp Online (Meet/Zoom)';
+  currentDeal.time = time;
+  currentDeal.status = 3;
+  currentDeal.info = `${time} · Online (${link.replace(/^https?:\/\//, '').slice(0, 24)}…)`;
+  currentDeal.action = 'Xem Kịch bản đàm phán';
+  refreshWorkspaceHeader();
+  setStage(2);
+  showToast('Đã xác nhận lịch hẹn Online');
+}
+
+function goToMeetingStage() {
+  if (!currentDeal) return;
+  if (currentDeal.status < 3) {
+    currentDeal.status = 3;
+    currentDeal.cafe = currentDeal.cafe || (currentDeal.meetType === 'online' ? 'Phòng họp Online' : 'The Coffee House — Q1');
+    currentDeal.time = currentDeal.time || '14:30 hôm nay';
+    currentDeal.info = `${currentDeal.time} · ${currentDeal.cafe}`;
+    currentDeal.action = 'Xem Kịch bản đàm phán';
+  }
+  refreshWorkspaceHeader();
+  setStage(3);
+}
+
+/* ============================================================
+   9. CHẶNG 3: AMBIENT MODE & TẢI AUDIO
 ============================================================ */
 function startAmbient() {
+  if (!currentDeal) return;
+  currentDeal.status = 4;
+  currentDeal.info = 'Sẵn sàng ghi âm / Tải file';
+  currentDeal.action = 'Check-in & Ghi âm';
+  refreshWorkspaceHeader();
+
   const el = document.getElementById('ambient');
   el.classList.remove('hidden');
+  document.getElementById('ambName').textContent = currentDeal.name;
+  document.getElementById('ambNotes').value = '';
 
   const wave = document.getElementById('wave');
   wave.innerHTML = Array.from({ length: 28 }).map((_, i) => {
-    const h = 20 + Math.random() * 65;
+    const h = 20 + Math.round(Math.random() * 65);
     return `<span class="wave-bar w-1.5 rounded-full bg-gradient-to-t from-[#FF7A45]/30 to-[#FF7A45]" style="height:${h}%;animation-delay:${(i * 0.06).toFixed(2)}s"></span>`;
   }).join('');
 
   let t = 0;
-  document.getElementById('ambTimer').textContent = '00:00';
+  const timerEl = document.getElementById('ambTimer');
+  if (timerEl) timerEl.textContent = '00:00';
   clearInterval(window._ambTimer);
   window._ambTimer = setInterval(() => {
     t++;
     const m = String(Math.floor(t / 60)).padStart(2, '0');
     const s = String(t % 60).padStart(2, '0');
-    document.getElementById('ambTimer').textContent = `${m}:${s}`;
+    if (timerEl) timerEl.textContent = `${m}:${s}`;
   }, 1000);
+}
+
+function toggleQuickScript() {
+  const bar = document.getElementById('quickScriptBar');
+  if (bar) bar.classList.toggle('hidden');
 }
 
 function stopAmbient() {
   clearInterval(window._ambTimer);
   document.getElementById('ambient').classList.add('hidden');
+  finishMeetingToDraft();
+}
+
+function simulateUploadAudio() {
+  showToast('Đang tải & xử lý file audio bằng AI…');
+  setTimeout(() => {
+    finishMeetingToDraft();
+  }, 600);
+}
+
+function finishMeetingToDraft() {
+  if (!currentDeal) return;
+  currentDeal.status = 5;
+  if (!currentDeal.tasks || !currentDeal.tasks.length) {
+    currentDeal.tasks = [
+      { text: 'Gửi báo giá gói Đội nhóm trước thứ Năm', due: 'Google Tasks · Hạn 18/12', done: true },
+      { text: 'Đặt lịch demo bản đội nhóm cho 12 sales', due: 'Google Tasks · Hạn 19/12', done: true },
+      { text: 'Gửi biên bản & transcript chi tiết về email khách', due: 'Email · Ngay hôm nay', done: false }
+    ];
+  }
+  if (!currentDeal.followup) {
+    currentDeal.followup = `Chào anh, cảm ơn anh đã dành thời gian. Em gửi lại biên bản tóm tắt buổi trao đổi và báo giá gói Đội nhóm như đã trao đổi. Em sẽ theo dõi và phản hồi trước thứ Năm ạ.`;
+  }
+
+  const openCount = currentDeal.tasks.filter(t => !t.done).length;
+  currentDeal.info = `1 Biên bản • ${currentDeal.tasks.length} Task • Email`;
+  currentDeal.action = 'Duyệt & Đồng bộ';
+  if (openCount === 0) currentDeal.info = `1 Biên bản • ${currentDeal.tasks.length} Task • Email`;
+
+  refreshWorkspaceHeader();
   setStage(4);
-  showToast('AI đã xử lý xong · File ghi âm đã được xóa vĩnh vi
+  showToast('AI đã xử lý xong · File ghi âm đã được xóa vĩnh viễn');
+}
+
+/* ============================================================
+   10. CHẶNG 4: REVIEW, UNDO, QUICK REFINE, SYNC
+============================================================ */
+function toggleTask(idx, checked) {
+  if (!currentDeal || !currentDeal.tasks) return;
+  currentDeal.tasks[idx].done = checked;
+  // re-render task count / stage 4
+  setStage(4);
+}
+
+function applyQuickRefine() {
+  const input = document.getElementById('quickRefineInput');
+  const q = input ? input.value.trim() : '';
+  if (!q) {
+    showToast('Nhập yêu cầu tinh chỉnh trước khi áp dụng');
+    return;
+  }
+  const ta = document.getElementById('followupDraft');
+  if (ta) {
+    ta.value = ta.value.trim() + `\n\n[Đã tinh chỉnh theo yêu cầu: “${q}”]`;
+  }
+  if (input) input.value = '';
+  showToast('AI đã tinh chỉnh bản nháp Email follow-up');
+}
+
+function undoDraft() {
+  if (!currentDeal) return;
+  // restore default draft tasks/followup if changed
+  currentDeal.tasks = [
+    { text: 'Gửi báo giá gói Đội nhóm trước thứ Năm', due: 'Google Tasks · Hạn 18/12', done: true },
+    { text: 'Đặt lịch demo bản đội nhóm cho 12 sales', due: 'Google Tasks · Hạn 19/12', done: true },
+    { text: 'Gửi biên bản & transcript chi tiết về email khách', due: 'Email · Ngay hôm nay', done: false }
+  ];
+  currentDeal.followup = `Chào anh, cảm ơn anh đã dành thời gian. Em gửi lại biên bản tóm tắt buổi trao đổi và báo giá gói Đội nhóm như đã trao đổi. Em sẽ theo dõi và phản hồi trước thứ Năm ạ.`;
+  setStage(4);
+  showToast('Đã hoàn tác về bản nháp trước đó');
+}
+
+function syncAll() {
+  if (!currentDeal) return;
+  const ta = document.getElementById('followupDraft');
+  if (ta) currentDeal.followup = ta.value.trim();
+
+  currentDeal.synced = true;
+  currentDeal.status = 6;
+  const openTasks = (currentDeal.tasks || []).filter(t => !t.done).length;
+  currentDeal.info = `✓ Đã đồng bộ · ${openTasks} task còn mở`;
+  currentDeal.action = 'Xem Task & Email gốc';
+
+  refreshWorkspaceHeader();
+  setStage(4);
+  showToast('Đã đồng bộ Task sang Google Tasks/Trello & gửi Email thành công!');
+}
+
+/* ============================================================
+   11. MODAL SAU ĐỒNG BỘ & VÒNG MỚI
+============================================================ */
+function openSyncedModal(d) {
+  const body = document.getElementById('syncedModalBody');
+  if (!body || !d) return;
+  const tasks = d.tasks || [];
+  body.innerHTML = `
+    <div class="flex items-start justify-between mb-5">
+      <div>
+        <h3 class="text-lg font-semibold">${escapeHTML(d.name)} · Đã đồng bộ</h3>
+        <p class="text-xs text-muted mt-0.5">${escapeHTML(d.time || 'Cuộc hẹn đã hoàn tất')} · ${escapeHTML(d.cafe || '')}</p>
+      </div>
+      <button onclick="closeSyncedModal()" class="w-8 h-8 rounded-lg grid place-items-center text-muted hover:text-ink">✕</button>
+    </div>
+
+    <div class="rounded-2xl border border-line bg-panel2/50 p-4 mb-4">
+      <p class="text-[12px] font-semibold uppercase tracking-wide text-muted mb-2.5">Task đã đẩy (Google Tasks / Trello)</p>
+      <div class="space-y-2">
+        ${tasks.length ? tasks.map(t => `
+          <div class="flex items-start gap-2.5 text-[13px]">
+            <span class="${t.done ? 'text-[#3DD68C]' : 'text-[#FFC24B]'}">${t.done ? '✓' : '○'}</span>
+            <div>
+              <p class="${t.done ? 'text-ink/80' : 'text-ink'}">${escapeHTML(t.text)}</p>
+              <p class="text-[11px] text-muted">${escapeHTML(t.due)}</p>
+            </div>
+          </div>
+        `).join('') : '<p class="text-sm text-muted">Chưa có task nào.</p>'}
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-line bg-panel2/50 p-4 mb-5">
+      <p class="text-[12px] font-semibold uppercase tracking-wide text-muted mb-2">Email follow-up đã gửi / bản đầy đủ</p>
+      <p class="text-[13px] text-ink/85 leading-relaxed whitespace-pre-line">${escapeHTML(d.followup || 'Đã gửi trọn bộ Biên bản & Transcript chi tiết về Email cá nhân.')}</p>
+    </div>
+
+    <div class="flex items-center justify-end gap-2.5">
+      <button onclick="closeSyncedModal()" class="h-10 px-4 rounded-xl border border-line bg-panel/60 text-[13px] text-muted hover:text-ink transition">Đóng</button>
+      <button onclick="closeSyncedModal(); startNextCycle()" class="h-10 px-4 rounded-xl bg-ink text-bg text-[13px] font-semibold hover:bg-white transition">Tạo buổi gặp tiếp theo</button>
+    </div>`;
+  document.getElementById('syncedModal').classList.remove('hidden');
+}
+
+function closeSyncedModal() {
+  document.getElementById('syncedModal').classList.add('hidden');
+}
+
+function startNextCycle() {
+  if (!currentDeal) return;
+  closeSyncedModal();
+  currentDeal.status = 2;
+  currentDeal.info = 'Mở vòng mới · Chờ chốt lịch gặp lần 2';
+  currentDeal.action = 'Tạo lịch hẹn & Đặt quán';
+  currentDeal.synced = false;
+  refreshWorkspaceHeader();
+  setStage(2);
+  showToast('Đã mở vòng gặp tiếp theo cho khách hàng');
+}
+
+/* ============================================================
+   12. MODAL KHÁCH HÀNG MỚI
+============================================================ */
+function openNewModal() {
+  document.getElementById('newModal').classList.remove('hidden');
+  const input = document.getElementById('newDealName');
+  if (input) {
+    input.value = '';
+    setTimeout(() => input.focus(), 50);
+  }
+}
+
+function closeNewModal() {
+  document.getElementById('newModal').classList.add('hidden');
+}
+
+function startPath(path) {
+  const nameInput = document.getElementById('newDealName');
+  const rawName = nameInput ? nameInput.value.trim() : '';
+  const name = rawName || (path === 'research' ? 'Khách hàng mới (Research)' : 'Khách hàng mới (Gặp ngay)');
+  const initials = name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'KH';
+
+  const newDeal = {
+    id: 'deal_' + Date.now(),
+    name,
+    initials,
+    industry: 'Chưa xác định',
+    status: path === 'research' ? 1 : 4,
+    info: path === 'research'
+      ? 'Đang phân tích…'
+      : 'Tên khách + Trạng thái "Sẵn sàng ghi âm / Tải file"',
+    action: path === 'research'
+      ? 'Xem Insight & Kịch bản'
+      : 'Check-in & Ghi âm',
+    meetType: 'offline',
+    cafe: '',
+    time: '',
+    context: '',
+    insight: [],
+    pitch: '',
+    outreachSent: false,
+    tasks: [],
+    followup: '',
+    synced: false,
+    stageData: {}
+  };
+
+  DEALS.unshift(newDeal);
+  closeNewModal();
+  renderChips();
+  renderDeals();
+  renderStats();
+  openWorkspace(newDeal.id, path === 'research' ? 1 : 3);
+}
+
+/* ============================================================
+   13. INIT ON LOAD
+============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  renderChips();
+  renderDeals();
+  renderStats();
+
+  // Keyboard shortcut ⌘K / Ctrl+K
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      const input = document.getElementById('searchInput');
+      if (input) input.focus();
+    }
+    if (e.key === 'Escape') {
+      closeNewModal();
+      closeCafeModal();
+      closeSyncedModal();
+    }
+  });
+});
+</script>
+</body>
+</html>
