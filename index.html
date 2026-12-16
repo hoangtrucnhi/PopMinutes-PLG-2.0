@@ -1,0 +1,2688 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PopMinutes — Không gian Làm việc Khách hàng & Biên bản Họp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================================
+           1. DESIGN TOKENS — ĐƠN SẮC THANH LỊCH, GÓC CẠNH VUÔNG VỨC (4px - 6px)
+           ========================================================================= */
+        :root {
+            --navy: #1B2B7A;
+            --navy-hover: #142161;
+            --navy-tint: #F4F6FB;
+            --bg-white: #FFFFFF;
+            --bg-canvas: #F7F7F8;
+            --bg-subtle: #FAFAFA;
+            --border: #E4E4E7;
+            --border-strong: #D4D4D8;
+            --text-primary: #18181B;
+            --text-secondary: #52525B;
+            --text-muted: #71717A;
+            --tag-bg: #F4F4F5;
+            --tag-text: #3F3F46;
+            --rec-red: #DC2626;
+            --done-green: #15803D;
+            --r-btn: 4px;
+            --r-card: 6px;
+            --r-modal: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-white);
+            color: var(--text-primary);
+            font-size: 14px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .hidden { display: none !important; }
+
+        /* =========================================================================
+           2. BỐ CỤC DESKTOP FULL MÀN HÌNH (100vw x 100vh) & MOBILE ADAPTIVE
+           ========================================================================= */
+        .app-shell {
+            display: flex;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: var(--bg-white);
+        }
+
+        /* --- SIDEBAR TRÁI CỐ ĐỊNH (DESKTOP 240px) --- */
+        .sidebar {
+            width: 240px;
+            flex-shrink: 0;
+            background: var(--bg-canvas);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 18px 14px;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6px 16px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 14px;
+        }
+
+        .brand-mark {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .brand-square {
+            width: 24px;
+            height: 24px;
+            background: var(--navy);
+            color: #FFFFFF;
+            border-radius: var(--r-btn);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--navy);
+            color: #FFFFFF;
+            border: 1px solid var(--navy);
+            border-radius: var(--r-btn);
+            padding: 9px 12px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: background 0.12s;
+        }
+
+        .btn-primary:hover { background: var(--navy-hover); }
+
+        .btn-secondary {
+            background: var(--bg-white);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: var(--r-btn);
+            padding: 7px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background 0.12s, border-color 0.12s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-canvas);
+            border-color: var(--border-strong);
+        }
+
+        .nav-menu {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .nav-link {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-radius: var(--r-btn);
+            padding: 8px 10px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .nav-link-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .nav-link:hover {
+            background: rgba(24, 24, 27, 0.04);
+            color: var(--text-primary);
+        }
+
+        .nav-link.active {
+            background: var(--bg-white);
+            color: var(--navy);
+            font-weight: 600;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border);
+        }
+
+        .nav-count {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        /* Khối tài khoản ở đáy sidebar */
+        .sidebar-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quota-box {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--r-card);
+            padding: 10px 11px;
+        }
+
+        .quota-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12.5px;
+            margin-bottom: 4px;
+        }
+
+        .quota-row:last-child { margin-bottom: 0; }
+
+        .user-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 4px 4px 0;
+        }
+
+        .user-initials {
+            width: 28px;
+            height: 28px;
+            border-radius: var(--r-btn);
+            background: var(--tag-bg);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            font-size: 11.5px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* --- CỘT DANH SÁCH KHÁCH HÀNG (360px TRÊN DESKTOP) --- */
+        .list-column {
+            width: 360px;
+            flex-shrink: 0;
+            border-right: 1px solid var(--border);
+            background: var(--bg-white);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .mobile-top-bar {
+            display: none;
+        }
+
+        .list-header {
+            padding: 16px 16px 0;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-white);
+        }
+
+        .list-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .list-title-row h1 {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .search-wrap {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .search-wrap svg {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 36px;
+            padding: 0 10px 0 32px;
+            border: 1px solid var(--border);
+            border-radius: var(--r-btn);
+            background: var(--bg-subtle);
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .search-input:focus {
+            background: var(--bg-white);
+            border-color: var(--navy);
+        }
+
+        /* Tab lọc gạch chân tinh tế */
+        .underline-tabs {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .underline-tabs::-webkit-scrollbar { display: none; }
+
+        .u-tab {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 8px 0 9px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .u-tab:hover { color: var(--text-primary); }
+
+        .u-tab.active {
+            color: var(--navy);
+            border-bottom-color: var(--navy);
+            font-weight: 600;
+        }
+
+        .customer-rows {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .customer-row {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.1s;
+            position: relative;
+        }
+
+        .customer-row:hover { background: var(--bg-subtle); }
+
+        .customer-row.selected {
+            background: var(--navy-tint);
+        }
+
+        .customer-row.selected::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--navy);
+        }
+
+        .row-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .row-company {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+
+        .row-contact {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            margin-bottom: 9px;
+        }
+
+        .row-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        /* Thẻ trạng thái tiết chế theo đúng spec */
+        .status-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--tag-bg);
+            border: 1px solid var(--border);
+            color: var(--tag-text);
+            border-radius: 3px;
+            padding: 2px 7px;
+            font-size: 11.5px;
+            font-weight: 500;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #71717A;
+            flex-shrink: 0;
+        }
+
+        .dot.navy { background: var(--navy); }
+        .dot.live { background: var(--rec-red); }
+        .dot.done { background: var(--done-green); }
+
+        .next-action-hint {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--navy);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* --- KHU VỰC LÀM VIỆC CHÍNH BÊN PHẢI (CHIẾM TOÀN BỘ PHẦN CÒN LẠI) --- */
+        .workspace-column {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-white);
+            overflow: hidden;
+        }
+
+        .ws-header {
+            padding: 16px 28px 0;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-white);
+            flex-shrink: 0;
+        }
+
+        .ws-header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        .ws-title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .mobile-back-btn {
+            display: none;
+        }
+
+        .ws-title-group h2 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ws-subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 1px;
+        }
+
+        .ws-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        /* Thanh 4 bước ngang dạng tab gạch chân */
+        .stage-tabs {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .stage-tabs::-webkit-scrollbar { display: none; }
+
+        .stage-tab {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 10px 0 11px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+        }
+
+        .stage-tab:hover { color: var(--text-primary); }
+
+        .stage-tab.active {
+            color: var(--navy);
+            border-bottom-color: var(--navy);
+            font-weight: 600;
+        }
+
+        .stage-num {
+            font-size: 11.5px;
+            padding: 1px 5px;
+            border-radius: 3px;
+            background: var(--tag-bg);
+            color: var(--text-secondary);
+        }
+
+        .stage-tab.active .stage-num {
+            background: var(--navy);
+            color: #FFFFFF;
+        }
+
+        .stage-tab.done .stage-num {
+            background: #DCFCE7;
+            color: var(--done-green);
+        }
+
+        /* Nội dung chặng đang chọn */
+        .ws-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 28px 64px;
+        }
+
+        .ws-container {
+            max-width: 820px;
+        }
+
+        /* =========================================================================
+           3. THÀNH PHẦN NỘI DUNG BÊN TRONG 4 CHẶNG (SHARP & STRUCTURED)
+           ========================================================================= */
+        .section-block {
+            padding-bottom: 22px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-block:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .section-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field-label {
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .input-ctrl, .select-ctrl, .textarea-ctrl {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: var(--r-btn);
+            background: var(--bg-white);
+            padding: 8px 11px;
+            font-family: inherit;
+            font-size: 13.5px;
+            color: var(--text-primary);
+            outline: none;
+            transition: border-color 0.12s;
+        }
+
+        .input-ctrl:focus, .select-ctrl:focus, .textarea-ctrl:focus {
+            border-color: var(--navy);
+        }
+
+        .textarea-ctrl {
+            resize: vertical;
+            line-height: 1.55;
+        }
+
+        .panel-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--r-card);
+            padding: 14px 16px;
+        }
+
+        .bullet-list {
+            padding-left: 18px;
+            color: var(--text-primary);
+            font-size: 13.5px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        /* Chặng 2: Segmented control & Danh sách quán cafe PopHubly */
+        .segmented-ctrl {
+            display: inline-flex;
+            border: 1px solid var(--border);
+            border-radius: var(--r-btn);
+            background: var(--bg-canvas);
+            padding: 2px;
+        }
+
+        .seg-btn {
+            border: none;
+            background: transparent;
+            padding: 6px 14px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .seg-btn.active {
+            background: var(--bg-white);
+            color: var(--navy);
+            font-weight: 600;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .cafe-table {
+            border: 1px solid var(--border);
+            border-radius: var(--r-card);
+            overflow: hidden;
+        }
+
+        .cafe-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-white);
+        }
+
+        .cafe-row:last-child { border-bottom: none; }
+
+        .cafe-row.selected {
+            background: var(--navy-tint);
+        }
+
+        .cafe-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 3px;
+        }
+
+        /* Chặng 3: Sổ tay ghi âm sạch sẽ */
+        .recorder-panel {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--r-card);
+            padding: 20px;
+        }
+
+        .rec-top-status {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 18px;
+        }
+
+        .rec-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .rec-pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--text-muted);
+        }
+
+        .rec-pulse-dot.active {
+            background: var(--rec-red);
+            animation: blinkDot 1.4s infinite;
+        }
+
+        @keyframes blinkDot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .timer-display {
+            font-size: 36px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            text-align: center;
+            margin: 8px 0 12px;
+        }
+
+        /* Sóng âm tối giản màu Navy */
+        .waveform-bars {
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            margin-bottom: 18px;
+        }
+
+        .wave-bar {
+            width: 2.5px;
+            height: 6px;
+            background: var(--border-strong);
+            border-radius: 1px;
+            transition: height 0.15s;
+        }
+
+        .waveform-bars.active .wave-bar {
+            background: var(--navy);
+            animation: waveAnim 0.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes waveAnim {
+            from { height: 4px; }
+            to { height: 22px; }
+        }
+
+        .rec-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .cue-drawer {
+            margin-top: 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--r-card);
+            background: var(--bg-white);
+        }
+
+        .cue-drawer-head {
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .cue-drawer-body {
+            padding: 10px 14px 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Chặng 4: Biên bản, Mốc thời gian nguyên văn & Task checklist */
+        .privacy-notice {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border);
+            border-radius: var(--r-card);
+            padding: 10px 13px;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .summary-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .summary-item:last-child { border-bottom: none; }
+
+        .summary-item-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .summary-label {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .time-chip {
+            border: 1px solid var(--border);
+            background: var(--bg-canvas);
+            color: var(--navy);
+            border-radius: 3px;
+            padding: 2px 7px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .time-chip:hover, .time-chip.active {
+            background: var(--navy);
+            color: #FFFFFF;
+            border-color: var(--navy);
+        }
+
+        .quote-drawer {
+            margin-top: 8px;
+            padding: 9px 12px;
+            background: var(--bg-subtle);
+            border-left: 2px solid var(--navy);
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .task-table {
+            border: 1px solid var(--border);
+            border-radius: var(--r-card);
+            overflow: hidden;
+        }
+
+        .task-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-white);
+        }
+
+        .task-row:last-child { border-bottom: none; }
+
+        .task-row input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--navy);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .task-text-ctrl {
+            flex: 1;
+            min-width: 160px;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 13.5px;
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .task-due-ctrl {
+            width: 125px;
+            border: 1px solid var(--border);
+            border-radius: var(--r-btn);
+            padding: 4px 7px;
+            font-family: inherit;
+            font-size: 12px;
+            color: var(--text-secondary);
+            background: var(--bg-subtle);
+        }
+
+        .task-dest-ctrl {
+            width: 132px;
+            border: 1px solid var(--border);
+            border-radius: var(--r-btn);
+            padding: 4px 7px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-primary);
+            background: var(--bg-white);
+        }
+
+        /* =========================================================================
+           4. CÁC VIEW PHỤ (QUÁN CAFE ĐỐI TÁC & VIỆC CẦN LÀM TOÀN CỤC)
+           ========================================================================= */
+        .subview-panel {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+
+        /* =========================================================================
+           5. MODAL THÊM KHÁCH HÀNG MỚI (2 LỐI VÀO) & TOAST UNDO
+           ========================================================================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(24, 24, 27, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 50;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 480px;
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--r-modal);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+            overflow: hidden;
+        }
+
+        .modal-head {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-head h3 {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .modal-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .entry-box {
+            border: 1px solid var(--border);
+            border-radius: var(--r-card);
+            padding: 14px;
+            background: var(--bg-subtle);
+        }
+
+        .entry-box:focus-within {
+            border-color: var(--navy);
+            background: var(--bg-white);
+        }
+
+        .toast-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--text-primary);
+            color: #FFFFFF;
+            border-radius: var(--r-card);
+            padding: 11px 14px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+            z-index: 60;
+        }
+
+        .toast-undo-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #FFFFFF;
+            border-radius: var(--r-btn);
+            padding: 3px 9px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* =========================================================================
+           6. RESPONSIVE MOBILE (< 1024px): CHUYỂN MƯỢT SANG 2 MÀN HÌNH DI ĐỘNG
+           ========================================================================= */
+        .mobile-bottom-nav, .mobile-sticky-footer {
+            display: none;
+        }
+
+        @media (max-width: 1023px) {
+            .sidebar { display: none; }
+
+            .app-shell {
+                flex-direction: column;
+                height: 100dvh;
+            }
+
+            .mobile-top-bar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 12px 16px;
+                border-bottom: 1px solid var(--border);
+                background: var(--bg-white);
+            }
+
+            .list-column {
+                width: 100%;
+                border-right: none;
+                padding-bottom: 56px;
+            }
+
+            /* Trên mobile, mặc định chỉ hiện danh sách; khi mở khách hàng thì hiện workspace full màn hình */
+            .app-shell.mobile-viewing-ws .list-column,
+            .app-shell.mobile-viewing-ws .mobile-top-bar,
+            .app-shell.mobile-viewing-ws .mobile-bottom-nav {
+                display: none;
+            }
+
+            .workspace-column {
+                display: none;
+                width: 100%;
+            }
+
+            .app-shell.mobile-viewing-ws .workspace-column {
+                display: flex;
+            }
+
+            .mobile-back-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                border: 1px solid var(--border);
+                background: var(--bg-canvas);
+                color: var(--text-primary);
+                border-radius: var(--r-btn);
+                padding: 6px 10px;
+                font-family: inherit;
+                font-size: 12.5px;
+                font-weight: 600;
+                cursor: pointer;
+                flex-shrink: 0;
+            }
+
+            .ws-header {
+                padding: 12px 16px 0;
+            }
+
+            .ws-body {
+                padding: 16px 16px 84px;
+            }
+
+            .form-grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .task-row {
+                flex-wrap: wrap;
+            }
+
+            /* Thanh điều hướng đáy 3 tab đơn giản khi ở màn hình chính */
+            .mobile-bottom-nav {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 54px;
+                background: var(--bg-white);
+                border-top: 1px solid var(--border);
+                z-index: 30;
+            }
+
+            .m-nav-btn {
+                border: none;
+                background: transparent;
+                font-family: inherit;
+                font-size: 12px;
+                font-weight: 500;
+                color: var(--text-muted);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 3px;
+                cursor: pointer;
+            }
+
+            .m-nav-btn.active {
+                color: var(--navy);
+                font-weight: 600;
+            }
+
+            /* Thanh hành động cố định ở cạnh dưới màn hình chi tiết khách hàng */
+            .mobile-sticky-footer {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                padding: 10px 16px;
+                background: var(--bg-white);
+                border-top: 1px solid var(--border);
+                z-index: 30;
+            }
+
+            .toast-notification {
+                left: 16px;
+                right: 16px;
+                bottom: 66px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="appShell" class="app-shell">
+
+    <!-- =====================================================================
+         1. SIDEBAR TRÁI CỐ ĐỊNH (DESKTOP >= 1024px)
+         ===================================================================== -->
+    <aside class="sidebar">
+        <div>
+            <div class="brand-row">
+                <div class="brand-mark">
+                    <div class="brand-square">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" y1="19" x2="12" y2="22"/>
+                        </svg>
+                    </div>
+                    <span>PopMinutes</span>
+                </div>
+                <span class="status-tag" style="font-size:11px;">Sales</span>
+            </div>
+
+            <button class="btn-primary" onclick="openNewCustomerModal()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Thêm khách hàng mới</span>
+            </button>
+
+            <nav class="nav-menu">
+                <button id="sideNavCustomers" class="nav-link active" onclick="switchDesktopSection('customers')">
+                    <span class="nav-link-left">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <span>Danh sách khách hàng</span>
+                    </span>
+                    <span id="sideCustomerCount" class="nav-count mono">6</span>
+                </button>
+
+                <button id="sideNavCafes" class="nav-link" onclick="switchDesktopSection('cafes')">
+                    <span class="nav-link-left">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+                        <span>Quán cafe đối tác</span>
+                    </span>
+                    <span class="nav-count mono">3</span>
+                </button>
+
+                <button id="sideNavTasks" class="nav-link" onclick="switchDesktopSection('tasks')">
+                    <span class="nav-link-left">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        <span>Việc cần làm</span>
+                    </span>
+                    <span id="sideTaskCount" class="nav-count mono">5</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Khối thông tin tài khoản ở đáy sidebar -->
+        <div class="sidebar-footer">
+            <div class="quota-box">
+                <div class="quota-row">
+                    <span style="color:var(--text-secondary);">Quỹ giờ cafe</span>
+                    <strong class="mono" style="color:var(--navy);">18.5 giờ</strong>
+                </div>
+                <div class="quota-row">
+                    <span style="color:var(--text-secondary);">Gói dịch vụ</span>
+                    <span style="font-weight:500; color:var(--text-primary);">Miễn phí 10 năm</span>
+                </div>
+            </div>
+
+            <div class="user-row">
+                <div class="user-initials">TN</div>
+                <div style="min-width:0;">
+                    <div style="font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Hoàng Trúc Nhi</div>
+                    <div style="font-size:11.5px; color:var(--text-muted);">Chuyên viên Kinh doanh</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- =====================================================================
+         MOBILE TOP HEADER (< 1024px)
+         ===================================================================== -->
+    <header class="mobile-top-bar">
+        <div class="brand-mark">
+            <div class="brand-square">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </div>
+            <span>PopMinutes</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+            <span class="status-tag mono" style="font-weight:600; color:var(--navy);">18.5h cafe</span>
+            <button class="btn-primary" style="width:auto; padding:6px 10px; font-size:12.5px;" onclick="openNewCustomerModal()">+ Khách mới</button>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. CỘT DANH SÁCH KHÁCH HÀNG (360px DESKTOP / FULL-WIDTH MOBILE)
+         ===================================================================== -->
+    <section id="customerListSection" class="list-column">
+        <div class="list-header">
+            <div class="list-title-row">
+                <h1>Khách hàng</h1>
+                <span id="filteredCountLabel" class="mono" style="font-size:12px; color:var(--text-muted);">6 hồ sơ</span>
+            </div>
+
+            <div class="search-wrap">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="searchInput" type="text" class="search-input" placeholder="Tìm tên công ty, người liên hệ..." oninput="handleSearch(this.value)">
+            </div>
+
+            <div class="underline-tabs">
+                <button class="u-tab active" onclick="setFilterTab('all', this)">Tất cả</button>
+                <button class="u-tab" onclick="setFilterTab('prepare', this)">Cần chuẩn bị</button>
+                <button class="u-tab" onclick="setFilterTab('upcoming', this)">Sắp gặp</button>
+                <button class="u-tab" onclick="setFilterTab('review', this)">Chờ duyệt biên bản</button>
+            </div>
+        </div>
+
+        <div id="customerRowsContainer" class="customer-rows"></div>
+    </section>
+
+    <!-- =====================================================================
+         3. KHU VỰC LÀM VIỆC CHÍNH BÊN PHẢI (DESKTOP & MOBILE DETAIL)
+         ===================================================================== -->
+    <main id="workspaceColumn" class="workspace-column">
+        <div class="ws-header">
+            <div class="ws-header-top">
+                <div class="ws-title-group">
+                    <button class="mobile-back-btn" onclick="backToMobileList()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        <span>Danh sách</span>
+                    </button>
+                    <div style="min-width:0;">
+                        <h2 id="wsCompanyTitle">Tên công ty</h2>
+                        <div id="wsContactSubtitle" class="ws-subtitle">Người liên hệ · Ngành nghề</div>
+                    </div>
+                </div>
+
+                <div class="ws-header-actions">
+                    <select id="wsStatusSelect" class="select-ctrl" style="width:auto; padding:6px 10px; font-size:12.5px; font-weight:500;" onchange="changeCustomerStatus(this.value)">
+                        <option value="new">Khách hàng mới</option>
+                        <option value="researched">Đã có gợi ý tiếp cận</option>
+                        <option value="upcoming">Sắp gặp hôm nay · 14:30</option>
+                        <option value="meeting">Đang gặp trực tiếp</option>
+                        <option value="review">Cần duyệt biên bản</option>
+                        <option value="done">Đã hoàn tất</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Thanh 4 bước ngang dạng tab gạch chân -->
+            <div class="stage-tabs">
+                <button id="stageTab1" class="stage-tab" onclick="selectStage(1)">
+                    <span class="stage-num mono">1</span>
+                    <span>Tìm hiểu khách</span>
+                </button>
+                <button id="stageTab2" class="stage-tab" onclick="selectStage(2)">
+                    <span class="stage-num mono">2</span>
+                    <span>Hẹn lịch & Quán cafe</span>
+                </button>
+                <button id="stageTab3" class="stage-tab" onclick="selectStage(3)">
+                    <span class="stage-num mono">3</span>
+                    <span>Trong buổi gặp</span>
+                </button>
+                <button id="stageTab4" class="stage-tab" onclick="selectStage(4)">
+                    <span class="stage-num mono">4</span>
+                    <span>Biên bản & Việc cần làm</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="ws-body">
+            <div id="wsStageContent" class="ws-container"></div>
+        </div>
+
+        <!-- Thanh hành động cố định ở cạnh dưới trên Mobile -->
+        <div id="mobileStickyFooter" class="mobile-sticky-footer"></div>
+    </main>
+
+    <!-- =====================================================================
+         VIEW PHỤ: QUÁN CAFE ĐỐI TÁC & VIỆC CẦN LÀM TOÀN CỤC
+         ===================================================================== -->
+    <section id="secondaryViewSection" class="subview-panel hidden">
+        <div id="secondaryViewContent" class="ws-container"></div>
+    </section>
+
+    <!-- =====================================================================
+         MOBILE BOTTOM NAV (3 TAB ĐƠN GIẢN KHI Ở MÀN HÌNH CHÍNH)
+         ===================================================================== -->
+    <nav id="mobileBottomNav" class="mobile-bottom-nav">
+        <button id="mNavCustomers" class="m-nav-btn active" onclick="switchMobileTab('customers')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Khách hàng</span>
+        </button>
+        <button id="mNavCafes" class="m-nav-btn" onclick="switchMobileTab('cafes')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>
+            <span>Quán cafe</span>
+        </button>
+        <button id="mNavTasks" class="m-nav-btn" onclick="switchMobileTab('tasks')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Việc cần làm</span>
+        </button>
+    </nav>
+
+</div>
+
+<!-- =========================================================================
+     MODAL THÊM KHÁCH HÀNG MỚI (2 LỐI VÀO NHANH)
+     ========================================================================= -->
+<div id="newCustomerModal" class="modal-overlay hidden" onclick="if(event.target===this) closeNewCustomerModal()">
+    <div class="modal-card">
+        <div class="modal-head">
+            <h3>Thêm khách hàng mới</h3>
+            <button class="btn-secondary" style="padding:4px 8px;" onclick="closeNewCustomerModal()">Đóng</button>
+        </div>
+        <div class="modal-body">
+            <!-- Lối 1: Tìm hiểu trước khi liên hệ -->
+            <div class="entry-box">
+                <div style="font-size:13.5px; font-weight:600; color:var(--text-primary); margin-bottom:3px;">1. Tìm hiểu trước khi liên hệ</div>
+                <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px;">Nhập tên công ty, website hoặc link mạng xã hội để xem gợi ý cách tiếp cận.</div>
+                <div style="display:flex; gap:8px;">
+                    <input id="modalResearchInput" type="text" class="input-ctrl" placeholder="VD: Công ty Vận tải Hoàng Hà hoặc hoangha.vn">
+                    <button class="btn-primary" style="width:auto; white-space:nowrap;" onclick="createFromResearch()">Tạo hồ sơ</button>
+                </div>
+            </div>
+
+            <!-- Lối 2: Gặp khách ngay / Đã có file ghi âm -->
+            <div class="entry-box">
+                <div style="font-size:13.5px; font-weight:600; color:var(--text-primary); margin-bottom:3px;">2. Gặp khách ngay / Đã có file ghi âm</div>
+                <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px;">Bỏ qua bước chuẩn bị, mở thẳng màn hình ghi âm hoặc tải file lên.</div>
+                <div style="display:flex; gap:8px;">
+                    <input id="modalInstantInput" type="text" class="input-ctrl" placeholder="Nhập tên khách hàng hoặc công ty...">
+                    <button class="btn-secondary" style="white-space:nowrap; font-weight:600; color:var(--navy); border-color:var(--navy);" onclick="createFromInstant()">Vào ghi âm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================================================
+     TOAST THÔNG BÁO KÈM NÚT HOÀN TÁC (UNDO 5 GIÂY)
+     ========================================================================= -->
+<div id="toastBox" class="toast-notification hidden">
+    <span id="toastText">Đã lưu thay đổi</span>
+    <button id="toastUndoBtn" class="toast-undo-btn hidden" onclick="triggerUndo()">Hoàn tác (Undo)</button>
+</div>
+
+<script>
+    // =========================================================================
+    // DỮ LIỆU QUÁN CAFE ĐỐI TÁC POPHUBLY TẠI TP.HCM
+    // =========================================================================
+    const PARTNER_CAFES = [
+        {
+            id: 'cafe-1',
+            name: 'The Workshop - Ngô Đức Kế, Q.1',
+            seats: 'Còn 6 bàn trống',
+            power: 'Ổ cắm từng bàn',
+            quiet: 'Yên tĩnh (48 dB)'
+        },
+        {
+            id: 'cafe-2',
+            name: 'Okiaf Coffee - Nguyễn Đình Chiểu, Q.3',
+            seats: 'Còn 4 bàn trống',
+            power: 'Ổ cắm dọc tường',
+            quiet: 'Rất yên tĩnh (42 dB)'
+        },
+        {
+            id: 'cafe-3',
+            name: 'Bản Cà Phê - Lê Lợi, Q.1',
+            seats: 'Còn 3 bàn trống',
+            power: 'Có ổ cắm khu làm việc',
+            quiet: 'Ấm cúng, riêng tư (46 dB)'
+        }
+    ];
+
+    const STATUS_META = {
+        new: { label: 'Khách hàng mới', dot: '', action: 'Tìm hiểu khách', defaultStage: 1 },
+        researched: { label: 'Đã có gợi ý tiếp cận', dot: 'navy', action: 'Hẹn lịch gặp', defaultStage: 1 },
+        upcoming: { label: 'Sắp gặp hôm nay · 14:30', dot: 'navy', action: 'Xem chuẩn bị', defaultStage: 2 },
+        meeting: { label: 'Đang gặp trực tiếp', dot: 'live', action: 'Mở ghi âm', defaultStage: 3 },
+        review: { label: 'Cần duyệt biên bản', dot: 'navy', action: 'Duyệt ngay', defaultStage: 4 },
+        done: { label: 'Đã hoàn tất', dot: 'done', action: 'Xem biên bản', defaultStage: 4 }
+    };
+
+    // =========================================================================
+    // DỮ LIỆU MẪU: 6 KHÁCH HÀNG VIỆT NAM ĐẠI DIỆN 6 TRẠNG THÁI
+    // =========================================================================
+    let customers = [
+        {
+            id: 'cust-1',
+            company: 'Công ty Logistics Minh Phát',
+            contact: 'Anh Hoàng Tuấn',
+            role: 'Trưởng phòng Vận hành',
+            industry: 'Vận tải & Kho bãi',
+            needNote: 'Chuẩn hóa quy trình chốt giá cước và ghi nhận yêu cầu giao nhận với khách hàng doanh nghiệp.',
+            status: 'review',
+            insights: [
+                'Đội ngũ điều phối và kinh doanh của Minh Phát làm việc ngoài cảng và gặp khách hàng liên tục mỗi ngày.',
+                'Khách hàng thường chốt lịch tàu và phụ phí qua trao đổi trực tiếp, dễ thất lạc thông tin nếu ghi chép rời rạc.',
+                'Ưu tiên giải pháp thao tác gọn trên điện thoại, tự động xuất đầu việc sang lịch làm việc cá nhân.'
+            ],
+            outreachMessage: 'Chào anh Hoàng Tuấn, em thấy Minh Phát đang mở rộng mạnh tuyến vận tải container nội địa. Em xin phép mời anh 20 phút cafe trao đổi cách giúp đội ngũ kinh doanh tự động tổng hợp biên bản và việc cần làm ngay sau mỗi buổi gặp khách nhé?',
+            meetingType: 'cafe',
+            selectedCafeId: 'cafe-1',
+            meetingDate: '2026-12-16',
+            meetingTime: '10:00',
+            meetingLink: '',
+            prepQuestions: [
+                'Hiện tại sau mỗi buổi gặp khách chốt cước, các bạn kinh doanh mất bao lâu để tổng hợp lại yêu cầu cho bộ phận điều phối?',
+                'Những đầu việc cam kết với khách thường được lưu ở đâu để tránh bị trễ hạn phản hồi?',
+                'Nếu có bản dùng thử cho nhóm 8 nhân sự kinh doanh trong 2 tuần thì anh muốn đo hiệu quả theo tiêu chí nào?'
+            ],
+            liveNotes: 'Anh Tuấn muốn dùng thử trước cho nhóm 8 bạn sales tuyến cảng Cát Lái. Cần báo giá gói 12 tháng trước chiều mai.',
+            summaryBlocks: [
+                {
+                    id: 'sb-1',
+                    label: 'Nhu cầu chính',
+                    text: 'Minh Phát cần chuẩn hóa việc ghi nhận yêu cầu báo giá cước và lịch giao nhận cho đội ngũ 8 nhân viên kinh doanh tuyến cảng Cát Lái.',
+                    time: '02:14',
+                    quote: '“Mỗi ngày anh em đi gặp 3–4 chủ hàng, chiều về mới ngồi gõ lại biên bản thì rất dễ sót yêu cầu về giờ cắt máng và phụ phí.”'
+                },
+                {
+                    id: 'sb-2',
+                    label: 'Điểm khách còn băn khoăn',
+                    text: 'Đội ngũ nhân sự quen thao tác nhanh, ngại phần mềm nhiều bước nhập liệu phức tạp và lo ngại bảo mật dữ liệu giá cước.',
+                    time: '08:40',
+                    quote: '“Anh cần công cụ bấm một nút là ghi âm được ngay, và file ghi âm phải xóa sau khi ra chữ để đảm bảo bảo mật giá cước khách hàng.”'
+                },
+                {
+                    id: 'sb-3',
+                    label: 'Thỏa thuận tiếp theo',
+                    text: 'Thống nhất triển khai thử nghiệm 14 ngày cho nhóm 8 nhân sự vào thứ Hai tuần tới; PopMinutes gửi báo giá gói 12 tháng trước 16:00 ngày mai.',
+                    time: '15:22',
+                    quote: '“Em gửi giúp anh bảng giá gói 12 tháng cho 8 tài khoản trước chiều mai để anh trình Giám đốc duyệt triển khai từ thứ Hai nhé.”'
+                }
+            ],
+            tasks: [
+                { id: 't-101', done: true, title: 'Gửi bảng báo giá gói 12 tháng (8 tài khoản) cho anh Hoàng Tuấn', due: 'Ngày mai, 15:00', dest: 'Google Tasks' },
+                { id: 't-102', done: true, title: 'Tạo tài khoản dùng thử 14 ngày cho nhóm kinh doanh Minh Phát', due: 'Thứ 6, 10:00', dest: 'Trello' },
+                { id: 't-103', done: true, title: 'Họp hướng dẫn sử dụng 20 phút cho đội ngũ Minh Phát', due: 'Thứ 2, 09:00', dest: 'Google Calendar' }
+            ],
+            emailSubject: 'Tóm tắt buổi trao đổi & Đề xuất triển khai thử nghiệm — Công ty Logistics Minh Phát',
+            emailBody: 'Kính gửi anh Hoàng Tuấn,\n\nCảm ơn anh đã dành thời gian trao đổi sáng nay. Em xin gửi tóm tắt các nội dung hai bên đã thống nhất về kế hoạch dùng thử cho nhóm 8 nhân sự kinh doanh tuyến Cát Lái.\n\nBảng báo giá chi tiết gói 12 tháng sẽ được em gửi tới anh trước 15:00 ngày mai.\n\nTrân trọng,\nHoàng Trúc Nhi'
+        },
+        {
+            id: 'cust-2',
+            company: 'Chuỗi Nha khoa Tâm Đức',
+            contact: 'Chị Lan Anh',
+            role: 'Giám đốc Marketing',
+            industry: 'Y tế & Thẩm mỹ',
+            needNote: 'Tổng hợp nhanh nội dung họp giao ban 12 phòng khám và theo dõi đầu việc nhà cung cấp.',
+            status: 'upcoming',
+            insights: [
+                'Hệ thống 12 chi nhánh tại TP.HCM và miền Tây, lịch họp nội bộ và làm việc với đối tác truyền thông diễn ra dày đặc.',
+                'Cần phân tách rõ đầu việc cho từng quản lý chi nhánh kèm thời hạn hoàn thành cụ thể ngay sau cuộc họp.',
+                'Phù hợp với mô hình xuất trực tiếp việc cần làm sang Google Calendar và Google Tasks.'
+            ],
+            outreachMessage: 'Chào chị Lan Anh, hẹn gặp chị lúc 14:30 chiều nay tại Okiaf Coffee Nguyễn Đình Chiểu nhé. Em đã đặt sẵn bàn yên tĩnh ở khu vực tầng 1 để mình trao đổi thuận tiện ạ.',
+            meetingType: 'cafe',
+            selectedCafeId: 'cafe-2',
+            meetingDate: '2026-12-16',
+            meetingTime: '14:30',
+            meetingLink: '',
+            prepQuestions: [
+                'Sau mỗi buổi giao ban với 12 quản lý phòng khám, chị thường mất bao lâu để tổng hợp và giao lại từng đầu việc?',
+                'Hiện tại các quản lý chi nhánh đang theo dõi lịch nhắc việc qua Google Calendar hay nhóm chat?',
+                'Chị muốn ưu tiên áp dụng trước cho nhóm quản lý chi nhánh hay bộ phận Marketing & Đối tác?'
+            ],
+            liveNotes: '',
+            summaryBlocks: [
+                {
+                    id: 'sb-21',
+                    label: 'Nhu cầu chính',
+                    text: 'Tự động hóa việc tổng hợp biên bản giao ban tuần cho 12 quản lý chi nhánh.',
+                    time: '04:10',
+                    quote: '“Mỗi tuần chị họp giao ban 2 tiếng, tổng hợp lại việc giao cho 12 phòng khám mất thêm cả buổi chiều.”'
+                },
+                {
+                    id: 'sb-22',
+                    label: 'Điểm khách còn băn khoăn',
+                    text: 'Cần đảm bảo các quản lý lớn tuổi dễ xem lại tóm tắt trên điện thoại mà không cần cài đặt rườm rà.',
+                    time: '09:30',
+                    quote: '“Quan trọng là gửi biên bản qua email và đẩy thẳng nhắc việc lên lịch điện thoại của từng bạn.”'
+                },
+                {
+                    id: 'sb-23',
+                    label: 'Thỏa thuận tiếp theo',
+                    text: 'Chạy thử nghiệm trực tiếp trong buổi họp giao ban sáng thứ Ba tuần tới.',
+                    time: '14:05',
+                    quote: '“Thứ Ba tuần sau chị họp giao ban, em hỗ trợ chị chạy thử buổi đó luôn nhé.”'
+                }
+            ],
+            tasks: [
+                { id: 't-201', done: true, title: 'Chuẩn bị mẫu biên bản họp giao ban 12 chi nhánh cho chị Lan Anh', due: 'Thứ 6, 14:00', dest: 'Google Tasks' }
+            ],
+            emailSubject: 'Xác nhận nội dung trao đổi — Chuỗi Nha khoa Tâm Đức',
+            emailBody: 'Chào chị Lan Anh,\n\nCảm ơn chị đã dành thời gian gặp gỡ chiều nay. Em xin gửi lại tóm tắt nội dung trao đổi và lịch hỗ trợ buổi họp giao ban thứ Ba tuần tới.\n\nTrân trọng,\nHoàng Trúc Nhi'
+        },
+        {
+            id: 'cust-3',
+            company: 'Công ty Thực phẩm Xanh An Nhiên',
+            contact: 'Anh Quốc Bảo',
+            role: 'Founder',
+            industry: 'Thực phẩm hữu cơ',
+            needNote: 'Ghi nhận nhanh thỏa thuận thu mua vùng nguyên liệu và phân phối chuỗi cửa hàng.',
+            status: 'meeting',
+            insights: [
+                'Founder trực tiếp đi gặp các đối tác phân phối và nhà cung cấp nông sản sạch.',
+                'Thường trao đổi tại quán cafe, cần ghi âm nhanh và trích xuất chính xác cam kết sản lượng, chiết khấu.'
+            ],
+            outreachMessage: 'Chào anh Quốc Bảo, em đang có mặt tại Bản Cà Phê Lê Lợi rồi ạ. Anh tới nơi cứ nhắn em nhé.',
+            meetingType: 'cafe',
+            selectedCafeId: 'cafe-3',
+            meetingDate: '2026-12-16',
+            meetingTime: '14:00',
+            meetingLink: '',
+            prepQuestions: [
+                'Khi đàm phán chiết khấu và lịch giao hàng với chuỗi siêu thị, anh thường lưu lại thỏa thuận bằng cách nào?',
+                'Những thông tin nào anh cần trích xuất nguyên văn để đối chiếu khi soạn hợp đồng?'
+            ],
+            liveNotes: 'Anh Bảo quan tâm tính năng bấm vào mốc thời gian để xem lại đúng câu nói chốt chiết khấu của đối tác.',
+            summaryBlocks: [
+                {
+                    id: 'sb-31',
+                    label: 'Nhu cầu chính',
+                    text: 'Lưu lại chính xác các thỏa thuận chiết khấu và lịch giao hàng khi đi gặp nhà phân phối.',
+                    time: '03:18',
+                    quote: '“Ngồi cafe chốt miệng với đối tác nhiều con số chiết khấu, có mốc giờ trích nguyên văn thì về soạn hợp đồng rất chuẩn.”'
+                },
+                {
+                    id: 'sb-32',
+                    label: 'Điểm khách còn băn khoăn',
+                    text: 'Môi trường quán cafe đôi khi có tiếng nhạc nền.',
+                    time: '07:50',
+                    quote: '“Ngồi quán cafe ngoài phố thì lọc tạp âm có rõ không em?”'
+                },
+                {
+                    id: 'sb-33',
+                    label: 'Thỏa thuận tiếp theo',
+                    text: 'Gửi bản tóm tắt mẫu ngay sau buổi gặp để anh Bảo kiểm tra độ chính xác.',
+                    time: '12:10',
+                    quote: '“Em xuất thử biên bản buổi nói chuyện hôm nay gửi qua email anh xem luôn nhé.”'
+                }
+            ],
+            tasks: [
+                { id: 't-301', done: true, title: 'Gửi biên bản mẫu buổi gặp hôm nay cho anh Quốc Bảo', due: 'Hôm nay, 17:00', dest: 'Google Tasks' }
+            ],
+            emailSubject: 'Biên bản trao đổi buổi gặp — Công ty Thực phẩm Xanh An Nhiên',
+            emailBody: 'Chào anh Quốc Bảo,\n\nCảm ơn anh đã dành thời gian trao đổi cùng em hôm nay. Em xin gửi bản tóm tắt nội dung cuộc trò chuyện để anh tham khảo.\n\nTrân trọng,\nHoàng Trúc Nhi'
+        },
+        {
+            id: 'cust-4',
+            company: 'Công ty Nội thất Kiến Tạo',
+            contact: 'Chị Minh Thư',
+            role: 'Trưởng nhóm Mua hàng',
+            industry: 'Thiết kế & Thi công Nội thất',
+            needNote: 'Theo dõi yêu cầu mẫu vật liệu và tiến độ báo giá từ các xưởng sản xuất.',
+            status: 'researched',
+            insights: [
+                'Kiến Tạo triển khai nhiều dự án căn hộ mẫu và văn phòng, bộ phận mua hàng làm việc với hơn 30 nhà cung cấp.',
+                'Khối lượng trao đổi về quy cách vật liệu và thời gian giao hàng rất lớn, dễ nhầm lẫn giữa các dự án.',
+                'Đề xuất cách tiếp cận: Nhấn mạnh khả năng tách riêng từng hồ sơ khách hàng/đối tác gọn gàng.'
+            ],
+            outreachMessage: 'Chào chị Minh Thư, em thấy Kiến Tạo đang triển khai nhiều dự án văn phòng cao cấp tại Quận 1 và Quận 3. Em xin phép mời chị 15 phút cafe trao đổi giải pháp giúp bộ phận mua hàng tự động tổng hợp biên bản làm việc với nhà cung cấp nhé?',
+            meetingType: 'cafe',
+            selectedCafeId: 'cafe-1',
+            meetingDate: '2026-12-18',
+            meetingTime: '09:30',
+            meetingLink: '',
+            prepQuestions: [
+                'Hiện tại bộ phận mua hàng đang quản lý thông tin trao đổi với 30 nhà cung cấp theo từng dự án như thế nào?',
+                'Chị thường mất bao lâu để chuyển các yêu cầu chỉnh sửa vật liệu thành đầu việc cho từng bạn chuyên viên?'
+            ],
+            liveNotes: '',
+            summaryBlocks: [
+                {
+                    id: 'sb-41',
+                    label: 'Nhu cầu chính',
+                    text: 'Quản lý tập trung nội dung làm việc với từng nhà cung cấp vật liệu.',
+                    time: '05:00',
+                    quote: '“Bên chị cần tách rõ biên bản theo từng nhà cung cấp để khi cần tra cứu lại rất nhanh.”'
+                }
+            ],
+            tasks: [
+                { id: 't-401', done: true, title: 'Gọi điện xác nhận lịch hẹn cafe sáng thứ Năm với chị Minh Thư', due: 'Ngày mai, 10:00', dest: 'Google Tasks' }
+            ],
+            emailSubject: 'Kết nối trao đổi giải pháp làm việc với nhà cung cấp — Nội thất Kiến Tạo',
+            emailBody: 'Chào chị Minh Thư,\n\nEm xin gửi lại thông tin giới thiệu ngắn gọn để chị tiện sắp xếp lịch trao đổi tuần này ạ.\n\nTrân trọng,\nHoàng Trúc Nhi'
+        },
+        {
+            id: 'cust-5',
+            company: 'Công ty Dược phẩm Phương Nam',
+            contact: 'Anh Đức Huy',
+            role: 'Quản lý Kinh doanh',
+            industry: 'Dược phẩm & Thiết bị Y tế',
+            needNote: 'Tìm hiểu nhu cầu quản lý đội trình dược viên và báo cáo gặp gỡ nhà thuốc.',
+            status: 'new',
+            insights: [
+                'Đội ngũ trình dược viên di chuyển ngoài thị trường cả ngày, cần công cụ báo cáo nhanh bằng giọng nói thay vì gõ chữ.',
+                'Quản lý kinh doanh cần nắm bắt nhanh phản hồi của các nhà thuốc lớn về chính sách chiết khấu.'
+            ],
+            outreachMessage: 'Chào anh Đức Huy, em xin phép kết nối để chia sẻ cách giúp đội ngũ trình dược viên ghi nhận nhanh nội dung trao đổi tại nhà thuốc chỉ trong 30 giây sau mỗi buổi gặp. Tuần này anh có tiện ngồi cafe 15 phút không ạ?',
+            meetingType: 'online',
+            selectedCafeId: 'cafe-1',
+            meetingDate: '2026-12-19',
+            meetingTime: '10:00',
+            meetingLink: 'https://meet.google.com/pop-duoc-phuongnam',
+            prepQuestions: [
+                'Hiện tại các bạn trình dược viên đang báo cáo kết quả gặp gỡ nhà thuốc vào cuối ngày bằng hình thức nào?'
+            ],
+            liveNotes: '',
+            summaryBlocks: [
+                {
+                    id: 'sb-51',
+                    label: 'Nhu cầu chính',
+                    text: 'Rút ngắn thời gian báo cáo cuối ngày của đội ngũ kinh doanh thị trường.',
+                    time: '04:20',
+                    quote: '“Cuối ngày các bạn mới ngồi gõ báo cáo thì vừa mệt vừa thiếu chi tiết.”'
+                }
+            ],
+            tasks: [
+                { id: 't-501', done: true, title: 'Gửi tin nhắn chào hỏi và đề xuất lịch hẹn cho anh Đức Huy', due: 'Hôm nay, 16:30', dest: 'Google Tasks' }
+            ],
+            emailSubject: 'Giới thiệu giải pháp hỗ trợ đội ngũ kinh doanh — Dược phẩm Phương Nam',
+            emailBody: 'Chào anh Đức Huy,\n\nEm xin phép gửi anh tài liệu giới thiệu ngắn về giải pháp hỗ trợ ghi nhận nhanh cuộc gặp khách hàng trên điện thoại.\n\nTrân trọng,\nHoàng Trúc Nhi'
+        },
+        {
+            id: 'cust-6',
+            company: 'Công ty Phần mềm Sao Việt',
+            contact: 'Chị Thảo Vy',
+            role: 'COO',
+            industry: 'Công nghệ & Dịch vụ B2B',
+            needNote: 'Đã triển khai gói 20 tài khoản cho bộ phận Tư vấn Giải pháp.',
+            status: 'done',
+            insights: [
+                'Đội ngũ tư vấn giải pháp thường xuyên demo sản phẩm và họp lấy yêu cầu khách hàng doanh nghiệp.',
+                'Đã hoàn tất ký kết và đồng bộ toàn bộ đầu việc triển khai.'
+            ],
+            outreachMessage: 'Chào chị Thảo Vy, cảm ơn chị đã tin tưởng lựa chọn PopMinutes cho đội ngũ Tư vấn Giải pháp của Sao Việt.',
+            meetingType: 'online',
+            selectedCafeId: 'cafe-1',
+            meetingDate: '2026-12-14',
+            meetingTime: '15:00',
+            meetingLink: 'https://meet.google.com/pop-saoviet-coo',
+            prepQuestions: [
+                'Quy trình bàn giao yêu cầu từ nhóm Tư vấn sang nhóm Triển khai hiện tại cần chuẩn hóa ở điểm nào?'
+            ],
+            liveNotes: 'Đã ký hợp đồng 20 tài khoản, thanh toán chuyển khoản trong tuần.',
+            summaryBlocks: [
+                {
+                    id: 'sb-61',
+                    label: 'Nhu cầu chính',
+                    text: 'Triển khai 20 tài khoản PopMinutes cho đội ngũ Tư vấn Giải pháp Sao Việt.',
+                    time: '06:15',
+                    quote: '“Chị chốt gói 20 tài khoản cho team tư vấn, bên em kích hoạt giúp chị từ tuần này nhé.”'
+                },
+                {
+                    id: 'sb-62',
+                    label: 'Thỏa thuận tiếp theo',
+                    text: 'Hoàn tất kích hoạt tài khoản và gửi biên bản nghiệm thu qua email.',
+                    time: '14:40',
+                    quote: '“Mọi thông tin đã rõ ràng, em gửi biên bản qua email để bộ phận hành chính lưu hồ sơ.”'
+                }
+            ],
+            tasks: [
+                { id: 't-601', done: true, title: 'Kích hoạt 20 tài khoản cho Công ty Phần mềm Sao Việt', due: 'Đã xong', dest: 'Google Tasks' }
+            ],
+            emailSubject: 'Hoàn tất kích hoạt gói 20 tài khoản — Công ty Phần mềm Sao Việt',
+            emailBody: 'Kính gửi chị Thảo Vy,\n\nPopMinutes đã hoàn tất kích hoạt 20 tài khoản cho đội ngũ Tư vấn Giải pháp của Sao Việt. Cảm ơn chị đã đồng hành cùng chúng em.\n\nTrân trọng,\nHoàng Trúc Nhi'
+        }
+    ];
+
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG
+    // =========================================================================
+    let selectedCustomerId = 'cust-1'; // Mặc định chọn sẵn khách hàng "Cần duyệt biên bản" trên Desktop
+    let currentStage = 4;              // Mở sẵn Bước 4 tương ứng để vào là thấy ngay giá trị cốt lõi
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let activeDesktopSection = 'customers';
+
+    // Trạng thái ghi âm Chặng 3
+    let isRecording = false;
+    let timerSeconds = 0;
+    let timerInterval = null;
+    let cueOpen = true;
+
+    // Trạng thái mở trích dẫn nguyên văn Chặng 4
+    let expandedQuoteIds = new Set(['sb-1']);
+
+    // Toast & Undo
+    let toastTimeout = null;
+    let undoCallback = null;
+
+    // =========================================================================
+    // KHỞI TẠO WAVEFORM TỐI GIẢN
+    // =========================================================================
+    function buildWaveformHtml(active) {
+        const heights = [6, 12, 18, 9, 15, 20, 11, 7, 16, 19, 10, 14, 21, 8, 13, 17, 9, 12, 15, 7];
+        return `<div id="waveformBars" class="waveform-bars ${active ? 'active' : ''}">` +
+            heights.map((h, i) => `<div class="wave-bar" style="animation-delay:${(i * 0.06).toFixed(2)}s; height:${active ? h : 5}px;"></div>`).join('') +
+            `</div>`;
+    }
+
+    // =========================================================================
+    // RENDER CỘT DANH SÁCH KHÁCH HÀNG
+    // =========================================================================
+    function getActiveCustomer() {
+        return customers.find(c => c.id === selectedCustomerId) || customers[0];
+    }
+
+    function renderCustomerList() {
+        const container = document.getElementById('customerRowsContainer');
+        const filtered = customers.filter(c => {
+            if (activeFilter === 'prepare' && !['new', 'researched'].includes(c.status)) return false;
+            if (activeFilter === 'upcoming' && !['upcoming', 'meeting'].includes(c.status)) return false;
+            if (activeFilter === 'review' && c.status !== 'review') return false;
+            if (searchQuery) {
+                const hay = `${c.company} ${c.contact} ${c.role} ${c.industry}`.toLowerCase();
+                return hay.includes(searchQuery);
+            }
+            return true;
+        });
+
+        document.getElementById('filteredCountLabel').textContent = `${filtered.length} hồ sơ`;
+        document.getElementById('sideCustomerCount').textContent = customers.length;
+
+        const openTasksTotal = customers.reduce((sum, c) => sum + c.tasks.filter(t => t.done).length, 0);
+        document.getElementById('sideTaskCount').textContent = openTasksTotal;
+
+        if (filtered.length === 0) {
+            container.innerHTML = `<div style="padding:32px 16px; text-align:center; color:var(--text-muted); font-size:13px;">Không tìm thấy khách hàng phù hợp.</div>`;
+            return;
+        }
+
+        container.innerHTML = filtered.map(c => {
+            const meta = STATUS_META[c.status];
+            const isSelected = c.id === selectedCustomerId;
+            return `
+                <div class="customer-row ${isSelected ? 'selected' : ''}" onclick="selectCustomer('${c.id}')">
+                    <div class="row-top">
+                        <div class="row-company">${c.company}</div>
+                    </div>
+                    <div class="row-contact">${c.contact} · ${c.role}</div>
+                    <div class="row-bottom">
+                        <span class="status-tag">
+                            <span class="dot ${meta.dot}"></span>
+                            <span>${meta.label}</span>
+                        </span>
+                        <span class="next-action-hint">
+                            <span>${meta.action}</span>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                        </span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function selectCustomer(custId, forcedStage = null) {
+        stopTimer();
+        selectedCustomerId = custId;
+        const cust = getActiveCustomer();
+        currentStage = forcedStage || STATUS_META[cust.status].defaultStage;
+
+        if (activeDesktopSection !== 'customers') {
+            switchDesktopSection('customers');
+        }
+
+        // Trên Mobile, chuyển sang màn hình chi tiết khách hàng
+        if (window.innerWidth < 1024) {
+            document.getElementById('appShell').classList.add('mobile-viewing-ws');
+        }
+
+        renderCustomerList();
+        renderWorkspace();
+    }
+
+    function backToMobileList() {
+        stopTimer();
+        document.getElementById('appShell').classList.remove('mobile-viewing-ws');
+    }
+
+    function setFilterTab(filterKey, btnEl) {
+        activeFilter = filterKey;
+        document.querySelectorAll('.u-tab').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+        renderCustomerList();
+    }
+
+    function handleSearch(val) {
+        searchQuery = val.trim().toLowerCase();
+        renderCustomerList();
+    }
+
+    function changeCustomerStatus(newStatus) {
+        const cust = getActiveCustomer();
+        if (!cust) return;
+        cust.status = newStatus;
+        currentStage = STATUS_META[newStatus].defaultStage;
+        renderCustomerList();
+        renderWorkspace();
+    }
+
+    // =========================================================================
+    // RENDER KHÔNG GIAN LÀM VIỆC BÊN PHẢI (4 CHẶNG)
+    // =========================================================================
+    function selectStage(stageNum) {
+        if (currentStage === 3 && stageNum !== 3) {
+            stopTimer();
+        }
+        currentStage = stageNum;
+        renderWorkspace();
+    }
+
+    function renderWorkspace() {
+        const cust = getActiveCustomer();
+        if (!cust) return;
+
+        document.getElementById('wsCompanyTitle').textContent = cust.company;
+        document.getElementById('wsContactSubtitle').textContent = `${cust.contact} (${cust.role}) · ${cust.industry}`;
+        document.getElementById('wsStatusSelect').value = cust.status;
+
+        const defaultSt = STATUS_META[cust.status].defaultStage;
+
+        for (let i = 1; i <= 4; i++) {
+            const tab = document.getElementById(`stageTab${i}`);
+            tab.classList.remove('active', 'done');
+            if (i === currentStage) {
+                tab.classList.add('active');
+            } else if (i < defaultSt || cust.status === 'done') {
+                tab.classList.add('done');
+            }
+        }
+
+        const bodyEl = document.getElementById('wsStageContent');
+        const stickyFooter = document.getElementById('mobileStickyFooter');
+
+        if (currentStage === 1) {
+            bodyEl.innerHTML = renderStage1(cust);
+            stickyFooter.innerHTML = `
+                <button class="btn-secondary" style="flex:1;" onclick="copyText(getActiveCustomer().outreachMessage, 'Đã sao chép tin nhắn mở đầu')">Sao chép tin nhắn</button>
+                <button class="btn-primary" style="flex:1.2;" onclick="goToStage2()">Hẹn lịch & Quán cafe →</button>
+            `;
+        } else if (currentStage === 2) {
+            bodyEl.innerHTML = renderStage2(cust);
+            stickyFooter.innerHTML = `
+                <button class="btn-secondary" style="flex:1;" onclick="selectStage(1)">← Quay lại</button>
+                <button class="btn-primary" style="flex:1.3;" onclick="goToStage3()">Vào buổi gặp & Ghi âm →</button>
+            `;
+        } else if (currentStage === 3) {
+            bodyEl.innerHTML = renderStage3(cust);
+            stickyFooter.innerHTML = `
+                <button class="btn-secondary" style="flex:1;" onclick="toggleRecording()">${isRecording ? 'Tạm dừng' : 'Bắt đầu ghi âm'}</button>
+                <button class="btn-primary" style="flex:1.3;" onclick="finishMeetingToStage4()">Kết thúc & Tạo biên bản →</button>
+            `;
+            if (isRecording) startTimer();
+        } else if (currentStage === 4) {
+            bodyEl.innerHTML = renderStage4(cust);
+            stickyFooter.innerHTML = `
+                <button class="btn-primary" style="width:100%;" onclick="confirmAndSaveAll()">Xác nhận & Lưu toàn bộ</button>
+            `;
+        }
+    }
+
+    // ----------------- CHẶNG 1: TÌM HIỂU KHÁCH -----------------
+    function renderStage1(cust) {
+        return `
+            <div class="section-block">
+                <div class="section-head">
+                    <div>
+                        <div class="section-title">Thông tin cơ bản khách hàng</div>
+                        <div class="section-desc">Điền thông tin ngắn gọn để hệ thống gợi ý điểm tiếp cận phù hợp.</div>
+                    </div>
+                    <button class="btn-secondary" onclick="regenerateInsights()">Tạo gợi ý tiếp cận</button>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="field-group">
+                        <label class="field-label">Tên công ty</label>
+                        <input type="text" class="input-ctrl" value="${cust.company}" oninput="getActiveCustomer().company = this.value; renderCustomerList();">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Người liên hệ</label>
+                        <input type="text" class="input-ctrl" value="${cust.contact}" oninput="getActiveCustomer().contact = this.value; renderCustomerList();">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Chức vụ</label>
+                        <input type="text" class="input-ctrl" value="${cust.role}" oninput="getActiveCustomer().role = this.value; renderCustomerList();">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Nhu cầu quan tâm</label>
+                        <input type="text" class="input-ctrl" value="${cust.needNote}" oninput="getActiveCustomer().needNote = this.value">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-block">
+                <div class="section-head">
+                    <div class="section-title">Điểm đáng chú ý trước khi liên hệ</div>
+                </div>
+                <div class="panel-box">
+                    <ul class="bullet-list">
+                        ${cust.insights.map(item => `<li>${item}</li>`).join('')}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section-block">
+                <div class="section-head">
+                    <div>
+                        <div class="section-title">Tin nhắn mở đầu gợi ý</div>
+                        <div class="section-desc">Có thể chỉnh sửa trực tiếp trước khi gửi qua Zalo hoặc Email.</div>
+                    </div>
+                    <button class="btn-secondary" onclick="copyText(getActiveCustomer().outreachMessage, 'Đã sao chép tin nhắn mở đầu')">Sao chép nội dung</button>
+                </div>
+                <textarea rows="4" class="textarea-ctrl" oninput="getActiveCustomer().outreachMessage = this.value">${cust.outreachMessage}</textarea>
+
+                <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+                    <button class="btn-primary" style="width:auto;" onclick="goToStage2()">Chuyển sang Bước 2: Hẹn lịch & Quán cafe →</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function regenerateInsights() {
+        const cust = getActiveCustomer();
+        if (!cust) return;
+        cust.insights = [
+            `${cust.company} đang tối ưu quy trình làm việc giữa bộ phận kinh doanh và vận hành nội bộ.`,
+            `${cust.contact} (${cust.role}) ưu tiên giải pháp gọn nhẹ trên điện thoại, hạn chế nhập liệu thủ công sau giờ gặp khách.`,
+            `Đề xuất tiếp cận trực tiếp qua buổi gặp ngắn 20 phút tại quán cafe gần văn phòng.`
+        ];
+        cust.outreachMessage = `Chào ${cust.contact}, em xin phép kết nối để chia sẻ giải pháp giúp đội ngũ ${cust.company} tự động hóa biên bản họp và theo dõi việc cần làm ngay sau mỗi buổi gặp khách. Tuần này mình ngồi cafe 15 phút nhé?`;
+        if (cust.status === 'new') cust.status = 'researched';
+        renderCustomerList();
+        renderWorkspace();
+        showToast('Đã cập nhật gợi ý tiếp cận mới');
+    }
+
+    function goToStage2() {
+        const cust = getActiveCustomer();
+        if (!cust) return;
+        if (['new', 'researched'].includes(cust.status)) {
+            cust.status = 'upcoming';
+        }
+        renderCustomerList();
+        selectStage(2);
+    }
+
+    // ----------------- CHẶNG 2: HẸN LỊCH & QUÁN CAFE -----------------
+    function renderStage2(cust) {
+        return `
+            <div class="section-block">
+                <div class="section-head">
+                    <div>
+                        <div class="section-title">Hình thức & Thời gian gặp gỡ</div>
+                        <div class="section-desc">Sử dụng quỹ 18.5 giờ miễn phí tại hệ thống quán cafe đối tác PopHubly.</div>
+                    </div>
+                    <div class="segmented-ctrl">
+                        <button class="seg-btn ${cust.meetingType === 'cafe' ? 'active' : ''}" onclick="setMeetingType('cafe')">Gặp tại quán cafe đối tác</button>
+                        <button class="seg-btn ${cust.meetingType === 'online' ? 'active' : ''}" onclick="setMeetingType('online')">Họp trực tuyến</button>
+                    </div>
+                </div>
+
+                <div class="form-grid-2" style="margin-bottom:14px;">
+                    <div class="field-group">
+                        <label class="field-label">Ngày hẹn</label>
+                        <input type="date" class="input-ctrl mono" value="${cust.meetingDate}" oninput="getActiveCustomer().meetingDate = this.value">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Giờ hẹn</label>
+                        <input type="time" class="input-ctrl mono" value="${cust.meetingTime}" oninput="getActiveCustomer().meetingTime = this.value">
+                    </div>
+                </div>
+
+                ${cust.meetingType === 'cafe' ? `
+                    <div class="field-label" style="margin-bottom:6px;">Chọn quán cafe đối tác PopHubly tại TP.HCM</div>
+                    <div class="cafe-table">
+                        ${PARTNER_CAFES.map(cafe => {
+                            const isSelected = cust.selectedCafeId === cafe.id;
+                            return `
+                                <div class="cafe-row ${isSelected ? 'selected' : ''}">
+                                    <div>
+                                        <div style="font-size:13.5px; font-weight:600; color:var(--text-primary);">${cafe.name}</div>
+                                        <div class="cafe-meta">
+                                            <span>${cafe.seats}</span>
+                                            <span>·</span>
+                                            <span>${cafe.power}</span>
+                                            <span>·</span>
+                                            <span>${cafe.quiet}</span>
+                                        </div>
+                                    </div>
+                                    <button class="${isSelected ? 'btn-primary' : 'btn-secondary'}" style="width:auto; padding:6px 12px; font-size:12.5px;" onclick="chooseCafe('${cafe.id}')">
+                                        ${isSelected ? 'Đã chọn quán' : 'Chọn quán'}
+                                    </button>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                ` : `
+                    <div class="field-group">
+                        <label class="field-label">Đường dẫn phòng họp (Google Meet / Zoom)</label>
+                        <input type="text" class="input-ctrl" placeholder="https://meet.google.com/..." value="${cust.meetingLink}" oninput="getActiveCustomer().meetingLink = this.value">
+                    </div>
+                `}
+            </div>
+
+            <div class="section-block">
+                <div class="section-head">
+                    <div class="section-title">3 câu hỏi gợi ý mang theo khi gặp</div>
+                </div>
+                <div class="panel-box">
+                    <ul class="bullet-list">
+                        ${cust.prepQuestions.map(q => `<li>${q}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+                    <button class="btn-primary" style="width:auto;" onclick="goToStage3()">Chuyển sang Bước 3: Trong buổi gặp →</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function setMeetingType(type) {
+        const cust = getActiveCustomer();
+        if (!cust) return;
+        cust.meetingType = type;
+        renderWorkspace();
+    }
+
+    function chooseCafe(cafeId) {
+        const cust = getActiveCustomer();
+        if (!cust) return;
+        cust.selectedCafeId = cafeId;
+        renderWorkspace();
+        showToast('Đã giữ bàn tại quán cafe đối tác');
+    }
+
+    function goToStage3() {
+        const cust = getActiveCustomer();
+        if (!cust) return;
+        if (['new', 'researched', 'upcoming'].includes(cust.status)) {
+            cust.status = 'meeting';
+        }
+        renderCustomerList();
+        selectStage(3);
+    }
+
+    // ----------------- CHẶNG 3: TRONG BUỔI GẶP -----------------
+    function renderStage3(cust) {
+        return `
+            <div class="section-block">
+                <div class="recorder-panel">
+                    <div class="rec-top-status">
+                        <div class="rec-indicator">
+                            <span class="rec-pulse-dot ${isRecording ? 'active' : ''}"></span>
+                            <span>${isRecording ? 'Đang ghi âm cuộc trò chuyện...' : 'Sẵn sàng ghi âm cuộc gặp'}</span>
+                        </div>
+                        <span class="status-tag">Tự động xóa file sau khi tạo biên bản</span>
+                    </div>
+
+                    <div id="liveTimerDisplay" class="timer-display mono">${formatSeconds(timerSeconds)}</div>
+
+                    ${buildWaveformHtml(isRecording)}
+
+                    <div class="rec-controls">
+                        <button class="btn-secondary" style="min-width:140px; font-weight:600;" onclick="toggleRecording()">
+                            ${isRecording ? 'Tạm dừng' : 'Bắt đầu ghi âm'}
+                        </button>
+
+                        <label class="btn-secondary" style="cursor:pointer;">
+                            <span>Tải file ghi âm có sẵn (.mp3, .m4a, .wav)</span>
+                            <input type="file" accept=".mp3,.m4a,.wav,audio/*" class="hidden" onchange="handleAudioUpload(this)">
+                        </label>
+
+                        <button class="btn-primary" style="width:auto;" onclick="finishMeetingToStage4()">
+                            Kết thúc & Tạo biên bản
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thanh gập/mở xem nhanh câu hỏi gợi ý -->
+                <div class="cue-drawer">
+                    <div class="cue-drawer-head" onclick="toggleCueDrawer()">
+                        <span>Xem nhanh câu hỏi gợi ý khi ngồi đối diện khách</span>
+                        <span style="font-size:12px; color:var(--text-muted);">${cueOpen ? 'Thu gọn' : 'Mở xem'}</span>
+                    </div>
+                    ${cueOpen ? `
+                        <div class="cue-drawer-body">
+                            <ul class="bullet-list">
+                                ${cust.prepQuestions.map(q => `<li>${q}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+                </div>
+            </div>
+
+            <div class="section-block">
+                <div class="section-head">
+                    <div>
+                        <div class="section-title">Ghi chú nhanh của Sales trong buổi gặp</div>
+                        <div class="section-desc">Gõ ngắn gọn các con số hoặc lưu ý quan trọng để ghép vào biên bản.</div>
+                    </div>
+                </div>
+                <textarea rows="4" class="textarea-ctrl" placeholder="VD: Khách cần báo giá trước 15:00 ngày mai, ưu tiên gói 12 tháng..." oninput="getActiveCustomer().liveNotes = this.value">${cust.liveNotes}</textarea>
+            </div>
+        `;
+    }
+
+    function formatSeconds(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return `${m}:${s}`;
+    }
+
+    function toggleRecording() {
+        isRecording = !isRecording;
+        if (isRecording) {
+            startTimer();
+        } else {
+            stopTimer();
+        }
+        renderWorkspace();
+    }
+
+    function startTimer() {
+        stopTimer();
+        timerInterval = setInterval(() => {
+            timerSeconds++;
+            const el = document.getElementById('liveTimerDisplay');
+            if (el) el.textContent = formatSeconds(timerSeconds);
+        }, 1000);
+    }
+
+    function stopTimer() {
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+    }
+
+    function toggleCueDrawer() {
+        cueOpen = !cueOpen;
+        renderWorkspace();
+    }
+
+    function handleAudioUpload(inputEl) {
+        if (!inputEl.files || !inputEl.files[0]) return;
+        const fileName = inputEl.files[0].name;
+        showToast(`Đã tải lên "${fileName}". Đang tổng hợp biên bản...`);
+        setTimeout(() => {
+            finishMeetingToStage4();
+        }, 650);
+    }
+
+    function finishMeetingToStage4() {
+        const cust = getActiveCustomer();
+        if (!cust) return;
+        isRecording = false;
+        stopTimer();
+        if (cust.status !== 'done') {
+            cust.status = 'review';
+        }
+        renderCustomerList();
+        selectStage(4);
+        showToast('Đã tạo biên bản & xóa vĩnh viễn file ghi âm gốc');
+    }
+
+    // ----------------- CHẶNG 4: BIÊN BẢN & VIỆC CẦN LÀM -----------------
+    function renderStage4(cust) {
+        return `
+            <div class="privacy-notice">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; color:var(--navy);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>File ghi âm gốc đã được xóa vĩnh viễn khỏi hệ thống sau khi tạo biên bản để bảo mật cuộc trao đổi.</span>
+            </div>
+
+            <!-- Tóm tắt nội dung trao đổi & Mốc thời gian nguyên văn -->
+            <div class="section-block">
+                <div class="section-head">
+                    <div>
+                        <div class="section-title">Tóm tắt nội dung trao đổi</div>
+                        <div class="section-desc">Bấm vào mốc thời gian để đối chiếu câu nói nguyên văn của khách hàng.</div>
+                    </div>
+                </div>
+
+                <div>
+                    ${cust.summaryBlocks.map(sb => {
+                        const isExpanded = expandedQuoteIds.has(sb.id);
+                        return `
+                            <div class="summary-item">
+                                <div class="summary-item-head">
+                                    <span class="summary-label">${sb.label}</span>
+                                    <button class="time-chip mono ${isExpanded ? 'active' : ''}" onclick="toggleQuote('${sb.id}')">[${sb.time}]</button>
+                                </div>
+                                <div style="font-size:13.5px; color:var(--text-primary);">${sb.text}</div>
+                                ${isExpanded ? `
+                                    <div class="quote-drawer">
+                                        <span class="mono" style="font-size:11.5px; color:var(--navy); font-weight:600;">Nguyên văn tại ${sb.time}:</span>
+                                        <div style="margin-top:2px;">${sb.quote}</div>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+
+                <!-- Khung chỉnh sửa nhanh biên bản -->
+                <div style="margin-top:14px; display:flex; gap:8px;">
+                    <input id="quickRefineInput" type="text" class="input-ctrl" placeholder="Nhập yêu cầu chỉnh nhanh (VD: Viết ngắn gọn hơn, Bổ sung báo giá gói 12 tháng)...">
+                    <button class="btn-secondary" style="white-space:nowrap; font-weight:600;" onclick="applyQuickRefine()">Cập nhật</button>
+                </div>
+            </div>
+
+            <!-- Việc cần làm sau cuộc gặp -->
+            <div class="section-block">
+                <div class="section-head">
+                    <div>
+                        <div class="section-title">Việc cần làm sau cuộc gặp</div>
+                        <div class="section-desc">Tích chọn đầu việc và nơi lưu trữ tự động.</div>
+                    </div>
+                    <button class="btn-secondary" onclick="addTaskRow()">+ Thêm việc</button>
+                </div>
+
+                <div class="task-table">
+                    ${cust.tasks.map((t, idx) => `
+                        <div class="task-row">
+                            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="getActiveCustomer().tasks[${idx}].done = this.checked; renderCustomerList();">
+                            <input type="text" class="task-text-ctrl" value="${t.title}" oninput="getActiveCustomer().tasks[${idx}].title = this.value">
+                            <input type="text" class="task-due-ctrl" value="${t.due}" oninput="getActiveCustomer().tasks[${idx}].due = this.value">
+                            <select class="task-dest-ctrl" onchange="getActiveCustomer().tasks[${idx}].dest = this.value">
+                                <option ${t.dest === 'Google Tasks' ? 'selected' : ''}>Google Tasks</option>
+                                <option ${t.dest === 'Google Calendar' ? 'selected' : ''}>Google Calendar</option>
+                                <option ${t.dest === 'Trello' ? 'selected' : ''}>Trello</option>
+                            </select>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+
+            <!-- Email cảm ơn gợi ý -->
+            <div class="section-block">
+                <div class="section-head">
+                    <div class="section-title">Email cảm ơn gợi ý</div>
+                    <button class="btn-secondary" onclick="copyText(getActiveCustomer().emailSubject + '\\n\\n' + getActiveCustomer().emailBody, 'Đã sao chép nội dung email cảm ơn')">Sao chép</button>
+                </div>
+
+                <div class="field-group" style="margin-bottom:10px;">
+                    <label class="field-label">Tiêu đề email</label>
+                    <input type="text" class="input-ctrl" value="${cust.emailSubject}" oninput="getActiveCustomer().emailSubject = this.value">
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Nội dung email</label>
+                    <textarea rows="5" class="textarea-ctrl" oninput="getActiveCustomer().emailBody = this.value">${cust.emailBody}</textarea>
+                </div>
+
+                <div style="margin-top:20px; display:flex; justify-content:flex-end;">
+                    <button class="btn-primary" style="width:auto; padding:10px 20px;" onclick="confirmAndSaveAll()">Xác nhận & Lưu toàn bộ</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function toggleQuote(sbId) {
+        if (expandedQuoteIds.has(sbId)) {
+            expandedQuoteIds.delete(sbId);
+        } else {
+            expandedQuoteIds.add(sbId);
+        }
+        renderWorkspace();
+    }
+
+    function applyQuickRefine() {
+        const cust = getActiveCustomer();
+        const inputEl = document.getElementById('quickRefineInput');
+        if (!cust || !inputEl) return;
+        const prompt = inputEl.value.trim();
+        if (!prompt) {
+            showToast('Vui lòng nhập yêu cầu chỉnh sửa ngắn');
+            return;
+        }
+
+        const prevBlocks = JSON.parse(JSON.stringify(cust.summaryBlocks));
+
+        if (prompt.toLowerCase().includes('ngắn')) {
+            cust.summaryBlocks = cust.summaryBlocks.map(b => ({
+                ...b,
+                text: b.text.split(',')[0] + '.'
+            }));
+        } else {
+            cust.summaryBlocks[cust.summaryBlocks.length - 1].text += ` (Đã cập nhật theo yêu cầu: ${prompt}).`;
+        }
+
+        inputEl.value = '';
+        renderWorkspace();
+        showToast('Đã cập nhật nội dung biên bản', () => {
+            cust.summaryBlocks = prevBlocks;
+            renderWorkspace();
+        });
+    }
+
+    function addTaskRow() {
+        const cust = getActiveCustomer();
+        if (!cust) return;
+        cust.tasks.push({
+            id: 't-' + Date.now(),
+            done: true,
+            title: 'Gọi điện xác nhận phản hồi với khách hàng',
+            due: 'Thứ 6, 14:00',
+            dest: 'Google Tasks'
+        });
+        renderCustomerList();
+        renderWorkspace();
+    }
+
+    function confirmAndSaveAll() {
+        const cust = getActiveCustomer();
+        if (!cust) return;
+
+        const prevStatus = cust.status;
+        const checkedCount = cust.tasks.filter(t => t.done).length;
+
+        cust.status = 'done';
+        renderCustomerList();
+        renderWorkspace();
+
+        showToast(`Đã lưu biên bản & đồng bộ ${checkedCount} việc cần làm cho ${cust.company}.`, () => {
+            cust.status = prevStatus;
+            renderCustomerList();
+            renderWorkspace();
+        });
+    }
+
+    // =========================================================================
+    // MODAL THÊM KHÁCH HÀNG MỚI (2 LỐI VÀO)
+    // =========================================================================
+    function openNewCustomerModal() {
+        document.getElementById('modalResearchInput').value = '';
+        document.getElementById('modalInstantInput').value = '';
+        document.getElementById('newCustomerModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('modalResearchInput').focus(), 60);
+    }
+
+    function closeNewCustomerModal() {
+        document.getElementById('newCustomerModal').classList.add('hidden');
+    }
+
+    function createFromResearch() {
+        const raw = document.getElementById('modalResearchInput').value.trim();
+        const companyName = raw || 'Công ty Vận tải Hoàng Hà';
+
+        const newCust = {
+            id: 'cust-' + Date.now(),
+            company: companyName,
+            contact: 'Người phụ trách Kinh doanh',
+            role: 'Quản lý',
+            industry: 'Doanh nghiệp B2B',
+            needNote: 'Chuẩn hóa quy trình làm việc và lưu trữ biên bản gặp gỡ khách hàng.',
+            status: 'researched',
+            insights: [
+                `${companyName} có đội ngũ kinh doanh thường xuyên gặp gỡ đối tác và khách hàng bên ngoài.`,
+                `Cần công cụ tóm tắt nhanh nội dung trao đổi và tự động nhắc các đầu việc cam kết.`,
+                `Phù hợp đề xuất buổi gặp ngắn 20 phút tại quán cafe đối tác gần văn phòng.`
+            ],
+            outreachMessage: `Chào anh/chị tại ${companyName}, em xin phép kết nối để chia sẻ giải pháp giúp đội ngũ kinh doanh tự động tổng hợp biên bản và việc cần làm ngay sau mỗi buổi gặp khách hàng. Tuần này mình ngồi cafe 15 phút nhé?`,
+            meetingType: 'cafe',
+            selectedCafeId: 'cafe-1',
+            meetingDate: '2026-12-18',
+            meetingTime: '09:30',
+            meetingLink: '',
+            prepQuestions: [
+                `Hiện tại sau mỗi buổi gặp khách hàng, đội ngũ ${companyName} mất bao lâu để tổng hợp lại biên bản và đầu việc?`,
+                'Những cam kết với khách thường được lưu ở đâu để tránh bỏ sót?'
+            ],
+            liveNotes: '',
+            summaryBlocks: [
+                {
+                    id: 'sb-' + Date.now(),
+                    label: 'Nhu cầu chính',
+                    text: `Trao đổi giải pháp quản lý biên bản cuộc gặp và việc cần làm cho ${companyName}.`,
+                    time: '03:00',
+                    quote: '“Bên anh cần một công cụ gọn nhẹ để anh em đi gặp khách về có ngay biên bản gửi email.”'
+                }
+            ],
+            tasks: [
+                { id: 't-' + Date.now(), done: true, title: `Gửi thông tin giới thiệu giải pháp cho ${companyName}`, due: 'Ngày mai, 10:00', dest: 'Google Tasks' }
+            ],
+            emailSubject: `Trao đổi giải pháp làm việc với khách hàng — ${companyName}`,
+            emailBody: `Kính gửi Anh/Chị đại diện ${companyName},\n\nCảm ơn Anh/Chị đã dành thời gian trao đổi cùng em. Em xin gửi kèm thông tin tóm tắt để mình tham khảo ạ.\n\nTrân trọng,\nHoàng Trúc Nhi`
+        };
+
+        customers.unshift(newCust);
+        closeNewCustomerModal();
+        selectCustomer(newCust.id, 1);
+        showToast(`Đã tạo hồ sơ ${companyName}`);
+    }
+
+    function createFromInstant() {
+        const raw = document.getElementById('modalInstantInput').value.trim();
+        const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+        const companyName = raw || `Khách gặp trực tiếp (${nowStr})`;
+
+        const newCust = {
+            id: 'cust-' + Date.now(),
+            company: companyName,
+            contact: 'Khách hàng trực tiếp',
+            role: 'Đối tác',
+            industry: 'Gặp trực tiếp',
+            needNote: 'Ghi nhận trực tiếp nội dung trao đổi tại buổi gặp.',
+            status: 'meeting',
+            insights: ['Khởi tạo nhanh ngay tại buổi gặp trực tiếp.'],
+            outreachMessage: 'Ghi nhận trực tiếp nội dung buổi gặp.',
+            meetingType: 'cafe',
+            selectedCafeId: 'cafe-1',
+            meetingDate: '2026-12-16',
+            meetingTime: nowStr,
+            meetingLink: '',
+            prepQuestions: [
+                'Vấn đề lớn nhất khách hàng đang muốn giải quyết trong tháng này là gì?',
+                'Thời gian dự kiến triển khai và người phụ trách phối hợp tiếp theo là ai?'
+            ],
+            liveNotes: '',
+            summaryBlocks: [
+                {
+                    id: 'sb-' + Date.now(),
+                    label: 'Nhu cầu chính',
+                    text: `Khách hàng (${companyName}) quan tâm giải pháp tự động hóa biên bản cuộc gặp và danh sách việc cần làm.`,
+                    time: '02:05',
+                    quote: '“Quan trọng nhất là họp xong có ngay danh sách đầu việc rõ ràng để gửi cho hai bên.”'
+                },
+                {
+                    id: 'sb-' + (Date.now() + 1),
+                    label: 'Thỏa thuận tiếp theo',
+                    text: 'Gửi đề xuất chi tiết và lịch hướng dẫn sử dụng trước trưa mai.',
+                    time: '08:15',
+                    quote: '“Em gửi giúp anh bảng đề xuất chi tiết trước trưa mai nhé.”'
+                }
+            ],
+            tasks: [
+                { id: 't-' + Date.now(), done: true, title: `Gửi đề xuất chi tiết cho ${companyName}`, due: 'Ngày mai, 11:30', dest: 'Google Tasks' }
+            ],
+            emailSubject: `Tóm tắt buổi gặp trực tiếp — ${companyName}`,
+            emailBody: `Chào Anh/Chị,\n\nCảm ơn Anh/Chị đã dành thời gian gặp gỡ trao đổi hôm nay. Em xin gửi tóm tắt các nội dung hai bên đã thống nhất ạ.\n\nTrân trọng,\nHoàng Trúc Nhi`
+        };
+
+        customers.unshift(newCust);
+        timerSeconds = 0;
+        isRecording = false;
+        closeNewCustomerModal();
+        selectCustomer(newCust.id, 3);
+        showToast('Đã mở màn hình ghi âm buổi gặp');
+    }
+
+    // =========================================================================
+    // CHUYỂN ĐỔI CÁC MỤC ĐIỀU HƯỚNG (DESKTOP SIDEBAR & MOBILE BOTTOM NAV)
+    // =========================================================================
+    function switchDesktopSection(section) {
+        activeDesktopSection = section;
+        document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+
+        const listCol = document.getElementById('customerListSection');
+        const wsCol = document.getElementById('workspaceColumn');
+        const secPanel = document.getElementById('secondaryViewSection');
+
+        if (section === 'customers') {
+            document.getElementById('sideNavCustomers').classList.add('active');
+            listCol.classList.remove('hidden');
+            wsCol.classList.remove('hidden');
+            secPanel.classList.add('hidden');
+        } else {
+            listCol.classList.add('hidden');
+            wsCol.classList.add('hidden');
+            secPanel.classList.remove('hidden');
+
+            if (section === 'cafes') {
+                document.getElementById('sideNavCafes').classList.add('active');
+                renderCafesDirectory();
+            } else if (section === 'tasks') {
+                document.getElementById('sideNavTasks').classList.add('active');
+                renderGlobalTasksView();
+            }
+        }
+    }
+
+    function switchMobileTab(tab) {
+        document.querySelectorAll('.m-nav-btn').forEach(el => el.classList.remove('active'));
+        const listCol = document.getElementById('customerListSection');
+        const secPanel = document.getElementById('secondaryViewSection');
+
+        if (tab === 'customers') {
+            document.getElementById('mNavCustomers').classList.add('active');
+            listCol.classList.remove('hidden');
+            secPanel.classList.add('hidden');
+        } else if (tab === 'cafes') {
+            document.getElementById('mNavCafes').classList.add('active');
+            listCol.classList.add('hidden');
+            secPanel.classList.remove('hidden');
+            secPanel.style.paddingBottom = '72px';
+            renderCafesDirectory();
+        } else if (tab === 'tasks') {
+            document.getElementById('mNavTasks').classList.add('active');
+            listCol.classList.add('hidden');
+            secPanel.classList.remove('hidden');
+            secPanel.style.paddingBottom = '72px';
+            renderGlobalTasksView();
+        }
+    }
+
+    function renderCafesDirectory() {
+        document.getElementById('secondaryViewContent').innerHTML = `
+            <div class="section-block">
+                <div class="section-head">
+                    <div>
+                        <div style="font-size:18px; font-weight:700;">Quán cafe đối tác PopHubly</div>
+                        <div class="section-desc">Quỹ sử dụng còn lại: <strong class="mono" style="color:var(--navy);">18.5 giờ</strong> (Gói Miễn phí 10 năm)</div>
+                    </div>
+                </div>
+                <div class="cafe-table">
+                    ${PARTNER_CAFES.map(c => `
+                        <div class="cafe-row">
+                            <div>
+                                <div style="font-size:14px; font-weight:600;">${c.name}</div>
+                                <div class="cafe-meta">
+                                    <span>${c.seats}</span>
+                                    <span>·</span>
+                                    <span>${c.power}</span>
+                                    <span>·</span>
+                                    <span>${c.quiet}</span>
+                                </div>
+                            </div>
+                            <button class="btn-secondary" onclick="showToast('Đã sao chép địa chỉ quán & mã giữ bàn')">Lấy mã giữ bàn</button>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    function renderGlobalTasksView() {
+        const allTasks = [];
+        customers.forEach(c => {
+            c.tasks.forEach(t => {
+                allTasks.push({ ...t, company: c.company, custId: c.id });
+            });
+        });
+
+        document.getElementById('secondaryViewContent').innerHTML = `
+            <div class="section-block">
+                <div class="section-head">
+                    <div>
+                        <div style="font-size:18px; font-weight:700;">Tổng hợp việc cần làm</div>
+                        <div class="section-desc">Tất cả đầu việc trích xuất từ các buổi gặp khách hàng.</div>
+                    </div>
+                </div>
+                <div class="task-table">
+                    ${allTasks.map(t => `
+                        <div class="task-row" style="justify-content:space-between;">
+                            <div style="min-width:0;">
+                                <div style="font-size:13.5px; font-weight:500;">${t.title}</div>
+                                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${t.company} · Hạn: ${t.due} · Lưu tại ${t.dest}</div>
+                            </div>
+                            <button class="btn-secondary" style="flex-shrink:0;" onclick="selectCustomer('${t.custId}', 4)">Mở hồ sơ</button>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    // =========================================================================
+    // TIỆN ÍCH SAO CHÉP & TOAST HOÀN TÁC (UNDO 5 GIÂY)
+    // =========================================================================
+    function copyText(text, message) {
+        const el = document.createElement('textarea');
+        el.value = text;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        showToast(message);
+    }
+
+    function showToast(msg, onUndo = null) {
+        const box = document.getElementById('toastBox');
+        const txt = document.getElementById('toastText');
+        const undoBtn = document.getElementById('toastUndoBtn');
+
+        txt.textContent = msg;
+        box.classList.remove('hidden');
+
+        if (onUndo) {
+            undoCallback = onUndo;
+            undoBtn.classList.remove('hidden');
+        } else {
+            undoCallback = null;
+            undoBtn.classList.add('hidden');
+        }
+
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            box.classList.add('hidden');
+            undoCallback = null;
+        }, 5000);
+    }
+
+    function triggerUndo() {
+        if (undoCallback) {
+            undoCallback();
+            undoCallback = null;
+            document.getElementById('toastBox').classList.add('hidden');
+            showToast('Đã hoàn tác thao tác vừa rồi');
+        }
+    }
+
+    // Khởi chạy giao diện ban đầu
+    renderCustomerList();
+    renderWorkspace();
+</script>
+</body>
+</html>
