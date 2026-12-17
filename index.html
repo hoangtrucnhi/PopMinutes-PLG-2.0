@@ -54,6 +54,17 @@
     --shadow-md: 0 1px 3px rgba(24, 24, 27, .06), 0 10px 28px -16px rgba(24, 24, 27, .16);
     --shadow-lg: 0 2px 6px rgba(24, 24, 27, .06), 0 24px 48px -24px rgba(24, 24, 27, .24);
     --focus: rgba(37, 99, 235, .32);
+
+    --ai-accent: #6D28D9;
+    --ai-accent-hover: #5B21B6;
+    --ai-ink: #4C1D95;
+    --ai-bg: linear-gradient(155deg, rgba(124, 58, 237, .085) 0%, rgba(124, 58, 237, .028) 55%, rgba(255, 255, 255, .97) 100%);
+    --ai-inner: rgba(255, 255, 255, .9);
+    --ai-border: rgba(109, 40, 217, .28);
+    --ai-border-strong: rgba(109, 40, 217, .48);
+    --ai-grid: rgba(109, 40, 217, .055);
+    --ai-badge-bg: rgba(109, 40, 217, .11);
+    --ai-shadow: 0 1px 2px rgba(109, 40, 217, .07), 0 12px 28px -18px rgba(76, 29, 149, .30);
   }
 
   [data-theme="dark"] {
@@ -85,6 +96,17 @@
     --shadow-md: 0 1px 3px rgba(0, 0, 0, .5), 0 12px 28px -18px rgba(0, 0, 0, .8);
     --shadow-lg: 0 2px 6px rgba(0, 0, 0, .5), 0 28px 56px -28px rgba(0, 0, 0, .9);
     --focus: rgba(96, 165, 250, .38);
+
+    --ai-accent: #A78BFA;
+    --ai-accent-hover: #C4B5FD;
+    --ai-ink: #DDD6FE;
+    --ai-bg: linear-gradient(155deg, rgba(139, 92, 246, .17) 0%, rgba(88, 28, 135, .075) 55%, rgba(19, 17, 28, .98) 100%);
+    --ai-inner: rgba(14, 13, 22, .78);
+    --ai-border: rgba(167, 139, 250, .36);
+    --ai-border-strong: rgba(167, 139, 250, .56);
+    --ai-grid: rgba(167, 139, 250, .065);
+    --ai-badge-bg: rgba(139, 92, 246, .22);
+    --ai-shadow: 0 2px 6px rgba(0, 0, 0, .45), 0 14px 32px -18px rgba(124, 58, 237, .42);
   }
 
   * { box-sizing: border-box; }
@@ -102,14 +124,15 @@
     transition: background-color .2s ease, color .2s ease;
   }
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-  input, textarea { font: inherit; }
+  input, textarea { font: inherit; color: inherit; }
+  a { color: inherit; text-decoration: none; }
   ::selection { background: var(--accent-soft); color: var(--ink); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .hidden { display: none !important; }
   .no-scroll { overflow: hidden; }
   .mono { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
 
-  /* ============ TOPBAR ============ */
+  /* Topbar */
   .hdr {
     position: sticky; top: 0; z-index: 50;
     background: var(--hdr-bg);
@@ -122,15 +145,11 @@
     height: 58px; padding: 0 24px;
     display: flex; align-items: center; gap: 12px;
   }
-  .brand {
-    display: inline-flex; align-items: center; gap: 9px;
-    flex: none; border-radius: 8px;
-  }
+  .brand { display: inline-flex; align-items: center; gap: 9px; flex: none; border-radius: 8px; }
   .brand-mark {
     width: 28px; height: 28px; border-radius: 8px; flex: none;
     background: var(--ink); color: var(--bg);
     display: grid; place-items: center;
-    transition: background-color .2s ease, color .2s ease;
   }
   .brand-mark svg { width: 15px; height: 15px; }
   .brand-name { font-size: 15px; font-weight: 700; letter-spacing: -.025em; color: var(--ink); }
@@ -138,21 +157,13 @@
   .tb-back {
     width: 34px; height: 34px; border-radius: 9px; flex: none;
     display: grid; place-items: center;
-    color: var(--ink-2); border: 1px solid var(--border);
-    background: var(--surface);
-    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+    color: var(--ink-2); border: 1px solid var(--border); background: var(--surface);
+    transition: background-color .15s ease, color .15s ease;
   }
   .tb-back:hover { background: var(--surface-2); color: var(--ink); }
 
-  .tabs {
-    position: relative; display: flex; align-items: stretch; height: 58px;
-    margin-left: 8px; flex: none;
-  }
-  .tab {
-    height: 58px; padding: 0 12px;
-    font-size: 13.5px; font-weight: 500; color: var(--muted);
-    transition: color .15s ease;
-  }
+  .tabs { position: relative; display: flex; align-items: stretch; height: 58px; margin-left: 8px; flex: none; }
+  .tab { height: 58px; padding: 0 12px; font-size: 13.5px; font-weight: 500; color: var(--muted); transition: color .15s ease; }
   .tab:hover { color: var(--ink); }
   .tab.active { color: var(--ink); font-weight: 600; }
   .tab-ind {
@@ -161,23 +172,16 @@
     transition: left .22s cubic-bezier(.2, .8, .2, 1), width .22s cubic-bezier(.2, .8, .2, 1);
   }
 
-  .tb-context {
-    display: flex; align-items: center; gap: 8px;
-    min-width: 0; margin-left: 4px;
-    font-size: 13px; font-weight: 600; color: var(--ink);
-  }
-  .tb-context .ctx-text {
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px;
-  }
+  .tb-context { display: flex; align-items: center; gap: 8px; min-width: 0; margin-left: 4px; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .tb-context .ctx-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; }
   .tb-context .ctx-sep { width: 1px; height: 14px; background: var(--border-2); flex: none; }
 
   .tb-right { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
   .icon-btn {
     width: 34px; height: 34px; border-radius: 9px;
     display: grid; place-items: center;
-    color: var(--ink-2); border: 1px solid var(--border);
-    background: var(--surface);
-    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+    color: var(--ink-2); border: 1px solid var(--border); background: var(--surface);
+    transition: background-color .15s ease, color .15s ease;
   }
   .icon-btn:hover { background: var(--surface-2); color: var(--ink); }
   .icon-btn svg { width: 17px; height: 17px; }
@@ -186,16 +190,12 @@
     width: 30px; height: 30px; border-radius: 8px; flex: none;
     display: grid; place-items: center;
     font-size: 12px; font-weight: 600;
-    background: var(--surface-2); border: 1px solid var(--border);
-    color: var(--ink-2);
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--ink-2);
   }
   .avatar-sm { width: 28px; height: 28px; font-size: 11.5px; }
   .avatar-lg { width: 42px; height: 42px; border-radius: 11px; font-size: 14px; }
 
-  .only-desktop { display: flex; }
-  .only-mobile { display: none; }
-
-  /* ============ BOTTOM NAV ============ */
+  /* Bottom Nav */
   .bottom-nav {
     display: none;
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
@@ -214,16 +214,12 @@
   .bn-item svg { width: 20px; height: 20px; }
   .bn-item.active { color: var(--accent); font-weight: 600; background: var(--accent-soft); }
 
-  /* ============ VIEW ============ */
-  .view {
-    max-width: 1120px; margin: 0 auto;
-    padding: 28px 24px 72px;
-    min-height: calc(100vh - 58px);
-  }
+  /* View */
+  .view { max-width: 1120px; margin: 0 auto; padding: 28px 24px 72px; min-height: calc(100vh - 58px); }
   .view-enter { animation: viewIn .2s ease both; }
   @keyframes viewIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 
-  /* ============ BUTTONS ============ */
+  /* Buttons */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     height: 38px; padding: 0 14px; border-radius: 9px;
@@ -235,74 +231,69 @@
   .btn:active:not(:disabled) { transform: scale(.985); }
   .btn:disabled { opacity: .42; cursor: not-allowed; }
   .btn svg { width: 15px; height: 15px; flex: none; }
-
   .btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .btn-primary:hover:not(:disabled) { opacity: .88; }
-
   .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-2); }
   .btn-secondary:hover:not(:disabled) { background: var(--surface-2); }
-  .btn-secondary.btn-alt-active {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--accent-soft);
-  }
-
+  .btn-secondary.btn-alt-active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
   .btn-ghost { background: transparent; color: var(--ink-2); }
   .btn-ghost:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); }
-
-  .btn-analysis {
-    background: transparent;
-    color: var(--ink);
-    border: 1px solid var(--border-2);
+  .btn-ai {
+    background: #6D28D9; color: #FFFFFF; border-color: #6D28D9;
+    box-shadow: 0 1px 2px rgba(76, 29, 149, .24);
   }
-  .btn-analysis:hover:not(:disabled) {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
+  .btn-ai:hover:not(:disabled) { background: #5B21B6; border-color: #5B21B6; }
   .btn-sm { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 7px; }
   .btn-sm svg { width: 13px; height: 13px; }
   .btn-lg { height: 46px; padding: 0 18px; font-size: 14px; border-radius: 11px; }
-  .btn-block { width: 100%; }
+  .btn-block { width: 100%; box-sizing: border-box; }
 
-  /* ============ HOME ============ */
+  .icon-act-btn {
+    width: 26px; height: 26px; border-radius: 6px;
+    display: inline-grid; place-items: center; flex: none;
+    color: var(--muted); background: transparent; border: 1px solid transparent;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .icon-act-btn:hover { background: var(--ai-badge-bg); color: var(--ai-accent); border-color: var(--ai-border); }
+  .icon-act-btn.subtle:hover { background: var(--surface-2); color: var(--ink); border-color: var(--border); }
+  .icon-act-btn.copied { color: var(--good); background: var(--good-soft); border-color: var(--good-border); }
+  .icon-act-btn svg { width: 13.5px; height: 13.5px; }
+  .edit-pulse { animation: editPulse .8s ease; }
+  @keyframes editPulse {
+    0% { box-shadow: 0 0 0 0 var(--ai-border-strong); }
+    45% { box-shadow: 0 0 0 4px var(--ai-badge-bg); border-color: var(--ai-accent); }
+    100% { box-shadow: 0 0 0 0 transparent; }
+  }
+
+  /* Home */
   .home {
     position: relative;
     min-height: calc(100vh - 58px - 128px);
-    display: flex; align-items: center;
-    overflow: hidden;
+    display: flex; align-items: center; overflow: hidden;
   }
   .home-inner { position: relative; z-index: 2; max-width: 860px; }
   .home-h {
     margin: 0 0 28px; padding: 0;
-    display: flex; align-items: center; gap: .2em;
-    font-size: clamp(19px, 4.4vw, 46px);
+    display: flex; align-items: center; gap: .22em;
+    font-size: clamp(20px, 4.3vw, 46px);
     font-weight: 600; letter-spacing: -.04em; line-height: 1.08;
     color: var(--ink); white-space: nowrap;
   }
   .home-name {
     color: #2563EB;
     background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-weight: 700;
-    border: none;
-    text-decoration: none;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    font-weight: 700; text-decoration: none;
   }
   [data-theme="dark"] .home-name {
     color: #60A5FA;
     background: linear-gradient(135deg, #60A5FA 0%, #A78BFA 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
   .home-h .wave {
-    flex: none; width: 1.15em; height: 1.15em; color: #F59E0B;
-    margin-left: .04em;
-    animation: handWave 2.4s ease-in-out infinite;
-    transform-origin: 70% 76%;
+    flex: none; width: 1.18em; height: 1.18em; color: #F59E0B;
+    margin-left: .02em; animation: handWave 2.4s ease-in-out infinite;
+    transform-origin: 68% 76%;
   }
   @keyframes handWave {
     0%, 62%, 100% { transform: rotate(0deg); }
@@ -310,57 +301,36 @@
     20%, 40% { transform: rotate(-7deg); }
   }
 
-  /* Minimal clean café meeting line-art sketch (no overlapping clutter) */
   .home-sketch {
-    position: absolute;
-    right: 12px;
-    bottom: 0;
-    width: min(360px, 32vw);
-    color: var(--ink);
-    opacity: .34;
-    pointer-events: none;
-    user-select: none;
-    z-index: 0;
-    transition: opacity .25s ease;
+    position: absolute; right: 12px; bottom: 0;
+    width: min(360px, 32vw); color: var(--ink); opacity: .34;
+    pointer-events: none; user-select: none; z-index: 0;
   }
   [data-theme="dark"] .home-sketch { opacity: .44; }
   .home-sketch svg { width: 100%; height: auto; display: block; overflow: visible; }
   .home-sketch .sk-line {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: sketchDraw 1.2s cubic-bezier(.42, .02, .24, 1) forwards;
+    fill: none; stroke: currentColor; stroke-width: 1.7;
+    stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+    animation: sketchDraw 1.15s cubic-bezier(.42, .02, .24, 1) forwards;
     animation-delay: var(--d, 0s);
   }
   .home-sketch .sk-steam {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    opacity: 0;
-    animation: steamIn .7s ease var(--d, 0s) forwards;
+    fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round;
+    opacity: 0; animation: steamIn .7s ease var(--d, 0s) forwards;
   }
   @keyframes sketchDraw { to { stroke-dashoffset: 0; } }
-  @keyframes steamIn { to { opacity: .82; } }
+  @keyframes steamIn { to { opacity: .78; } }
 
-  /* ============ WIZARD ============ */
+  /* Wizard */
   .wizard { max-width: 1060px; overflow-x: hidden; }
   .wz-grid { display: grid; grid-template-columns: 262px minmax(0, 1fr); gap: 26px; align-items: start; }
   .wz-side { position: sticky; top: 82px; display: flex; flex-direction: column; gap: 10px; }
-  .side-label {
-    font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-    color: var(--faint); padding: 0 8px;
-  }
+  .side-label { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); padding: 0 8px; }
   .wz-panel {
     background: var(--surface); border: 1px solid var(--border);
     border-radius: 16px; padding: 24px 26px 0;
-    box-shadow: var(--shadow-md);
-    min-width: 0;
-    overflow: visible;
+    box-shadow: var(--shadow-md); min-width: 0; overflow: visible;
   }
   .wz-panel.slide-r { animation: slideR .24s cubic-bezier(.2, .8, .2, 1) both; }
   .wz-panel.slide-l { animation: slideL .24s cubic-bezier(.2, .8, .2, 1) both; }
@@ -370,105 +340,74 @@
   /* Vertical timeline */
   .tl-v { position: relative; display: flex; flex-direction: column; gap: 2px; }
   .tl-rail, .tl-progress {
-    position: absolute;
-    left: 19.5px;
-    transform: translateX(-50%);
-    width: 1.5px;
-    border-radius: 2px;
-    z-index: 0;
+    position: absolute; left: 19.5px; transform: translateX(-50%);
+    width: 1.5px; border-radius: 2px; z-index: 0;
   }
   .tl-rail { background: var(--border); }
-  .tl-progress {
-    top: 0; height: 0; background: var(--accent);
-    transition: height .5s cubic-bezier(.22, .8, .2, 1);
-  }
+  .tl-progress { top: 0; height: 0; background: var(--accent); transition: height .5s cubic-bezier(.22, .8, .2, 1); }
   .tl-item {
     position: relative; width: 100%; text-align: left;
     display: flex; align-items: flex-start; gap: 11px;
     padding: 7px 8px 7px 6px; border-radius: 10px;
     transition: background-color .15s ease;
   }
-  .tl-item.clickable:hover { background: var(--surface-2); }
-  .tl-item.active { background: var(--surface-2); }
+  .tl-item.clickable:hover, .tl-item.active { background: var(--surface-2); }
   .tl-node {
     width: 27px; height: 27px; border-radius: 50%; flex: none;
     position: relative; z-index: 1;
     border: 1.5px solid var(--border-2); background: var(--surface);
-    display: grid; place-items: center; padding: 0; line-height: 1; box-sizing: border-box;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0; line-height: 1; box-sizing: border-box;
     font-size: 11.5px; font-weight: 600; color: var(--muted);
-    transition: border-color .2s ease, background-color .2s ease, color .2s ease;
   }
   .tl-node .num { line-height: 1; display: block; }
   .tl-node .chk {
-    position: static;
-    display: none;
-    width: 13px; height: 13px;
-    margin: 0; padding: 0; flex: none;
-    pointer-events: none;
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    display: none; width: 13px; height: 13px; pointer-events: none;
   }
   .tl-node .chk path {
     stroke: currentColor; stroke-width: 2.4; fill: none;
     stroke-linecap: round; stroke-linejoin: round;
     stroke-dasharray: 18; stroke-dashoffset: 18;
   }
-  .tl-item.active .tl-node {
-    border-color: var(--accent); color: var(--accent);
-    background: #EFF6FF;
-  }
-  [data-theme="dark"] .tl-item.active .tl-node {
-    background: #141D2E;
-  }
+  .tl-item.active .tl-node { border-color: var(--accent); color: var(--accent); background: #EFF6FF; }
+  [data-theme="dark"] .tl-item.active .tl-node { background: #141D2E; }
   .tl-item.active .tl-node::after {
     content: ""; position: absolute; inset: -5px; border-radius: 50%;
     border: 1.5px solid var(--accent); opacity: .4;
     animation: nodePulse 2.2s ease-out infinite;
   }
-  @keyframes nodePulse {
-    0% { transform: scale(.88); opacity: .55; }
-    100% { transform: scale(1.5); opacity: 0; }
-  }
-  .tl-item.done .tl-node {
-    background: var(--accent); border-color: var(--accent); color: var(--accent-fg);
-  }
+  @keyframes nodePulse { 0% { transform: scale(.88); opacity: .55; } 100% { transform: scale(1.5); opacity: 0; } }
+  .tl-item.done .tl-node { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
   .tl-item.done .tl-node .num, .hs-item.done .hs-node .num { display: none !important; }
   .tl-item.done .tl-node .chk, .hs-item.done .hs-node .chk { display: block !important; }
   .tl-item.done .tl-node .chk path { animation: draw .38s .04s ease forwards; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
-
   .tl-text { min-width: 0; padding-top: 2px; display: block; }
   .tl-title { display: block; font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.3; }
   .tl-sub { display: block; font-size: 11.5px; color: var(--faint); margin-top: 2px; line-height: 1.35; }
   .tl-item.pending .tl-title { color: var(--muted); font-weight: 500; }
 
-  /* Horizontal stepper (mobile) */
+  /* Horizontal stepper */
   .hs { position: relative; margin: 0 0 14px; padding-top: 2px; }
   .hs-track {
     position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 14.5px;
-    transform: translateY(-50%);
-    height: 1.5px; border-radius: 2px; background: var(--border);
-    z-index: 0;
+    transform: translateY(-50%); height: 1.5px; border-radius: 2px; background: var(--border); z-index: 0;
   }
-  .hs-fill {
-    height: 100%; width: 0; border-radius: 2px; background: var(--accent);
-    transition: width .5s cubic-bezier(.22, .8, .2, 1);
-  }
+  .hs-fill { height: 100%; width: 0; border-radius: 2px; background: var(--accent); transition: width .5s cubic-bezier(.22, .8, .2, 1); }
   .hs-items { display: flex; position: relative; z-index: 1; }
   .hs-item { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 2px; }
   .hs-node {
-    width: 25px; height: 25px; border-radius: 50%;
-    position: relative; z-index: 1;
+    width: 25px; height: 25px; border-radius: 50%; position: relative; z-index: 1;
     border: 1.5px solid var(--border-2); background: var(--surface);
-    display: grid; place-items: center; padding: 0; line-height: 1; box-sizing: border-box;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0; line-height: 1; box-sizing: border-box;
     font-size: 11px; font-weight: 600; color: var(--muted);
-    transition: border-color .2s ease, background-color .2s ease, color .2s ease;
   }
   .hs-node .num { line-height: 1; display: block; }
   .hs-node .chk {
-    position: static;
-    display: none;
-    width: 12px; height: 12px;
-    margin: 0; padding: 0; flex: none;
-    pointer-events: none;
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    display: none; width: 12px; height: 12px; pointer-events: none;
   }
   .hs-node .chk path {
     stroke: currentColor; stroke-width: 2.6; fill: none;
@@ -479,25 +418,18 @@
   .hs-item.done .hs-node { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
   .hs-item.done .hs-node .chk path { animation: draw .38s .04s ease forwards; }
   .hs-item.done .hs-label { color: var(--ink-2); }
-  .hs-item.active .hs-node {
-    border-color: var(--accent); color: var(--accent);
-    background: #EFF6FF;
-  }
-  [data-theme="dark"] .hs-item.active .hs-node {
-    background: #141D2E;
-  }
+  .hs-item.active .hs-node { border-color: var(--accent); color: var(--accent); background: #EFF6FF; }
+  [data-theme="dark"] .hs-item.active .hs-node { background: #141D2E; }
   .hs-item.active .hs-label { color: var(--ink); font-weight: 600; }
   .hs-item.active .hs-node::after {
     content: ""; position: absolute; inset: -4px; border-radius: 50%;
-    border: 1.5px solid var(--accent); opacity: .4;
-    animation: nodePulse 2.2s ease-out infinite;
+    border: 1.5px solid var(--accent); opacity: .4; animation: nodePulse 2.2s ease-out infinite;
   }
 
   /* Step content */
   .step-head { margin-bottom: 16px; }
   .step-title { margin: 0 0 6px; font-size: 19px; font-weight: 600; letter-spacing: -.025em; color: var(--ink); }
   .step-desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
-
   .field { margin-bottom: 15px; }
   .lbl { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
   .req { color: var(--red); }
@@ -505,9 +437,8 @@
   .input {
     width: 100%; height: 40px; padding: 0 12px;
     border-radius: 9px; border: 1px solid var(--border-2);
-    background: var(--surface); color: var(--ink);
-    font-size: 13.5px;
-    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+    background: var(--surface); color: var(--ink); font-size: 13.5px;
+    transition: border-color .15s ease, box-shadow .15s ease;
   }
   .input::placeholder { color: var(--faint); }
   .input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
@@ -520,26 +451,19 @@
 
   .seg {
     display: inline-flex; padding: 3px; gap: 2px;
-    border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
-    max-width: 100%;
+    border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); max-width: 100%;
   }
   .seg-btn {
     height: 32px; padding: 0 12px; border-radius: 7px;
     font-size: 12.5px; font-weight: 500; color: var(--muted); white-space: nowrap;
-    transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
   }
   .seg-btn:hover { color: var(--ink); }
-  .seg-btn.active {
-    background: var(--surface); color: var(--ink); font-weight: 600;
-    box-shadow: var(--shadow-sm), 0 0 0 1px var(--border);
-  }
+  .seg-btn.active { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: var(--shadow-sm), 0 0 0 1px var(--border); }
 
   .pick-list { display: flex; flex-direction: column; gap: 7px; }
   .pick {
     display: flex; align-items: center; gap: 11px; width: 100%; text-align: left;
-    padding: 10px 12px; border-radius: 10px;
-    border: 1px solid var(--border); background: var(--surface);
-    transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+    padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
   }
   .pick:hover { border-color: var(--border-2); background: var(--surface-2); }
   .pick.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; background: var(--accent-soft); }
@@ -557,209 +481,213 @@
   .pick.sel .pick-radio::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent); }
 
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .time-row {
-    display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px;
-    padding-bottom: 4px;
-    scrollbar-width: thin;
-    scrollbar-color: var(--border-2) transparent;
+  .chips-wrap { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; }
+  .chips-scroll { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none; padding: 2px 0; scroll-behavior: smooth; width: 100%; }
+  .chips-scroll::-webkit-scrollbar { display: none; }
+  .chip-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--surface); border: 1px solid var(--border-2);
+    box-shadow: var(--shadow-sm); color: var(--ink);
+    display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .15s ease;
   }
+  .chip-arrow.show { opacity: 1; pointer-events: auto; }
+  .chip-arrow.left { left: -6px; }
+  .chip-arrow.right { right: -6px; }
+  .chip-arrow svg { width: 14px; height: 14px; }
+  .chip-fade {
+    position: absolute; top: 0; bottom: 0; width: 28px; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .15s ease;
+  }
+  .chip-fade.show { opacity: 1; }
+  .chip-fade.left { left: 0; background: linear-gradient(90deg, var(--bg) 0%, transparent 100%); }
+  .chip-fade.right { right: 0; background: linear-gradient(270deg, var(--bg) 0%, transparent 100%); }
+
+  .time-row { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 4px; scrollbar-width: thin; scrollbar-color: var(--border-2) transparent; }
   .time-row::-webkit-scrollbar { height: 4px; }
-  .time-row::-webkit-scrollbar-track { background: transparent; }
   .time-row::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 4px; }
   .chip {
     height: 32px; padding: 0 11px; border-radius: 8px;
     border: 1px solid var(--border); background: var(--surface);
     font-size: 12.5px; font-weight: 500; color: var(--ink-2);
-    display: inline-flex; align-items: center; gap: 6px; flex: none;
-    transition: border-color .15s ease, color .15s ease, background-color .15s ease, box-shadow .15s ease;
+    display: inline-flex; align-items: center; gap: 6px; flex: none; white-space: nowrap;
   }
   .chip:hover { border-color: var(--border-2); color: var(--ink); }
   .chip.sel { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 600; }
   .chip-c { font-size: 11px; opacity: .62; font-weight: 600; }
-
-  .link-btn {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-size: 12.5px; font-weight: 600; color: var(--accent);
-    padding: 4px 0;
-  }
+  .link-btn { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--accent); padding: 4px 0; }
   .link-btn svg { width: 14px; height: 14px; flex: none; }
   .link-btn:hover { text-decoration: underline; }
 
-  /* ============ ANALYSIS DRAFTING SHEET ============ */
+  /* Violet AI Drafting Sheet */
   .ai-card {
-    position: relative;
-    margin-top: 14px;
-    padding: 16px 18px;
-    border-radius: 6px;
-    border: 1px dashed var(--border-2);
+    position: relative; margin-top: 14px; padding: 16px 18px;
+    border-radius: 12px; border: 1px solid var(--ai-border);
+    background: var(--ai-bg); box-shadow: var(--ai-shadow); overflow: hidden;
+  }
+  .ai-card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
     background-image:
-      linear-gradient(to right, var(--border) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-    background-size: 24px 24px;
-    background-position: -1px -1px;
-    background-color: transparent;
+      linear-gradient(to right, var(--ai-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--ai-grid) 1px, transparent 1px);
+    background-size: 20px 20px;
   }
   .ai-card > * { position: relative; z-index: 1; }
+  .corner-tl, .corner-tr, .corner-bl, .corner-br {
+    position: absolute; width: 10px; height: 10px; pointer-events: none; z-index: 2;
+    border-color: var(--ai-accent); border-style: solid; opacity: .55;
+  }
+  .corner-tl { top: 6px; left: 6px; border-width: 1.5px 0 0 1.5px; border-radius: 2px 0 0 0; }
+  .corner-tr { top: 6px; right: 6px; border-width: 1.5px 1.5px 0 0; border-radius: 0 2px 0 0; }
+  .corner-bl { bottom: 6px; left: 6px; border-width: 0 0 1.5px 1.5px; border-radius: 0 0 0 2px; }
+  .corner-br { bottom: 6px; right: 6px; border-width: 0 1.5px 1.5px 0; border-radius: 0 0 2px 0; }
+
   .ai-head {
-    display: flex; align-items: center; gap: 10px;
-    margin-bottom: 12px; flex-wrap: wrap;
-    padding-bottom: 9px;
-    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
+    padding-bottom: 9px; border-bottom: 1px solid var(--ai-border);
   }
-  .ai-title {
-    display: inline-flex; align-items: center; gap: 8px;
+  .ai-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 8px; border-radius: 6px;
+    background: var(--ai-badge-bg); color: var(--ai-ink);
     font-family: 'Geist Mono', ui-monospace, monospace;
-    font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
-    color: var(--ink-2);
+    font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
   }
-  .ai-title svg { width: 15px; height: 15px; color: var(--accent); flex: none; }
-  .ai-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-  .ai-sub { font-size: 11.5px; color: var(--faint); margin-left: auto; font-family: 'Geist Mono', ui-monospace, monospace; }
+  .ai-badge svg { width: 13px; height: 13px; color: var(--ai-accent); }
+  .ai-title-txt { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .ai-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
   .ai-idle-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .ai-mini-sketch { flex: none; color: var(--muted); opacity: .78; display: block; }
   .ai-hint { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; flex: 1; min-width: 180px; }
-  .ai-working { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+  .ai-working { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 500; color: var(--ai-ink); }
   .spinner {
     width: 14px; height: 14px; border-radius: 50%; flex: none; display: inline-block;
-    border: 2px solid var(--border-2); border-top-color: var(--accent);
-    animation: spin .7s linear infinite;
+    border: 2px solid var(--border-2); border-top-color: var(--accent); animation: spin .7s linear infinite;
   }
+  .spinner.ai { border-color: var(--ai-badge-bg); border-top-color: var(--ai-accent); }
   .spinner.on-ink { border-color: rgba(255, 255, 255, .28); border-top-color: #fff; }
   [data-theme="dark"] .spinner.on-ink { border-color: rgba(0, 0, 0, .25); border-top-color: var(--bg); }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   .ins-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
-  .ins-list li {
-    position: relative; padding-left: 16px;
-    font-size: 13px; line-height: 1.5; color: var(--ink);
-  }
-  .ins-list li::before {
-    content: "—";
-    position: absolute; left: 0; top: 0;
-    color: var(--accent); font-weight: 600; font-size: 12px;
-  }
+  .ins-list li { position: relative; padding-left: 16px; font-size: 13px; line-height: 1.5; color: var(--ink); }
+  .ins-list li::before { content: "—"; position: absolute; left: 0; top: 0; color: var(--ai-accent); font-weight: 600; font-size: 12px; }
+  .pitch-wrap { margin-top: 12px; }
+  .pitch-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .pitch-lbl { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ai-ink); }
   .pitch {
-    margin-top: 11px; padding: 11px 13px; border-radius: 4px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 2px solid var(--accent);
-    font-size: 13px; line-height: 1.55; color: var(--ink);
-    white-space: pre-wrap;
+    padding: 11px 13px; border-radius: 8px;
+    background: var(--ai-inner); border: 1px solid var(--ai-border);
+    border-left: 2.5px solid var(--ai-accent);
+    font-size: 13px; line-height: 1.55; color: var(--ink); white-space: pre-wrap;
   }
-  .pitch:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
+  .pitch:focus { outline: none; border-color: var(--ai-accent); box-shadow: 0 0 0 3px var(--ai-badge-bg); }
   .skel { display: flex; flex-direction: column; gap: 8px; }
-  .skel-line {
-    height: 10px; border-radius: 5px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    position: relative; overflow: hidden;
-  }
+  .skel-line { height: 10px; border-radius: 5px; background: var(--ai-badge-bg); position: relative; overflow: hidden; }
   .skel-line::after {
     content: ""; position: absolute; inset: 0;
-    background: linear-gradient(90deg, transparent, rgba(37,99,235,.12), transparent);
-    transform: translateX(-100%);
-    animation: shim 1.2s linear infinite;
+    background: linear-gradient(90deg, transparent, rgba(167, 139, 250, .28), transparent);
+    transform: translateX(-100%); animation: shim 1.2s linear infinite;
   }
   .skel-line.w80 { width: 82%; } .skel-line.w60 { width: 62%; } .skel-line.w70 { width: 72%; }
   @keyframes shim { to { transform: translateX(100%); } }
 
   .minutes {
     font-size: 13px; line-height: 1.6; color: var(--ink);
-    border-radius: 4px; padding: 12px 14px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 2px solid var(--accent);
+    border-radius: 8px; padding: 12px 14px;
+    background: var(--ai-inner); border: 1px solid var(--ai-border);
+    border-left: 2.5px solid var(--ai-accent);
     white-space: pre-wrap; max-height: 280px; overflow: auto;
   }
-  .minutes:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
+  .minutes:focus { outline: none; border-color: var(--ai-accent); box-shadow: 0 0 0 3px var(--ai-badge-bg); }
   .minutes.ro { background: var(--surface-2); border-color: var(--border); border-left-color: var(--border-2); }
   .min-line { margin-bottom: 6px; } .min-line:last-child { margin-bottom: 0; }
   .min-line .tc { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; font-weight: 600; color: var(--accent); margin-right: 4px; }
   .min-line.sum { color: var(--ink-2); font-weight: 500; }
 
-  .subcard {
-    margin-top: 14px; padding: 14px 16px; border-radius: 12px;
-    border: 1px solid var(--border); background: var(--surface);
+  .email-ta {
+    min-height: 220px; max-height: 380px; overflow-y: auto; line-height: 1.6;
+    display: block; width: 100%; background: var(--ai-inner); border-color: var(--ai-border);
   }
+  .email-ta:focus { border-color: var(--ai-accent); box-shadow: 0 0 0 3px var(--ai-badge-bg); }
+
+  /* Audio Player Card */
+  .audio-card {
+    margin-top: 14px; padding: 14px 16px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--surface-2);
+  }
+  .audio-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .audio-badge {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 10.5px; font-weight: 600; color: var(--accent);
+    background: var(--accent-soft); padding: 2px 7px; border-radius: 6px;
+  }
+  .audio-name { font-size: 12.5px; font-weight: 600; color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .audio-controls { display: flex; align-items: center; gap: 10px; }
+  .audio-play-btn {
+    width: 36px; height: 36px; border-radius: 50%; flex: none;
+    background: var(--ink); color: var(--bg);
+    display: grid; place-items: center; transition: opacity .15s ease;
+  }
+  .audio-play-btn:hover { opacity: .88; }
+  .audio-play-btn svg { width: 15px; height: 15px; }
+  .audio-seek { flex: 1; accent-color: var(--accent); height: 4px; cursor: pointer; }
+  .audio-time { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; color: var(--muted); flex: none; min-width: 78px; text-align: right; }
+
+  .subcard { margin-top: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
   .sub-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
   .sub-title { font-size: 13px; font-weight: 600; color: var(--ink); }
   .sub-desc { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
   .sub-head .pill { margin-left: auto; }
 
   .task-list { display: flex; flex-direction: column; gap: 1px; }
-  .task-row {
-    display: flex; align-items: flex-start; gap: 10px;
-    padding: 8px; border-radius: 8px; cursor: pointer;
-    transition: background-color .12s ease;
-  }
+  .task-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px; border-radius: 8px; cursor: pointer; }
   .task-row:hover { background: var(--surface-2); }
-  .task-row input[type=checkbox] {
-    width: 15px; height: 15px; margin-top: 2px;
-    accent-color: var(--accent); flex: none; cursor: pointer;
-  }
+  .task-row input[type=checkbox] { width: 15px; height: 15px; margin-top: 2px; accent-color: var(--accent); flex: none; cursor: pointer; }
   .task-body { min-width: 0; flex: 1; }
   .task-text { font-size: 13px; font-weight: 500; color: var(--ink); line-height: 1.4; }
   .task-text.done { color: var(--faint); text-decoration: line-through; font-weight: 400; }
   .task-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
   .email-preview { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); }
-  .em-row { display: flex; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+  .em-row { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-bottom: 1px solid var(--border); font-size: 12.5px; }
   .em-k { width: 62px; color: var(--faint); flex: none; font-weight: 600; }
-  .em-v { color: var(--ink); font-weight: 500; min-width: 0; white-space: normal; word-break: break-word; }
+  .em-input {
+    flex: 1; min-width: 0; height: 32px; padding: 0 8px; border-radius: 6px;
+    border: 1px solid transparent; background: transparent; color: var(--ink); font-size: 13px; font-weight: 500;
+  }
+  .em-input:hover { background: var(--surface-2); }
+  .em-input:focus { outline: none; background: var(--bg-elev); border-color: var(--accent); box-shadow: 0 0 0 2px var(--focus); }
+  .em-body-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2);
+    font-size: 11.5px; font-weight: 600; color: var(--muted);
+  }
   .em-body {
-    padding: 14px; min-height: 190px; font-size: 13px; line-height: 1.6; color: var(--ink);
+    padding: 14px; min-height: 220px; font-size: 13px; line-height: 1.6; color: var(--ink);
     white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg-elev);
   }
   .em-body:focus { outline: none; box-shadow: inset 0 0 0 2px var(--focus); }
   .em-attach { padding: 10px 14px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); }
 
-  .email-ta {
-    min-height: 200px;
-    max-height: 360px;
-    overflow-y: auto;
-    line-height: 1.6;
-    display: block;
-    width: 100%;
-    margin-top: 4px;
-  }
-
-  .secure-note {
-    display: flex; gap: 11px; padding: 12px 14px; border-radius: 11px;
-    border: 1px solid var(--good-border); background: var(--good-soft);
-    margin-bottom: 14px;
-  }
+  .secure-note { display: flex; gap: 11px; padding: 12px 14px; border-radius: 11px; border: 1px solid var(--good-border); background: var(--good-soft); margin-bottom: 14px; }
   .secure-note svg { flex: none; width: 17px; height: 17px; color: var(--good); margin-top: 1px; }
   .secure-note b { display: block; font-size: 12.5px; color: var(--ink); font-weight: 600; }
   .secure-note span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
 
-  .done-card {
-    display: flex; align-items: center; gap: 12px;
-    padding: 14px 16px; border-radius: 12px; margin-top: 12px;
-    border: 1px solid var(--good-border); background: var(--good-soft);
-  }
-  .done-ic {
-    width: 30px; height: 30px; border-radius: 50%; flex: none;
-    background: var(--surface); border: 1px solid var(--good-border);
-    display: grid; place-items: center; color: var(--good);
-  }
+  .done-card { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; margin-top: 12px; border: 1px solid var(--good-border); background: var(--good-soft); }
+  .done-ic { width: 30px; height: 30px; border-radius: 50%; flex: none; background: var(--surface); border: 1px solid var(--good-border); display: grid; place-items: center; color: var(--good); }
   .done-ic svg { width: 15px; height: 15px; }
   .done-title { font-size: 13.5px; font-weight: 600; color: var(--ink); }
   .done-sub { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
   .inline-ok { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--good); }
   .inline-ok svg { width: 14px; height: 14px; }
 
-  .meet-card { text-align: center; padding: 10px 6px 10px; }
+  .meet-card { text-align: center; padding: 12px 6px 10px; }
   .mic-orb {
     width: 76px; height: 76px; margin: 0 auto 16px; border-radius: 50%; position: relative;
-    background: var(--surface-2); border: 1px solid var(--border);
-    display: grid; place-items: center;
+    background: var(--surface-2); border: 1px solid var(--border); display: grid; place-items: center;
   }
   .mic-orb svg { width: 27px; height: 27px; color: var(--ink); position: relative; z-index: 2; }
-  .mic-ring {
-    position: absolute; inset: 0; border-radius: 50%;
-    border: 1.5px solid var(--border-2);
-    animation: ringPulse 2.6s ease-out infinite;
-  }
+  .mic-ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--border-2); animation: ringPulse 2.6s ease-out infinite; }
   .mic-ring.r2 { animation-delay: 1.3s; }
   @keyframes ringPulse { 0% { transform: scale(.9); opacity: .7; } 100% { transform: scale(1.55); opacity: 0; } }
   .meet-title { font-size: 16.5px; font-weight: 600; color: var(--ink); margin-bottom: 6px; letter-spacing: -.01em; }
@@ -775,35 +703,22 @@
   .proc-step .dot { width: 14px; height: 14px; flex: none; display: inline-block; position: relative; }
   .proc-step .dot::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--border-2); }
   .progress { height: 5px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin: 4px 0 12px; }
-  .progress-fill {
-    height: 100%; width: 0; border-radius: 99px; background: var(--accent);
-    transition: width 1.55s cubic-bezier(.3, .7, .2, 1);
-  }
+  .progress-fill { height: 100%; width: 0; border-radius: 99px; background: var(--accent); transition: width 1.5s cubic-bezier(.3, .7, .2, 1); }
   .note { font-size: 11.5px; color: var(--muted); margin: 10px 0 0; }
 
   .sync-list { display: flex; flex-direction: column; gap: 8px; }
-  .sync-row {
-    display: flex; align-items: center; gap: 12px; padding: 11px 13px;
-    border: 1px solid var(--border); border-radius: 11px; background: var(--surface);
-  }
-  .sync-ic {
-    width: 34px; height: 34px; border-radius: 9px; flex: none;
-    background: var(--surface-2); border: 1px solid var(--border);
-    display: grid; place-items: center; color: var(--ink-2);
-  }
+  .sync-row { display: flex; align-items: center; gap: 12px; padding: 11px 13px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); }
+  .sync-ic { width: 34px; height: 34px; border-radius: 9px; flex: none; background: var(--surface-2); border: 1px solid var(--border); display: grid; place-items: center; color: var(--ink-2); }
   .sync-ic svg { width: 17px; height: 17px; }
   .sync-body { flex: 1; min-width: 0; }
   .sync-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
   .sync-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
   .sync-state { font-size: 12px; display: flex; align-items: center; gap: 7px; flex: none; }
   .muted { color: var(--muted); }
-  .row-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+  .row-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
 
   /* Pills */
-  .pill {
-    display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px;
-    border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap;
-  }
+  .pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
   .pill i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; display: inline-block; flex: none; }
   .pill-slate { color: var(--muted); background: var(--surface-2); }
   .lb-research { color: #52525B; background: #F1F1EF; }
@@ -812,7 +727,6 @@
   .lb-review { color: #334155; background: #E2E8F0; }
   .lb-synced { color: #0E7490; background: #ECFEFF; }
   .lb-completed { color: #047857; background: #ECFDF5; }
-
   [data-theme="dark"] .lb-research { color: #A1A1AA; background: rgba(161, 161, 170, .12); }
   [data-theme="dark"] .lb-scheduled { color: #93C5FD; background: rgba(59, 130, 246, .14); }
   [data-theme="dark"] .lb-meeting { color: #FCD34D; background: rgba(245, 158, 11, .13); }
@@ -820,61 +734,40 @@
   [data-theme="dark"] .lb-synced { color: #67E8F9; background: rgba(6, 182, 212, .13); }
   [data-theme="dark"] .lb-completed { color: #6EE7B7; background: rgba(16, 185, 129, .14); }
 
-  /* Wizard footer — static document flow so it NEVER covers content */
+  /* Wizard footer */
   .wz-foot {
-    position: static;
-    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-    margin: 24px -26px 0;
-    padding: 14px 26px 16px;
-    border-top: 1px solid var(--border);
-    background: var(--surface);
-    border-radius: 0 0 16px 16px;
+    position: static; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin: 24px -26px 0; padding: 14px 26px 16px;
+    border-top: 1px solid var(--border); background: var(--surface); border-radius: 0 0 16px 16px;
   }
   .foot-left { display: flex; align-items: center; gap: 10px; }
   .foot-right { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
   .foot-hint { font-size: 11.5px; color: var(--faint); }
   .foot-step { font-size: 12px; color: var(--muted); font-weight: 500; }
 
-  /* ============ CARDS & PAGES ============ */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: var(--shadow-sm);
-  }
+  /* Cards & Pages */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-sm); }
   .pad { padding: 18px 20px; }
-
   .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
   .page-title { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.03em; color: var(--ink); }
   .page-sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
-
   .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-  .toolbar .chips { flex: 1; min-width: 0; }
   .search-box { position: relative; flex: none; width: 250px; }
   .search-box svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--faint); pointer-events: none; }
-  .search-input {
-    width: 100%; height: 34px; padding: 0 12px 0 32px;
-    border-radius: 9px; border: 1px solid var(--border);
-    background: var(--surface); color: var(--ink); font-size: 12.5px;
-  }
+  .search-input { width: 100%; height: 34px; padding: 0 12px 0 32px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-size: 12.5px; }
   .search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
 
-  /* Meeting list desktop */
+  /* Meeting List */
   .deal-list { overflow: hidden; }
   .deal-head-row {
-    display: grid; grid-template-columns: minmax(200px, 1.6fr) 128px minmax(150px, 1.2fr) 110px 120px;
-    gap: 16px; padding: 11px 18px;
-    border-bottom: 1px solid var(--border);
-    background: var(--surface-2);
-    font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
-    color: var(--faint);
+    display: grid; grid-template-columns: minmax(200px, 1.6fr) 128px minmax(150px, 1.2fr) 110px 124px;
+    gap: 16px; padding: 11px 18px; border-bottom: 1px solid var(--border);
+    background: var(--surface-2); font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--faint);
   }
   .deal-row {
-    display: grid; grid-template-columns: minmax(200px, 1.6fr) 128px minmax(150px, 1.2fr) 110px 120px;
-    gap: 16px; align-items: center;
-    padding: 13px 18px; width: 100%; text-align: left;
-    border-bottom: 1px solid var(--border);
-    cursor: pointer; transition: background-color .12s ease;
+    display: grid; grid-template-columns: minmax(200px, 1.6fr) 128px minmax(150px, 1.2fr) 110px 124px;
+    gap: 16px; align-items: center; padding: 13px 18px; width: 100%; text-align: left;
+    border-bottom: 1px solid var(--border); cursor: pointer;
   }
   .deal-row:last-child { border-bottom: none; }
   .deal-row:hover { background: var(--surface-2); }
@@ -885,43 +778,32 @@
   .deal-v { font-size: 12.5px; color: var(--ink); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .deal-v2 { font-size: 11.5px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .deal-col.right { text-align: right; }
-  .deal-cta { display: inline-flex; align-items: center; gap: 2px; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--accent); }
+  .deal-cta, .dc-cta { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; flex-shrink: 0; }
+  .deal-cta { margin-top: 4px; }
   .deal-row:hover .deal-cta { text-decoration: underline; }
 
-  /* Meeting cards mobile */
   .deal-cards { display: grid; gap: 10px; }
-  .deal-card {
-    display: block; width: 100%; text-align: left;
-    padding: 14px; border-radius: 14px;
-    border: 1px solid var(--border); background: var(--surface);
-    box-shadow: var(--shadow-sm);
-    transition: background-color .12s ease;
-  }
-  .deal-card:active { background: var(--surface-2); }
+  .deal-card { display: block; width: 100%; text-align: left; padding: 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-sm); }
   .dc-top { display: flex; align-items: center; gap: 11px; }
   .dc-main { min-width: 0; flex: 1; }
-  .dc-name { font-size: 14.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.01em; }
+  .dc-name { font-size: 14.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dc-ind { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dc-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 11px; }
   .dc-meta-item { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--ink-2); }
   .dc-meta-item svg { width: 13px; height: 13px; color: var(--faint); flex: none; }
   .dc-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--border); }
   .dc-upd { font-size: 11px; color: var(--faint); }
-  .dc-cta { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; font-weight: 600; color: var(--accent); }
-
   .empty { padding: 36px 20px; text-align: center; font-size: 13px; color: var(--muted); }
   .link { color: var(--accent); text-decoration: underline; font-weight: 600; }
 
-  /* ============ DETAIL ============ */
+  /* Detail */
   .detail { display: flex; flex-direction: column; gap: 14px; }
-  .hero-card { display: none; }
   .hero-top { display: flex; align-items: center; gap: 12px; }
   .hero-main { min-width: 0; flex: 1; }
   .hero-name { font-size: 18px; font-weight: 600; color: var(--ink); letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .hero-ind { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
   .hero-meta { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); margin: 12px 0 14px; flex-wrap: wrap; }
   .hero-meta svg { width: 14px; height: 14px; color: var(--faint); }
-
   .detail-grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; align-items: start; }
   .detail-side { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 80px; }
   .detail-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
@@ -929,21 +811,17 @@
   .card-h { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
   .card-t { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
   .card-s { font-size: 11.5px; color: var(--faint); margin-left: auto; }
+  .card-h-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
   .p { font-size: 13px; color: var(--ink-2); line-height: 1.55; margin: 0 0 10px; }
   .muted-sm { font-size: 13px; color: var(--faint); margin: 0; }
   .kv { display: flex; gap: 12px; padding: 7px 0; font-size: 13px; border-bottom: 1px solid var(--border); }
   .kv:last-child { border-bottom: none; }
   .kv span { width: 82px; color: var(--faint); flex: none; font-weight: 500; }
   .kv b { color: var(--ink); font-weight: 500; min-width: 0; word-break: break-word; }
-  .pitch-read {
-    margin-top: 10px; padding: 11px 13px; border-radius: 9px;
-    background: var(--surface-2); border: 1px solid var(--border);
-    font-size: 12.5px; line-height: 1.55; color: var(--ink-2); white-space: pre-wrap;
-  }
-  .pitch-read .k {
-    display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em;
-    color: var(--faint); font-weight: 700; margin-bottom: 5px;
-  }
+  .pitch-read { margin-top: 10px; padding: 11px 13px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12.5px; line-height: 1.55; color: var(--ink-2); white-space: pre-wrap; }
+  .pitch-read-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+  .pitch-read .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); font-weight: 700; }
+
   .tl-v.small .tl-rail, .tl-v.small .tl-progress { left: 16px; }
   .tl-v.small .tl-item { padding: 6px 6px 6px 4px; gap: 10px; }
   .tl-v.small .tl-node { width: 24px; height: 24px; font-size: 11px; }
@@ -951,7 +829,14 @@
   .tl-v.small .tl-title { font-size: 12.5px; }
   .tl-v.small .tl-sub { font-size: 11px; }
 
-  /* ============ TASKS TAB ============ */
+  .road-toggle {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 600; color: var(--accent); margin-top: 8px;
+  }
+  .road-toggle svg { width: 14px; height: 14px; }
+  .road-expand { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+  /* Tasks tab */
   .task-item { display: flex; align-items: flex-start; gap: 12px; padding: 13px 18px; border-bottom: 1px solid var(--border); }
   .task-item:last-child { border-bottom: none; }
   .task-item input[type=checkbox] { width: 15px; height: 15px; margin-top: 2px; accent-color: var(--accent); flex: none; cursor: pointer; }
@@ -960,123 +845,65 @@
   .deal-link { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--border-2); }
   .deal-link:hover { border-color: var(--accent); color: var(--accent); }
 
-  /* ============ AMBIENT OVERLAY ============ */
-  .ambient {
-    position: fixed; inset: 0; z-index: 120; background: #08080A;
-    height: 100dvh; max-height: 100dvh;
-    display: flex; flex-direction: column; color: #EDEDEF;
-  }
-  .amb-top {
-    flex: none;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 16px 22px; border-bottom: 1px solid rgba(255, 255, 255, .07);
-  }
+  /* Ambient overlay */
+  .ambient { position: fixed; inset: 0; z-index: 120; background: #08080A; height: 100dvh; max-height: 100dvh; display: flex; flex-direction: column; color: #EDEDEF; }
+  .amb-top { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; border-bottom: 1px solid rgba(255, 255, 255, .07); }
   .amb-rec { display: flex; align-items: center; gap: 9px; font-size: 13px; color: #A1A1AA; }
   .amb-dot { width: 8px; height: 8px; border-radius: 50%; background: #F87171; animation: blink 1.5s ease-in-out infinite; }
   @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
   .amb-name { color: #FAFAFA; font-weight: 600; }
-  .amb-timer {
-    font-family: 'Geist Mono', ui-monospace, monospace;
-    font-size: 13.5px; font-weight: 600; color: #FAFAFA;
-    background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1);
-    padding: 5px 10px; border-radius: 8px;
-  }
-  .amb-mid {
-    flex: 1; min-height: 0;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 22px; overflow-y: auto;
-  }
-  .amb-orb {
-    width: 86px; height: 86px; border-radius: 50%; position: relative;
-    background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .13);
-    display: grid; place-items: center; margin-bottom: 20px;
-  }
+  .amb-timer { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13.5px; font-weight: 600; color: #FAFAFA; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); padding: 5px 10px; border-radius: 8px; }
+  .amb-mid { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 22px; overflow-y: auto; }
+  .amb-orb { width: 86px; height: 86px; border-radius: 50%; position: relative; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .13); display: grid; place-items: center; margin-bottom: 20px; }
   .amb-orb svg { width: 29px; height: 29px; color: #FAFAFA; position: relative; z-index: 2; }
-  .amb-orb::before, .amb-orb::after {
-    content: ""; position: absolute; inset: 0; border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, .14);
-    animation: ringPulse 2.8s ease-out infinite;
-  }
+  .amb-orb::before, .amb-orb::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .14); animation: ringPulse 2.8s ease-out infinite; }
   .amb-orb::after { animation-delay: 1.4s; }
   .amb-wave { display: flex; align-items: center; justify-content: center; gap: 3px; height: 42px; margin-bottom: 16px; }
-  .amb-wave .wb {
-    width: 3px; border-radius: 99px; background: rgba(255, 255, 255, .38);
-    transform-origin: center; animation: waveY 1s ease-in-out infinite;
-  }
+  .amb-wave .wb { width: 3px; border-radius: 99px; background: rgba(255, 255, 255, .38); transform-origin: center; animation: waveY 1s ease-in-out infinite; }
   @keyframes waveY { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
-  .amb-cap {
-    font-size: 15px; color: #EDEDEF; font-weight: 500; min-height: 24px;
-    transition: opacity .22s ease; text-align: center; margin-bottom: 18px;
-  }
-  .amb-notes {
-    width: min(540px, 100%); min-height: 80px; resize: none;
-    background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .1);
-    border-radius: 11px; padding: 11px 13px; color: #EDEDEF;
-    font-family: inherit; font-size: 13.5px; line-height: 1.5;
-  }
+  .amb-cap { font-size: 15px; color: #EDEDEF; font-weight: 500; min-height: 24px; transition: opacity .22s ease; text-align: center; margin-bottom: 18px; }
+  .amb-notes { width: min(540px, 100%); min-height: 80px; resize: none; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .1); border-radius: 11px; padding: 11px 13px; color: #EDEDEF; font-size: 13.5px; line-height: 1.5; }
   .amb-notes::placeholder { color: #6B6B75; }
   .amb-notes:focus { outline: none; border-color: rgba(255, 255, 255, .24); }
-  .amb-bot {
-    flex: none;
-    padding: 16px 22px calc(20px + env(safe-area-inset-bottom));
-    display: flex; justify-content: center;
-    border-top: 1px solid rgba(255, 255, 255, .07);
-  }
-  .amb-stop {
-    height: 42px; padding: 0 20px; border-radius: 10px; border: none;
-    background: #FAFAFA; color: #0A0A0B; font-size: 13.5px; font-weight: 600; cursor: pointer;
-    transition: opacity .15s ease;
-  }
+  .amb-bot { flex: none; padding: 16px 22px calc(20px + env(safe-area-inset-bottom)); display: flex; justify-content: center; border-top: 1px solid rgba(255, 255, 255, .07); }
+  .amb-stop { height: 42px; padding: 0 20px; border-radius: 10px; border: none; background: #FAFAFA; color: #0A0A0B; font-size: 13.5px; font-weight: 600; cursor: pointer; }
   .amb-stop:hover { opacity: .9; }
-  .amb-stop:active { transform: scale(.985); }
 
-  /* ============ TOAST ============ */
+  /* Toast */
   .toast {
-    position: fixed; left: 50%; bottom: 24px;
-    transform: translateX(-50%) translateY(8px);
-    z-index: 200;
-    background: var(--ink); color: var(--bg);
-    font-size: 13px; font-weight: 500;
-    padding: 9px 14px; border-radius: 9px;
-    box-shadow: var(--shadow-lg);
-    opacity: 0; visibility: hidden;
-    transition: opacity .18s ease, transform .18s ease, visibility .18s;
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(8px); z-index: 200;
+    background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 500;
+    padding: 9px 14px; border-radius: 9px; box-shadow: var(--shadow-lg);
+    opacity: 0; visibility: hidden; transition: opacity .18s ease, transform .18s ease, visibility .18s;
     max-width: calc(100vw - 32px); text-align: center;
   }
   .toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 
-  /* ============ RESPONSIVE ============ */
+  /* Visibility & Responsive (AT END TO AVOID OVERLAP) */
+  .only-desktop { display: flex; }
+  .deal-list.only-desktop { display: block; }
+  .only-mobile { display: none !important; }
+
   @media (max-width: 900px) {
     .only-desktop { display: none !important; }
-    .only-mobile { display: flex; }
-    .deal-cards.only-mobile { display: grid; }
-    .hs.only-mobile { display: block; }
+    .deal-list.only-desktop { display: none !important; }
+    .only-mobile { display: flex !important; }
+    .deal-cards.only-mobile { display: grid !important; }
+    .hs.only-mobile { display: block !important; }
+    .detail-road-mobile.only-mobile { display: block !important; }
+    .hero-card.only-mobile { display: block !important; }
 
-    .hdr-inner {
-      height: calc(52px + env(safe-area-inset-top));
-      padding: env(safe-area-inset-top) 14px 0;
-      gap: 10px;
-    }
+    .hdr-inner { height: calc(52px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 14px 0; gap: 10px; }
     .brand-name { font-size: 14.5px; }
     .bottom-nav { display: block; }
     .app.wizard-mode .bottom-nav { display: none; }
 
     .view { padding: 16px 14px calc(88px + env(safe-area-inset-bottom)); }
-    .app.wizard-mode .view { padding-bottom: 24px; }
-    .view.wizard-view { padding-left: 12px; padding-right: 12px; padding-bottom: 24px; }
+    .app.wizard-mode .view, .view.wizard-view { padding-left: 12px; padding-right: 12px; padding-bottom: 24px; }
 
-    .home {
-      min-height: calc(100vh - 52px - 118px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-      padding-bottom: 84px;
-    }
+    .home { min-height: calc(100vh - 52px - 118px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding-bottom: 84px; }
     .home-h { margin-bottom: 24px; white-space: normal; flex-wrap: wrap; }
-
-    .home-sketch {
-      width: 220px;
-      right: 4px;
-      bottom: 0;
-      opacity: .28;
-    }
+    .home-sketch { width: 215px; right: 4px; bottom: 0; opacity: .28; }
     [data-theme="dark"] .home-sketch { opacity: .36; }
 
     .wz-grid { display: block; }
@@ -1086,7 +913,7 @@
     .form-grid .span-2 { grid-column: auto; }
     .input { height: 44px; font-size: 16px; }
     .ta { font-size: 16px; min-height: 96px; }
-    .email-ta { min-height: 190px; }
+    .email-ta { min-height: 200px; }
     .seg { display: flex; width: 100%; }
     .seg-btn { flex: 1; height: 34px; padding: 0 8px; font-size: 12.5px; }
     .chip { height: 34px; }
@@ -1095,15 +922,8 @@
     .btn-lg { height: 48px; }
     .row-actions .btn { flex: 1; }
 
-    .wz-foot {
-      margin: 20px -15px 0;
-      padding: 12px 15px calc(14px + env(safe-area-inset-bottom));
-      border-radius: 0 0 14px 14px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .wz-foot .foot-left { flex: none; }
-    .wz-foot .foot-right { flex: 1 1 auto; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .wz-foot { margin: 20px -15px 0; padding: 12px 15px calc(14px + env(safe-area-inset-bottom)); border-radius: 0 0 14px 14px; gap: 8px; }
+    .wz-foot .foot-right { flex: 1 1 auto; gap: 8px; justify-content: flex-end; }
     .wz-foot .foot-hint { display: none; }
     .wz-foot .btn { height: 44px; }
     .wz-foot .btn-primary { flex: 1 1 150px; }
@@ -1115,16 +935,9 @@
     .toolbar { flex-direction: column; align-items: stretch; gap: 10px; }
     .search-box { width: 100%; order: -1; }
     .search-input { height: 40px; font-size: 16px; }
-    .toolbar .chips {
-      flex-wrap: nowrap; overflow-x: auto;
-      padding: 0 14px 4px; margin: 0 -14px;
-      scrollbar-width: none;
-    }
-    .toolbar .chips::-webkit-scrollbar { display: none; }
-    .toolbar .chip { flex: none; }
-    .seg .seg-btn { flex: 1; }
+    .chip-arrow.left { left: -2px; }
+    .chip-arrow.right { right: -2px; }
 
-    .hero-card { display: block; }
     .detail-grid { display: flex; flex-direction: column; gap: 12px; }
     .detail-side { position: static; gap: 12px; }
     .detail-main { gap: 12px; }
@@ -1138,7 +951,6 @@
     .amb-mid { padding: 16px; }
     .amb-bot { padding: 13px 16px calc(16px + env(safe-area-inset-bottom)); }
     .amb-stop { width: 100%; max-width: 340px; height: 46px; }
-    .amb-orb { width: 78px; height: 78px; }
     .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
   }
 
@@ -1149,14 +961,9 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: .001ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: .001ms !important;
-      scroll-behavior: auto !important;
-    }
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
     .home-sketch .sk-line { stroke-dashoffset: 0 !important; }
-    .home-sketch .sk-steam { opacity: .82 !important; }
+    .home-sketch .sk-steam { opacity: .78 !important; }
   }
 </style>
 </head>
@@ -1209,21 +1016,20 @@
   </div>
 </div>
 
+<input type="file" id="audioFileInput" accept="audio/*" class="hidden" onchange="handleAudioFile(this)" />
 <div id="toast" class="toast"><span id="toastMsg"></span></div>
 
 <script>
-/* ============================================================
-   1. ICONS
-============================================================ */
 const IC = {
   brand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 7v10M12 4v16M16 9v6"/></svg>',
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
   chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
   chevDown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+  chevUp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>',
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
   moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
-  analysis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18"/><path d="M5 16l5-7 4 3 5-7"/><circle cx="5" cy="16" r="1.4"/><circle cx="10" cy="9" r="1.4"/><circle cx="14" cy="12" r="1.4"/><circle cx="19" cy="5" r="1.4"/><path d="M3 7h3M3 11h2"/></svg>',
+  spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>',
   mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>',
   lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
   cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>',
@@ -1231,43 +1037,38 @@ const IC = {
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
   task: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 2.5 2.5L16 9"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>',
   hand: '<svg class="wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>'
 };
+
 const CHK_NODE = '<svg class="chk" viewBox="0 0 16 16" fill="none"><path d="M3.4 8.3l3 3 6.2-6.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CORNERS = '<span class="corner-tl"></span><span class="corner-tr"></span><span class="corner-bl"></span><span class="corner-br"></span>';
 
-const AI_MINI_SKETCH = '<svg class="ai-mini-sketch" width="88" height="34" viewBox="0 0 88 34" fill="none" aria-hidden="true">' +
-  '<path d="M2 29h84" stroke="currentColor" stroke-width="1.2" opacity=".45"/>' +
-  '<path d="M18 8v21M44 12v17M70 5v24" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity=".4"/>' +
-  '<path d="M18 22L44 15L70 9" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>' +
-  '<circle cx="18" cy="22" r="2.6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3"/>' +
-  '<circle cx="44" cy="15" r="2.6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3"/>' +
-  '<circle cx="70" cy="9" r="2.6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3"/>' +
-'</svg>';
-
-/* Clean, minimal, non-overlapping 2-person coffee sketch */
-const HOME_SKETCH = `
-<div class="home-sketch" aria-hidden="true">
-  <svg viewBox="0 0 360 220" fill="none">
-    <path class="sk-line" pathLength="1" style="--d:.05s" d="M20 198 H340"/>
-    <!-- Table -->
-    <path class="sk-line" pathLength="1" style="--d:.12s" d="M124 146 H236"/>
-    <path class="sk-line" pathLength="1" style="--d:.18s" d="M180 146 V198"/>
-    <path class="sk-line" pathLength="1" style="--d:.22s" d="M156 198 H204"/>
-    <!-- Coffee cups -->
-    <path class="sk-line" pathLength="1" style="--d:.28s" d="M148 132 H164 L162 146 H150 Z"/>
-    <path class="sk-line" pathLength="1" style="--d:.32s" d="M196 132 H212 L210 146 H198 Z"/>
-    <path class="sk-steam" pathLength="1" style="--d:.55s" d="M156 126 C154 119 158 115 156 109"/>
-    <path class="sk-steam" pathLength="1" style="--d:.65s" d="M204 126 C202 119 206 115 204 109"/>
-    <!-- Left person -->
-    <circle class="sk-line" pathLength="1" style="--d:.34s" cx="92" cy="84" r="17"/>
-    <path class="sk-line" pathLength="1" style="--d:.42s" d="M62 198 V142 C62 118 76 108 92 108 C108 108 122 118 122 142 V198"/>
-    <path class="sk-line" pathLength="1" style="--d:.48s" d="M110 132 L138 140"/>
-    <!-- Right person -->
-    <circle class="sk-line" pathLength="1" style="--d:.38s" cx="268" cy="84" r="17"/>
-    <path class="sk-line" pathLength="1" style="--d:.46s" d="M238 198 V142 C238 118 252 108 268 108 C284 108 298 118 298 142 V198"/>
-    <path class="sk-line" pathLength="1" style="--d:.52s" d="M250 132 L222 140"/>
-  </svg>
-</div>`;
+const HOME_SKETCH = '<div class="home-sketch" aria-hidden="true">' +
+  '<svg viewBox="0 0 360 220" fill="none">' +
+    '<path class="sk-line" pathLength="1" style="--d:.05s" d="M20 198 H340"/>' +
+    '<path class="sk-line" pathLength="1" style="--d:.12s" d="M124 146 H236"/>' +
+    '<path class="sk-line" pathLength="1" style="--d:.18s" d="M180 146 V198"/>' +
+    '<path class="sk-line" pathLength="1" style="--d:.22s" d="M156 198 H204"/>' +
+    '<path class="sk-line" pathLength="1" style="--d:.28s" d="M146 132 H162 L160 146 H148 Z"/>' +
+    '<path class="sk-line" pathLength="1" style="--d:.32s" d="M198 132 H214 L212 146 H200 Z"/>' +
+    '<path class="sk-line" pathLength="1" style="--d:.34s" d="M170 141 H190 L192 146 H168 Z"/>' +
+    '<path class="sk-steam" pathLength="1" style="--d:.55s" d="M154 126 C152 119 156 115 154 109"/>' +
+    '<path class="sk-steam" pathLength="1" style="--d:.65s" d="M206 126 C204 119 208 115 206 109"/>' +
+    '<path class="sk-line" pathLength="1" style="--d:.26s" d="M52 198 V146 H74"/>' +
+    '<path class="sk-line" pathLength="1" style="--d:.26s" d="M308 198 V146 H286"/>' +
+    '<circle class="sk-line" pathLength="1" style="--d:.34s" cx="92" cy="86" r="16"/>' +
+    '<path class="sk-line" pathLength="1" style="--d:.42s" d="M64 198 V142 C64 118 76 110 92 110 C108 110 120 118 120 142 V198"/>' +
+    '<path class="sk-line" pathLength="1" style="--d:.48s" d="M108 132 L138 140"/>' +
+    '<circle class="sk-line" pathLength="1" style="--d:.38s" cx="268" cy="86" r="16"/>' +
+    '<path class="sk-line" pathLength="1" style="--d:.46s" d="M240 198 V142 C240 118 252 110 268 110 C284 110 296 118 296 142 V198"/>' +
+    '<path class="sk-line" pathLength="1" style="--d:.52s" d="M252 132 L222 140"/>' +
+  '</svg>' +
+'</div>';
 
 function syncIcon(id) {
   if (id === 'gtasks') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l2.5 2.5L16 9"/></svg>';
@@ -1275,9 +1076,6 @@ function syncIcon(id) {
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v3H4zM5 10v9h14v-9M10 14h4"/></svg>';
 }
 
-/* ============================================================
-   2. CONSTANTS & HELPERS
-============================================================ */
 const LABELS = {
   research:  { name: 'Research',   cls: 'lb-research' },
   scheduled: { name: 'Đặt lịch',   cls: 'lb-scheduled' },
@@ -1334,19 +1132,104 @@ function initials(name) {
 function nowTime() {
   return new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
 }
+function fmtSec(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
 function showToast(msg) {
   const t = document.getElementById('toast');
   document.getElementById('toastMsg').textContent = msg;
   t.classList.add('show');
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
+}
+
+function copyText(text, btn) {
+  const done = () => {
+    showToast('Đã sao chép');
+    if (btn) {
+      const prev = btn.innerHTML;
+      btn.classList.add('copied');
+      btn.innerHTML = IC.check;
+      setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = prev; }, 1500);
+    }
+  };
+  const fallback = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      done();
+    } catch (e) {
+      showToast('Không thể sao chép');
+    }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+
+function focusEditable(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.focus();
+  el.classList.remove('edit-pulse');
+  void el.offsetWidth;
+  el.classList.add('edit-pulse');
+  if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+    const len = el.value.length;
+    try { el.setSelectionRange(len, len); } catch (e) {}
+  } else {
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      range.collapse(false);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) {}
+  }
+}
+
+function buildFallbackWavBlob(seconds = 5) {
+  const sr = 22050;
+  const count = sr * seconds;
+  const buf = new ArrayBuffer(44 + count * 2);
+  const view = new DataView(buf);
+  const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + count * 2, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, sr, true);
+  view.setUint32(28, sr * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, 'data');
+  view.setUint32(40, count * 2, true);
+  for (let i = 0; i < count; i++) {
+    const t = i / sr;
+    const env = Math.sin((t / seconds) * Math.PI) * 0.08;
+    const sample = Math.sin(2 * Math.PI * 330 * t) * env;
+    view.setInt16(44 + i * 2, sample * 0x7FFF, true);
+  }
+  return new Blob([buf], { type: 'audio/wav' });
 }
 
 let _uid = 1;
 function uid(p) { return p + (_uid++); }
-function task(text, dest, due, done) {
-  return { id: uid('t'), text, dest, due, done: !!done };
-}
+function task(text, dest, due, done) { return { id: uid('t'), text, dest, due, done: !!done }; }
 function defaultMinutes() {
   return [
     '[04:12] Khách: “Bên anh cần triển khai trước tháng 2, budget khoảng 150 triệu/năm.”',
@@ -1374,34 +1257,22 @@ function minutesHTML(text) {
   }).join('');
 }
 
-/* ============================================================
-   3. THEME
-============================================================ */
-function currentTheme() {
-  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-}
+function currentTheme() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   document.documentElement.style.colorScheme = theme;
   try { localStorage.setItem('pm_theme', theme); } catch (e) {}
   updateThemeButton();
 }
-function toggleTheme() {
-  applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
-}
+function toggleTheme() { applyTheme(currentTheme() === 'dark' ? 'light' : 'dark'); }
 function updateThemeButton() {
   const btn = document.getElementById('themeBtn');
   if (!btn) return;
   const theme = currentTheme();
   btn.innerHTML = theme === 'dark' ? IC.sun : IC.moon;
-  const label = theme === 'dark' ? 'Chuyển sang giao diện Sáng' : 'Chuyển sang giao diện Tối';
-  btn.setAttribute('aria-label', label);
-  btn.setAttribute('title', label);
+  btn.setAttribute('title', theme === 'dark' ? 'Chuyển sang giao diện Sáng' : 'Chuyển sang giao diện Tối');
 }
 
-/* ============================================================
-   4. MEETINGS DATA
-============================================================ */
 function mkDeal(o) {
   return {
     id: o.id || uid('d'),
@@ -1410,18 +1281,19 @@ function mkDeal(o) {
     label: o.label || 'research',
     updatedAt: o.updatedAt || 'Vừa xong',
     context: o.context || '',
+    contact: o.contact || '',
     insight: o.insight || [],
     pitch: o.pitch || '',
     meeting: Object.assign({ type: 'offline', place: '', time: '' }, o.meeting || {}),
     minutes: o.minutes || '',
     tasks: o.tasks || [],
-    email: Object.assign({ subject: 'Biên bản buổi trao đổi & bước tiếp theo', body: '', sent: false, sentAt: '' }, o.email || {})
+    email: Object.assign({ to: '', subject: 'Biên bản buổi trao đổi & bước tiếp theo', body: '', sent: false, sentAt: '' }, o.email || {})
   };
 }
 
 const deals = [
   mkDeal({
-    name: 'Nova Tech', industry: 'SaaS Logistics', label: 'scheduled', updatedAt: '2 giờ trước',
+    name: 'Nova Tech', industry: 'SaaS Logistics', contact: 'Anh Nam — Head of Sales', label: 'scheduled', updatedAt: '2 giờ trước',
     context: 'SaaS logistics, vừa gọi vốn Series A, đang mở rộng đội sales ra miền Nam.',
     insight: [
       'Vừa gọi vốn Series A 3M USD, ưu tiên tăng trưởng doanh thu Q1.',
@@ -1432,7 +1304,7 @@ const deals = [
     meeting: { type: 'offline', place: 'The Coffee House — Q1', time: '14:30 hôm nay' }
   }),
   mkDeal({
-    name: 'Lumia Studio', industry: 'Thiết kế & Branding', label: 'meeting', updatedAt: '25 phút trước',
+    name: 'Lumia Studio', industry: 'Thiết kế & Branding', contact: 'Chị Linh — Founder', label: 'meeting', updatedAt: '25 phút trước',
     context: 'Studio thiết kế 15 người, nhiều cuộc họp brief khách hàng hằng tuần.',
     insight: [
       'Mỗi tuần có 6–8 buổi brief với khách, founder phải ghi chú rồi viết lại biên bản.',
@@ -1442,12 +1314,9 @@ const deals = [
     meeting: { type: 'offline', place: 'The Coffee House — Q1', time: '15:00 hôm nay' }
   }),
   mkDeal({
-    name: 'Green Logistics', industry: 'Vận tải', label: 'review', updatedAt: '40 phút trước',
+    name: 'Green Logistics', industry: 'Vận tải', contact: 'Anh Hùng — Giám đốc điều phối', label: 'review', updatedAt: '40 phút trước',
     context: 'Đội điều phối vận tải 20 người, họp khách hàng B2B hằng ngày.',
-    insight: [
-      'Đội điều phối xử lý cuộc gọi đối tác liên tục.',
-      'Thông tin chốt cước và thời gian giao bị thất lạc trong ghi chú giấy.'
-    ],
+    insight: ['Đội điều phối xử lý cuộc gọi đối tác liên tục.', 'Thông tin chốt cước và thời gian giao bị thất lạc trong ghi chú giấy.'],
     pitch: 'Bên em giúp đội điều phối ghi nhận nội dung trao đổi với đối tác, tự động tạo task và gửi email xác nhận ngay sau cuộc gặp.',
     meeting: { type: 'offline', place: 'Highlands — Bitexco', time: '10:00 hôm nay' },
     minutes: defaultMinutes(),
@@ -1456,19 +1325,16 @@ const deals = [
       task('Đặt lịch demo bản đội nhóm cho 20 điều phối', 'Google Tasks', '19/12', true),
       task('Gửi biên bản & transcript chi tiết cho khách', 'Trello', 'Hôm nay', false)
     ],
-    email: { body: defaultEmail(defaultTasks()), sent: false }
+    email: { to: 'hung@greenlogistics.vn', subject: 'Biên bản buổi trao đổi & bước tiếp theo', body: defaultEmail(defaultTasks()), sent: false }
   }),
   mkDeal({
     name: 'An Phát', industry: 'Sản xuất', label: 'research', updatedAt: 'Hôm qua',
     context: 'Nhà máy sản xuất bao bì tại Bình Dương, đội kinh doanh 8 người, đang mở rộng kênh đại lý phía Nam.'
   }),
   mkDeal({
-    name: 'Beta Corp', industry: 'Fintech', label: 'synced', updatedAt: 'Hôm qua',
+    name: 'Beta Corp', industry: 'Fintech', contact: 'Chị Thảo — Partnership', label: 'synced', updatedAt: 'Hôm qua',
     context: 'Fintech, đội Partnership đàm phán nhiều hợp đồng tích hợp ngân hàng.',
-    insight: [
-      'Đội Partnership 6 người, mỗi tuần họp 3–4 cuộc với đối tác ngân hàng.',
-      'Mất nhiều thời gian viết lại email follow-up sau mỗi cuộc họp.'
-    ],
+    insight: ['Đội Partnership 6 người, mỗi tuần họp 3–4 cuộc với đối tác ngân hàng.', 'Mất nhiều thời gian viết lại email follow-up sau mỗi cuộc họp.'],
     pitch: 'PopMinutes giúp đội Partnership tự động hóa biên bản và email follow-up sau cuộc họp.',
     meeting: { type: 'online', place: 'https://meet.google.com/abc-defg-hij', time: '09:00 15/12' },
     minutes: defaultMinutes(),
@@ -1477,15 +1343,12 @@ const deals = [
       task('Chốt lịch demo kỹ thuật với đội Integration', 'Trello', '18/12', true),
       task('Gửi báo giá bản Enterprise', 'Google Tasks', '20/12', false)
     ],
-    email: { body: defaultEmail(defaultTasks()), sent: false }
+    email: { to: 'thao@betacorp.vn', subject: 'Biên bản buổi trao đổi & bước tiếp theo', body: defaultEmail(defaultTasks()), sent: false }
   }),
   mkDeal({
-    name: 'Hanoi Retail', industry: 'Bán lẻ', label: 'completed', updatedAt: 'Hôm qua',
+    name: 'Hanoi Retail', industry: 'Bán lẻ', contact: 'Anh Minh — Operations', label: 'completed', updatedAt: 'Hôm qua',
     context: 'Chuỗi bán lẻ 25 cửa hàng, đang tối ưu vận hành khu vực phía Bắc.',
-    insight: [
-      'Quản lý vùng họp cửa hàng trưởng mỗi tuần.',
-      'Action items sau họp không được theo dõi tập trung.'
-    ],
+    insight: ['Quản lý vùng họp cửa hàng trưởng mỗi tuần.', 'Action items sau họp không được theo dõi tập trung.'],
     pitch: 'PopMinutes giúp chuỗi bán lẻ chuyển biên bản họp thành task tự động, đồng bộ Google Tasks / Trello.',
     meeting: { type: 'online', place: 'https://meet.google.com/xyz-1234-abc', time: '09:00 15/12' },
     minutes: defaultMinutes(),
@@ -1494,147 +1357,80 @@ const deals = [
       task('Gửi tài liệu hướng dẫn cho cửa hàng trưởng', 'Trello', '22/12', false),
       task('Lên lịch review sau 2 tuần', 'Google Tasks', '30/12', false)
     ],
-    email: { body: defaultEmail(defaultTasks()), sent: true, sentAt: '15/12 · 09:45' }
+    email: { to: 'ops@hanoiretail.vn', subject: 'Biên bản buổi trao đổi & bước tiếp theo', body: defaultEmail(defaultTasks()), sent: true, sentAt: '15/12 · 09:45' }
   })
 ];
 
-/* ============================================================
-   5. STATE
-============================================================ */
 const state = {
-  tab: 'home',
-  screen: 'root',   // root | wizard | deal
-  dealId: null,
-  wizard: null,
-  dealsFilter: 'all',
-  dealQuery: '',
-  tasksFilter: 'all'
+  tab: 'home', screen: 'root', dealId: null, wizard: null,
+  dealsFilter: 'all', dealQuery: '', tasksFilter: 'all', roadExpanded: false
 };
 window._syncTimer = null;
 
-/* ============================================================
-   6. NAVIGATION
-============================================================ */
 function setTab(tab) {
-  state.tab = tab;
-  state.screen = 'root';
-  state.dealId = null;
-  state.wizard = null;
-  render();
-  window.scrollTo(0, 0);
+  state.tab = tab; state.screen = 'root'; state.dealId = null; state.wizard = null;
+  render(); window.scrollTo(0, 0);
 }
-
 function openNewDeal() {
-  state.tab = 'home';
-  state.screen = 'wizard';
-  state.dealId = null;
-  state.wizard = newWizard();
-  render();
-  window.scrollTo(0, 0);
+  state.tab = 'home'; state.screen = 'wizard'; state.dealId = null; state.wizard = newWizard();
+  render(); window.scrollTo(0, 0);
 }
-
 function exitWizard() {
   const w = state.wizard;
   if (w && w.mode === 'resume' && w.dealId) {
-    state.tab = 'deals';
-    state.screen = 'deal';
-    state.dealId = w.dealId;
-    state.wizard = null;
+    state.tab = 'deals'; state.screen = 'deal'; state.dealId = w.dealId; state.wizard = null;
   } else {
-    state.screen = 'root';
-    state.wizard = null;
+    state.screen = 'root'; state.wizard = null;
   }
-  render();
-  window.scrollTo(0, 0);
+  render(); window.scrollTo(0, 0);
 }
-
 function openDeal(id) {
-  state.tab = 'deals';
-  state.screen = 'deal';
-  state.dealId = id;
-  state.wizard = null;
-  render();
-  window.scrollTo(0, 0);
+  state.tab = 'deals'; state.screen = 'deal'; state.dealId = id; state.wizard = null; state.roadExpanded = false;
+  render(); window.scrollTo(0, 0);
 }
+function backFromDeal() { state.screen = 'root'; state.dealId = null; render(); window.scrollTo(0, 0); }
 
-function backFromDeal() {
-  state.screen = 'root';
-  state.dealId = null;
-  render();
-  window.scrollTo(0, 0);
-}
-
-/* ============================================================
-   7. RENDER
-============================================================ */
 function render(animate = true) {
-  const app = document.getElementById('app');
-  app.classList.toggle('wizard-mode', state.screen === 'wizard');
-
+  document.getElementById('app').classList.toggle('wizard-mode', state.screen === 'wizard');
   renderHeader();
-
-  document.querySelectorAll('[data-nav]').forEach(el => {
-    el.classList.toggle('active', el.dataset.nav === state.tab);
-  });
+  document.querySelectorAll('[data-nav]').forEach(el => el.classList.toggle('active', el.dataset.nav === state.tab));
 
   const view = document.getElementById('view');
-  let html = '';
-  let extraClass = '';
-
-  if (state.screen === 'wizard' && state.wizard) {
-    html = renderWizardView();
-    extraClass = 'wizard-view';
-  } else if (state.tab === 'home') {
-    html = renderHome();
-  } else if (state.tab === 'deals') {
-    html = state.screen === 'deal' ? renderDealDetail() : renderDeals();
-  } else {
-    html = renderTasks();
-  }
+  let html = ''; let extraClass = '';
+  if (state.screen === 'wizard' && state.wizard) { html = renderWizardView(); extraClass = 'wizard-view'; }
+  else if (state.tab === 'home') html = renderHome();
+  else if (state.tab === 'deals') html = state.screen === 'deal' ? renderDealDetail() : renderDeals();
+  else html = renderTasks();
 
   view.className = 'view ' + extraClass;
   view.innerHTML = html;
-
-  if (animate) {
-    view.classList.remove('view-enter');
-    void view.offsetWidth;
-    view.classList.add('view-enter');
-  }
-
+  if (animate) { view.classList.remove('view-enter'); void view.offsetWidth; view.classList.add('view-enter'); }
   afterRender();
 }
 
 function renderHeader() {
   const el = document.getElementById('hdrInner');
   if (!el) return;
-
   const isSub = state.screen !== 'root';
-
   let contextHTML = '';
   if (state.screen === 'wizard' && state.wizard) {
     contextHTML = '<span class="tb-context"><span class="ctx-sep"></span><span class="ctx-text">Cuộc gặp mới · Bước ' + state.wizard.step + '/6</span></span>';
   } else if (state.screen === 'deal' && state.dealId) {
     const d = deals.find(x => x.id === state.dealId);
-    if (d) {
-      contextHTML = '<span class="tb-context"><span class="ctx-sep"></span><span class="ctx-text">' + esc(d.name) + '</span><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></span>';
-    }
+    if (d) contextHTML = '<span class="tb-context"><span class="ctx-sep"></span><span class="ctx-text">' + esc(d.name) + '</span><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></span>';
   }
 
-  const tabsHTML =
+  el.innerHTML =
+    (isSub ? '<button class="tb-back" onclick="' + (state.screen === 'wizard' ? 'exitWizard()' : 'backFromDeal()') + '" aria-label="Quay lại">' + IC.back + '</button>' : '') +
+    '<button class="brand" onclick="setTab(\'home\')" aria-label="PopMinutes — Trang chủ">' +
+      '<span class="brand-mark">' + IC.brand + '</span><span class="brand-name">PopMinutes</span>' +
+    '</button>' +
     '<nav class="tabs only-desktop" aria-label="Điều hướng">' +
       '<button class="tab" data-tab="home" onclick="setTab(\'home\')">Trang chủ</button>' +
       '<button class="tab" data-tab="deals" onclick="setTab(\'deals\')">Cuộc gặp</button>' +
       '<button class="tab" data-tab="tasks" onclick="setTab(\'tasks\')">Task</button>' +
       '<span class="tab-ind" id="tabInd"></span>' +
-    '</nav>';
-
-  el.innerHTML =
-    (isSub ? '<button class="tb-back" onclick="' + (state.screen === 'wizard' ? 'exitWizard()' : 'backFromDeal()') + '" aria-label="Quay lại">' + IC.back + '</button>' : '') +
-    '<button class="brand" onclick="setTab(\'home\')" aria-label="PopMinutes — Trang chủ">' +
-      '<span class="brand-mark">' + IC.brand + '</span>' +
-      '<span class="brand-name">PopMinutes</span>' +
-    '</button>' +
-    tabsHTML +
+    '</nav>' +
     contextHTML +
     '<div class="tb-right">' +
       '<button class="icon-btn" id="themeBtn" onclick="toggleTheme()"></button>' +
@@ -1642,28 +1438,18 @@ function renderHeader() {
     '</div>';
 
   updateThemeButton();
-
-  el.querySelectorAll('.tab').forEach(b => {
-    b.classList.toggle('active', b.dataset.tab === state.tab);
-  });
-
+  el.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab));
   const brandEl = el.querySelector('.brand');
-  if (brandEl && isSub && window.matchMedia('(max-width: 900px)').matches) {
-    brandEl.style.display = 'none';
-  } else if (brandEl) {
-    brandEl.style.display = '';
-  }
-
+  if (brandEl) brandEl.style.display = (isSub && window.matchMedia('(max-width: 900px)').matches) ? 'none' : '';
   requestAnimationFrame(updateTabIndicator);
 }
 
 function updateTabIndicator() {
   const ind = document.getElementById('tabInd');
   if (!ind) return;
-  const nav = ind.parentElement;
-  const active = nav.querySelector('.tab.active');
+  const active = ind.parentElement.querySelector('.tab.active');
   if (!active) { ind.style.width = '0px'; return; }
-  const nr = nav.getBoundingClientRect();
+  const nr = ind.parentElement.getBoundingClientRect();
   const ar = active.getBoundingClientRect();
   ind.style.left = (ar.left - nr.left) + 'px';
   ind.style.width = ar.width + 'px';
@@ -1675,105 +1461,82 @@ function afterRender() {
     const panel = document.getElementById('wzPanel');
     if (panel) panel.innerHTML = stepHTML(w.step, w);
     if (w.step === 3 && w.processing) animateProcFill();
+    if (w.step === 3 && w.recorded && w.audioUrl) bindAudioPlayer();
     requestAnimationFrame(() => updateWizardSteppers(true));
   } else if (state.screen === 'deal') {
     const d = deals.find(x => x.id === state.dealId);
     if (d) {
       const p = LABEL_PROGRESS[d.label];
       const target = p.done === 6 ? 6 : p.active;
-      requestAnimationFrame(() => mountRail('detailRoad', target, true, true));
+      requestAnimationFrame(() => {
+        mountRail('detailRoad', target, true, true);
+        if (state.roadExpanded) mountRail('detailRoadMob', target, true, false);
+      });
     }
+  } else if (state.tab === 'deals') {
+    requestAnimationFrame(updateChipArrows);
   }
 }
 
 function allTasks() {
   const out = [];
-  deals.forEach(d => {
-    d.tasks.forEach((t, i) => out.push(Object.assign({}, t, { dealId: d.id, dealName: d.name, idx: i })));
-  });
+  deals.forEach(d => d.tasks.forEach((t, i) => out.push(Object.assign({}, t, { dealId: d.id, dealName: d.name, idx: i }))));
   return out;
 }
 
-/* ============================================================
-   8. HOME
-============================================================ */
 function renderHome() {
   return '<section class="home">' +
     '<div class="home-inner">' +
       '<h1 class="home-h"><span>Chào <span class="home-name">Minh</span>, hôm nay chúng ta gặp ai?</span>' + IC.hand + '</h1>' +
       '<button class="btn btn-primary btn-lg" onclick="openNewDeal()">' + IC.plus + ' Cuộc gặp mới</button>' +
-    '</div>' +
-    HOME_SKETCH +
+    '</div>' + HOME_SKETCH +
   '</section>';
 }
 
-/* ============================================================
-   9. WIZARD
-============================================================ */
+/* Wizard */
 function newWizard() {
   return {
     mode: 'new', dealId: null, step: 1, maxStep: 1,
     name: '', industry: '', context: '', contact: '',
     insight: [], pitch: '', analyzed: false, analyzing: false, nameError: false,
-    meetingType: 'offline',
-    cafe: CAFES[0].name,
-    cafesExpanded: false,
-    useCustomCafe: false,
-    customCafe: '',
+    meetingType: 'offline', cafe: CAFES[0].name, cafesExpanded: false,
+    useCustomCafe: false, customCafe: '',
     onlineLink: 'https://meet.google.com/abc-defg-hij',
-    time: '14:30 hôm nay',
-    customTimeOpen: false,
-    customTime: '',
+    time: '14:30 hôm nay', customTimeOpen: false, customTime: '',
     recorded: false, processing: false,
+    audioUrl: '', audioName: '', audioDuration: 0, audioSource: '',
     minutes: '', tasks: [],
-    emailSubject: 'Biên bản buổi trao đổi & bước tiếp theo',
-    emailBody: '',
+    emailTo: '', emailSubject: 'Biên bản buổi trao đổi & bước tiếp theo', emailBody: '',
     emailSent: false, emailSentAt: '',
     syncStates: { gtasks: 'idle', trello: 'idle', archive: 'idle' },
-    syncRunning: false, syncDone: false, syncAt: '',
-    pendingAdvance: false
+    syncRunning: false, syncDone: false, syncAt: '', pendingAdvance: false
   };
 }
 
 function ensureDraft(w) {
   if (!w.minutes) w.minutes = defaultMinutes();
   if (!w.tasks || !w.tasks.length) w.tasks = defaultTasks();
+  if (!w.emailTo) w.emailTo = (w.contact || 'Anh/Chị phụ trách') + (w.name ? ' · ' + w.name : '');
   if (!w.emailSubject) w.emailSubject = 'Biên bản buổi trao đổi & bước tiếp theo';
   if (!w.emailBody) w.emailBody = defaultEmail(w.tasks);
-  if (!w.contact) w.contact = 'Anh/Chị phụ trách';
 }
 
 function renderWizardView() {
   return '<div class="wizard">' +
-    '<div class="hs only-mobile" id="hs">' +
-      '<div class="hs-track"><div class="hs-fill" id="hsFill"></div></div>' +
-      '<div class="hs-items">' +
-        STEPS.map(s => '<button class="hs-item" data-step="' + s.n + '" onclick="tlClick(' + s.n + ')">' +
-          '<span class="hs-node"><span class="num">' + s.n + '</span>' + CHK_NODE + '</span>' +
-          '<span class="hs-label">' + SHORT_STEP[s.n] + '</span>' +
-        '</button>').join('') +
-      '</div>' +
-    '</div>' +
+    '<div class="hs only-mobile" id="hs"><div class="hs-track"><div class="hs-fill" id="hsFill"></div></div><div class="hs-items">' +
+      STEPS.map(s => '<button class="hs-item" data-step="' + s.n + '" onclick="tlClick(' + s.n + ')"><span class="hs-node"><span class="num">' + s.n + '</span>' + CHK_NODE + '</span><span class="hs-label">' + SHORT_STEP[s.n] + '</span></button>').join('') +
+    '</div></div>' +
     '<div class="wz-grid">' +
-      '<aside class="wz-side only-desktop">' +
-        '<div class="side-label">Lộ trình 6 bước</div>' +
-        '<div class="tl-v" id="tlv">' +
-          '<div class="tl-rail"></div>' +
-          '<div class="tl-progress"></div>' +
-          STEPS.map(s => '<button class="tl-item" data-step="' + s.n + '" onclick="tlClick(' + s.n + ')">' +
-            '<span class="tl-node"><span class="num">' + s.n + '</span>' + CHK_NODE + '</span>' +
-            '<span class="tl-text"><span class="tl-title">' + s.title + '</span><span class="tl-sub">' + s.sub + '</span></span>' +
-          '</button>').join('') +
-        '</div>' +
-      '</aside>' +
+      '<aside class="wz-side only-desktop"><div class="side-label">Lộ trình 6 bước</div><div class="tl-v" id="tlv"><div class="tl-rail"></div><div class="tl-progress"></div>' +
+        STEPS.map(s => '<button class="tl-item" data-step="' + s.n + '" onclick="tlClick(' + s.n + ')"><span class="tl-node"><span class="num">' + s.n + '</span>' + CHK_NODE + '</span><span class="tl-text"><span class="tl-title">' + s.title + '</span><span class="tl-sub">' + s.sub + '</span></span></button>').join('') +
+      '</div></aside>' +
       '<section class="wz-panel card" id="wzPanel"></section>' +
     '</div>' +
   '</div>';
 }
 
 function captureCurrentStep() {
-  const w = state.wizard;
-  if (!w) return;
+  const w = state.wizard; if (!w) return;
   if (w.step === 1) {
     const el = document.getElementById('wzName'); if (el) w.name = el.value;
     const ind = document.getElementById('wzIndustry'); if (ind) w.industry = ind.value;
@@ -1782,73 +1545,45 @@ function captureCurrentStep() {
   }
   if (w.step === 2) {
     const l = document.getElementById('wzLink'); if (l) w.onlineLink = l.value.trim();
-    const ct = document.getElementById('wzCustomTime');
-    if (ct) {
-      w.customTime = ct.value.trim();
-      if (w.customTimeOpen && w.customTime) w.time = w.customTime;
-    }
-    const cc = document.getElementById('wzCustomCafe');
-    if (cc) {
-      w.customCafe = cc.value.trim();
-      if (w.useCustomCafe) w.cafe = w.customCafe;
-    }
+    const ct = document.getElementById('wzCustomTime'); if (ct) { w.customTime = ct.value.trim(); if (w.customTimeOpen && w.customTime) w.time = w.customTime; }
+    const cc = document.getElementById('wzCustomCafe'); if (cc) { w.customCafe = cc.value.trim(); if (w.useCustomCafe) w.cafe = w.customCafe; }
   }
   if (w.step === 4) {
     const m = document.getElementById('wzMinutes'); if (m) w.minutes = m.innerText.trim();
     const em = document.getElementById('wzEmailBody'); if (em) w.emailBody = em.value;
   }
   if (w.step === 6) {
-    const em = document.getElementById('wzEmailBody'); if (em) w.emailBody = em.value;
+    const to = document.getElementById('wzEmailTo'); if (to) w.emailTo = to.value;
+    const sub = document.getElementById('wzEmailSubject'); if (sub) w.emailSubject = sub.value;
+    const em = document.getElementById('wzEmailBody6'); if (em) w.emailBody = em.innerText;
   }
 }
 
 function goStep(n, dir) {
-  const w = state.wizard;
-  if (!w || n < 1 || n > 6) return;
-  const prev = w.step;
-  w.step = n;
-  w.maxStep = Math.max(w.maxStep, n);
+  const w = state.wizard; if (!w || n < 1 || n > 6) return;
+  const prev = w.step; w.step = n; w.maxStep = Math.max(w.maxStep, n);
   renderWizardStep(dir == null ? (n > prev ? 1 : -1) : dir, true);
   if (window.scrollY > 60) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-
 function tlClick(n) {
-  const w = state.wizard;
-  if (!w || n === w.step) return;
-  if (n <= w.maxStep || n < w.step) {
-    captureCurrentStep();
-    goStep(n, n > w.step ? 1 : -1);
-  }
+  const w = state.wizard; if (!w || n === w.step) return;
+  if (n <= w.maxStep || n < w.step) { captureCurrentStep(); goStep(n, n > w.step ? 1 : -1); }
 }
-
-function wizardBack() {
-  const w = state.wizard;
-  if (!w || w.step <= 1) return;
-  captureCurrentStep();
-  goStep(w.step - 1, -1);
-}
+function wizardBack() { const w = state.wizard; if (!w || w.step <= 1) return; captureCurrentStep(); goStep(w.step - 1, -1); }
 
 function renderWizardStep(dir = 0, animate = true) {
-  const w = state.wizard;
-  if (!w) return;
-  const panel = document.getElementById('wzPanel');
-  if (!panel) return;
-
+  const w = state.wizard; if (!w) return;
+  const panel = document.getElementById('wzPanel'); if (!panel) return;
   panel.innerHTML = stepHTML(w.step, w);
   panel.classList.remove('slide-r', 'slide-l');
-  if (animate) {
-    void panel.offsetWidth;
-    panel.classList.add(dir >= 0 ? 'slide-r' : 'slide-l');
-  }
-  renderHeader();
-  updateWizardSteppers(false);
+  if (animate) { void panel.offsetWidth; panel.classList.add(dir >= 0 ? 'slide-r' : 'slide-l'); }
+  renderHeader(); updateWizardSteppers(false);
   if (w.step === 3 && w.processing) animateProcFill();
+  if (w.step === 3 && w.recorded && w.audioUrl) bindAudioPlayer();
 }
 
 function updateWizardSteppers(reset = false) {
-  const w = state.wizard;
-  if (!w) return;
-
+  const w = state.wizard; if (!w) return;
   const tlv = document.getElementById('tlv');
   if (tlv) {
     tlv.querySelectorAll('.tl-item').forEach(el => {
@@ -1859,7 +1594,6 @@ function updateWizardSteppers(reset = false) {
     });
     mountRail('tlv', w.step, true, reset);
   }
-
   const hs = document.getElementById('hs');
   if (hs) {
     hs.querySelectorAll('.hs-item').forEach(el => {
@@ -1871,64 +1605,32 @@ function updateWizardSteppers(reset = false) {
     const fill = document.getElementById('hsFill');
     if (fill) {
       const pct = ((w.step - 1) / 5) * 100;
-      if (reset) {
-        fill.style.transition = 'none';
-        fill.style.width = '0%';
-        void fill.offsetWidth;
-        fill.style.transition = '';
-        requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = pct + '%'; }));
-      } else {
-        fill.style.width = pct + '%';
-      }
+      if (reset) { fill.style.transition = 'none'; fill.style.width = '0%'; void fill.offsetWidth; fill.style.transition = ''; requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = pct + '%'; })); }
+      else fill.style.width = pct + '%';
     }
   }
 }
 
 function mountRail(id, step, animate = true, reset = false) {
-  const cont = document.getElementById(id);
-  if (!cont || cont.offsetParent === null) return;
-
-  const nodes = cont.querySelectorAll('.tl-node');
-  if (!nodes.length) return;
-
-  const contRect = cont.getBoundingClientRect();
-  const first = nodes[0].getBoundingClientRect();
-  const last = nodes[nodes.length - 1].getBoundingClientRect();
-  const top = first.top + first.height / 2 - contRect.top;
-  const bottom = last.top + last.height / 2 - contRect.top;
-
+  const cont = document.getElementById(id); if (!cont || cont.offsetParent === null) return;
+  const nodes = cont.querySelectorAll('.tl-node'); if (!nodes.length) return;
+  const cr = cont.getBoundingClientRect();
+  const f = nodes[0].getBoundingClientRect();
+  const l = nodes[nodes.length - 1].getBoundingClientRect();
+  const top = f.top + f.height / 2 - cr.top;
+  const bot = l.top + l.height / 2 - cr.top;
   const rail = cont.querySelector('.tl-rail');
   const prog = cont.querySelector('.tl-progress');
-  if (rail) {
-    rail.style.top = top + 'px';
-    rail.style.height = Math.max(0, bottom - top) + 'px';
-  }
+  if (rail) { rail.style.top = top + 'px'; rail.style.height = Math.max(0, bot - top) + 'px'; }
   if (!prog) return;
-
   prog.style.top = top + 'px';
   const cur = nodes[Math.min(step, nodes.length) - 1].getBoundingClientRect();
-  const curC = cur.top + cur.height / 2 - contRect.top;
-  const target = Math.max(0, curC - top);
-
-  if (!animate) {
-    prog.style.transition = 'none';
-    prog.style.height = target + 'px';
-    void prog.offsetHeight;
-    prog.style.transition = '';
-  } else if (reset) {
-    prog.style.transition = 'none';
-    prog.style.height = '0px';
-    void prog.offsetHeight;
-    prog.style.transition = '';
-    requestAnimationFrame(() => requestAnimationFrame(() => { prog.style.height = target + 'px'; }));
-  } else {
-    prog.style.height = target + 'px';
-  }
+  const target = Math.max(0, cur.top + cur.height / 2 - cr.top - top);
+  if (!animate) { prog.style.transition = 'none'; prog.style.height = target + 'px'; void prog.offsetHeight; prog.style.transition = ''; }
+  else if (reset) { prog.style.transition = 'none'; prog.style.height = '0px'; void prog.offsetHeight; prog.style.transition = ''; requestAnimationFrame(() => requestAnimationFrame(() => { prog.style.height = target + 'px'; })); }
+  else prog.style.height = target + 'px';
 }
 
-/* ============================================================
-   10. WIZARD STEP CONTENT
-============================================================ */
 function stepHTML(n, w) {
   if (n === 1) return step1HTML(w);
   if (n === 2) return step2HTML(w);
@@ -1940,445 +1642,240 @@ function stepHTML(n, w) {
 }
 
 function wzFoot(w) {
-  let disabled = false;
-  let label = 'Tiếp tục';
-  let action = 'wzNext()';
-  let hint = '';
-  let showChev = true;
-
+  let disabled = false, label = 'Tiếp tục', action = 'wzNext()', hint = '', showChev = true;
   if (w.step === 1) { disabled = !!w.analyzing; hint = 'Có thể bỏ qua phân tích AI'; }
   if (w.step === 3) { disabled = !!w.processing || !w.recorded; }
   if (w.step === 5) {
-    if (w.syncRunning) {
-      disabled = !!w.pendingAdvance;
-      label = w.pendingAdvance
-        ? '<span class="spinner on-ink"></span> Đang đồng bộ… (tự chuyển)'
-        : 'Đang đồng bộ… (tự chuyển)';
-      action = 'wzSyncAndNext()';
-      showChev = false;
-    } else if (!w.syncDone) {
-      disabled = false;
-      label = 'Đồng bộ & Tiếp tục';
-      action = 'wzSyncAndNext()';
-    } else {
-      disabled = false;
-      label = 'Tiếp tục';
-      action = 'goStep(6, 1)';
-    }
+    if (w.syncRunning) { disabled = true; label = '<span class="spinner on-ink"></span> Đang đồng bộ…'; showChev = false; }
+    else if (!w.syncDone) { label = 'Đồng bộ & Tiếp tục'; action = 'wzSyncAndNext()'; }
+    else { label = 'Tiếp tục'; action = 'goStep(6, 1)'; }
   }
   if (w.step === 6) { disabled = !w.emailSent; label = 'Hoàn tất & Lưu cuộc gặp'; action = 'wzFinish()'; }
 
-  const back = w.step > 1
-    ? '<button class="btn btn-ghost" onclick="wizardBack()">' + IC.back + ' Quay lại</button>'
-    : '<span class="foot-step">Bước 1 / 6</span>';
-
+  const back = w.step > 1 ? '<button class="btn btn-ghost" onclick="wizardBack()">' + IC.back + ' Quay lại</button>' : '<span class="foot-step">Bước 1 / 6</span>';
   const extraRight = (w.step === 2 && w.meetingType !== 'online')
-    ? '<button class="btn btn-secondary' + (w.useCustomCafe ? ' btn-alt-active' : '') + '" onclick="wzUseCustomCafe()">Tôi đã đặt quán khác</button>'
-    : '';
+    ? '<button class="btn btn-secondary' + (w.useCustomCafe ? ' btn-alt-active' : '') + '" onclick="wzUseCustomCafe()">Tôi đã đặt quán khác</button>' : '';
 
-  return '<div class="wz-foot">' +
-    '<div class="foot-left">' + back + '</div>' +
-    '<div class="foot-right">' +
-      (hint ? '<span class="foot-hint">' + hint + '</span>' : '') +
-      '<button class="btn btn-primary" onclick="' + action + '" ' + (disabled ? 'disabled' : '') + '>' + label + (showChev ? ' ' + IC.chev : '') + '</button>' +
-      extraRight +
-    '</div>' +
-  '</div>';
+  return '<div class="wz-foot"><div class="foot-left">' + back + '</div><div class="foot-right">' +
+    (hint ? '<span class="foot-hint">' + hint + '</span>' : '') +
+    '<button class="btn btn-primary" onclick="' + action + '" ' + (disabled ? 'disabled' : '') + '>' + label + (showChev ? ' ' + IC.chev : '') + '</button>' +
+    extraRight + '</div></div>';
 }
 
 /* Step 1 */
 function step1HTML(w) {
-  return '<div class="step-head">' +
-      '<h2 class="step-title">Research khách hàng</h2>' +
-      '<p class="step-desc">Nhập thông tin cơ bản để AI tìm insight và soạn kịch bản tiếp cận. Bạn có thể bỏ qua nếu đã có lịch hẹn.</p>' +
-    '</div>' +
+  return '<div class="step-head"><h2 class="step-title">Research khách hàng</h2><p class="step-desc">Nhập thông tin cơ bản để AI tìm insight và soạn kịch bản tiếp cận. Bạn có thể bỏ qua nếu đã có lịch hẹn.</p></div>' +
     '<div class="form-grid">' +
-      '<div class="field span-2">' +
-        '<label class="lbl" for="wzName">Tên công ty / khách hàng <span class="req">*</span></label>' +
-        '<input id="wzName" class="input ' + (w.nameError ? 'err' : '') + '" value="' + esc(w.name) + '" placeholder="VD: Nova Tech" autocomplete="off" oninput="wzInput(\'name\', this.value)">' +
-        '<div class="field-err ' + (w.nameError ? '' : 'hidden') + '" id="wzNameErr">Vui lòng nhập tên công ty hoặc khách hàng.</div>' +
-      '</div>' +
-      '<div class="field">' +
-        '<label class="lbl" for="wzIndustry">Ngành / lĩnh vực</label>' +
-        '<input id="wzIndustry" class="input" value="' + esc(w.industry) + '" placeholder="VD: SaaS Logistics" oninput="wzInput(\'industry\', this.value)">' +
-      '</div>' +
-      '<div class="field">' +
-        '<label class="lbl" for="wzContact">Người liên hệ <span class="opt">tùy chọn</span></label>' +
-        '<input id="wzContact" class="input" value="' + esc(w.contact) + '" placeholder="VD: Anh Nam — Head of Sales" oninput="wzInput(\'contact\', this.value)">' +
-      '</div>' +
-      '<div class="field span-2">' +
-        '<label class="lbl" for="wzContext">Bối cảnh, website hoặc mã số thuế</label>' +
-        '<textarea id="wzContext" class="input ta" placeholder="VD: Vừa gọi vốn Series A, đang mở rộng đội sales ra miền Nam…" oninput="wzInput(\'context\', this.value)">' + esc(w.context) + '</textarea>' +
-      '</div>' +
+      '<div class="field span-2"><label class="lbl" for="wzName">Tên công ty / khách hàng <span class="req">*</span></label><input id="wzName" class="input ' + (w.nameError ? 'err' : '') + '" value="' + esc(w.name) + '" placeholder="VD: Nova Tech" autocomplete="off" oninput="wzInput(\'name\', this.value)"><div class="field-err ' + (w.nameError ? '' : 'hidden') + '" id="wzNameErr">Vui lòng nhập tên công ty hoặc khách hàng.</div></div>' +
+      '<div class="field"><label class="lbl" for="wzIndustry">Ngành / lĩnh vực</label><input id="wzIndustry" class="input" value="' + esc(w.industry) + '" placeholder="VD: SaaS Logistics" oninput="wzInput(\'industry\', this.value)"></div>' +
+      '<div class="field"><label class="lbl" for="wzContact">Người liên hệ <span class="opt">tùy chọn</span></label><input id="wzContact" class="input" value="' + esc(w.contact) + '" placeholder="VD: Anh Nam — Head of Sales" oninput="wzInput(\'contact\', this.value)"></div>' +
+      '<div class="field span-2"><label class="lbl" for="wzContext">Bối cảnh, website hoặc mã số thuế</label><textarea id="wzContext" class="input ta" placeholder="VD: Vừa gọi vốn Series A, đang mở rộng đội sales ra miền Nam…" oninput="wzInput(\'context\', this.value)">' + esc(w.context) + '</textarea></div>' +
     '</div>' +
-    '<div class="ai-card">' +
+    '<div class="ai-card">' + CORNERS +
       '<div class="ai-head">' +
-        '<div class="ai-title">' + IC.analysis + ' Phân tích AI · Insight & Kịch bản</div>' +
+        '<span class="ai-badge">' + IC.spark + ' Phân tích AI</span><span class="ai-title-txt">Insight & Kịch bản</span>' +
         '<div class="ai-actions">' +
-          (w.analyzing
-            ? '<span class="ai-working"><span class="spinner"></span> Đang phân tích…</span>'
-            : '<button class="btn btn-sm ' + (w.analyzed ? 'btn-secondary' : 'btn-analysis') + '" onclick="wzAnalyze()">' + (w.analyzed ? 'Phân tích lại' : 'Phân tích bằng AI') + '</button>') +
+          (w.analyzed ? '<button class="icon-act-btn" title="Sao chép insight" onclick="copyText(state.wizard.insight.map(x => \'• \' + x).join(\'\\n\'), this)">' + IC.copy + '</button>' : '') +
+          (w.analyzing ? '<span class="ai-working"><span class="spinner ai"></span> Đang phân tích…</span>' : '<button class="btn btn-sm ' + (w.analyzed ? 'btn-secondary' : 'btn-ai') + '" onclick="wzAnalyze()">' + (w.analyzed ? 'Phân tích lại' : 'Phân tích bằng AI') + '</button>') +
         '</div>' +
-      '</div>' +
-      aiBodyHTML(w) +
-    '</div>' +
-    wzFoot(w);
+      '</div>' + aiBodyHTML(w) +
+    '</div>' + wzFoot(w);
 }
 
 function aiBodyHTML(w) {
-  if (w.analyzing) {
-    return '<div class="skel"><div class="skel-line w80"></div><div class="skel-line w60"></div><div class="skel-line w70"></div></div>';
-  }
+  if (w.analyzing) return '<div class="skel"><div class="skel-line w80"></div><div class="skel-line w60"></div><div class="skel-line w70"></div></div>';
   if (w.analyzed) {
     return '<ul class="ins-list">' + w.insight.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>' +
-      '<div class="pitch" contenteditable="true" oninput="wzInput(\'pitch\', this.innerText)">' + esc(w.pitch) + '</div>';
+      '<div class="pitch-wrap">' +
+        '<div class="pitch-bar"><span class="pitch-lbl">Kịch bản tiếp cận</span>' +
+          '<div style="display:flex;gap:4px">' +
+            '<button class="icon-act-btn" title="Sao chép kịch bản" onclick="copyText(state.wizard.pitch, this)">' + IC.copy + '</button>' +
+            '<button class="icon-act-btn" title="Chỉnh sửa kịch bản" onclick="focusEditable(\'wzPitch\')">' + IC.edit + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="pitch" id="wzPitch" contenteditable="true" oninput="wzInput(\'pitch\', this.innerText)">' + esc(w.pitch) + '</div>' +
+      '</div>';
   }
-  return '<div class="ai-idle-row">' +
-    AI_MINI_SKETCH +
-    '<p class="ai-hint">AI sẽ đọc bối cảnh, tìm nổi đau và soạn kịch bản tiếp cận. Bạn có thể bỏ qua bước này và tiếp tục.</p>' +
-  '</div>';
+  return '<div class="ai-idle-row"><p class="ai-hint">AI sẽ đọc bối cảnh, tìm nổi đau và soạn kịch bản tiếp cận. Bạn có thể bỏ qua bước này và tiếp tục.</p></div>';
 }
 
 function wzInput(key, val) {
-  const w = state.wizard;
-  if (!w) return;
+  const w = state.wizard; if (!w) return;
   w[key] = val;
   if (key === 'name') {
     w.nameError = false;
-    const err = document.getElementById('wzNameErr');
-    if (err) err.classList.add('hidden');
-    const inp = document.getElementById('wzName');
-    if (inp) inp.classList.remove('err');
+    const err = document.getElementById('wzNameErr'); if (err) err.classList.add('hidden');
+    const inp = document.getElementById('wzName'); if (inp) inp.classList.remove('err');
   }
 }
 
 function wzAnalyze() {
-  const w = state.wizard;
-  if (!w || w.analyzing) return;
+  const w = state.wizard; if (!w || w.analyzing) return;
   captureCurrentStep();
-
-  if (!w.name.trim()) {
-    w.nameError = true;
-    renderWizardStep(0, false);
-    requestAnimationFrame(() => {
-      const el = document.getElementById('wzName');
-      if (el) el.focus();
-    });
-    return;
-  }
-
-  w.nameError = false;
-  w.analyzing = true;
-  renderWizardStep(0, false);
-
+  if (!w.name.trim()) { w.nameError = true; renderWizardStep(0, false); requestAnimationFrame(() => { const el = document.getElementById('wzName'); if (el) el.focus(); }); return; }
+  w.nameError = false; w.analyzing = true; renderWizardStep(0, false);
   setTimeout(() => {
-    const gen = generateAI(w.name, w.context, w.industry);
-    w.insight = gen.insight;
-    w.pitch = gen.pitch;
-    w.analyzed = true;
-    w.analyzing = false;
-    renderWizardStep(0, false);
-  }, 900);
-}
-
-function generateAI(name, context, industry) {
-  const ind = industry || 'doanh nghiệp';
-  const ctx = (context || '').replace(/\s+/g, ' ').trim();
-  const insight = [
-    name + ' đang mở rộng hoạt động trong lĩnh vực ' + ind + (ctx ? ' — ' + ctx.slice(0, 80) : '') + '.',
-    'Đội sales xử lý nhiều cuộc gặp khách hàng mỗi tuần nhưng chưa có quy trình ghi biên bản tự động.',
-    'Nổi đau: mất 3–4 giờ/tuần tổng hợp ghi chú, dễ sót follow-up và cam kết sau cuộc gặp.'
-  ];
-  const pitch = 'Chào anh/chị, em liên hệ từ PopMinutes. ' + name + ' đang đẩy mạnh đội sales — bên em giúp ghi biên bản cuộc họp tự động, tạo task follow-up ngay sau cuộc gọi và xóa audio để bảo mật. Anh/chị có 15 phút cà phê tuần này để em demo nhanh không ạ?';
-  return { insight, pitch };
+    const ind = w.industry || 'doanh nghiệp';
+    const ctx = (w.context || '').replace(/\s+/g, ' ').trim();
+    w.insight = [
+      w.name + ' đang mở rộng hoạt động trong lĩnh vực ' + ind + (ctx ? ' — ' + ctx.slice(0, 80) : '') + '.',
+      'Đội sales xử lý nhiều cuộc gặp khách hàng mỗi tuần nhưng chưa có quy trình ghi biên bản tự động.',
+      'Nổi đau: mất 3–4 giờ/tuần tổng hợp ghi chú, dễ sót follow-up và cam kết sau cuộc gặp.'
+    ];
+    w.pitch = 'Chào anh/chị, em liên hệ từ PopMinutes. ' + w.name + ' đang đẩy mạnh đội sales — bên em giúp ghi biên bản cuộc họp tự động, tạo task follow-up ngay sau cuộc gọi và xóa audio để bảo mật. Anh/chị có 15 phút cà phê tuần này để em demo nhanh không ạ?';
+    w.analyzed = true; w.analyzing = false; renderWizardStep(0, false);
+  }, 850);
 }
 
 /* Step 2 */
 function step2HTML(w) {
   const offline = w.meetingType !== 'online';
-  const showCount = w.cafesExpanded ? CAFES.length : 2;
-  const visibleCafes = CAFES.slice(0, showCount);
-
+  const visibleCafes = CAFES.slice(0, w.cafesExpanded ? CAFES.length : 2);
   const cafesHTML = visibleCafes.map((c, i) =>
     '<button class="pick ' + (!w.useCustomCafe && w.cafe === c.name ? 'sel' : '') + '" onclick="wzPickCafe(' + i + ')">' +
       '<span class="pick-ic">' + IC.cup + '</span>' +
       '<span class="pick-main"><span class="pick-title">' + esc(c.name) + '</span><span class="pick-sub">' + esc(c.addr) + '</span></span>' +
       '<span class="pick-radio"></span>' +
     '</button>').join('');
+  const timesHTML = TIMES.map(t => '<button class="chip ' + (!w.customTimeOpen && w.time === t ? 'sel' : '') + '" onclick="wzSetTime(\'' + t + '\')">' + t + '</button>').join('');
 
-  const timesHTML = TIMES.map(t =>
-    '<button class="chip ' + (!w.customTimeOpen && w.time === t ? 'sel' : '') + '" onclick="wzSetTime(\'' + t + '\')">' + t + '</button>').join('');
-
-  return '<div class="step-head">' +
-      '<h2 class="step-title">Đặt lịch gặp</h2>' +
-      '<p class="step-desc">Chọn hình thức, địa điểm và thời gian. Hệ thống giữ bàn tự động với quán đối tác.</p>' +
-    '</div>' +
-    '<div class="field">' +
-      '<label class="lbl">Hình thức gặp</label>' +
-      '<div class="seg">' +
-        '<button class="seg-btn ' + (offline ? 'active' : '') + '" onclick="wzSetMeetType(\'offline\')">Offline · Quán cafe</button>' +
-        '<button class="seg-btn ' + (!offline ? 'active' : '') + '" onclick="wzSetMeetType(\'online\')">Online · Meet / Zoom</button>' +
-      '</div>' +
-    '</div>' +
+  return '<div class="step-head"><h2 class="step-title">Đặt lịch gặp</h2><p class="step-desc">Chọn hình thức, địa điểm và thời gian. Hệ thống giữ bàn tự động với quán đối tác.</p></div>' +
+    '<div class="field"><label class="lbl">Hình thức gặp</label><div class="seg"><button class="seg-btn ' + (offline ? 'active' : '') + '" onclick="wzSetMeetType(\'offline\')">Offline · Quán cafe</button><button class="seg-btn ' + (!offline ? 'active' : '') + '" onclick="wzSetMeetType(\'online\')">Online · Meet / Zoom</button></div></div>' +
     (offline
-      ? '<div class="field">' +
-          '<label class="lbl">Chọn quán đối tác <span class="opt">100+ quán · giữ bàn tự động</span></label>' +
+      ? '<div class="field"><label class="lbl">Chọn quán đối tác <span class="opt">100+ quán · giữ bàn tự động</span></label>' +
           (w.useCustomCafe
-            ? '<div class="subcard" style="margin-top:0">' +
-                '<div class="sub-head"><div class="sub-title">Quán bạn tự đặt</div></div>' +
-                '<input id="wzCustomCafe" class="input" value="' + esc(w.customCafe) + '" placeholder="VD: Quán cafe tầng 1 toà nhà khách…" oninput="wzSetCustomCafe(this.value)">' +
-                '<div class="row-actions" style="margin-top:8px">' +
-                  '<button class="link-btn" onclick="wzResetCustomCafe()">← Chọn lại từ danh sách đối tác</button>' +
-                '</div>' +
-              '</div>'
-            : '<div class="pick-list">' + cafesHTML + '</div>' +
-              '<div class="row-actions" style="margin-top:8px">' +
-                (!w.cafesExpanded
-                  ? '<button class="link-btn" onclick="wzToggleCafes()">Xem thêm (còn ' + (CAFES.length - 2) + ' quán) ' + IC.chevDown + '</button>'
-                  : '<button class="link-btn" onclick="wzToggleCafes()">Thu gọn</button>') +
+            ? '<div class="subcard" style="margin-top:0"><div class="sub-head"><div class="sub-title">Quán bạn tự đặt</div></div><input id="wzCustomCafe" class="input" value="' + esc(w.customCafe) + '" placeholder="VD: Quán cafe tầng 1 toà nhà khách…" oninput="wzSetCustomCafe(this.value)"><div class="row-actions" style="margin-top:8px"><button class="link-btn" onclick="wzResetCustomCafe()">← Chọn lại từ danh sách đối tác</button></div></div>'
+            : '<div class="pick-list">' + cafesHTML + '</div><div class="row-actions" style="margin-top:8px">' +
+                (!w.cafesExpanded ? '<button class="link-btn" onclick="wzToggleCafes()">Xem thêm quán đối tác (còn ' + (CAFES.length - 2) + ' quán) ' + IC.chevDown + '</button>' : '<button class="link-btn" onclick="wzToggleCafes()">Thu gọn ' + IC.chevUp + '</button>') +
               '</div>') +
         '</div>'
-      : '<div class="field">' +
-          '<label class="lbl" for="wzLink">Link phòng họp</label>' +
-          '<input id="wzLink" class="input" value="' + esc(w.onlineLink) + '" placeholder="https://meet.google.com/..." oninput="wzInput(\'onlineLink\', this.value)">' +
-          '<div class="field-hint">Dán link Google Meet, Zoom hoặc Teams.</div>' +
-        '</div>') +
-    '<div class="field">' +
-      '<label class="lbl">Thời gian</label>' +
-      '<div class="time-row">' + timesHTML + '</div>' +
-      '<div class="row-actions" style="margin-top:8px">' +
-        (!w.customTimeOpen
-          ? '<button class="link-btn" onclick="wzOpenCustomTime()">+ Nhập thời gian khác</button>'
-          : '') +
-      '</div>' +
-      (w.customTimeOpen
-        ? '<div style="margin-top:8px">' +
-            '<input id="wzCustomTime" class="input" value="' + esc(w.customTime || (TIMES.indexOf(w.time) === -1 ? w.time : '')) + '" placeholder="VD: 17:15 thứ Năm 18/12 hoặc 08:30 ngày mai…" oninput="wzSetCustomTime(this.value)">' +
-            '<div class="row-actions" style="margin-top:6px">' +
-              '<button class="link-btn" onclick="wzCloseCustomTime()">Ẩn ô nhập</button>' +
-            '</div>' +
-          '</div>'
-        : '') +
-    '</div>' +
-    wzFoot(w);
+      : '<div class="field"><label class="lbl" for="wzLink">Link phòng họp</label><input id="wzLink" class="input" value="' + esc(w.onlineLink) + '" placeholder="https://meet.google.com/..." oninput="wzInput(\'onlineLink\', this.value)"><div class="field-hint">Dán link Google Meet, Zoom hoặc Teams.</div></div>') +
+    '<div class="field"><label class="lbl">Thời gian</label><div class="time-row">' + timesHTML + '</div>' +
+      (!w.customTimeOpen ? '<div class="row-actions" style="margin-top:8px"><button class="link-btn" onclick="wzOpenCustomTime()">+ Nhập thời gian khác</button></div>' :
+        '<div style="margin-top:8px"><input id="wzCustomTime" class="input" value="' + esc(w.customTime || (TIMES.indexOf(w.time) === -1 ? w.time : '')) + '" placeholder="VD: 17:15 thứ Năm 18/12…" oninput="wzSetCustomTime(this.value)"><div class="row-actions" style="margin-top:6px"><button class="link-btn" onclick="wzCloseCustomTime()">Ẩn ô nhập</button></div></div>') +
+    '</div>' + wzFoot(w);
 }
 
-function wzToggleCafes() {
-  const w = state.wizard;
-  if (!w) return;
-  w.cafesExpanded = !w.cafesExpanded;
-  renderWizardStep(0, false);
-}
-
-function wzUseCustomCafe() {
-  const w = state.wizard;
-  if (!w) return;
-  w.useCustomCafe = true;
-  if (!w.customCafe) w.customCafe = '';
-  renderWizardStep(0, false);
-  requestAnimationFrame(() => {
-    const el = document.getElementById('wzCustomCafe');
-    if (el) el.focus();
-  });
-}
-
-function wzResetCustomCafe() {
-  const w = state.wizard;
-  if (!w) return;
-  w.useCustomCafe = false;
-  if (!w.cafe) w.cafe = CAFES[0].name;
-  renderWizardStep(0, false);
-}
-
-function wzSetCustomCafe(v) {
-  const w = state.wizard;
-  if (!w) return;
-  w.customCafe = v;
-  w.cafe = v.trim();
-}
-
-function wzOpenCustomTime() {
-  const w = state.wizard;
-  if (!w) return;
-  w.customTimeOpen = true;
-  renderWizardStep(0, false);
-  requestAnimationFrame(() => {
-    const el = document.getElementById('wzCustomTime');
-    if (el) el.focus();
-  });
-}
-
-function wzCloseCustomTime() {
-  const w = state.wizard;
-  if (!w) return;
-  w.customTimeOpen = false;
-  if (!w.customTime && TIMES.indexOf(w.time) === -1) w.time = TIMES[3];
-  renderWizardStep(0, false);
-}
-
-function wzSetCustomTime(v) {
-  const w = state.wizard;
-  if (!w) return;
-  w.customTime = v;
-  if (v.trim()) w.time = v.trim();
-}
-
-function wzSetMeetType(type) {
-  const w = state.wizard;
-  if (!w) return;
-  const link = document.getElementById('wzLink');
-  if (link) w.onlineLink = link.value.trim();
-  w.meetingType = type;
-  if (type === 'online' && !w.onlineLink) w.onlineLink = 'https://meet.google.com/abc-defg-hij';
-  renderWizardStep(0, false);
-}
-
-function wzPickCafe(i) {
-  const w = state.wizard;
-  if (!w) return;
-  w.useCustomCafe = false;
-  w.cafe = CAFES[i].name;
-  if (!w.time) w.time = TIMES[3];
-  renderWizardStep(0, false);
-}
-
-function wzSetTime(t) {
-  const w = state.wizard;
-  if (!w) return;
-  w.time = t;
-  w.customTimeOpen = false;
-  w.customTime = '';
-  renderWizardStep(0, false);
-}
+function wzToggleCafes() { state.wizard.cafesExpanded = !state.wizard.cafesExpanded; renderWizardStep(0, false); }
+function wzUseCustomCafe() { state.wizard.useCustomCafe = true; renderWizardStep(0, false); requestAnimationFrame(() => { const el = document.getElementById('wzCustomCafe'); if (el) el.focus(); }); }
+function wzResetCustomCafe() { state.wizard.useCustomCafe = false; renderWizardStep(0, false); }
+function wzSetCustomCafe(v) { state.wizard.customCafe = v; state.wizard.cafe = v.trim(); }
+function wzOpenCustomTime() { state.wizard.customTimeOpen = true; renderWizardStep(0, false); requestAnimationFrame(() => { const el = document.getElementById('wzCustomTime'); if (el) el.focus(); }); }
+function wzCloseCustomTime() { state.wizard.customTimeOpen = false; renderWizardStep(0, false); }
+function wzSetCustomTime(v) { state.wizard.customTime = v; if (v.trim()) state.wizard.time = v.trim(); }
+function wzSetMeetType(type) { state.wizard.meetingType = type; if (type === 'online' && !state.wizard.onlineLink) state.wizard.onlineLink = 'https://meet.google.com/abc-defg-hij'; renderWizardStep(0, false); }
+function wzPickCafe(i) { state.wizard.useCustomCafe = false; state.wizard.cafe = CAFES[i].name; renderWizardStep(0, false); }
+function wzSetTime(t) { state.wizard.time = t; state.wizard.customTimeOpen = false; state.wizard.customTime = ''; renderWizardStep(0, false); }
 
 /* Step 3 */
 function step3HTML(w) {
   const place = w.meetingType === 'online' ? w.onlineLink : w.cafe;
-
   if (w.processing) {
-    return '<div class="step-head">' +
-        '<h2 class="step-title">Gặp khách</h2>' +
-        '<p class="step-desc">AI đang xử lý bản ghi âm và trích xuất biên bản, task, email.</p>' +
-      '</div>' +
-      '<div class="proc-card">' +
-        '<div class="proc-head"><span class="spinner"></span> AI đang xử lý bản ghi âm…</div>' +
-        '<div class="proc-steps">' +
-          '<div class="proc-step"><span class="spinner"></span> Chuyển giọng nói thành văn bản</div>' +
-          '<div class="proc-step dim"><span class="dot"></span> Trích xuất biên bản & mốc thời gian</div>' +
-          '<div class="proc-step dim"><span class="dot"></span> Tạo task & email follow-up</div>' +
-        '</div>' +
+    return '<div class="step-head"><h2 class="step-title">Gặp khách</h2><p class="step-desc">AI đang xử lý bản ghi âm và trích xuất biên bản, task, email.</p></div>' +
+      '<div class="proc-card"><div class="proc-head"><span class="spinner"></span> AI đang xử lý bản ghi âm…</div>' +
+        '<div class="proc-steps"><div class="proc-step"><span class="spinner"></span> Chuyển giọng nói thành văn bản</div><div class="proc-step dim"><span class="dot"></span> Trích xuất biên bản & mốc thời gian</div><div class="proc-step dim"><span class="dot"></span> Tạo task & email follow-up</div></div>' +
         '<div class="progress"><div class="progress-fill" id="procFill"></div></div>' +
-        '<p class="note">File ghi âm sẽ được xóa vĩnh viễn ngay sau khi xử lý xong.</p>' +
-      '</div>' +
-      wzFoot(w);
+        '<p class="note">File ghi âm được xử lý ngay trên trình duyệt demo và xóa khỏi bộ nhớ khi kết thúc phiên.</p>' +
+      '</div>' + wzFoot(w);
   }
-
   if (w.recorded) {
-    return '<div class="step-head">' +
-        '<h2 class="step-title">Gặp khách</h2>' +
-        '<p class="step-desc">Bản ghi âm đã được xử lý. Bạn có thể tiếp tục để duyệt biên bản, task và email.</p>' +
-      '</div>' +
-      '<div class="done-card">' +
-        '<span class="done-ic">' + IC.check + '</span>' +
-        '<div>' +
-          '<div class="done-title">Đã ghi âm & xử lý xong</div>' +
-          '<div class="done-sub">Biên bản, task và email đã được AI soạn ở bước tiếp theo.</div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="subcard">' +
-        '<div class="kv"><span>Hình thức</span><b>' + (w.meetingType === 'online' ? 'Online' : 'Offline · Quán cafe') + '</b></div>' +
-        '<div class="kv"><span>Địa điểm</span><b>' + esc(place || '—') + '</b></div>' +
-        '<div class="kv"><span>Thời gian</span><b>' + esc(w.time || '—') + '</b></div>' +
-      '</div>' +
-      '<div class="row-actions"><button class="btn btn-secondary btn-sm" onclick="startAmbient()">Ghi âm lại</button></div>' +
-      wzFoot(w);
-  }
+    const audioBlock = w.audioUrl
+      ? '<div class="audio-card">' +
+          '<div class="audio-top"><span class="audio-badge">' + esc(w.audioSource || 'Bản ghi âm') + '</span><span class="audio-name">' + esc(w.audioName || 'recording.wav') + '</span>' +
+            '<a class="btn btn-sm btn-secondary" href="' + w.audioUrl + '" download="' + esc(w.audioName || 'popminutes-recording.wav') + '">' + IC.download + ' Tải về</a>' +
+          '</div>' +
+          '<div class="audio-controls">' +
+            '<button class="audio-play-btn" id="audioPlayBtn" aria-label="Phát / Tạm dừng">' + IC.play + '</button>' +
+            '<input type="range" class="audio-seek" id="audioSeek" min="0" max="100" value="0" />' +
+            '<span class="audio-time" id="audioTime">00:00 / ' + fmtSec(w.audioDuration) + '</span>' +
+          '</div>' +
+          '<audio id="wzAudioEl" preload="metadata" src="' + w.audioUrl + '"></audio>' +
+        '</div>' : '';
 
-  return '<div class="step-head">' +
-      '<h2 class="step-title">Gặp khách</h2>' +
-      '<p class="step-desc">Ghi âm tối giản ngay tại quán hoặc tải file audio có sẵn. Không phát âm thanh cảnh báo.</p>' +
-    '</div>' +
-    '<div class="meet-card">' +
-      '<div class="mic-orb"><span class="mic-ring"></span><span class="mic-ring r2"></span>' + IC.mic + '</div>' +
+    return '<div class="step-head"><h2 class="step-title">Gặp khách</h2><p class="step-desc">Bản ghi âm đã được xử lý. Bạn có thể nghe lại, tải về hoặc tiếp tục duyệt kết quả.</p></div>' +
+      '<div class="done-card"><span class="done-ic">' + IC.check + '</span><div><div class="done-title">Đã ghi âm & xử lý xong</div><div class="done-sub">Biên bản, task và email đã được AI soạn ở bước tiếp theo.</div></div></div>' +
+      audioBlock +
+      '<div class="row-actions">' +
+        '<button class="btn btn-secondary btn-sm" onclick="startAmbient()">' + IC.mic + ' Ghi âm lại</button>' +
+        '<button class="btn btn-secondary btn-sm" onclick="uploadAudio()">Đổi file audio</button>' +
+      '</div>' + wzFoot(w);
+  }
+  return '<div class="step-head"><h2 class="step-title">Gặp khách</h2><p class="step-desc">Ghi âm tối giản ngay tại quán hoặc tải file audio có sẵn. Không phát âm thanh cảnh báo.</p></div>' +
+    '<div class="meet-card"><div class="mic-orb"><span class="mic-ring"></span><span class="mic-ring r2"></span>' + IC.mic + '</div>' +
       '<div class="meet-title">Sẵn sàng ghi âm buổi gặp</div>' +
-      '<p class="meet-sub">File ghi âm được xóa vĩnh viễn ngay sau khi AI xử lý. Biên bản chỉ giữ mốc thời gian và câu nói nguyên văn.</p>' +
-      '<div class="meet-actions">' +
-        '<button class="btn btn-primary" onclick="startAmbient()">' + IC.mic + ' Bắt đầu ghi âm</button>' +
-        '<button class="btn btn-secondary" onclick="uploadAudio()">Tải file audio có sẵn</button>' +
-      '</div>' +
+      '<p class="meet-sub">File ghi âm được xử lý ngay trên trình duyệt demo và xóa khỏi bộ nhớ khi kết thúc phiên.</p>' +
+      '<div class="meet-actions"><button class="btn btn-primary" onclick="startAmbient()">' + IC.mic + ' Bắt đầu ghi âm</button><button class="btn btn-secondary" onclick="uploadAudio()">Tải file audio có sẵn</button></div>' +
       '<div class="meet-meta">' + (w.meetingType === 'online' ? 'Online' : 'Tại quán') + ' · ' + esc(place || '—') + ' · ' + esc(w.time || '—') + '</div>' +
-    '</div>' +
-    wzFoot(w);
+    '</div>' + wzFoot(w);
 }
 
 function animateProcFill() {
   requestAnimationFrame(() => {
-    const f = document.getElementById('procFill');
-    if (!f) return;
-    f.style.transition = 'none';
-    f.style.width = '0%';
-    void f.offsetWidth;
-    f.style.transition = '';
+    const f = document.getElementById('procFill'); if (!f) return;
+    f.style.transition = 'none'; f.style.width = '0%'; void f.offsetWidth; f.style.transition = '';
     requestAnimationFrame(() => { f.style.width = '100%'; });
   });
+}
+
+function bindAudioPlayer() {
+  const audio = document.getElementById('wzAudioEl');
+  const btn = document.getElementById('audioPlayBtn');
+  const seek = document.getElementById('audioSeek');
+  const timeEl = document.getElementById('audioTime');
+  if (!audio || !btn || !seek || !timeEl) return;
+
+  const updateTime = () => {
+    const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (state.wizard?.audioDuration || 0);
+    timeEl.textContent = fmtSec(audio.currentTime) + ' / ' + fmtSec(dur);
+    if (dur > 0) seek.value = String((audio.currentTime / dur) * 100);
+  };
+  btn.onclick = () => {
+    if (audio.paused) { audio.play().catch(() => showToast('Không phát được audio')); btn.innerHTML = IC.pause; }
+    else { audio.pause(); btn.innerHTML = IC.play; }
+  };
+  audio.addEventListener('loadedmetadata', updateTime);
+  audio.addEventListener('timeupdate', updateTime);
+  audio.addEventListener('ended', () => { btn.innerHTML = IC.play; seek.value = '0'; });
+  seek.oninput = () => {
+    const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (state.wizard?.audioDuration || 0);
+    if (dur > 0) audio.currentTime = (Number(seek.value) / 100) * dur;
+  };
 }
 
 /* Step 4 */
 function step4HTML(w) {
   const open = w.tasks.filter(t => !t.done).length;
   const taskRows = w.tasks.map((t, i) =>
-    '<label class="task-row">' +
-      '<input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="wzToggleTask(' + i + ', this.checked)">' +
-      '<div class="task-body">' +
-        '<div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div>' +
-        '<div class="task-meta">' + esc(t.dest) + ' · Hạn ' + esc(t.due) + '</div>' +
-      '</div>' +
-    '</label>').join('');
+    '<label class="task-row"><input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="wzToggleTask(' + i + ', this.checked)"><div class="task-body"><div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div><div class="task-meta">' + esc(t.dest) + ' · Hạn ' + esc(t.due) + '</div></div></label>').join('');
 
-  return '<div class="step-head">' +
-      '<h2 class="step-title">Duyệt kết quả</h2>' +
-      '<p class="step-desc">AI đã soạn biên bản, task và email follow-up. Bạn có thể chỉnh sửa trực tiếp trước khi đồng bộ.</p>' +
-    '</div>' +
-    '<div class="secure-note">' + IC.lock +
-      '<div>' +
-        '<b>File ghi âm đã được xóa vĩnh viễn sau khi xử lý.</b>' +
-        '<span>Không lưu trên Cloud. Biên bản chỉ trích mốc thời gian & câu nói nguyên văn.</span>' +
-      '</div>' +
-    '</div>' +
-    '<div class="ai-card">' +
-      '<div class="ai-head">' +
-        '<div class="ai-title">' + IC.analysis + ' Phân tích AI · Biên bản tóm tắt</div>' +
-        '<span class="ai-sub">Có thể chỉnh sửa</span>' +
+  return '<div class="step-head"><h2 class="step-title">Duyệt kết quả</h2><p class="step-desc">AI đã soạn biên bản, task và email follow-up. Bạn có thể chỉnh sửa trực tiếp trước khi đồng bộ.</p></div>' +
+    '<div class="secure-note">' + IC.lock + '<div><b>File ghi âm đã được xóa vĩnh viễn sau khi xử lý.</b><span>Không lưu trên Cloud. Biên bản chỉ trích mốc thời gian & câu nói nguyên văn.</span></div></div>' +
+    '<div class="ai-card">' + CORNERS +
+      '<div class="ai-head"><span class="ai-badge">' + IC.spark + ' Phân tích AI</span><span class="ai-title-txt">Biên bản tóm tắt</span>' +
+        '<div class="ai-actions">' +
+          '<button class="icon-act-btn" title="Sao chép biên bản" onclick="copyText(state.wizard.minutes, this)">' + IC.copy + '</button>' +
+          '<button class="icon-act-btn" title="Chỉnh sửa biên bản" onclick="focusEditable(\'wzMinutes\')">' + IC.edit + '</button>' +
+        '</div>' +
       '</div>' +
       '<div class="minutes" id="wzMinutes" contenteditable="true" oninput="wzInput(\'minutes\', this.innerText)">' + minutesHTML(w.minutes) + '</div>' +
     '</div>' +
-    '<div class="subcard">' +
-      '<div class="sub-head">' +
-        '<div><div class="sub-title">Task đề xuất</div><div class="sub-desc">Đẩy sang Google Tasks / Trello khi đồng bộ</div></div>' +
-        '<span class="pill pill-slate" id="taskCountPill"><i></i>' + open + ' task còn mở</span>' +
-      '</div>' +
-      '<div class="task-list" id="wzTaskList">' + taskRows + '</div>' +
-    '</div>' +
-    '<div class="ai-card">' +
-      '<div class="ai-head">' +
-        '<div class="ai-title">' + IC.analysis + ' Phân tích AI · Email follow-up</div>' +
-        '<span class="ai-sub">Gửi khách sau buổi gặp</span>' +
+    '<div class="subcard"><div class="sub-head"><div><div class="sub-title">Task đề xuất</div><div class="sub-desc">Đẩy sang Google Tasks / Trello khi đồng bộ</div></div><span class="pill pill-slate" id="taskCountPill"><i></i>' + open + ' task còn mở</span></div><div class="task-list" id="wzTaskList">' + taskRows + '</div></div>' +
+    '<div class="ai-card">' + CORNERS +
+      '<div class="ai-head"><span class="ai-badge">' + IC.spark + ' Phân tích AI</span><span class="ai-title-txt">Email follow-up</span>' +
+        '<div class="ai-actions">' +
+          '<button class="icon-act-btn" title="Sao chép email" onclick="copyText(state.wizard.emailBody, this)">' + IC.copy + '</button>' +
+          '<button class="icon-act-btn" title="Chỉnh sửa email" onclick="focusEditable(\'wzEmailBody\')">' + IC.edit + '</button>' +
+        '</div>' +
       '</div>' +
       '<textarea id="wzEmailBody" class="input ta email-ta" oninput="wzInput(\'emailBody\', this.value)">' + esc(w.emailBody) + '</textarea>' +
-    '</div>' +
-    wzFoot(w);
+    '</div>' + wzFoot(w);
 }
 
 function wzToggleTask(i, checked) {
-  const w = state.wizard;
-  if (!w || !w.tasks[i]) return;
+  const w = state.wizard; if (!w || !w.tasks[i]) return;
   w.tasks[i].done = checked;
   const rows = document.querySelectorAll('#wzTaskList .task-row');
-  const row = rows[i];
-  if (row) {
-    const txt = row.querySelector('.task-text');
-    if (txt) txt.classList.toggle('done', checked);
-  }
+  if (rows[i]) { const txt = rows[i].querySelector('.task-text'); if (txt) txt.classList.toggle('done', checked); }
   const pill = document.getElementById('taskCountPill');
   if (pill) pill.innerHTML = '<i></i>' + w.tasks.filter(t => !t.done).length + ' task còn mở';
 }
@@ -2390,26 +1887,11 @@ function step5HTML(w) {
     { id: 'trello',  name: 'Trello',             sub: '1 board · Thẻ công việc theo cuộc gặp' },
     { id: 'archive', name: 'Lưu trữ bản đầy đủ', sub: 'Biên bản + transcript gửi về email cá nhân' }
   ];
-
-  return '<div class="step-head">' +
-      '<h2 class="step-title">Đồng bộ kết quả</h2>' +
-      '<p class="step-desc">Chọn nơi nhận task và bản lưu trữ. Bạn có thể xem lại nội dung trước khi đồng bộ.</p>' +
-    '</div>' +
-    '<div class="sync-list">' +
-      rows.map(r =>
-        '<div class="sync-row" id="sync-' + r.id + '">' +
-          '<div class="sync-ic">' + syncIcon(r.id) + '</div>' +
-          '<div class="sync-body"><div class="sync-name">' + r.name + '</div><div class="sync-sub">' + esc(r.sub) + '</div></div>' +
-          '<div class="sync-state">' + syncStateHTML(w.syncStates[r.id]) + '</div>' +
-        '</div>').join('') +
-    '</div>' +
-    '<div class="row-actions">' +
-      '<button class="btn btn-primary" id="syncBtn" onclick="runSync()" ' + ((w.syncRunning || w.syncDone) ? 'disabled' : '') + '>' +
-        (w.syncRunning ? '<span class="spinner on-ink"></span> Đang đồng bộ…' : (w.syncDone ? 'Đã đồng bộ' : 'Đồng bộ ngay')) +
-      '</button>' +
-      (w.syncDone ? '<span class="inline-ok">' + IC.check + ' Đã đồng bộ lúc ' + esc(w.syncAt || '') + '</span>' : '') +
-    '</div>' +
-    wzFoot(w);
+  return '<div class="step-head"><h2 class="step-title">Đồng bộ kết quả</h2><p class="step-desc">Chọn nơi nhận task và bản lưu trữ. Bạn có thể xem lại nội dung trước khi đồng bộ.</p></div>' +
+    '<div class="sync-list">' + rows.map(r => '<div class="sync-row" id="sync-' + r.id + '"><div class="sync-ic">' + syncIcon(r.id) + '</div><div class="sync-body"><div class="sync-name">' + r.name + '</div><div class="sync-sub">' + esc(r.sub) + '</div></div><div class="sync-state">' + syncStateHTML(w.syncStates[r.id]) + '</div></div>').join('') + '</div>' +
+    '<div class="row-actions"><button class="btn btn-primary" onclick="runSync()" ' + ((w.syncRunning || w.syncDone) ? 'disabled' : '') + '>' +
+      (w.syncRunning ? '<span class="spinner on-ink"></span> Đang đồng bộ…' : (w.syncDone ? 'Đã đồng bộ' : 'Đồng bộ ngay')) +
+    '</button>' + (w.syncDone ? '<span class="inline-ok">' + IC.check + ' Đã đồng bộ lúc ' + esc(w.syncAt || '') + '</span>' : '') + '</div>' + wzFoot(w);
 }
 
 function syncStateHTML(st) {
@@ -2417,716 +1899,386 @@ function syncStateHTML(st) {
   if (st === 'done') return '<span class="inline-ok">' + IC.check + ' Đã đồng bộ</span>';
   return '<span class="pill pill-slate"><i></i>Chờ đồng bộ</span>';
 }
-
 function updateSyncRow(id, st) {
   const row = document.getElementById('sync-' + id);
-  if (!row) return;
-  const stateEl = row.querySelector('.sync-state');
-  if (stateEl) stateEl.innerHTML = syncStateHTML(st);
+  if (row) { const el = row.querySelector('.sync-state'); if (el) el.innerHTML = syncStateHTML(st); }
 }
 
 function runSync(cb) {
-  const w = state.wizard;
-  if (!w) return;
-  if (w.syncRunning) {
-    if (typeof cb === 'function') {
-      w.pendingAdvance = true;
-      if (state.screen === 'wizard' && state.wizard === w && w.step === 5) {
-        renderWizardStep(0, false);
-      }
-    }
-    return;
-  }
-  if (w.syncDone) {
-    if (typeof cb === 'function') cb();
-    return;
-  }
+  const w = state.wizard; if (!w || w.syncRunning) return;
+  if (w.syncDone) { if (typeof cb === 'function') cb(); return; }
   w.syncRunning = true;
-  if (typeof cb === 'function') w.pendingAdvance = true;
-
-  if (state.screen === 'wizard' && state.wizard === w && w.step === 5) {
-    renderWizardStep(0, false);
-  }
+  if (state.screen === 'wizard' && w.step === 5) renderWizardStep(0, false);
 
   const ids = ['gtasks', 'trello', 'archive'];
   let i = 0;
-
   function next() {
     if (i >= ids.length) {
-      w.syncRunning = false;
-      w.syncDone = true;
-      w.syncAt = nowTime();
-      w.maxStep = Math.max(w.maxStep, 6);
+      w.syncRunning = false; w.syncDone = true; w.syncAt = nowTime(); w.maxStep = Math.max(w.maxStep, 6);
       ensureDraft(w);
-
-      if (state.screen === 'wizard' && state.wizard === w && w.step === 5) {
-        renderWizardStep(0, false);
-      }
+      if (state.screen === 'wizard' && w.step === 5) renderWizardStep(0, false);
       showToast('Đã đồng bộ xong');
-
-      if (typeof cb === 'function' || w.pendingAdvance) {
-        w.pendingAdvance = false;
+      if (typeof cb === 'function') {
         clearTimeout(window._syncTimer);
-        window._syncTimer = setTimeout(() => {
-          if (state.screen === 'wizard' && state.wizard === w) {
-            goStep(6, 1);
-          }
-        }, 320);
+        window._syncTimer = setTimeout(() => { if (state.screen === 'wizard' && state.wizard === w) cb(); }, 300);
       }
       return;
     }
-    const id = ids[i];
-    w.syncStates[id] = 'running';
-    if (state.screen === 'wizard' && state.wizard === w && w.step === 5) {
-      updateSyncRow(id, 'running');
-    }
+    const id = ids[i]; w.syncStates[id] = 'running'; updateSyncRow(id, 'running');
     clearTimeout(window._syncTimer);
-    window._syncTimer = setTimeout(() => {
-      w.syncStates[id] = 'done';
-      if (state.screen === 'wizard' && state.wizard === w && w.step === 5) {
-        updateSyncRow(id, 'done');
-      }
-      i++;
-      next();
-    }, 420);
+    window._syncTimer = setTimeout(() => { w.syncStates[id] = 'done'; updateSyncRow(id, 'done'); i++; next(); }, 380);
   }
   next();
 }
-
 function wzSyncAndNext() {
-  const w = state.wizard;
-  if (!w) return;
-  if (w.syncDone) {
-    goStep(6, 1);
-    return;
-  }
-  runSync(() => {
-    if (state.wizard === w) goStep(6, 1);
-  });
+  const w = state.wizard; if (!w) return;
+  if (w.syncDone) { goStep(6, 1); return; }
+  runSync(() => goStep(6, 1));
 }
 
 /* Step 6 */
 function step6HTML(w) {
-  return '<div class="step-head">' +
-      '<h2 class="step-title">Gửi email follow-up</h2>' +
-      '<p class="step-desc">Email gửi khách kèm biên bản đầy đủ, transcript và danh sách task đã đồng bộ.</p>' +
-    '</div>' +
+  return '<div class="step-head"><h2 class="step-title">Gửi email follow-up</h2><p class="step-desc">Bạn có thể chỉnh sửa người nhận, tiêu đề và nội dung trước khi gửi.</p></div>' +
     '<div class="email-preview">' +
-      '<div class="em-row"><span class="em-k">Đến</span><span class="em-v">' + esc(w.contact || 'Anh/Chị phụ trách') + ' · ' + esc(w.name || 'Khách hàng') + '</span></div>' +
-      '<div class="em-row"><span class="em-k">Tiêu đề</span><span class="em-v">' + esc(w.emailSubject) + '</span></div>' +
-      '<div class="em-body" contenteditable="true" oninput="wzInput(\'emailBody\', this.innerText)">' + esc(w.emailBody) + '</div>' +
+      '<div class="em-row"><span class="em-k">Đến</span><input id="wzEmailTo" class="em-input" value="' + esc(w.emailTo) + '" oninput="wzInput(\'emailTo\', this.value)" /><button class="icon-act-btn subtle" title="Chỉnh sửa người nhận" onclick="focusEditable(\'wzEmailTo\')">' + IC.edit + '</button></div>' +
+      '<div class="em-row"><span class="em-k">Tiêu đề</span><input id="wzEmailSubject" class="em-input" value="' + esc(w.emailSubject) + '" oninput="wzInput(\'emailSubject\', this.value)" /><button class="icon-act-btn subtle" title="Chỉnh sửa tiêu đề" onclick="focusEditable(\'wzEmailSubject\')">' + IC.edit + '</button></div>' +
+      '<div class="em-body-bar"><span>Nội dung email</span><div style="display:flex;gap:4px"><button class="icon-act-btn subtle" title="Sao chép nội dung" onclick="copyText(state.wizard.emailBody, this)">' + IC.copy + '</button><button class="icon-act-btn subtle" title="Chỉnh sửa nội dung" onclick="focusEditable(\'wzEmailBody6\')">' + IC.edit + '</button></div></div>' +
+      '<div class="em-body" id="wzEmailBody6" contenteditable="true" oninput="wzInput(\'emailBody\', this.innerText)">' + esc(w.emailBody) + '</div>' +
       '<div class="em-attach">Đính kèm: Biên bản đầy đủ · Transcript · ' + w.tasks.length + ' task</div>' +
     '</div>' +
     (w.emailSent
-      ? '<div class="done-card">' +
-          '<span class="done-ic">' + IC.check + '</span>' +
-          '<div>' +
-            '<div class="done-title">Đã gửi email follow-up</div>' +
-            '<div class="done-sub">Gửi lúc ' + esc(w.emailSentAt || '') + ' · Bản đầy đủ đã chuyển về email cá nhân của bạn.</div>' +
-          '</div>' +
-        '</div>'
-      : '<div class="row-actions">' +
-          '<button class="btn btn-primary" id="sendBtn" onclick="sendEmail()">Gửi email follow-up</button>' +
-          '<span class="foot-hint">Email được gửi ngay, không cần duyệt thêm.</span>' +
-        '</div>') +
+      ? '<div class="done-card"><span class="done-ic">' + IC.check + '</span><div><div class="done-title">Đã gửi email follow-up</div><div class="done-sub">Gửi lúc ' + esc(w.emailSentAt || '') + ' · Bản đầy đủ đã chuyển về email cá nhân của bạn.</div></div></div>'
+      : '<div class="row-actions"><button class="btn btn-primary" id="sendBtn" onclick="sendEmail()">Gửi email follow-up</button><span class="foot-hint">Email được gửi ngay, không cần duyệt thêm.</span></div>') +
     wzFoot(w);
 }
 
 function sendEmail() {
-  const w = state.wizard;
-  if (!w || w.emailSent) return;
+  const w = state.wizard; if (!w || w.emailSent) return;
   captureCurrentStep();
-
   const btn = document.getElementById('sendBtn');
-  if (btn) {
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spinner on-ink"></span> Đang gửi…';
-  }
-
-  setTimeout(() => {
-    w.emailSent = true;
-    w.emailSentAt = nowTime();
-    renderWizardStep(0, false);
-    showToast('Đã gửi email follow-up');
-  }, 800);
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner on-ink"></span> Đang gửi…'; }
+  setTimeout(() => { w.emailSent = true; w.emailSentAt = nowTime(); renderWizardStep(0, false); showToast('Đã gửi email follow-up'); }, 700);
 }
 
-/* ============================================================
-   11. WIZARD ACTIONS
-============================================================ */
 function wzNext() {
-  const w = state.wizard;
-  if (!w || w.analyzing) return;
+  const w = state.wizard; if (!w || w.analyzing) return;
   captureCurrentStep();
-
   if (w.step === 1) {
-    if (!w.name.trim()) {
-      w.nameError = true;
-      renderWizardStep(0, false);
-      requestAnimationFrame(() => {
-        const el = document.getElementById('wzName');
-        if (el) el.focus();
-      });
-      return;
-    }
-    w.nameError = false;
-    goStep(2, 1);
-    return;
+    if (!w.name.trim()) { w.nameError = true; renderWizardStep(0, false); requestAnimationFrame(() => { const el = document.getElementById('wzName'); if (el) el.focus(); }); return; }
+    w.nameError = false; goStep(2, 1); return;
   }
-
   if (w.step === 2) {
-    if (w.meetingType === 'online') {
-      if (!w.onlineLink || !w.time) {
-        showToast('Nhập link phòng họp và chọn thời gian');
-        return;
-      }
-    } else {
-      const placeOk = w.useCustomCafe ? !!w.customCafe.trim() : !!w.cafe;
-      if (!placeOk || !w.time) {
-        showToast(w.useCustomCafe ? 'Nhập tên quán bạn đã đặt và chọn thời gian' : 'Chọn quán cafe và thời gian');
-        return;
-      }
+    if (w.meetingType === 'online' && (!w.onlineLink || !w.time)) { showToast('Nhập link phòng họp và chọn thời gian'); return; }
+    if (w.meetingType !== 'online') {
+      const ok = w.useCustomCafe ? !!w.customCafe.trim() : !!w.cafe;
+      if (!ok || !w.time) { showToast('Chọn quán cafe và thời gian'); return; }
       if (w.useCustomCafe) w.cafe = w.customCafe.trim();
     }
-    goStep(3, 1);
-    return;
+    goStep(3, 1); return;
   }
-
-  if (w.step === 3) {
-    if (!w.recorded || w.processing) return;
-    goStep(4, 1);
-    return;
-  }
-
-  if (w.step === 4) {
-    ensureDraft(w);
-    goStep(5, 1);
-    return;
-  }
-
-  if (w.step === 5) {
-    if (w.syncDone) {
-      goStep(6, 1);
-      return;
-    }
-    wzSyncAndNext();
-    return;
-  }
+  if (w.step === 3) { if (w.recorded && !w.processing) goStep(4, 1); return; }
+  if (w.step === 4) { ensureDraft(w); goStep(5, 1); return; }
+  if (w.step === 5) { wzSyncAndNext(); }
 }
 
 function wzFinish() {
-  const w = state.wizard;
-  if (!w || !w.emailSent) return;
-  captureCurrentStep();
-  ensureDraft(w);
-
+  const w = state.wizard; if (!w || !w.emailSent) return;
+  captureCurrentStep(); ensureDraft(w);
   const deal = {
     id: (w.mode === 'resume' && w.dealId) ? w.dealId : uid('d'),
     name: w.name.trim() || 'Khách hàng',
     industry: w.industry.trim() || 'Chưa phân loại',
-    label: 'completed',
-    updatedAt: 'Vừa xong',
-    context: w.context,
-    insight: w.insight.slice(),
-    pitch: w.pitch,
-    meeting: {
-      type: w.meetingType,
-      place: w.meetingType === 'online' ? w.onlineLink : (w.useCustomCafe ? w.customCafe.trim() : w.cafe),
-      time: w.time
-    },
-    minutes: w.minutes,
-    tasks: w.tasks.map(t => Object.assign({}, t)),
-    email: {
-      subject: w.emailSubject,
-      body: w.emailBody,
-      sent: true,
-      sentAt: w.emailSentAt || nowTime()
-    }
+    contact: w.contact.trim(),
+    label: 'completed', updatedAt: 'Vừa xong',
+    context: w.context, insight: w.insight.slice(), pitch: w.pitch,
+    meeting: { type: w.meetingType, place: w.meetingType === 'online' ? w.onlineLink : (w.useCustomCafe ? w.customCafe.trim() : w.cafe), time: w.time },
+    minutes: w.minutes, tasks: w.tasks.map(t => Object.assign({}, t)),
+    email: { to: w.emailTo, subject: w.emailSubject, body: w.emailBody, sent: true, sentAt: w.emailSentAt || nowTime() }
   };
-
   if (w.mode === 'resume' && w.dealId) {
     const idx = deals.findIndex(d => d.id === w.dealId);
-    if (idx >= 0) deals[idx] = deal;
-    else deals.unshift(deal);
-  } else {
-    deals.unshift(deal);
-  }
-
-  state.tab = 'deals';
-  state.screen = 'deal';
-  state.dealId = deal.id;
-  state.wizard = null;
-  render();
-  window.scrollTo(0, 0);
-  showToast('Đã lưu cuộc gặp · Đã gửi email follow-up');
+    if (idx >= 0) deals[idx] = deal; else deals.unshift(deal);
+  } else deals.unshift(deal);
+  state.tab = 'deals'; state.screen = 'deal'; state.dealId = deal.id; state.wizard = null;
+  render(); window.scrollTo(0, 0); showToast('Đã lưu cuộc gặp · Đã gửi email follow-up');
 }
 
 function resumeDeal(id) {
-  const d = deals.find(x => x.id === id);
-  if (!d) return;
-
+  const d = deals.find(x => x.id === id); if (!d) return;
   const w = newWizard();
-  w.mode = 'resume';
-  w.dealId = d.id;
-  w.name = d.name;
-  w.industry = d.industry;
-  w.context = d.context;
-  w.insight = (d.insight || []).slice();
-  w.pitch = d.pitch || '';
-  w.analyzed = w.insight.length > 0;
-
+  w.mode = 'resume'; w.dealId = d.id; w.name = d.name; w.industry = d.industry; w.contact = d.contact || '';
+  w.context = d.context; w.insight = (d.insight || []).slice(); w.pitch = d.pitch || ''; w.analyzed = w.insight.length > 0;
   w.meetingType = d.meeting.type || 'offline';
   const place = d.meeting.place || '';
-  const inList = CAFES.some(c => c.name === place);
-  if (w.meetingType === 'offline' && place && !inList) {
-    w.useCustomCafe = true;
-    w.customCafe = place;
-    w.cafe = place;
-  } else {
-    w.useCustomCafe = false;
-    w.cafe = w.meetingType === 'online' ? CAFES[0].name : (place || CAFES[0].name);
-  }
+  if (w.meetingType === 'offline' && place && !CAFES.some(c => c.name === place)) { w.useCustomCafe = true; w.customCafe = place; w.cafe = place; }
+  else { w.cafe = w.meetingType === 'online' ? CAFES[0].name : (place || CAFES[0].name); }
   w.onlineLink = w.meetingType === 'online' ? place : 'https://meet.google.com/abc-defg-hij';
   w.time = d.meeting.time || '';
-
-  w.minutes = d.minutes || '';
-  w.tasks = (d.tasks || []).map(t => Object.assign({}, t));
+  w.minutes = d.minutes || ''; w.tasks = (d.tasks || []).map(t => Object.assign({}, t));
+  w.emailTo = d.email.to || (d.contact || 'Anh/Chị phụ trách') + ' · ' + d.name;
   w.emailSubject = d.email.subject || 'Biên bản buổi trao đổi & bước tiếp theo';
-  w.emailBody = d.email.body || '';
-  w.emailSent = !!d.email.sent;
-  w.emailSentAt = d.email.sentAt || '';
-
+  w.emailBody = d.email.body || ''; w.emailSent = !!d.email.sent; w.emailSentAt = d.email.sentAt || '';
   w.syncDone = (d.label === 'synced' || d.label === 'completed');
-  w.syncStates = {
-    gtasks: w.syncDone ? 'done' : 'idle',
-    trello: w.syncDone ? 'done' : 'idle',
-    archive: w.syncDone ? 'done' : 'idle'
-  };
-  w.syncAt = w.syncDone ? 'Trước đó' : '';
-
+  w.syncStates = { gtasks: w.syncDone ? 'done' : 'idle', trello: w.syncDone ? 'done' : 'idle', archive: w.syncDone ? 'done' : 'idle' };
   let start = 1;
   if (d.label === 'scheduled' || d.label === 'meeting') start = 3;
   if (d.label === 'review') start = 4;
   if (d.label === 'synced' || d.label === 'completed') start = 6;
-
-  w.step = start;
-  w.maxStep = start;
-  w.recorded = start > 3;
+  w.step = start; w.maxStep = start; w.recorded = start > 3;
   if (start >= 4) ensureDraft(w);
-
-  state.tab = 'home';
-  state.screen = 'wizard';
-  state.dealId = null;
-  state.wizard = w;
-  render();
-  window.scrollTo(0, 0);
+  state.tab = 'home'; state.screen = 'wizard'; state.dealId = null; state.wizard = w;
+  render(); window.scrollTo(0, 0);
 }
 
-/* ============================================================
-   12. AMBIENT RECORDING
-============================================================ */
-let ambTimer = null;
-let ambCapTimer = null;
-let ambSec = 0;
+/* Ambient Recording (Real MediaRecorder + Fallback WAV) */
+let ambTimer = null, ambCapTimer = null, ambSec = 0, _mediaRec = null, _mediaChunks = [], _mediaStream = null;
 
 function startAmbient() {
-  const w = state.wizard;
-  if (!w) return;
-
-  const el = document.getElementById('ambient');
-  el.classList.remove('hidden');
+  const w = state.wizard; if (!w) return;
+  document.getElementById('ambient').classList.remove('hidden');
   document.body.classList.add('no-scroll');
   document.getElementById('ambName').textContent = w.name || 'Cuộc gặp';
-
-  ambSec = 0;
-  document.getElementById('ambTimer').textContent = '00:00';
+  ambSec = 0; document.getElementById('ambTimer').textContent = '00:00';
   clearInterval(ambTimer);
-  ambTimer = setInterval(() => {
-    ambSec++;
-    const m = String(Math.floor(ambSec / 60)).padStart(2, '0');
-    const s = String(ambSec % 60).padStart(2, '0');
-    document.getElementById('ambTimer').textContent = m + ':' + s;
-  }, 1000);
+  ambTimer = setInterval(() => { ambSec++; document.getElementById('ambTimer').textContent = fmtSec(ambSec); }, 1000);
 
-  const wave = document.getElementById('ambWave');
-  wave.innerHTML = Array.from({ length: 32 }).map((_, i) => {
-    const h = 14 + Math.round(Math.random() * 72);
-    const d = (i * 0.05).toFixed(2);
-    return '<span class="wb" style="height:' + h + '%;animation-delay:' + d + 's"></span>';
-  }).join('');
-
-  const cap = document.getElementById('ambCap');
-  let ci = 0;
-  cap.textContent = AMB_CAPTIONS[0];
-  cap.style.opacity = '1';
+  document.getElementById('ambWave').innerHTML = Array.from({ length: 30 }).map((_, i) => '<span class="wb" style="height:' + (18 + Math.round(Math.random() * 68)) + '%;animation-delay:' + (i * 0.05).toFixed(2) + 's"></span>').join('');
+  const cap = document.getElementById('ambCap'); let ci = 0; cap.textContent = AMB_CAPTIONS[0];
   clearInterval(ambCapTimer);
-  ambCapTimer = setInterval(() => {
-    ci = (ci + 1) % AMB_CAPTIONS.length;
-    cap.style.opacity = '0';
-    setTimeout(() => {
-      cap.textContent = AMB_CAPTIONS[ci];
-      cap.style.opacity = '1';
-    }, 220);
-  }, 3000);
-
+  ambCapTimer = setInterval(() => { ci = (ci + 1) % AMB_CAPTIONS.length; cap.style.opacity = '0'; setTimeout(() => { cap.textContent = AMB_CAPTIONS[ci]; cap.style.opacity = '1'; }, 220); }, 3000);
   document.getElementById('ambNotes').value = '';
+
+  _mediaChunks = []; _mediaRec = null; _mediaStream = null;
+  try {
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined') {
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+        _mediaStream = stream;
+        _mediaRec = new MediaRecorder(stream);
+        _mediaRec.ondataavailable = e => { if (e.data && e.data.size > 0) _mediaChunks.push(e.data); };
+        _mediaRec.start();
+      }).catch(() => {});
+    }
+  } catch (e) {}
 }
 
 function stopAmbient() {
-  clearInterval(ambTimer);
-  clearInterval(ambCapTimer);
+  clearInterval(ambTimer); clearInterval(ambCapTimer);
   document.getElementById('ambient').classList.add('hidden');
   document.body.classList.remove('no-scroll');
-
-  const w = state.wizard;
-  if (!w) return;
-
+  const w = state.wizard; if (!w) return;
   const notes = document.getElementById('ambNotes').value.trim();
   if (notes) w.context = (w.context ? w.context + '\n' : '') + '[Ghi chú trong buổi gặp] ' + notes;
 
-  ensureDraft(w);
-  w.processing = true;
-  renderWizardStep(0, false);
-  animateProcFill();
+  const finalizeAudio = (blob, name, source, dur) => {
+    if (w.audioUrl) try { URL.revokeObjectURL(w.audioUrl); } catch (e) {}
+    w.audioUrl = URL.createObjectURL(blob);
+    w.audioName = name;
+    w.audioSource = source;
+    w.audioDuration = Math.max(1, dur);
+    ensureDraft(w);
+    w.processing = true; renderWizardStep(0, false); animateProcFill();
+    setTimeout(() => { w.processing = false; w.recorded = true; renderWizardStep(0, false); }, 1350);
+  };
 
-  setTimeout(() => {
-    w.processing = false;
-    w.recorded = true;
-    renderWizardStep(0, false);
-  }, 1650);
+  if (_mediaRec && _mediaRec.state !== 'inactive') {
+    _mediaRec.onstop = () => {
+      if (_mediaStream) _mediaStream.getTracks().forEach(t => t.stop());
+      const blob = _mediaChunks.length ? new Blob(_mediaChunks, { type: _mediaRec.mimeType || 'audio/webm' }) : buildFallbackWavBlob(5);
+      finalizeAudio(blob, 'ghi-am-buoi-gap.webm', 'Bản ghi âm buổi gặp', ambSec || 5);
+    };
+    _mediaRec.stop();
+  } else {
+    finalizeAudio(buildFallbackWavBlob(5), 'ghi-am-mau-demo.wav', 'Bản ghi âm mô phỏng', ambSec || 5);
+  }
 }
 
 function uploadAudio() {
-  const w = state.wizard;
-  if (!w || w.processing) return;
-  ensureDraft(w);
-  w.processing = true;
-  renderWizardStep(0, false);
-  animateProcFill();
-
-  setTimeout(() => {
-    w.processing = false;
-    w.recorded = true;
-    renderWizardStep(0, false);
-  }, 1400);
+  const inp = document.getElementById('audioFileInput');
+  if (inp) { inp.value = ''; inp.click(); }
 }
 
-/* ============================================================
-   13. MEETINGS TAB ("Cuộc gặp")
-============================================================ */
+function handleAudioFile(inp) {
+  const file = inp.files && inp.files[0];
+  const w = state.wizard; if (!file || !w) return;
+  if (w.audioUrl) try { URL.revokeObjectURL(w.audioUrl); } catch (e) {}
+  w.audioUrl = URL.createObjectURL(file);
+  w.audioName = file.name;
+  w.audioSource = 'File tải lên';
+  w.audioDuration = 0;
+  ensureDraft(w);
+  w.processing = true; renderWizardStep(0, false); animateProcFill();
+  setTimeout(() => { w.processing = false; w.recorded = true; renderWizardStep(0, false); }, 1100);
+}
+
+/* Meetings List */
 function filteredDeals() {
   let list = deals.slice();
   if (state.dealsFilter !== 'all') list = list.filter(d => d.label === state.dealsFilter);
   if (state.dealQuery) {
     const q = state.dealQuery.trim().toLowerCase();
-    list = list.filter(d =>
-      d.name.toLowerCase().includes(q) ||
-      (d.industry || '').toLowerCase().includes(q) ||
-      LABELS[d.label].name.toLowerCase().includes(q)
-    );
+    list = list.filter(d => d.name.toLowerCase().includes(q) || (d.industry || '').toLowerCase().includes(q) || LABELS[d.label].name.toLowerCase().includes(q));
   }
   return list;
 }
 
 function dealListHTML() {
   const list = filteredDeals();
-  if (!list.length) {
-    return '<div class="card empty">Không tìm thấy cuộc gặp phù hợp. Thử xóa bộ lọc hoặc bấm <button class="link" onclick="openNewDeal()">Cuộc gặp mới</button>.</div>';
-  }
-  return '<div class="deal-list card only-desktop">' +
-      '<div class="deal-head-row"><div>Khách hàng</div><div>Trạng thái</div><div>Lịch hẹn</div><div>Task</div><div style="text-align:right">Cập nhật</div></div>' +
-      list.map(dealRowDesktop).join('') +
-    '</div>' +
+  if (!list.length) return '<div class="card empty">Không tìm thấy cuộc gặp phù hợp. Thử xóa bộ lọc hoặc bấm <button class="link" onclick="openNewDeal()">Cuộc gặp mới</button>.</div>';
+  return '<div class="deal-list card only-desktop"><div class="deal-head-row"><div>Khách hàng</div><div>Trạng thái</div><div>Lịch hẹn</div><div>Task</div><div style="text-align:right">Cập nhật</div></div>' + list.map(dealRowDesktop).join('') + '</div>' +
     '<div class="deal-cards only-mobile">' + list.map(dealCardMobile).join('') + '</div>';
 }
 
 function dealRowDesktop(d) {
-  const open = d.tasks.filter(t => !t.done).length;
-  const total = d.tasks.length;
+  const open = d.tasks.filter(t => !t.done).length, total = d.tasks.length;
   return '<button class="deal-row" onclick="openDeal(\'' + d.id + '\')">' +
-    '<div class="deal-main">' +
-      '<span class="avatar">' + esc(initials(d.name)) + '</span>' +
-      '<div style="min-width:0">' +
-        '<div class="deal-name">' + esc(d.name) + '</div>' +
-        '<div class="deal-ind">' + esc(d.industry || 'Chưa phân loại') + '</div>' +
-      '</div>' +
-    '</div>' +
+    '<div class="deal-main"><span class="avatar">' + esc(initials(d.name)) + '</span><div style="min-width:0"><div class="deal-name">' + esc(d.name) + '</div><div class="deal-ind">' + esc(d.industry) + '</div></div></div>' +
     '<span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span>' +
-    '<div class="deal-col">' +
-      '<div class="deal-v">' + esc(d.meeting.time || 'Chưa đặt') + '</div>' +
-      '<div class="deal-v2">' + esc(d.meeting.place || '—') + '</div>' +
-    '</div>' +
-    '<div class="deal-col">' +
-      '<div class="deal-v">' + (total ? (total - open) + '/' + total + ' xong' : '—') + '</div>' +
-      '<div class="deal-v2">' + (open ? open + ' còn mở' : '') + '</div>' +
-    '</div>' +
-    '<div class="deal-col right">' +
-      '<div class="deal-v">' + esc(d.updatedAt) + '</div>' +
-      '<span class="deal-cta">Chi tiết ' + IC.chev + '</span>' +
-    '</div>' +
+    '<div class="deal-col"><div class="deal-v">' + esc(d.meeting.time || 'Chưa đặt') + '</div><div class="deal-v2">' + esc(d.meeting.place || '—') + '</div></div>' +
+    '<div class="deal-col"><div class="deal-v">' + (total ? (total - open) + '/' + total + ' xong' : '—') + '</div><div class="deal-v2">' + (open ? open + ' còn mở' : '') + '</div></div>' +
+    '<div class="deal-col right"><div class="deal-v">' + esc(d.updatedAt) + '</div><span class="deal-cta">Chi tiết ' + IC.chev + '</span></div>' +
   '</button>';
 }
 
 function dealCardMobile(d) {
-  const open = d.tasks.filter(t => !t.done).length;
-  const total = d.tasks.length;
+  const open = d.tasks.filter(t => !t.done).length, total = d.tasks.length;
   return '<button class="deal-card" onclick="openDeal(\'' + d.id + '\')">' +
-    '<div class="dc-top">' +
-      '<span class="avatar">' + esc(initials(d.name)) + '</span>' +
-      '<div class="dc-main">' +
-        '<div class="dc-name">' + esc(d.name) + '</div>' +
-        '<div class="dc-ind">' + esc(d.industry || 'Chưa phân loại') + '</div>' +
-      '</div>' +
-      '<span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span>' +
-    '</div>' +
-    '<div class="dc-meta">' +
-      '<span class="dc-meta-item">' + IC.cal + ' ' + esc(d.meeting.time || 'Chưa đặt lịch') + '</span>' +
-      (total ? '<span class="dc-meta-item">' + IC.task + ' ' + (total - open) + '/' + total + ' task xong</span>' : '') +
-    '</div>' +
-    '<div class="dc-foot">' +
-      '<span class="dc-upd">Cập nhật ' + esc(d.updatedAt) + '</span>' +
-      '<span class="dc-cta">Chi tiết ' + IC.chev + '</span>' +
-    '</div>' +
+    '<div class="dc-top"><span class="avatar">' + esc(initials(d.name)) + '</span><div class="dc-main"><div class="dc-name">' + esc(d.name) + '</div><div class="dc-ind">' + esc(d.industry) + '</div></div><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
+    '<div class="dc-meta"><span class="dc-meta-item">' + IC.cal + ' ' + esc(d.meeting.time || 'Chưa đặt lịch') + '</span>' + (total ? '<span class="dc-meta-item">' + IC.task + ' ' + (total - open) + '/' + total + ' task xong</span>' : '') + '</div>' +
+    '<div class="dc-foot"><span class="dc-upd">Cập nhật ' + esc(d.updatedAt) + '</span><span class="dc-cta">Chi tiết ' + IC.chev + '</span></div>' +
   '</button>';
 }
 
 function renderDeals() {
   const counts = { all: deals.length };
   LABEL_KEYS.forEach(k => { counts[k] = deals.filter(d => d.label === k).length; });
+  const chips = ['all'].concat(LABEL_KEYS).map(k => '<button class="chip ' + (state.dealsFilter === k ? 'sel' : '') + '" onclick="setDealFilter(\'' + k + '\')">' + (k === 'all' ? 'Tất cả' : LABELS[k].name) + '<span class="chip-c">' + counts[k] + '</span></button>').join('');
 
-  const chips = ['all'].concat(LABEL_KEYS).map(k => {
-    const active = state.dealsFilter === k;
-    const name = k === 'all' ? 'Tất cả' : LABELS[k].name;
-    return '<button class="chip ' + (active ? 'sel' : '') + '" onclick="setDealFilter(\'' + k + '\')">' + name + '<span class="chip-c">' + counts[k] + '</span></button>';
-  }).join('');
-
-  return '<div class="page-head">' +
-      '<div><h1 class="page-title">Cuộc gặp</h1><p class="page-sub">Tất cả cuộc gặp đã và đang làm việc</p></div>' +
-      '<button class="btn btn-primary" onclick="openNewDeal()">' + IC.plus + ' Cuộc gặp mới</button>' +
-    '</div>' +
+  return '<div class="page-head"><div><h1 class="page-title">Cuộc gặp</h1><p class="page-sub">Tất cả cuộc gặp đã và đang làm việc</p></div><button class="btn btn-primary" onclick="openNewDeal()">' + IC.plus + ' Cuộc gặp mới</button></div>' +
     '<div class="toolbar">' +
-      '<div class="chips">' + chips + '</div>' +
-      '<div class="search-box">' + IC.search +
-        '<input id="dealSearch" class="search-input" placeholder="Tìm khách hàng, ngành…" value="' + esc(state.dealQuery) + '" oninput="onDealSearch(this.value)">' +
+      '<div class="chips-wrap">' +
+        '<div class="chip-fade left" id="chipFadeL"></div>' +
+        '<button class="chip-arrow left" id="chipArrowL" onclick="scrollChips(-1)" aria-label="Cuộn trái">' + IC.back + '</button>' +
+        '<div class="chips-scroll" id="chipsScroll" onscroll="updateChipArrows()">' + chips + '</div>' +
+        '<div class="chip-fade right" id="chipFadeR"></div>' +
+        '<button class="chip-arrow right" id="chipArrowR" onclick="scrollChips(1)" aria-label="Cuộn phải">' + IC.chev + '</button>' +
       '</div>' +
+      '<div class="search-box">' + IC.search + '<input id="dealSearch" class="search-input" placeholder="Tìm khách hàng, ngành…" value="' + esc(state.dealQuery) + '" oninput="onDealSearch(this.value)"></div>' +
     '</div>' +
     '<div id="dealListWrap">' + dealListHTML() + '</div>';
 }
 
-function setDealFilter(k) {
-  state.dealsFilter = k;
-  const y = window.scrollY;
-  render(false);
-  requestAnimationFrame(() => window.scrollTo(0, y));
+function scrollChips(dir) { const el = document.getElementById('chipsScroll'); if (el) el.scrollBy({ left: dir * 180, behavior: 'smooth' }); }
+function updateChipArrows() {
+  const el = document.getElementById('chipsScroll'); if (!el) return;
+  const max = el.scrollWidth - el.clientWidth;
+  const showL = el.scrollLeft > 4, showR = max > 4 && el.scrollLeft < max - 4;
+  ['chipArrowL', 'chipFadeL'].forEach(id => { const n = document.getElementById(id); if (n) n.classList.toggle('show', showL); });
+  ['chipArrowR', 'chipFadeR'].forEach(id => { const n = document.getElementById(id); if (n) n.classList.toggle('show', showR); });
 }
+function setDealFilter(k) { state.dealsFilter = k; const y = window.scrollY; render(false); requestAnimationFrame(() => window.scrollTo(0, y)); }
+function onDealSearch(v) { state.dealQuery = v; const wrap = document.getElementById('dealListWrap'); if (wrap) wrap.innerHTML = dealListHTML(); }
 
-function onDealSearch(v) {
-  state.dealQuery = v;
-  const wrap = document.getElementById('dealListWrap');
-  if (wrap) wrap.innerHTML = dealListHTML();
-}
-
-/* ============================================================
-   14. MEETING DETAIL
-============================================================ */
+/* Meeting Detail */
 function renderDealDetail() {
   const d = deals.find(x => x.id === state.dealId);
   if (!d) { state.screen = 'root'; return renderDeals(); }
-
-  const p = LABEL_PROGRESS[d.label];
-  const open = d.tasks.filter(t => !t.done).length;
-  const place = d.meeting.place || '—';
+  const p = LABEL_PROGRESS[d.label], open = d.tasks.filter(t => !t.done).length, place = d.meeting.place || '—';
+  const pct = p.done === 6 ? 100 : ((p.active - 1) / 5) * 100;
 
   return '<div class="detail">' +
-    '<section class="card pad hero-card">' +
-      '<div class="hero-top">' +
-        '<span class="avatar avatar-lg">' + esc(initials(d.name)) + '</span>' +
-        '<div class="hero-main">' +
-          '<div class="hero-name">' + esc(d.name) + '</div>' +
-          '<div class="hero-ind">' + esc(d.industry || 'Chưa phân loại') + '</div>' +
-        '</div>' +
-        '<span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span>' +
-      '</div>' +
+    '<section class="card pad hero-card only-mobile">' +
+      '<div class="hero-top"><span class="avatar avatar-lg">' + esc(initials(d.name)) + '</span><div class="hero-main"><div class="hero-name">' + esc(d.name) + '</div><div class="hero-ind">' + esc(d.industry) + '</div></div><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
       '<div class="hero-meta">' + IC.cal + ' ' + esc(d.meeting.time || 'Chưa đặt lịch') + ' · ' + esc(place) + '</div>' +
-      (d.label !== 'completed'
-        ? '<button class="btn btn-primary btn-block" onclick="resumeDeal(\'' + d.id + '\')">Tiếp tục xử lý ' + IC.chev + '</button>'
-        : '<div class="inline-ok">' + IC.check + ' Cuộc gặp đã hoàn tất</div>') +
+      (d.label !== 'completed' ? '<button class="btn btn-primary btn-block" onclick="resumeDeal(\'' + d.id + '\')">Tiếp tục xử lý ' + IC.chev + '</button>' : '<div class="inline-ok">' + IC.check + ' Cuộc gặp đã hoàn tất</div>') +
+    '</section>' +
+
+    '<section class="card pad detail-road-mobile only-mobile">' +
+      '<div class="card-h"><div class="card-t">Lộ trình</div><div class="card-s">' + p.done + '/6 hoàn tất</div></div>' +
+      '<div class="hs" style="margin:0"><div class="hs-track"><div class="hs-fill" style="width:' + pct + '%"></div></div><div class="hs-items">' +
+        STEPS.map(s => {
+          const cls = (p.done === 6 || s.n <= p.done) ? 'done' : (s.n === p.active ? 'active' : 'pending');
+          return '<div class="hs-item ' + cls + '"><span class="hs-node"><span class="num">' + s.n + '</span>' + CHK_NODE + '</span><span class="hs-label">' + SHORT_STEP[s.n] + '</span></div>';
+        }).join('') +
+      '</div></div>' +
+      '<button class="road-toggle" onclick="toggleMobileRoad()">' + (state.roadExpanded ? 'Thu gọn ' + IC.chevUp : 'Xem chi tiết ' + IC.chevDown) + '</button>' +
+      (state.roadExpanded ? '<div class="road-expand"><div class="tl-v small" id="detailRoadMob"><div class="tl-rail"></div><div class="tl-progress"></div>' + STEPS.map((s, idx) => roadItemHTML(s, p, idx)).join('') + '</div></div>' : '') +
     '</section>' +
 
     '<div class="detail-grid">' +
-      '<aside class="detail-side">' +
+      '<aside class="detail-side only-desktop">' +
+        '<section class="card pad"><div class="card-h"><div class="card-t">Lộ trình</div><div class="card-s">' + p.done + '/6 hoàn tất</div></div><div class="tl-v small" id="detailRoad"><div class="tl-rail"></div><div class="tl-progress"></div>' + STEPS.map((s, idx) => roadItemHTML(s, p, idx)).join('') + '</div></section>' +
         '<section class="card pad">' +
-          '<div class="card-h"><div class="card-t">Lộ trình</div><div class="card-s">' + p.done + '/6 hoàn tất</div></div>' +
-          '<div class="tl-v small" id="detailRoad">' +
-            '<div class="tl-rail"></div><div class="tl-progress"></div>' +
-            STEPS.map((s, idx) => roadItemHTML(s, p, idx)).join('') +
-          '</div>' +
-        '</section>' +
-        '<section class="card pad only-desktop">' +
-          '<div class="card-h"><div class="card-t">Thao tác</div></div>' +
-          (d.label !== 'completed'
-            ? '<button class="btn btn-primary btn-block" onclick="resumeDeal(\'' + d.id + '\')">Tiếp tục xử lý ' + IC.chev + '</button>'
-            : '<div class="inline-ok">' + IC.check + ' Cuộc gặp đã hoàn tất</div>') +
+          (d.label !== 'completed' ? '<button class="btn btn-primary btn-block" onclick="resumeDeal(\'' + d.id + '\')">Tiếp tục xử lý ' + IC.chev + '</button>' : '<div class="inline-ok">' + IC.check + ' Cuộc gặp đã hoàn tất</div>') +
         '</section>' +
       '</aside>' +
-
       '<div class="detail-main">' +
         '<section class="card pad">' +
-          '<div class="card-h"><div class="card-t">Thông tin & Insight</div></div>' +
+          '<div class="card-h"><div class="card-t">Thông tin & Insight</div>' + (d.insight.length ? '<div class="card-h-actions"><button class="icon-act-btn subtle" title="Sao chép insight" onclick="copyDealField(\'' + d.id + '\', \'insight\', this)">' + IC.copy + '</button></div>' : '') + '</div>' +
           (d.context ? '<p class="p">' + esc(d.context) + '</p>' : '') +
-          (d.insight.length
-            ? '<ul class="ins-list">' + d.insight.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>'
-            : '<p class="muted-sm">Chưa có Insight — tiếp tục xử lý để AI phân tích.</p>') +
-          (d.pitch ? '<div class="pitch-read"><span class="k">Kịch bản tiếp cận</span>' + esc(d.pitch) + '</div>' : '') +
+          (d.insight.length ? '<ul class="ins-list">' + d.insight.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>' : '<p class="muted-sm">Chưa có Insight — tiếp tục xử lý để AI phân tích.</p>') +
+          (d.pitch ? '<div class="pitch-read"><div class="pitch-read-bar"><span class="k">Kịch bản tiếp cận</span><button class="icon-act-btn subtle" title="Sao chép kịch bản" onclick="copyDealField(\'' + d.id + '\', \'pitch\', this)">' + IC.copy + '</button></div>' + esc(d.pitch) + '</div>' : '') +
         '</section>' +
-
-        '<section class="card pad">' +
-          '<div class="card-h"><div class="card-t">Lịch hẹn</div></div>' +
-          ((d.meeting.time || d.meeting.place)
-            ? '<div class="kv"><span>Hình thức</span><b>' + (d.meeting.type === 'online' ? 'Online' : 'Offline · Quán cafe') + '</b></div>' +
-              '<div class="kv"><span>Địa điểm</span><b>' + esc(place) + '</b></div>' +
-              '<div class="kv"><span>Thời gian</span><b>' + esc(d.meeting.time || '—') + '</b></div>'
-            : '<p class="muted-sm">Chưa đặt lịch.</p>') +
+        '<section class="card pad"><div class="card-h"><div class="card-t">Lịch hẹn</div></div>' +
+          ((d.meeting.time || d.meeting.place) ? '<div class="kv"><span>Hình thức</span><b>' + (d.meeting.type === 'online' ? 'Online' : 'Offline · Quán cafe') + '</b></div><div class="kv"><span>Địa điểm</span><b>' + esc(place) + '</b></div><div class="kv"><span>Thời gian</span><b>' + esc(d.meeting.time || '—') + '</b></div>' : '<p class="muted-sm">Chưa đặt lịch.</p>') +
         '</section>' +
-
-        (d.minutes
-          ? '<section class="card pad">' +
-              '<div class="card-h"><div class="card-t">Biên bản</div><div class="card-s">Trích mốc thời gian & câu nói nguyên văn</div></div>' +
-              '<div class="minutes ro">' + minutesHTML(d.minutes) + '</div>' +
-            '</section>'
-          : '') +
-
-        '<section class="card pad">' +
-          '<div class="card-h"><div class="card-t">Task</div><span class="pill pill-slate"><i></i>' + open + ' còn mở</span></div>' +
-          (d.tasks.length
-            ? '<div class="task-list">' + d.tasks.map((t, i) =>
-                '<label class="task-row">' +
-                  '<input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="toggleDealTask(\'' + d.id + '\', ' + i + ', this.checked)">' +
-                  '<div class="task-body">' +
-                    '<div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div>' +
-                    '<div class="task-meta">' + esc(t.dest) + ' · Hạn ' + esc(t.due) + '</div>' +
-                  '</div>' +
-                '</label>').join('') + '</div>'
-            : '<p class="muted-sm">Chưa có task.</p>') +
+        (d.minutes ? '<section class="card pad"><div class="card-h"><div class="card-t">Biên bản</div><div class="card-h-actions"><button class="icon-act-btn subtle" title="Sao chép biên bản" onclick="copyDealField(\'' + d.id + '\', \'minutes\', this)">' + IC.copy + '</button></div></div><div class="minutes ro">' + minutesHTML(d.minutes) + '</div></section>' : '') +
+        '<section class="card pad"><div class="card-h"><div class="card-t">Task</div><span class="pill pill-slate"><i></i>' + open + ' còn mở</span></div>' +
+          (d.tasks.length ? '<div class="task-list">' + d.tasks.map((t, i) => '<label class="task-row"><input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="toggleDealTask(\'' + d.id + '\', ' + i + ', this.checked)"><div class="task-body"><div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div><div class="task-meta">' + esc(t.dest) + ' · Hạn ' + esc(t.due) + '</div></div></label>').join('') + '</div>' : '<p class="muted-sm">Chưa có task.</p>') +
         '</section>' +
-
-        '<section class="card pad">' +
-          '<div class="card-h"><div class="card-t">Email follow-up</div>' +
-            (d.email.sent ? '<span class="pill lb-completed"><i></i>Đã gửi</span>' : '<span class="pill pill-slate"><i></i>Chưa gửi</span>') +
-          '</div>' +
-          (d.email.sent
-            ? '<div class="kv"><span>Gửi lúc</span><b>' + esc(d.email.sentAt || '—') + '</b></div>' +
-              '<div class="pitch-read">' + esc(d.email.body || '') + '</div>'
-            : '<p class="muted-sm">Email sẽ được gửi ở bước cuối của lộ trình.</p>') +
+        '<section class="card pad"><div class="card-h"><div class="card-t">Email follow-up</div>' + (d.email.sent ? '<span class="pill lb-completed"><i></i>Đã gửi</span><div class="card-h-actions"><button class="icon-act-btn subtle" title="Sao chép email" onclick="copyDealField(\'' + d.id + '\', \'email\', this)">' + IC.copy + '</button></div>' : '<span class="pill pill-slate"><i></i>Chưa gửi</span>') + '</div>' +
+          (d.email.sent ? '<div class="kv"><span>Gửi lúc</span><b>' + esc(d.email.sentAt || '—') + '</b></div><div class="pitch-read">' + esc(d.email.body || '') + '</div>' : '<p class="muted-sm">Email sẽ được gửi ở bước cuối của lộ trình.</p>') +
         '</section>' +
       '</div>' +
     '</div>' +
   '</div>';
 }
 
+function toggleMobileRoad() {
+  state.roadExpanded = !state.roadExpanded;
+  render(false);
+}
+function copyDealField(id, field, btn) {
+  const d = deals.find(x => x.id === id); if (!d) return;
+  let txt = '';
+  if (field === 'insight') txt = d.insight.map(i => '• ' + i).join('\n');
+  if (field === 'pitch') txt = d.pitch;
+  if (field === 'minutes') txt = d.minutes;
+  if (field === 'email') txt = d.email.body;
+  copyText(txt, btn);
+}
 function roadItemHTML(s, p, idx) {
-  let cls = 'pending';
-  if (p.done === 6 || s.n <= p.done) cls = 'done';
-  else if (s.n === p.active) cls = 'active';
-  return '<div class="tl-item ' + cls + '" style="animation-delay:' + (idx * 60) + 'ms">' +
-    '<span class="tl-node"><span class="num">' + s.n + '</span>' + CHK_NODE + '</span>' +
-    '<span class="tl-text"><span class="tl-title">' + s.title + '</span><span class="tl-sub">' + s.sub + '</span></span>' +
-  '</div>';
+  const cls = (p.done === 6 || s.n <= p.done) ? 'done' : (s.n === p.active ? 'active' : 'pending');
+  return '<div class="tl-item ' + cls + '" style="animation-delay:' + (idx * 50) + 'ms"><span class="tl-node"><span class="num">' + s.n + '</span>' + CHK_NODE + '</span><span class="tl-text"><span class="tl-title">' + s.title + '</span><span class="tl-sub">' + s.sub + '</span></span></div>';
 }
-
 function toggleDealTask(dealId, idx, checked) {
-  const d = deals.find(x => x.id === dealId);
-  if (!d || !d.tasks[idx]) return;
-  d.tasks[idx].done = checked;
-  d.updatedAt = 'Vừa xong';
-
-  const rows = document.querySelectorAll('#view .detail-main .task-row');
-  const row = rows[idx];
-  if (row) {
-    const txt = row.querySelector('.task-text');
-    if (txt) txt.classList.toggle('done', checked);
-    const sec = row.closest('section');
-    if (sec) {
-      const pill = sec.querySelector('.card-h .pill');
-      if (pill) pill.innerHTML = '<i></i>' + d.tasks.filter(t => !t.done).length + ' còn mở';
-    }
-  }
+  const d = deals.find(x => x.id === dealId); if (!d || !d.tasks[idx]) return;
+  d.tasks[idx].done = checked; d.updatedAt = 'Vừa xong';
+  render(false);
 }
 
-/* ============================================================
-   15. TASKS TAB
-============================================================ */
+/* Tasks Tab */
 function renderTasks() {
-  const all = allTasks();
-  const open = all.filter(t => !t.done).length;
-  const done = all.length - open;
-  const f = state.tasksFilter;
+  const all = allTasks(), open = all.filter(t => !t.done).length, done = all.length - open, f = state.tasksFilter;
   const list = all.filter(t => f === 'all' || (f === 'open' && !t.done) || (f === 'done' && t.done));
-
-  return '<div class="page-head">' +
-      '<div><h1 class="page-title">Task</h1><p class="page-sub">Công việc từ tất cả cuộc gặp</p></div>' +
-    '</div>' +
-    '<div class="toolbar">' +
-      '<div class="seg">' +
-        '<button class="seg-btn ' + (f === 'all' ? 'active' : '') + '" onclick="setTaskFilter(\'all\')">Tất cả ' + all.length + '</button>' +
-        '<button class="seg-btn ' + (f === 'open' ? 'active' : '') + '" onclick="setTaskFilter(\'open\')">Đang mở ' + open + '</button>' +
-        '<button class="seg-btn ' + (f === 'done' ? 'active' : '') + '" onclick="setTaskFilter(\'done\')">Hoàn tất ' + done + '</button>' +
-      '</div>' +
-    '</div>' +
-    '<div class="card list-card">' +
-      (list.length ? list.map(t =>
-        '<div class="task-item">' +
-          '<input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="toggleTaskGlobal(\'' + t.dealId + '\', ' + t.idx + ', this.checked)">' +
-          '<div class="task-body">' +
-            '<div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div>' +
-            '<div class="task-meta">' +
-              '<button class="deal-link" onclick="openDeal(\'' + t.dealId + '\')">' + esc(t.dealName) + '</button>' +
-              ' · ' + esc(t.dest) + ' · Hạn ' + esc(t.due) +
-            '</div>' +
-          '</div>' +
-          '<button class="btn btn-sm btn-secondary" onclick="openDeal(\'' + t.dealId + '\')">Xem cuộc gặp</button>' +
-        '</div>').join('') : '<div class="empty">Không có task nào.</div>') +
-    '</div>';
+  return '<div class="page-head"><div><h1 class="page-title">Task</h1><p class="page-sub">Công việc từ tất cả cuộc gặp</p></div></div>' +
+    '<div class="toolbar"><div class="seg"><button class="seg-btn ' + (f === 'all' ? 'active' : '') + '" onclick="setTaskFilter(\'all\')">Tất cả ' + all.length + '</button><button class="seg-btn ' + (f === 'open' ? 'active' : '') + '" onclick="setTaskFilter(\'open\')">Đang mở ' + open + '</button><button class="seg-btn ' + (f === 'done' ? 'active' : '') + '" onclick="setTaskFilter(\'done\')">Hoàn tất ' + done + '</button></div></div>' +
+    '<div class="card">' + (list.length ? list.map(t =>
+      '<div class="task-item"><input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="toggleTaskGlobal(\'' + t.dealId + '\', ' + t.idx + ', this.checked)"><div class="task-body"><div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div><div class="task-meta"><button class="deal-link" onclick="openDeal(\'' + t.dealId + '\')">' + esc(t.dealName) + '</button> · ' + esc(t.dest) + ' · Hạn ' + esc(t.due) + '</div></div><button class="btn btn-sm btn-secondary" onclick="openDeal(\'' + t.dealId + '\')">Xem cuộc gặp</button></div>').join('') : '<div class="empty">Không có task nào.</div>') + '</div>';
 }
+function setTaskFilter(f) { state.tasksFilter = f; render(false); }
+function toggleTaskGlobal(dealId, idx, checked) { const d = deals.find(x => x.id === dealId); if (!d || !d.tasks[idx]) return; d.tasks[idx].done = checked; d.updatedAt = 'Vừa xong'; render(false); }
 
-function setTaskFilter(f) {
-  state.tasksFilter = f;
-  const y = window.scrollY;
-  render(false);
-  requestAnimationFrame(() => window.scrollTo(0, y));
-}
-
-function toggleTaskGlobal(dealId, idx, checked) {
-  const d = deals.find(x => x.id === dealId);
-  if (!d || !d.tasks[idx]) return;
-  d.tasks[idx].done = checked;
-  d.updatedAt = 'Vừa xong';
-  const y = window.scrollY;
-  render(false);
-  requestAnimationFrame(() => window.scrollTo(0, y));
-}
-
-/* ============================================================
-   16. INIT
-============================================================ */
-document.addEventListener('DOMContentLoaded', () => {
-  render();
-});
-
+document.addEventListener('DOMContentLoaded', () => { render(); });
 let _resizeTimer = null;
 window.addEventListener('resize', () => {
   updateTabIndicator();
+  updateChipArrows();
   clearTimeout(_resizeTimer);
   _resizeTimer = setTimeout(() => {
-    if (state.screen === 'wizard' && state.wizard) {
-      updateWizardSteppers(false);
-    }
+    if (state.screen === 'wizard' && state.wizard) updateWizardSteppers(false);
     if (state.screen === 'deal' && state.dealId) {
       const d = deals.find(x => x.id === state.dealId);
-      if (d) {
-        const p = LABEL_PROGRESS[d.label];
-        mountRail('detailRoad', p.done === 6 ? 6 : p.active, false, false);
-      }
+      if (d) { const p = LABEL_PROGRESS[d.label]; mountRail('detailRoad', p.done === 6 ? 6 : p.active, false, false); }
     }
   }, 120);
 });
