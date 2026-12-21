@@ -271,9 +271,9 @@
     min-height: calc(100vh - 58px - 128px);
     display: flex; align-items: center; overflow: hidden;
   }
-  .home-inner { position: relative; z-index: 2; max-width: 860px; }
+  .home-inner { position: relative; z-index: 2; max-width: 860px; width: 100%; }
   .home-h {
-    margin: 0 0 28px; padding: 0;
+    margin: 0 0 22px; padding: 0;
     display: flex; align-items: center; gap: .22em;
     font-size: clamp(20px, 4.3vw, 46px);
     font-weight: 600; letter-spacing: -.04em; line-height: 1.08;
@@ -301,6 +301,23 @@
     20%, 40% { transform: rotate(-7deg); }
   }
 
+  .home-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .quick-entry-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; max-width: 720px; }
+  .quick-entry {
+    text-align: left; padding: 12px 14px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-sm);
+    transition: border-color .15s ease, background-color .15s ease;
+  }
+  .quick-entry:hover { border-color: var(--accent); background: var(--surface-2); }
+  .quick-entry b { display: block; font-size: 13px; color: var(--ink); }
+  .quick-entry span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  .home-pulse { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 720px; }
+  .pulse-card { padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+  .pulse-label { font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; }
+  .pulse-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+  .pulse-item:last-child { border-bottom: none; }
+
   .home-sketch {
     position: absolute; right: 12px; bottom: 0;
     width: min(360px, 32vw); color: var(--ink); opacity: .34;
@@ -323,7 +340,7 @@
   @keyframes steamIn { to { opacity: .78; } }
 
   /* Wizard */
-  .wizard { max-width: 1060px; overflow-x: hidden; }
+  .wizard { max-width: 1060px; overflow-x: clip; }
   .wz-grid { display: grid; grid-template-columns: 262px minmax(0, 1fr); gap: 26px; align-items: start; }
   .wz-side { position: sticky; top: 82px; display: flex; flex-direction: column; gap: 10px; }
   .side-label { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); padding: 0 8px; }
@@ -431,7 +448,7 @@
   .step-title { margin: 0 0 6px; font-size: 19px; font-weight: 600; letter-spacing: -.025em; color: var(--ink); }
   .step-desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
   .field { margin-bottom: 15px; }
-  .lbl { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+  .lbl { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
   .req { color: var(--red); }
   .opt { font-weight: 400; color: var(--faint); margin-left: 4px; font-size: 11.5px; }
   .input {
@@ -479,6 +496,23 @@
   .pick-radio { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--border-2); flex: none; position: relative; }
   .pick.sel .pick-radio { border-color: var(--accent); }
   .pick.sel .pick-radio::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent); }
+
+  .map-mock {
+    margin-top: 10px; padding: 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-2);
+    font-size: 12px; color: var(--ink-2);
+  }
+  .map-grid {
+    position: relative; height: 110px; border-radius: 8px; margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--accent-soft), var(--surface));
+    border: 1px solid var(--border); overflow: hidden;
+  }
+  .map-pin {
+    position: absolute; transform: translate(-50%, -50%);
+    padding: 4px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    background: var(--surface); border: 1px solid var(--border-2); color: var(--ink);
+  }
+  .map-pin.sel { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chips-wrap { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; }
@@ -554,6 +588,11 @@
   }
   .ai-badge svg { width: 13px; height: 13px; color: var(--ai-accent); }
   .ai-title-txt { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .trust-tag {
+    font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px;
+    padding: 2px 7px; border-radius: 999px;
+    background: var(--good-soft); color: var(--good); border: 1px solid var(--good-border);
+  }
   .ai-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
   .ai-idle-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .ai-hint { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; flex: 1; min-width: 180px; }
@@ -570,6 +609,11 @@
   .ins-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
   .ins-list li { position: relative; padding-left: 16px; font-size: 13px; line-height: 1.5; color: var(--ink); }
   .ins-list li::before { content: "—"; position: absolute; left: 0; top: 0; color: var(--ai-accent); font-weight: 600; font-size: 12px; }
+  .cite-pill {
+    display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 5px;
+    font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px;
+    color: var(--ai-ink); background: var(--ai-badge-bg);
+  }
   .pitch-wrap { margin-top: 12px; }
   .pitch-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
   .pitch-lbl { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ai-ink); }
@@ -656,6 +700,9 @@
   }
   .em-input:hover { background: var(--surface-2); }
   .em-input:focus { outline: none; background: var(--bg-elev); border-color: var(--accent); box-shadow: 0 0 0 2px var(--focus); }
+  .em-input:disabled { opacity: .7; cursor: not-allowed; }
+  .em-input:disabled:hover { background: transparent; }
+  .em-body[contenteditable="false"] { background: var(--surface-2); color: var(--ink-2); cursor: default; }
   .em-body-bar {
     display: flex; align-items: center; justify-content: space-between;
     padding: 8px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2);
@@ -760,12 +807,12 @@
   /* Meeting List */
   .deal-list { overflow: hidden; }
   .deal-head-row {
-    display: grid; grid-template-columns: minmax(200px, 1.6fr) 128px minmax(150px, 1.2fr) 110px 124px;
+    display: grid; grid-template-columns: minmax(200px, 1.6fr) 128px minmax(150px, 1.2fr) 110px 146px;
     gap: 16px; padding: 11px 18px; border-bottom: 1px solid var(--border);
     background: var(--surface-2); font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--faint);
   }
   .deal-row {
-    display: grid; grid-template-columns: minmax(200px, 1.6fr) 128px minmax(150px, 1.2fr) 110px 124px;
+    display: grid; grid-template-columns: minmax(200px, 1.6fr) 128px minmax(150px, 1.2fr) 110px 146px;
     gap: 16px; align-items: center; padding: 13px 18px; width: 100%; text-align: left;
     border-bottom: 1px solid var(--border); cursor: pointer;
   }
@@ -850,6 +897,8 @@
   .amb-top { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; border-bottom: 1px solid rgba(255, 255, 255, .07); }
   .amb-rec { display: flex; align-items: center; gap: 9px; font-size: 13px; color: #A1A1AA; }
   .amb-dot { width: 8px; height: 8px; border-radius: 50%; background: #F87171; animation: blink 1.5s ease-in-out infinite; }
+  .amb-dot.sim { background: #FBBF24; animation: none; }
+  .amb-status { font-size: 12px; color: #FCD34D; background: rgba(251, 191, 36, .12); border: 1px solid rgba(251, 191, 36, .28); border-radius: 999px; padding: 5px 12px; margin-bottom: 14px; text-align: center; max-width: min(540px, 100%); line-height: 1.4; }
   @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
   .amb-name { color: #FAFAFA; font-weight: 600; }
   .amb-timer { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13.5px; font-weight: 600; color: #FAFAFA; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); padding: 5px 10px; border-radius: 8px; }
@@ -892,6 +941,7 @@
     .hs.only-mobile { display: block !important; }
     .detail-road-mobile.only-mobile { display: block !important; }
     .hero-card.only-mobile { display: block !important; }
+    .quick-entry-grid, .home-pulse { grid-template-columns: 1fr; }
 
     .hdr-inner { height: calc(52px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 14px 0; gap: 10px; }
     .brand-name { font-size: 14.5px; }
@@ -902,7 +952,7 @@
     .app.wizard-mode .view, .view.wizard-view { padding-left: 12px; padding-right: 12px; padding-bottom: 24px; }
 
     .home { min-height: calc(100vh - 52px - 118px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding-bottom: 84px; }
-    .home-h { margin-bottom: 24px; white-space: normal; flex-wrap: wrap; }
+    .home-h { margin-bottom: 20px; white-space: normal; flex-wrap: wrap; }
     .home-sketch { width: 215px; right: 4px; bottom: 0; opacity: .28; }
     [data-theme="dark"] .home-sketch { opacity: .36; }
 
@@ -914,6 +964,8 @@
     .input { height: 44px; font-size: 16px; }
     .ta { font-size: 16px; min-height: 96px; }
     .email-ta { min-height: 200px; }
+    .em-input { font-size: 16px; }
+    .amb-notes { font-size: 16px; }
     .seg { display: flex; width: 100%; }
     .seg-btn { flex: 1; height: 34px; padding: 0 8px; font-size: 12.5px; }
     .chip { height: 34px; }
@@ -997,7 +1049,7 @@
 <div id="ambient" class="ambient hidden">
   <div class="amb-top">
     <div class="amb-rec">
-      <span class="amb-dot"></span> Đang ghi âm · <span class="amb-name" id="ambName">Cuộc gặp</span>
+      <span class="amb-dot" id="ambDot"></span> <span id="ambLabel">Đang ghi âm</span> · <span class="amb-name" id="ambName">Cuộc gặp</span>
     </div>
     <div class="amb-timer" id="ambTimer">00:00</div>
   </div>
@@ -1009,6 +1061,7 @@
     </div>
     <div class="amb-wave" id="ambWave"></div>
     <div class="amb-cap" id="ambCap">…</div>
+    <div class="amb-status hidden" id="ambStatus"></div>
     <textarea class="amb-notes" id="ambNotes" placeholder="Ghi chú nhanh trong lúc trao đổi (không bắt buộc)…"></textarea>
   </div>
   <div class="amb-bot">
@@ -1073,6 +1126,7 @@ const HOME_SKETCH = '<div class="home-sketch" aria-hidden="true">' +
 function syncIcon(id) {
   if (id === 'gtasks') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l2.5 2.5L16 9"/></svg>';
   if (id === 'trello') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 8v8M15 8v5"/></svg>';
+  if (id === 'crm') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M4 19a5 5 0 0 1 10 0"/><circle cx="17" cy="10" r="2.5"/><path d="M15 19a4 4 0 0 1 5-3.8"/></svg>';
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v3H4zM5 10v9h14v-9M10 14h4"/></svg>';
 }
 
@@ -1091,7 +1145,7 @@ const STEPS = [
   { n: 2, title: 'Đặt lịch',   sub: 'Hình thức, thời gian & địa điểm gặp' },
   { n: 3, title: 'Gặp khách',  sub: 'Ghi âm tối giản trong buổi gặp' },
   { n: 4, title: 'Duyệt task', sub: 'Biên bản, task & email do AI soạn' },
-  { n: 5, title: 'Đồng bộ',    sub: 'Đẩy task sang Google Tasks / Trello' },
+  { n: 5, title: 'Đồng bộ',    sub: 'Đẩy task sang Google Tasks / Trello / CRM' },
   { n: 6, title: 'Gửi email',  sub: 'Gửi biên bản & follow-up cho khách' }
 ];
 const SHORT_STEP = { 1: 'Research', 2: 'Đặt lịch', 3: 'Gặp khách', 4: 'Duyệt', 5: 'Đồng bộ', 6: 'Email' };
@@ -1106,10 +1160,10 @@ const LABEL_PROGRESS = {
 };
 
 const CAFES = [
-  { name: 'The Coffee House — Q1', addr: 'Nguyễn Du, Quận 1 · Còn bàn 2 · 1.2 km' },
-  { name: 'Katinat — Đồng Khởi',   addr: 'Đồng Khởi, Quận 1 · Còn bàn 4 · 1.8 km' },
-  { name: 'Highlands — Bitexco',   addr: 'Hải Triều, Quận 1 · Còn bàn 2 · 2.1 km' },
-  { name: 'Là Việt — Thảo Điền',   addr: 'Thảo Điền, TP. Thủ Đức · Yên tĩnh · 4.6 km' }
+  { name: 'The Coffee House — Q1', addr: 'Nguyễn Du, Quận 1 · Còn bàn 2 · 1.2 km', x: 32, y: 42 },
+  { name: 'Katinat — Đồng Khởi',   addr: 'Đồng Khởi, Quận 1 · Còn bàn 4 · 1.8 km', x: 64, y: 55 },
+  { name: 'Highlands — Bitexco',   addr: 'Hải Triều, Quận 1 · Còn bàn 2 · 2.1 km', x: 52, y: 76 },
+  { name: 'Là Việt — Thảo Điền',   addr: 'Thảo Điền, TP. Thủ Đức · Yên tĩnh · 4.6 km', x: 82, y: 30 }
 ];
 const TIMES = ['09:00 hôm nay', '10:00 hôm nay', '11:00 hôm nay', '14:30 hôm nay', '15:00 hôm nay', '16:00 hôm nay', '09:30 ngày mai'];
 const AMB_CAPTIONS = [
@@ -1240,8 +1294,8 @@ function defaultMinutes() {
 }
 function defaultTasks() {
   return [
-    task('Gửi báo giá gói Đội nhóm trước thứ Năm', 'Google Tasks', '18/12', true),
-    task('Đặt lịch demo bản đội nhóm cho đội sales', 'Google Tasks', '19/12', true),
+    task('Gửi báo giá gói Đội nhóm trước thứ Năm', 'Google Tasks', '18/12', false),
+    task('Đặt lịch demo bản đội nhóm cho đội sales', 'Google Tasks', '19/12', false),
     task('Gửi biên bản & transcript chi tiết cho khách', 'Trello', 'Hôm nay', false)
   ];
 }
@@ -1313,84 +1367,236 @@ const deals = [
     pitch: 'Chào anh/chị, Lumia Studio có nhiều buổi brief khách hàng mỗi tuần. Bên em giúp ghi âm tối giản tại quán cafe, AI xuất biên bản + task ngay sau khi kết thúc và tự xóa audio. Anh/chị có 15 phút cà phê tuần này để xem demo không ạ?',
     meeting: { type: 'offline', place: 'The Coffee House — Q1', time: '15:00 hôm nay' }
   }),
-  mkDeal({
-    name: 'Green Logistics', industry: 'Vận tải', contact: 'Anh Hùng — Giám đốc điều phối', label: 'review', updatedAt: '40 phút trước',
-    context: 'Đội điều phối vận tải 20 người, họp khách hàng B2B hằng ngày.',
-    insight: ['Đội điều phối xử lý cuộc gọi đối tác liên tục.', 'Thông tin chốt cước và thời gian giao bị thất lạc trong ghi chú giấy.'],
-    pitch: 'Bên em giúp đội điều phối ghi nhận nội dung trao đổi với đối tác, tự động tạo task và gửi email xác nhận ngay sau cuộc gặp.',
-    meeting: { type: 'offline', place: 'Highlands — Bitexco', time: '10:00 hôm nay' },
-    minutes: defaultMinutes(),
-    tasks: [
+  (function () {
+    const t = [
       task('Gửi bảng báo giá cước tuyến Bắc–Nam', 'Google Tasks', '18/12', true),
       task('Đặt lịch demo bản đội nhóm cho 20 điều phối', 'Google Tasks', '19/12', true),
       task('Gửi biên bản & transcript chi tiết cho khách', 'Trello', 'Hôm nay', false)
-    ],
-    email: { to: 'hung@greenlogistics.vn', subject: 'Biên bản buổi trao đổi & bước tiếp theo', body: defaultEmail(defaultTasks()), sent: false }
-  }),
+    ];
+    return mkDeal({
+      name: 'Green Logistics', industry: 'Vận tải', contact: 'Anh Hùng — Giám đốc điều phối', label: 'review', updatedAt: '40 phút trước',
+      context: 'Đội điều phối vận tải 20 người, họp khách hàng B2B hằng ngày.',
+      insight: ['Đội điều phối xử lý cuộc gọi đối tác liên tục.', 'Thông tin chốt cước và thời gian giao bị thất lạc trong ghi chú giấy.'],
+      pitch: 'Bên em giúp đội điều phối ghi nhận nội dung trao đổi với đối tác, tự động tạo task và gửi email xác nhận ngay sau cuộc gặp.',
+      meeting: { type: 'offline', place: 'Highlands — Bitexco', time: '10:00 hôm nay' },
+      minutes: defaultMinutes(),
+      tasks: t,
+      email: { to: 'hung@greenlogistics.vn', subject: 'Biên bản buổi trao đổi & bước tiếp theo', body: defaultEmail(t), sent: false }
+    });
+  })(),
   mkDeal({
     name: 'An Phát', industry: 'Sản xuất', label: 'research', updatedAt: 'Hôm qua',
     context: 'Nhà máy sản xuất bao bì tại Bình Dương, đội kinh doanh 8 người, đang mở rộng kênh đại lý phía Nam.'
   }),
-  mkDeal({
-    name: 'Beta Corp', industry: 'Fintech', contact: 'Chị Thảo — Partnership', label: 'synced', updatedAt: 'Hôm qua',
-    context: 'Fintech, đội Partnership đàm phán nhiều hợp đồng tích hợp ngân hàng.',
-    insight: ['Đội Partnership 6 người, mỗi tuần họp 3–4 cuộc với đối tác ngân hàng.', 'Mất nhiều thời gian viết lại email follow-up sau mỗi cuộc họp.'],
-    pitch: 'PopMinutes giúp đội Partnership tự động hóa biên bản và email follow-up sau cuộc họp.',
-    meeting: { type: 'online', place: 'https://meet.google.com/abc-defg-hij', time: '09:00 15/12' },
-    minutes: defaultMinutes(),
-    tasks: [
+  (function () {
+    const t = [
       task('Gửi tài liệu bảo mật & DPA cho pháp chế đối tác', 'Google Tasks', '17/12', true),
       task('Chốt lịch demo kỹ thuật với đội Integration', 'Trello', '18/12', true),
       task('Gửi báo giá bản Enterprise', 'Google Tasks', '20/12', false)
-    ],
-    email: { to: 'thao@betacorp.vn', subject: 'Biên bản buổi trao đổi & bước tiếp theo', body: defaultEmail(defaultTasks()), sent: false }
-  }),
-  mkDeal({
-    name: 'Hanoi Retail', industry: 'Bán lẻ', contact: 'Anh Minh — Operations', label: 'completed', updatedAt: 'Hôm qua',
-    context: 'Chuỗi bán lẻ 25 cửa hàng, đang tối ưu vận hành khu vực phía Bắc.',
-    insight: ['Quản lý vùng họp cửa hàng trưởng mỗi tuần.', 'Action items sau họp không được theo dõi tập trung.'],
-    pitch: 'PopMinutes giúp chuỗi bán lẻ chuyển biên bản họp thành task tự động, đồng bộ Google Tasks / Trello.',
-    meeting: { type: 'online', place: 'https://meet.google.com/xyz-1234-abc', time: '09:00 15/12' },
-    minutes: defaultMinutes(),
-    tasks: [
+    ];
+    return mkDeal({
+      name: 'Beta Corp', industry: 'Fintech', contact: 'Chị Thảo — Partnership', label: 'synced', updatedAt: 'Hôm qua',
+      context: 'Fintech, đội Partnership đàm phán nhiều hợp đồng tích hợp ngân hàng.',
+      insight: ['Đội Partnership 6 người, mỗi tuần họp 3–4 cuộc với đối tác ngân hàng.', 'Mất nhiều thời gian viết lại email follow-up sau mỗi cuộc họp.'],
+      pitch: 'PopMinutes giúp đội Partnership tự động hóa biên bản và email follow-up sau cuộc họp.',
+      meeting: { type: 'online', place: 'https://meet.google.com/abc-defg-hij', time: '09:00 15/12' },
+      minutes: defaultMinutes(),
+      tasks: t,
+      email: { to: 'thao@betacorp.vn', subject: 'Biên bản buổi trao đổi & bước tiếp theo', body: defaultEmail(t), sent: false }
+    });
+  })(),
+  (function () {
+    const t = [
       task('Pilot 5 cửa hàng khu vực Hà Nội', 'Google Tasks', '20/12', true),
       task('Gửi tài liệu hướng dẫn cho cửa hàng trưởng', 'Trello', '22/12', false),
       task('Lên lịch review sau 2 tuần', 'Google Tasks', '30/12', false)
-    ],
-    email: { to: 'ops@hanoiretail.vn', subject: 'Biên bản buổi trao đổi & bước tiếp theo', body: defaultEmail(defaultTasks()), sent: true, sentAt: '15/12 · 09:45' }
-  })
+    ];
+    return mkDeal({
+      name: 'Hanoi Retail', industry: 'Bán lẻ', contact: 'Anh Minh — Operations', label: 'completed', updatedAt: 'Hôm qua',
+      context: 'Chuỗi bán lẻ 25 cửa hàng, đang tối ưu vận hành khu vực phía Bắc.',
+      insight: ['Quản lý vùng họp cửa hàng trưởng mỗi tuần.', 'Action items sau họp không được theo dõi tập trung.'],
+      pitch: 'PopMinutes giúp chuỗi bán lẻ chuyển biên bản họp thành task tự động, đồng bộ Google Tasks / Trello.',
+      meeting: { type: 'online', place: 'https://meet.google.com/xyz-1234-abc', time: '09:00 15/12' },
+      minutes: defaultMinutes(),
+      tasks: t,
+      email: { to: 'ops@hanoiretail.vn', subject: 'Biên bản buổi trao đổi & bước tiếp theo', body: defaultEmail(t), sent: true, sentAt: '15/12 · 09:45' }
+    });
+  })()
 ];
 
 const state = {
   tab: 'home', screen: 'root', dealId: null, wizard: null,
   dealsFilter: 'all', dealQuery: '', tasksFilter: 'all', roadExpanded: false
 };
+const DRAFT_KEY = 'pm_wizard_draft_v1';
+const SANDBOX_KEY = 'pm_sandbox_handoff_v1';
 window._syncTimer = null;
+window._analyzeTimer = null;
+window._procTimer = null;
+window._emailTimer = null;
+
+function saveWizardDraft() {
+  const w = state.wizard;
+  if (state.screen !== 'wizard' || !w) return;
+  try {
+    const copy = Object.assign({}, w, {
+      audioUrl: '',
+      analyzing: false,
+      processing: false,
+      syncRunning: false,
+      emailSending: false,
+      tasks: (w.tasks || []).map(t => Object.assign({}, t)),
+      insight: (w.insight || []).slice(),
+      syncStates: Object.assign({}, w.syncStates)
+    });
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify(copy));
+  } catch (e) {}
+}
+function clearWizardDraft() {
+  try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+}
+function restoreWizardDraft() {
+  try {
+    const raw = sessionStorage.getItem(DRAFT_KEY);
+    if (!raw) return false;
+    const saved = JSON.parse(raw);
+    if (!saved || typeof saved.step !== 'number') return false;
+    const w = Object.assign(newWizard(), saved, {
+      audioUrl: '',
+      analyzing: false,
+      processing: false,
+      syncRunning: false,
+      emailSending: false
+    });
+    state.tab = 'home';
+    state.screen = 'wizard';
+    state.dealId = null;
+    state.wizard = w;
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function consumeSandboxHandoff() {
+  try {
+    let payload = null;
+    const raw = sessionStorage.getItem(SANDBOX_KEY);
+    if (raw) {
+      payload = JSON.parse(raw);
+      sessionStorage.removeItem(SANDBOX_KEY);
+    }
+    const params = new URLSearchParams(window.location.search || '');
+    const sbName = params.get('sandbox_name') || params.get('sandbox');
+    if (!payload && sbName) {
+      payload = {
+        name: sbName,
+        pitch: params.get('sandbox_pitch') || '',
+        minutes: params.get('sandbox_minutes') || ''
+      };
+    }
+    if (!payload || (!payload.name && !payload.pitch && !payload.minutes)) return false;
+    const w = newWizard();
+    w.name = payload.name || 'Khách từ Sandbox';
+    w.pitch = payload.pitch || '';
+    w.insight = payload.insight || (payload.pitch ? ['Kịch bản chuyển tiếp từ Sandbox trang chủ (chưa xác thực CRM).'] : []);
+    w.analyzed = w.insight.length > 0 || !!w.pitch;
+    if (payload.minutes) {
+      w.minutes = payload.minutes;
+      w.recorded = true;
+      w.step = 4;
+      w.maxStep = 4;
+    }
+    state.tab = 'home';
+    state.screen = 'wizard';
+    state.dealId = null;
+    state.wizard = w;
+    saveWizardDraft();
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function pauseAudioElement() {
+  const el = document.getElementById('wzAudioEl');
+  if (el && !el.paused) {
+    try { el.pause(); } catch (e) {}
+  }
+}
+
+function cleanupWizard(w) {
+  clearTimeout(window._syncTimer); window._syncTimer = null;
+  clearTimeout(window._analyzeTimer); window._analyzeTimer = null;
+  clearTimeout(window._procTimer); window._procTimer = null;
+  clearTimeout(window._emailTimer); window._emailTimer = null;
+  pauseAudioElement();
+  if (typeof abortAmbient === 'function') abortAmbient();
+  if (w) {
+    w.analyzing = false;
+    w.processing = false;
+    w.syncRunning = false;
+    w.emailSending = false;
+    if (w.audioUrl) {
+      try { URL.revokeObjectURL(w.audioUrl); } catch (e) {}
+      w.audioUrl = '';
+    }
+  }
+}
 
 function setTab(tab) {
+  cleanupWizard(state.wizard);
+  clearWizardDraft();
   state.tab = tab; state.screen = 'root'; state.dealId = null; state.wizard = null;
   render(); window.scrollTo(0, 0);
 }
-function openNewDeal() {
-  state.tab = 'home'; state.screen = 'wizard'; state.dealId = null; state.wizard = newWizard();
+function openNewDeal(opts) {
+  cleanupWizard(state.wizard);
+  clearWizardDraft();
+  const w = newWizard();
+  if (opts && opts.step) { w.step = opts.step; w.maxStep = Math.max(w.maxStep, opts.step); }
+  if (opts && opts.sample) {
+    w.name = 'Nova Tech';
+    w.industry = 'SaaS Logistics';
+    w.contact = 'Anh Nam — Head of Sales';
+    w.context = 'SaaS logistics, vừa gọi vốn Series A, đang mở rộng đội sales ra miền Nam.';
+  }
+  state.tab = 'home'; state.screen = 'wizard'; state.dealId = null; state.wizard = w;
+  saveWizardDraft();
   render(); window.scrollTo(0, 0);
+  if (opts && opts.uploadAudio) {
+    requestAnimationFrame(() => uploadAudio());
+  }
 }
 function exitWizard() {
   const w = state.wizard;
-  if (w && w.mode === 'resume' && w.dealId) {
-    state.tab = 'deals'; state.screen = 'deal'; state.dealId = w.dealId; state.wizard = null;
+  const targetDealId = (w && w.mode === 'resume' && w.dealId) ? w.dealId : null;
+  cleanupWizard(w);
+  clearWizardDraft();
+  if (targetDealId) {
+    state.tab = 'deals'; state.screen = 'deal'; state.dealId = targetDealId; state.wizard = null;
   } else {
     state.screen = 'root'; state.wizard = null;
   }
   render(); window.scrollTo(0, 0);
 }
 function openDeal(id) {
+  cleanupWizard(state.wizard);
+  clearWizardDraft();
   state.tab = 'deals'; state.screen = 'deal'; state.dealId = id; state.wizard = null; state.roadExpanded = false;
   render(); window.scrollTo(0, 0);
 }
 function backFromDeal() { state.screen = 'root'; state.dealId = null; render(); window.scrollTo(0, 0); }
 
-function render(animate = true) {
+function updateHeaderBrandVisibility() {
+  const el = document.getElementById('hdrInner');
+  if (!el) return;
+  const brandEl = el.querySelector('.brand');
+  const isSub = state.screen !== 'root';
+  if (brandEl) brandEl.style.display = (isSub && window.matchMedia('(max-width: 900px)').matches) ? 'none' : '';
+}
+
+function render(animate = true, resetRail = true) {
   document.getElementById('app').classList.toggle('wizard-mode', state.screen === 'wizard');
   renderHeader();
   document.querySelectorAll('[data-nav]').forEach(el => el.classList.toggle('active', el.dataset.nav === state.tab));
@@ -1405,7 +1611,7 @@ function render(animate = true) {
   view.className = 'view ' + extraClass;
   view.innerHTML = html;
   if (animate) { view.classList.remove('view-enter'); void view.offsetWidth; view.classList.add('view-enter'); }
-  afterRender();
+  afterRender(resetRail);
 }
 
 function renderHeader() {
@@ -1439,8 +1645,7 @@ function renderHeader() {
 
   updateThemeButton();
   el.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab));
-  const brandEl = el.querySelector('.brand');
-  if (brandEl) brandEl.style.display = (isSub && window.matchMedia('(max-width: 900px)').matches) ? 'none' : '';
+  updateHeaderBrandVisibility();
   requestAnimationFrame(updateTabIndicator);
 }
 
@@ -1455,22 +1660,22 @@ function updateTabIndicator() {
   ind.style.width = ar.width + 'px';
 }
 
-function afterRender() {
+function afterRender(resetRail = true) {
   if (state.screen === 'wizard' && state.wizard) {
     const w = state.wizard;
     const panel = document.getElementById('wzPanel');
     if (panel) panel.innerHTML = stepHTML(w.step, w);
     if (w.step === 3 && w.processing) animateProcFill();
     if (w.step === 3 && w.recorded && w.audioUrl) bindAudioPlayer();
-    requestAnimationFrame(() => updateWizardSteppers(true));
+    requestAnimationFrame(() => updateWizardSteppers(resetRail));
   } else if (state.screen === 'deal') {
     const d = deals.find(x => x.id === state.dealId);
     if (d) {
       const p = LABEL_PROGRESS[d.label];
       const target = p.done === 6 ? 6 : p.active;
       requestAnimationFrame(() => {
-        mountRail('detailRoad', target, true, true);
-        if (state.roadExpanded) mountRail('detailRoadMob', target, true, false);
+        mountRail('detailRoad', target, resetRail, resetRail);
+        if (state.roadExpanded) mountRail('detailRoadMob', target, false, false);
       });
     }
   } else if (state.tab === 'deals') {
@@ -1484,11 +1689,37 @@ function allTasks() {
   return out;
 }
 
+function nextBestActionLabel(label) {
+  if (label === 'research') return 'Research tiếp';
+  if (label === 'scheduled' || label === 'meeting') return 'Ghi âm ngay';
+  if (label === 'review') return 'Duyệt & Đồng bộ';
+  if (label === 'synced') return 'Gửi email';
+  return 'Chi tiết';
+}
+
 function renderHome() {
+  const upcoming = deals.filter(d => d.label === 'scheduled' || d.label === 'meeting').slice(0, 2);
+  const pendingReview = deals.filter(d => d.label === 'review' || d.label === 'synced').slice(0, 2);
+
   return '<section class="home">' +
     '<div class="home-inner">' +
       '<h1 class="home-h"><span>Chào <span class="home-name">Minh</span>, hôm nay chúng ta gặp ai?</span>' + IC.hand + '</h1>' +
-      '<button class="btn btn-primary btn-lg" onclick="openNewDeal()">' + IC.plus + ' Cuộc gặp mới</button>' +
+      '<div class="home-cta-row">' +
+        '<button class="btn btn-primary btn-lg" onclick="openNewDeal()">' + IC.plus + ' Cuộc gặp mới</button>' +
+      '</div>' +
+      '<div class="quick-entry-grid">' +
+        '<button class="quick-entry" onclick="openNewDeal({step:1})"><b>Chuẩn bị gặp khách</b><span>Vào thẳng Bước 1 · Research</span></button>' +
+        '<button class="quick-entry" onclick="openNewDeal({step:3})"><b>Đang ngồi gặp khách</b><span>Vào thẳng Bước 3 · Ghi âm</span></button>' +
+        '<button class="quick-entry" onclick="openNewDeal({step:3,uploadAudio:true})"><b>Đã có file họp / ghi chú</b><span>Tải file xuất biên bản + Task</span></button>' +
+      '</div>' +
+      '<div class="home-pulse">' +
+        '<div class="pulse-card"><div class="pulse-label">Hôm nay sắp gặp</div>' +
+          (upcoming.length ? upcoming.map(d => '<div class="pulse-item"><span><b>' + esc(d.name) + '</b> · ' + esc(d.meeting.time || '—') + '</span><button class="link" onclick="resumeDeal(\'' + d.id + '\')">Ghi âm ngay</button></div>').join('') : '<div class="muted-sm">Không có lịch hẹn hôm nay.</div>') +
+        '</div>' +
+        '<div class="pulse-card"><div class="pulse-label">Chờ duyệt / gửi tiếp</div>' +
+          (pendingReview.length ? pendingReview.map(d => '<div class="pulse-item"><span><b>' + esc(d.name) + '</b> · ' + LABELS[d.label].name + '</span><button class="link" onclick="resumeDeal(\'' + d.id + '\')">' + nextBestActionLabel(d.label) + '</button></div>').join('') : '<div class="muted-sm">Đã xử lý hết.</div>') +
+        '</div>' +
+      '</div>' +
     '</div>' + HOME_SKETCH +
   '</section>';
 }
@@ -1497,26 +1728,32 @@ function renderHome() {
 function newWizard() {
   return {
     mode: 'new', dealId: null, step: 1, maxStep: 1,
-    name: '', industry: '', context: '', contact: '',
+    name: '', industry: '', context: '', contact: '', detailsOpen: false,
     insight: [], pitch: '', analyzed: false, analyzing: false, nameError: false,
-    meetingType: 'offline', cafe: CAFES[0].name, cafesExpanded: false,
+    meetingType: 'offline', cafe: CAFES[0].name, cafesExpanded: false, mapOpen: false,
     useCustomCafe: false, customCafe: '',
     onlineLink: 'https://meet.google.com/abc-defg-hij',
     time: '14:30 hôm nay', customTimeOpen: false, customTime: '',
     recorded: false, processing: false,
     audioUrl: '', audioName: '', audioDuration: 0, audioSource: '',
-    minutes: '', tasks: [],
-    emailTo: '', emailSubject: 'Biên bản buổi trao đổi & bước tiếp theo', emailBody: '',
-    emailSent: false, emailSentAt: '',
-    syncStates: { gtasks: 'idle', trello: 'idle', archive: 'idle' },
-    syncRunning: false, syncDone: false, syncAt: '', pendingAdvance: false
+    minutes: '', minutesPrev: '', tasks: [], tasksPrev: null,
+    emailTo: '', emailToManual: false, emailSubject: 'Biên bản buổi trao đổi & bước tiếp theo', emailBody: '',
+    emailSent: false, emailSending: false, emailSentAt: '',
+    syncStates: { gtasks: 'idle', trello: 'idle', crm: 'idle', archive: 'idle' },
+    syncRunning: false, syncDone: false, syncAt: ''
   };
+}
+
+function buildDefaultEmailTo(w) {
+  const contact = (w.contact || '').trim();
+  const name = (w.name || '').trim();
+  return (contact || 'Anh/Chị phụ trách') + (name ? ' · ' + name : '');
 }
 
 function ensureDraft(w) {
   if (!w.minutes) w.minutes = defaultMinutes();
   if (!w.tasks || !w.tasks.length) w.tasks = defaultTasks();
-  if (!w.emailTo) w.emailTo = (w.contact || 'Anh/Chị phụ trách') + (w.name ? ' · ' + w.name : '');
+  if (!w.emailTo || !w.emailToManual) w.emailTo = buildDefaultEmailTo(w);
   if (!w.emailSubject) w.emailSubject = 'Biên bản buổi trao đổi & bước tiếp theo';
   if (!w.emailBody) w.emailBody = defaultEmail(w.tasks);
 }
@@ -1545,29 +1782,53 @@ function captureCurrentStep() {
   }
   if (w.step === 2) {
     const l = document.getElementById('wzLink'); if (l) w.onlineLink = l.value.trim();
-    const ct = document.getElementById('wzCustomTime'); if (ct) { w.customTime = ct.value.trim(); if (w.customTimeOpen && w.customTime) w.time = w.customTime; }
+    const ct = document.getElementById('wzCustomTime'); if (ct) { w.customTime = ct.value.trim(); if (w.customTimeOpen) w.time = w.customTime; }
     const cc = document.getElementById('wzCustomCafe'); if (cc) { w.customCafe = cc.value.trim(); if (w.useCustomCafe) w.cafe = w.customCafe; }
   }
   if (w.step === 4) {
     const m = document.getElementById('wzMinutes'); if (m) w.minutes = m.innerText.trim();
     const em = document.getElementById('wzEmailBody'); if (em) w.emailBody = em.value;
   }
-  if (w.step === 6) {
+  if (w.step === 6 && !w.emailSent) {
     const to = document.getElementById('wzEmailTo'); if (to) w.emailTo = to.value;
     const sub = document.getElementById('wzEmailSubject'); if (sub) w.emailSubject = sub.value;
     const em = document.getElementById('wzEmailBody6'); if (em) w.emailBody = em.innerText;
   }
 }
 
+function validateStep2(w) {
+  if (w.meetingType === 'online') {
+    if (!(w.onlineLink || '').trim() || !(w.time || '').trim()) {
+      showToast('Nhập link phòng họp và chọn thời gian');
+      return false;
+    }
+    return true;
+  }
+  const cafeVal = w.useCustomCafe ? (w.customCafe || '').trim() : (w.cafe || '').trim();
+  if (!cafeVal || !(w.time || '').trim()) {
+    showToast(w.useCustomCafe ? 'Nhập tên quán cafe và chọn thời gian' : 'Chọn quán cafe và thời gian');
+    return false;
+  }
+  if (w.useCustomCafe) w.cafe = cafeVal;
+  return true;
+}
+
 function goStep(n, dir) {
   const w = state.wizard; if (!w || n < 1 || n > 6) return;
+  if (n >= 4) ensureDraft(w);
   const prev = w.step; w.step = n; w.maxStep = Math.max(w.maxStep, n);
+  saveWizardDraft();
   renderWizardStep(dir == null ? (n > prev ? 1 : -1) : dir, true);
   if (window.scrollY > 60) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function tlClick(n) {
   const w = state.wizard; if (!w || n === w.step) return;
-  if (n <= w.maxStep || n < w.step) { captureCurrentStep(); goStep(n, n > w.step ? 1 : -1); }
+  if (w.processing || w.syncRunning || w.analyzing || w.emailSending) {
+    showToast('Vui lòng chờ xử lý hoàn tất');
+    return;
+  }
+  captureCurrentStep();
+  goStep(n, n > w.step ? 1 : -1);
 }
 function wizardBack() { const w = state.wizard; if (!w || w.step <= 1) return; captureCurrentStep(); goStep(w.step - 1, -1); }
 
@@ -1590,7 +1851,7 @@ function updateWizardSteppers(reset = false) {
       const n = Number(el.dataset.step);
       el.classList.remove('done', 'active', 'pending', 'clickable');
       el.classList.add(n < w.step ? 'done' : n === w.step ? 'active' : 'pending');
-      if (n <= w.maxStep || n < w.step) el.classList.add('clickable');
+      el.classList.add('clickable');
     });
     mountRail('tlv', w.step, true, reset);
   }
@@ -1600,7 +1861,7 @@ function updateWizardSteppers(reset = false) {
       const n = Number(el.dataset.step);
       el.classList.remove('done', 'active', 'pending', 'clickable');
       el.classList.add(n < w.step ? 'done' : n === w.step ? 'active' : 'pending');
-      if (n <= w.maxStep || n < w.step) el.classList.add('clickable');
+      el.classList.add('clickable');
     });
     const fill = document.getElementById('hsFill');
     if (fill) {
@@ -1644,13 +1905,13 @@ function stepHTML(n, w) {
 function wzFoot(w) {
   let disabled = false, label = 'Tiếp tục', action = 'wzNext()', hint = '', showChev = true;
   if (w.step === 1) { disabled = !!w.analyzing; hint = 'Có thể bỏ qua phân tích AI'; }
-  if (w.step === 3) { disabled = !!w.processing || !w.recorded; }
+  if (w.step === 3) { disabled = !!w.processing; hint = w.recorded ? '' : 'Có thể bỏ qua ghi âm để lưu nháp'; }
   if (w.step === 5) {
     if (w.syncRunning) { disabled = true; label = '<span class="spinner on-ink"></span> Đang đồng bộ…'; showChev = false; }
     else if (!w.syncDone) { label = 'Đồng bộ & Tiếp tục'; action = 'wzSyncAndNext()'; }
     else { label = 'Tiếp tục'; action = 'goStep(6, 1)'; }
   }
-  if (w.step === 6) { disabled = !w.emailSent; label = 'Hoàn tất & Lưu cuộc gặp'; action = 'wzFinish()'; }
+  if (w.step === 6) { label = 'Hoàn tất & Lưu cuộc gặp'; action = 'wzFinish()'; hint = w.emailSent ? '' : 'Có thể lưu nháp không cần gửi email'; }
 
   const back = w.step > 1 ? '<button class="btn btn-ghost" onclick="wizardBack()">' + IC.back + ' Quay lại</button>' : '<span class="foot-step">Bước 1 / 6</span>';
   const extraRight = (w.step === 2 && w.meetingType !== 'online')
@@ -1664,16 +1925,20 @@ function wzFoot(w) {
 
 /* Step 1 */
 function step1HTML(w) {
-  return '<div class="step-head"><h2 class="step-title">Research khách hàng</h2><p class="step-desc">Nhập thông tin cơ bản để AI tìm insight và soạn kịch bản tiếp cận. Bạn có thể bỏ qua nếu đã có lịch hẹn.</p></div>' +
+  return '<div class="step-head"><h2 class="step-title">Research khách hàng</h2><p class="step-desc">Chỉ cần 1 ô tối thiểu để AI xuất bản nháp. Bạn có thể bấm mẫu thử hoặc tinh chỉnh sâu hơn sau.</p></div>' +
     '<div class="form-grid">' +
-      '<div class="field span-2"><label class="lbl" for="wzName">Tên công ty / khách hàng <span class="req">*</span></label><input id="wzName" class="input ' + (w.nameError ? 'err' : '') + '" value="' + esc(w.name) + '" placeholder="VD: Nova Tech" autocomplete="off" oninput="wzInput(\'name\', this.value)"><div class="field-err ' + (w.nameError ? '' : 'hidden') + '" id="wzNameErr">Vui lòng nhập tên công ty hoặc khách hàng.</div></div>' +
-      '<div class="field"><label class="lbl" for="wzIndustry">Ngành / lĩnh vực</label><input id="wzIndustry" class="input" value="' + esc(w.industry) + '" placeholder="VD: SaaS Logistics" oninput="wzInput(\'industry\', this.value)"></div>' +
-      '<div class="field"><label class="lbl" for="wzContact">Người liên hệ <span class="opt">tùy chọn</span></label><input id="wzContact" class="input" value="' + esc(w.contact) + '" placeholder="VD: Anh Nam — Head of Sales" oninput="wzInput(\'contact\', this.value)"></div>' +
-      '<div class="field span-2"><label class="lbl" for="wzContext">Bối cảnh, website hoặc mã số thuế</label><textarea id="wzContext" class="input ta" placeholder="VD: Vừa gọi vốn Series A, đang mở rộng đội sales ra miền Nam…" oninput="wzInput(\'context\', this.value)">' + esc(w.context) + '</textarea></div>' +
+      '<div class="field span-2"><label class="lbl" for="wzName"><span>Tên công ty / website</span><button type="button" class="link-btn" onclick="wzFillSample()">Điền nhanh mẫu thử (Nova Tech)</button></label><input id="wzName" class="input ' + (w.nameError ? 'err' : '') + '" value="' + esc(w.name) + '" placeholder="VD: Nova Tech hoặc novatech.vn" autocomplete="off" oninput="wzInput(\'name\', this.value)"><div class="field-err ' + (w.nameError ? '' : 'hidden') + '" id="wzNameErr">Vui lòng nhập tên công ty hoặc bấm điền mẫu thử.</div></div>' +
+      '<div class="field span-2" style="margin-bottom:10px"><button type="button" class="link-btn" onclick="wzToggleDetails()">' + (w.detailsOpen ? 'Thu gọn tinh chỉnh sâu hơn ' + IC.chevUp : '+ Tinh chỉnh sâu hơn (Ngành, Liên hệ, Bối cảnh) ' + IC.chevDown) + '</button></div>' +
+      (w.detailsOpen
+        ? '<div class="field"><label class="lbl" for="wzIndustry">Ngành / lĩnh vực</label><input id="wzIndustry" class="input" value="' + esc(w.industry) + '" placeholder="VD: SaaS Logistics" oninput="wzInput(\'industry\', this.value)"></div>' +
+          '<div class="field"><label class="lbl" for="wzContact">Người liên hệ <span class="opt">tùy chọn</span></label><input id="wzContact" class="input" value="' + esc(w.contact) + '" placeholder="VD: Anh Nam — Head of Sales" oninput="wzInput(\'contact\', this.value)"></div>' +
+          '<div class="field span-2"><label class="lbl" for="wzContext">Bối cảnh, website hoặc mã số thuế</label><textarea id="wzContext" class="input ta" placeholder="VD: Vừa gọi vốn Series A, đang mở rộng đội sales ra miền Nam…" oninput="wzInput(\'context\', this.value)">' + esc(w.context) + '</textarea></div>'
+        : '') +
     '</div>' +
     '<div class="ai-card">' + CORNERS +
       '<div class="ai-head">' +
         '<span class="ai-badge">' + IC.spark + ' Phân tích AI</span><span class="ai-title-txt">Insight & Kịch bản</span>' +
+        (w.analyzed ? '<span class="trust-tag">Độ tin cậy 84% · Mock</span>' : '') +
         '<div class="ai-actions">' +
           (w.analyzed ? '<button class="icon-act-btn" title="Sao chép insight" onclick="copyText(state.wizard.insight.map(x => \'• \' + x).join(\'\\n\'), this)">' + IC.copy + '</button>' : '') +
           (w.analyzing ? '<span class="ai-working"><span class="spinner ai"></span> Đang phân tích…</span>' : '<button class="btn btn-sm ' + (w.analyzed ? 'btn-secondary' : 'btn-ai') + '" onclick="wzAnalyze()">' + (w.analyzed ? 'Phân tích lại' : 'Phân tích bằng AI') + '</button>') +
@@ -1682,10 +1947,28 @@ function step1HTML(w) {
     '</div>' + wzFoot(w);
 }
 
+function wzToggleDetails() {
+  captureCurrentStep();
+  state.wizard.detailsOpen = !state.wizard.detailsOpen;
+  saveWizardDraft();
+  renderWizardStep(0, false);
+}
+function wzFillSample() {
+  const w = state.wizard; if (!w) return;
+  w.name = 'Nova Tech';
+  w.industry = 'SaaS Logistics';
+  w.contact = 'Anh Nam — Head of Sales';
+  w.context = 'SaaS logistics, vừa gọi vốn Series A, đang mở rộng đội sales ra miền Nam.';
+  w.nameError = false;
+  saveWizardDraft();
+  renderWizardStep(0, false);
+  showToast('Đã điền mẫu thử Nova Tech');
+}
+
 function aiBodyHTML(w) {
   if (w.analyzing) return '<div class="skel"><div class="skel-line w80"></div><div class="skel-line w60"></div><div class="skel-line w70"></div></div>';
   if (w.analyzed) {
-    return '<ul class="ins-list">' + w.insight.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>' +
+    return '<ul class="ins-list">' + w.insight.map((i, idx) => '<li>' + esc(i) + '<span class="cite-pill">Nguồn #' + (idx + 1) + '</span></li>').join('') + '</ul>' +
       '<div class="pitch-wrap">' +
         '<div class="pitch-bar"><span class="pitch-lbl">Kịch bản tiếp cận</span>' +
           '<div style="display:flex;gap:4px">' +
@@ -1702,11 +1985,16 @@ function aiBodyHTML(w) {
 function wzInput(key, val) {
   const w = state.wizard; if (!w) return;
   w[key] = val;
+  if (key === 'emailTo') w.emailToManual = true;
+  if ((key === 'name' || key === 'contact') && !w.emailToManual) {
+    w.emailTo = buildDefaultEmailTo(w);
+  }
   if (key === 'name') {
     w.nameError = false;
     const err = document.getElementById('wzNameErr'); if (err) err.classList.add('hidden');
     const inp = document.getElementById('wzName'); if (inp) inp.classList.remove('err');
   }
+  saveWizardDraft();
 }
 
 function wzAnalyze() {
@@ -1714,8 +2002,12 @@ function wzAnalyze() {
   captureCurrentStep();
   if (!w.name.trim()) { w.nameError = true; renderWizardStep(0, false); requestAnimationFrame(() => { const el = document.getElementById('wzName'); if (el) el.focus(); }); return; }
   w.nameError = false; w.analyzing = true; renderWizardStep(0, false);
-  setTimeout(() => {
-    const ind = w.industry || 'doanh nghiệp';
+  clearTimeout(window._analyzeTimer);
+  window._analyzeTimer = setTimeout(() => {
+    window._analyzeTimer = null;
+    if (state.screen !== 'wizard' || state.wizard !== w) return;
+    if (w.step === 1) captureCurrentStep();
+    const ind = (w.industry || '').trim() || 'doanh nghiệp';
     const ctx = (w.context || '').replace(/\s+/g, ' ').trim();
     w.insight = [
       w.name + ' đang mở rộng hoạt động trong lĩnh vực ' + ind + (ctx ? ' — ' + ctx.slice(0, 80) : '') + '.',
@@ -1723,7 +2015,9 @@ function wzAnalyze() {
       'Nổi đau: mất 3–4 giờ/tuần tổng hợp ghi chú, dễ sót follow-up và cam kết sau cuộc gặp.'
     ];
     w.pitch = 'Chào anh/chị, em liên hệ từ PopMinutes. ' + w.name + ' đang đẩy mạnh đội sales — bên em giúp ghi biên bản cuộc họp tự động, tạo task follow-up ngay sau cuộc gọi và xóa audio để bảo mật. Anh/chị có 15 phút cà phê tuần này để em demo nhanh không ạ?';
-    w.analyzed = true; w.analyzing = false; renderWizardStep(0, false);
+    w.analyzed = true; w.analyzing = false;
+    saveWizardDraft();
+    if (w.step === 1) renderWizardStep(0, false);
   }, 850);
 }
 
@@ -1738,14 +2032,19 @@ function step2HTML(w) {
       '<span class="pick-radio"></span>' +
     '</button>').join('');
   const timesHTML = TIMES.map(t => '<button class="chip ' + (!w.customTimeOpen && w.time === t ? 'sel' : '') + '" onclick="wzSetTime(\'' + t + '\')">' + t + '</button>').join('');
+  const mapHTML = w.mapOpen
+    ? '<div class="map-mock"><div class="map-grid">' +
+        CAFES.map((c, i) => '<button type="button" class="map-pin ' + (!w.useCustomCafe && w.cafe === c.name ? 'sel' : '') + '" style="left:' + c.x + '%;top:' + c.y + '%" onclick="wzPickCafe(' + i + ')">' + esc(c.name.split('—')[0].trim()) + '</button>').join('') +
+      '</div><span>Bản đồ tuyến đường (mock) — chạm ghim để đổi quán đối tác.</span></div>'
+    : '';
 
   return '<div class="step-head"><h2 class="step-title">Đặt lịch gặp</h2><p class="step-desc">Chọn hình thức, địa điểm và thời gian. Hệ thống giữ bàn tự động với quán đối tác.</p></div>' +
     '<div class="field"><label class="lbl">Hình thức gặp</label><div class="seg"><button class="seg-btn ' + (offline ? 'active' : '') + '" onclick="wzSetMeetType(\'offline\')">Offline · Quán cafe</button><button class="seg-btn ' + (!offline ? 'active' : '') + '" onclick="wzSetMeetType(\'online\')">Online · Meet / Zoom</button></div></div>' +
     (offline
-      ? '<div class="field"><label class="lbl">Chọn quán đối tác <span class="opt">100+ quán · giữ bàn tự động</span></label>' +
+      ? '<div class="field"><label class="lbl"><span>Chọn quán đối tác <span class="opt">100+ quán · giữ bàn tự động</span></span><button type="button" class="link-btn" onclick="wzToggleMap()">' + (w.mapOpen ? 'Ẩn bản đồ' : 'Xem bản đồ') + '</button></label>' +
           (w.useCustomCafe
             ? '<div class="subcard" style="margin-top:0"><div class="sub-head"><div class="sub-title">Quán bạn tự đặt</div></div><input id="wzCustomCafe" class="input" value="' + esc(w.customCafe) + '" placeholder="VD: Quán cafe tầng 1 toà nhà khách…" oninput="wzSetCustomCafe(this.value)"><div class="row-actions" style="margin-top:8px"><button class="link-btn" onclick="wzResetCustomCafe()">← Chọn lại từ danh sách đối tác</button></div></div>'
-            : '<div class="pick-list">' + cafesHTML + '</div><div class="row-actions" style="margin-top:8px">' +
+            : '<div class="pick-list">' + cafesHTML + '</div>' + mapHTML + '<div class="row-actions" style="margin-top:8px">' +
                 (!w.cafesExpanded ? '<button class="link-btn" onclick="wzToggleCafes()">Xem thêm quán đối tác (còn ' + (CAFES.length - 2) + ' quán) ' + IC.chevDown + '</button>' : '<button class="link-btn" onclick="wzToggleCafes()">Thu gọn ' + IC.chevUp + '</button>') +
               '</div>') +
         '</div>'
@@ -1756,16 +2055,31 @@ function step2HTML(w) {
     '</div>' + wzFoot(w);
 }
 
-function wzToggleCafes() { state.wizard.cafesExpanded = !state.wizard.cafesExpanded; renderWizardStep(0, false); }
-function wzUseCustomCafe() { state.wizard.useCustomCafe = true; renderWizardStep(0, false); requestAnimationFrame(() => { const el = document.getElementById('wzCustomCafe'); if (el) el.focus(); }); }
-function wzResetCustomCafe() { state.wizard.useCustomCafe = false; renderWizardStep(0, false); }
-function wzSetCustomCafe(v) { state.wizard.customCafe = v; state.wizard.cafe = v.trim(); }
-function wzOpenCustomTime() { state.wizard.customTimeOpen = true; renderWizardStep(0, false); requestAnimationFrame(() => { const el = document.getElementById('wzCustomTime'); if (el) el.focus(); }); }
-function wzCloseCustomTime() { state.wizard.customTimeOpen = false; renderWizardStep(0, false); }
-function wzSetCustomTime(v) { state.wizard.customTime = v; if (v.trim()) state.wizard.time = v.trim(); }
-function wzSetMeetType(type) { state.wizard.meetingType = type; if (type === 'online' && !state.wizard.onlineLink) state.wizard.onlineLink = 'https://meet.google.com/abc-defg-hij'; renderWizardStep(0, false); }
-function wzPickCafe(i) { state.wizard.useCustomCafe = false; state.wizard.cafe = CAFES[i].name; renderWizardStep(0, false); }
-function wzSetTime(t) { state.wizard.time = t; state.wizard.customTimeOpen = false; state.wizard.customTime = ''; renderWizardStep(0, false); }
+function wzToggleMap() { state.wizard.mapOpen = !state.wizard.mapOpen; saveWizardDraft(); renderWizardStep(0, false); }
+function wzToggleCafes() { state.wizard.cafesExpanded = !state.wizard.cafesExpanded; saveWizardDraft(); renderWizardStep(0, false); }
+function wzUseCustomCafe() { state.wizard.useCustomCafe = true; saveWizardDraft(); renderWizardStep(0, false); requestAnimationFrame(() => { const el = document.getElementById('wzCustomCafe'); if (el) el.focus(); }); }
+function wzResetCustomCafe() {
+  const w = state.wizard; if (!w) return;
+  w.useCustomCafe = false;
+  w.customCafe = '';
+  if (!CAFES.some(c => c.name === w.cafe)) w.cafe = CAFES[0].name;
+  saveWizardDraft();
+  renderWizardStep(0, false);
+}
+function wzSetCustomCafe(v) { state.wizard.customCafe = v; state.wizard.cafe = v.trim(); saveWizardDraft(); }
+function wzOpenCustomTime() { state.wizard.customTimeOpen = true; saveWizardDraft(); renderWizardStep(0, false); requestAnimationFrame(() => { const el = document.getElementById('wzCustomTime'); if (el) el.focus(); }); }
+function wzCloseCustomTime() {
+  const w = state.wizard; if (!w) return;
+  w.customTimeOpen = false;
+  w.customTime = '';
+  if (TIMES.indexOf(w.time) === -1) w.time = TIMES[0];
+  saveWizardDraft();
+  renderWizardStep(0, false);
+}
+function wzSetCustomTime(v) { state.wizard.customTime = v; state.wizard.time = v.trim(); saveWizardDraft(); }
+function wzSetMeetType(type) { state.wizard.meetingType = type; if (type === 'online' && !state.wizard.onlineLink) state.wizard.onlineLink = 'https://meet.google.com/abc-defg-hij'; saveWizardDraft(); renderWizardStep(0, false); }
+function wzPickCafe(i) { state.wizard.useCustomCafe = false; state.wizard.customCafe = ''; state.wizard.cafe = CAFES[i].name; saveWizardDraft(); renderWizardStep(0, false); }
+function wzSetTime(t) { state.wizard.time = t; state.wizard.customTimeOpen = false; state.wizard.customTime = ''; saveWizardDraft(); renderWizardStep(0, false); }
 
 /* Step 3 */
 function step3HTML(w) {
@@ -1775,7 +2089,7 @@ function step3HTML(w) {
       '<div class="proc-card"><div class="proc-head"><span class="spinner"></span> AI đang xử lý bản ghi âm…</div>' +
         '<div class="proc-steps"><div class="proc-step"><span class="spinner"></span> Chuyển giọng nói thành văn bản</div><div class="proc-step dim"><span class="dot"></span> Trích xuất biên bản & mốc thời gian</div><div class="proc-step dim"><span class="dot"></span> Tạo task & email follow-up</div></div>' +
         '<div class="progress"><div class="progress-fill" id="procFill"></div></div>' +
-        '<p class="note">File ghi âm được xử lý ngay trên trình duyệt demo và xóa khỏi bộ nhớ khi kết thúc phiên.</p>' +
+        '<p class="note">File ghi âm chỉ lưu tạm trong bộ nhớ phiên trên trình duyệt để bạn nghe lại/tải về, và sẽ tự xóa khỏi bộ nhớ khi đóng hoặc hoàn tất cuộc gặp.</p>' +
       '</div>' + wzFoot(w);
   }
   if (w.recorded) {
@@ -1790,7 +2104,8 @@ function step3HTML(w) {
             '<span class="audio-time" id="audioTime">00:00 / ' + fmtSec(w.audioDuration) + '</span>' +
           '</div>' +
           '<audio id="wzAudioEl" preload="metadata" src="' + w.audioUrl + '"></audio>' +
-        '</div>' : '';
+        '</div>'
+      : (w.audioName ? '<div class="note" style="margin-top:12px">Đã khôi phục phiên làm việc sau khi tải lại trang. File audio tạm (' + esc(w.audioName) + ') không được giữ qua phiên reload — bạn có thể ghi âm lại hoặc đổi file nếu cần nghe lại.</div>' : '');
 
     return '<div class="step-head"><h2 class="step-title">Gặp khách</h2><p class="step-desc">Bản ghi âm đã được xử lý. Bạn có thể nghe lại, tải về hoặc tiếp tục duyệt kết quả.</p></div>' +
       '<div class="done-card"><span class="done-ic">' + IC.check + '</span><div><div class="done-title">Đã ghi âm & xử lý xong</div><div class="done-sub">Biên bản, task và email đã được AI soạn ở bước tiếp theo.</div></div></div>' +
@@ -1803,7 +2118,7 @@ function step3HTML(w) {
   return '<div class="step-head"><h2 class="step-title">Gặp khách</h2><p class="step-desc">Ghi âm tối giản ngay tại quán hoặc tải file audio có sẵn. Không phát âm thanh cảnh báo.</p></div>' +
     '<div class="meet-card"><div class="mic-orb"><span class="mic-ring"></span><span class="mic-ring r2"></span>' + IC.mic + '</div>' +
       '<div class="meet-title">Sẵn sàng ghi âm buổi gặp</div>' +
-      '<p class="meet-sub">File ghi âm được xử lý ngay trên trình duyệt demo và xóa khỏi bộ nhớ khi kết thúc phiên.</p>' +
+      '<p class="meet-sub">File ghi âm chỉ lưu tạm trong bộ nhớ phiên trên trình duyệt để bạn nghe lại/tải về, và sẽ tự xóa khỏi bộ nhớ khi đóng hoặc hoàn tất cuộc gặp.</p>' +
       '<div class="meet-actions"><button class="btn btn-primary" onclick="startAmbient()">' + IC.mic + ' Bắt đầu ghi âm</button><button class="btn btn-secondary" onclick="uploadAudio()">Tải file audio có sẵn</button></div>' +
       '<div class="meet-meta">' + (w.meetingType === 'online' ? 'Online' : 'Tại quán') + ' · ' + esc(place || '—') + ' · ' + esc(w.time || '—') + '</div>' +
     '</div>' + wzFoot(w);
@@ -1824,20 +2139,38 @@ function bindAudioPlayer() {
   const timeEl = document.getElementById('audioTime');
   if (!audio || !btn || !seek || !timeEl) return;
 
+  const getDur = () => {
+    const fallback = (state.wizard && state.wizard.audioDuration) ? state.wizard.audioDuration : 0;
+    return (isFinite(audio.duration) && audio.duration > 0) ? audio.duration : fallback;
+  };
   const updateTime = () => {
-    const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (state.wizard?.audioDuration || 0);
+    const dur = getDur();
     timeEl.textContent = fmtSec(audio.currentTime) + ' / ' + fmtSec(dur);
     if (dur > 0) seek.value = String((audio.currentTime / dur) * 100);
   };
   btn.onclick = () => {
-    if (audio.paused) { audio.play().catch(() => showToast('Không phát được audio')); btn.innerHTML = IC.pause; }
-    else { audio.pause(); btn.innerHTML = IC.play; }
+    if (audio.paused) {
+      const p = audio.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => { btn.innerHTML = IC.pause; }).catch(() => {
+          btn.innerHTML = IC.play;
+          showToast('Không phát được audio');
+        });
+      } else {
+        btn.innerHTML = IC.pause;
+      }
+    } else {
+      audio.pause();
+      btn.innerHTML = IC.play;
+    }
   };
+  audio.addEventListener('play', () => { btn.innerHTML = IC.pause; });
+  audio.addEventListener('pause', () => { btn.innerHTML = IC.play; });
   audio.addEventListener('loadedmetadata', updateTime);
   audio.addEventListener('timeupdate', updateTime);
   audio.addEventListener('ended', () => { btn.innerHTML = IC.play; seek.value = '0'; });
   seek.oninput = () => {
-    const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (state.wizard?.audioDuration || 0);
+    const dur = getDur();
     if (dur > 0) audio.currentTime = (Number(seek.value) / 100) * dur;
   };
 }
@@ -1848,18 +2181,21 @@ function step4HTML(w) {
   const taskRows = w.tasks.map((t, i) =>
     '<label class="task-row"><input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="wzToggleTask(' + i + ', this.checked)"><div class="task-body"><div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div><div class="task-meta">' + esc(t.dest) + ' · Hạn ' + esc(t.due) + '</div></div></label>').join('');
 
-  return '<div class="step-head"><h2 class="step-title">Duyệt kết quả</h2><p class="step-desc">AI đã soạn biên bản, task và email follow-up. Bạn có thể chỉnh sửa trực tiếp trước khi đồng bộ.</p></div>' +
-    '<div class="secure-note">' + IC.lock + '<div><b>File ghi âm đã được xóa vĩnh viễn sau khi xử lý.</b><span>Không lưu trên Cloud. Biên bản chỉ trích mốc thời gian & câu nói nguyên văn.</span></div></div>' +
+  return '<div class="step-head"><h2 class="step-title">Duyệt kết quả</h2><p class="step-desc">AI đã soạn biên bản, task và email follow-up. Bạn có thể chỉnh sửa trực tiếp hoặc hoàn tác trước khi đồng bộ.</p></div>' +
+    '<div class="secure-note">' + IC.lock + '<div><b>File ghi âm không lưu trên Cloud.</b><span>Trong bản demo này, file ghi âm chỉ lưu tạm trong bộ nhớ phiên để nghe lại ở Bước 3 và sẽ tự xóa khi đóng hoặc hoàn tất cuộc gặp.</span></div></div>' +
     '<div class="ai-card">' + CORNERS +
-      '<div class="ai-head"><span class="ai-badge">' + IC.spark + ' Phân tích AI</span><span class="ai-title-txt">Biên bản tóm tắt</span>' +
+      '<div class="ai-head"><span class="ai-badge">' + IC.spark + ' Phân tích AI</span><span class="ai-title-txt">Biên bản tóm tắt</span><span class="trust-tag">Timestamp · Mock</span>' +
         '<div class="ai-actions">' +
+          (w.minutesPrev ? '<button class="btn btn-sm btn-secondary" onclick="wzUndoMinutes()">Hoàn tác</button>' : '') +
           '<button class="icon-act-btn" title="Sao chép biên bản" onclick="copyText(state.wizard.minutes, this)">' + IC.copy + '</button>' +
           '<button class="icon-act-btn" title="Chỉnh sửa biên bản" onclick="focusEditable(\'wzMinutes\')">' + IC.edit + '</button>' +
         '</div>' +
       '</div>' +
-      '<div class="minutes" id="wzMinutes" contenteditable="true" oninput="wzInput(\'minutes\', this.innerText)">' + minutesHTML(w.minutes) + '</div>' +
+      '<div class="minutes" id="wzMinutes" contenteditable="true" onfocus="wzSnapshotMinutes()" oninput="wzInput(\'minutes\', this.innerText)">' + minutesHTML(w.minutes) + '</div>' +
     '</div>' +
-    '<div class="subcard"><div class="sub-head"><div><div class="sub-title">Task đề xuất</div><div class="sub-desc">Đẩy sang Google Tasks / Trello khi đồng bộ</div></div><span class="pill pill-slate" id="taskCountPill"><i></i>' + open + ' task còn mở</span></div><div class="task-list" id="wzTaskList">' + taskRows + '</div></div>' +
+    '<div class="subcard"><div class="sub-head"><div><div class="sub-title">Task đề xuất</div><div class="sub-desc">Đẩy sang Google Tasks / Trello / CRM khi đồng bộ</div></div>' +
+      (w.tasksPrev ? '<button class="btn btn-sm btn-secondary" onclick="wzUndoTasks()">Hoàn tác</button>' : '') +
+      '<span class="pill pill-slate" id="taskCountPill"><i></i>' + open + ' task còn mở</span></div><div class="task-list" id="wzTaskList">' + taskRows + '</div></div>' +
     '<div class="ai-card">' + CORNERS +
       '<div class="ai-head"><span class="ai-badge">' + IC.spark + ' Phân tích AI</span><span class="ai-title-txt">Email follow-up</span>' +
         '<div class="ai-actions">' +
@@ -1871,9 +2207,31 @@ function step4HTML(w) {
     '</div>' + wzFoot(w);
 }
 
+function wzSnapshotMinutes() {
+  const w = state.wizard; if (!w) return;
+  if (!w.minutesPrev) w.minutesPrev = w.minutes;
+}
+function wzUndoMinutes() {
+  const w = state.wizard; if (!w || !w.minutesPrev) return;
+  w.minutes = w.minutesPrev;
+  w.minutesPrev = '';
+  saveWizardDraft();
+  renderWizardStep(0, false);
+  showToast('Đã hoàn tác biên bản');
+}
+function wzUndoTasks() {
+  const w = state.wizard; if (!w || !w.tasksPrev) return;
+  w.tasks = w.tasksPrev.map(t => Object.assign({}, t));
+  w.tasksPrev = null;
+  saveWizardDraft();
+  renderWizardStep(0, false);
+  showToast('Đã hoàn tác danh sách task');
+}
 function wzToggleTask(i, checked) {
   const w = state.wizard; if (!w || !w.tasks[i]) return;
+  if (!w.tasksPrev) w.tasksPrev = w.tasks.map(t => Object.assign({}, t));
   w.tasks[i].done = checked;
+  saveWizardDraft();
   const rows = document.querySelectorAll('#wzTaskList .task-row');
   if (rows[i]) { const txt = rows[i].querySelector('.task-text'); if (txt) txt.classList.toggle('done', checked); }
   const pill = document.getElementById('taskCountPill');
@@ -1885,9 +2243,10 @@ function step5HTML(w) {
   const rows = [
     { id: 'gtasks',  name: 'Google Tasks',       sub: w.tasks.length + ' task · Danh sách công việc' },
     { id: 'trello',  name: 'Trello',             sub: '1 board · Thẻ công việc theo cuộc gặp' },
+    { id: 'crm',     name: 'CRM (HubSpot/Pipedrive)', sub: 'Cập nhật deal stage & biên bản cuộc gặp' },
     { id: 'archive', name: 'Lưu trữ bản đầy đủ', sub: 'Biên bản + transcript gửi về email cá nhân' }
   ];
-  return '<div class="step-head"><h2 class="step-title">Đồng bộ kết quả</h2><p class="step-desc">Chọn nơi nhận task và bản lưu trữ. Bạn có thể xem lại nội dung trước khi đồng bộ.</p></div>' +
+  return '<div class="step-head"><h2 class="step-title">Đồng bộ kết quả</h2><p class="step-desc">Chọn nơi nhận task, CRM và bản lưu trữ. Bạn có thể xem lại nội dung trước khi đồng bộ.</p></div>' +
     '<div class="sync-list">' + rows.map(r => '<div class="sync-row" id="sync-' + r.id + '"><div class="sync-ic">' + syncIcon(r.id) + '</div><div class="sync-body"><div class="sync-name">' + r.name + '</div><div class="sync-sub">' + esc(r.sub) + '</div></div><div class="sync-state">' + syncStateHTML(w.syncStates[r.id]) + '</div></div>').join('') + '</div>' +
     '<div class="row-actions"><button class="btn btn-primary" onclick="runSync()" ' + ((w.syncRunning || w.syncDone) ? 'disabled' : '') + '>' +
       (w.syncRunning ? '<span class="spinner on-ink"></span> Đang đồng bộ…' : (w.syncDone ? 'Đã đồng bộ' : 'Đồng bộ ngay')) +
@@ -1910,116 +2269,153 @@ function runSync(cb) {
   w.syncRunning = true;
   if (state.screen === 'wizard' && w.step === 5) renderWizardStep(0, false);
 
-  const ids = ['gtasks', 'trello', 'archive'];
+  const ids = ['gtasks', 'trello', 'crm', 'archive'];
   let i = 0;
   function next() {
+    if (state.screen !== 'wizard' || state.wizard !== w) {
+      w.syncRunning = false;
+      return;
+    }
     if (i >= ids.length) {
       w.syncRunning = false; w.syncDone = true; w.syncAt = nowTime(); w.maxStep = Math.max(w.maxStep, 6);
       ensureDraft(w);
-      if (state.screen === 'wizard' && w.step === 5) renderWizardStep(0, false);
+      saveWizardDraft();
+      if (w.step === 5) renderWizardStep(0, false);
       showToast('Đã đồng bộ xong');
       if (typeof cb === 'function') {
         clearTimeout(window._syncTimer);
-        window._syncTimer = setTimeout(() => { if (state.screen === 'wizard' && state.wizard === w) cb(); }, 300);
+        window._syncTimer = setTimeout(() => {
+          window._syncTimer = null;
+          if (state.screen === 'wizard' && state.wizard === w && w.step === 5) cb();
+        }, 300);
       }
       return;
     }
     const id = ids[i]; w.syncStates[id] = 'running'; updateSyncRow(id, 'running');
     clearTimeout(window._syncTimer);
-    window._syncTimer = setTimeout(() => { w.syncStates[id] = 'done'; updateSyncRow(id, 'done'); i++; next(); }, 380);
+    window._syncTimer = setTimeout(() => {
+      window._syncTimer = null;
+      if (state.screen !== 'wizard' || state.wizard !== w) {
+        w.syncRunning = false;
+        return;
+      }
+      w.syncStates[id] = 'done'; updateSyncRow(id, 'done'); i++; next();
+    }, 380);
   }
   next();
 }
 function wzSyncAndNext() {
   const w = state.wizard; if (!w) return;
   if (w.syncDone) { goStep(6, 1); return; }
-  runSync(() => goStep(6, 1));
+  runSync(() => {
+    if (state.screen === 'wizard' && state.wizard === w && w.step === 5) goStep(6, 1);
+  });
 }
 
 /* Step 6 */
 function step6HTML(w) {
-  return '<div class="step-head"><h2 class="step-title">Gửi email follow-up</h2><p class="step-desc">Bạn có thể chỉnh sửa người nhận, tiêu đề và nội dung trước khi gửi.</p></div>' +
+  const locked = !!w.emailSent;
+  return '<div class="step-head"><h2 class="step-title">Gửi email follow-up</h2><p class="step-desc">' + (locked ? 'Email đã được gửi. Bạn có thể sao chép nội dung hoặc hoàn tất để lưu cuộc gặp.' : 'Bạn có thể chỉnh sửa trước khi gửi, hoặc bấm Hoàn tất & Lưu cuộc gặp để lưu nháp.') + '</p></div>' +
     '<div class="email-preview">' +
-      '<div class="em-row"><span class="em-k">Đến</span><input id="wzEmailTo" class="em-input" value="' + esc(w.emailTo) + '" oninput="wzInput(\'emailTo\', this.value)" /><button class="icon-act-btn subtle" title="Chỉnh sửa người nhận" onclick="focusEditable(\'wzEmailTo\')">' + IC.edit + '</button></div>' +
-      '<div class="em-row"><span class="em-k">Tiêu đề</span><input id="wzEmailSubject" class="em-input" value="' + esc(w.emailSubject) + '" oninput="wzInput(\'emailSubject\', this.value)" /><button class="icon-act-btn subtle" title="Chỉnh sửa tiêu đề" onclick="focusEditable(\'wzEmailSubject\')">' + IC.edit + '</button></div>' +
-      '<div class="em-body-bar"><span>Nội dung email</span><div style="display:flex;gap:4px"><button class="icon-act-btn subtle" title="Sao chép nội dung" onclick="copyText(state.wizard.emailBody, this)">' + IC.copy + '</button><button class="icon-act-btn subtle" title="Chỉnh sửa nội dung" onclick="focusEditable(\'wzEmailBody6\')">' + IC.edit + '</button></div></div>' +
-      '<div class="em-body" id="wzEmailBody6" contenteditable="true" oninput="wzInput(\'emailBody\', this.innerText)">' + esc(w.emailBody) + '</div>' +
+      '<div class="em-row"><span class="em-k">Đến</span><input id="wzEmailTo" class="em-input" value="' + esc(w.emailTo) + '" ' + (locked ? 'disabled' : 'oninput="wzInput(\'emailTo\', this.value)"') + ' />' + (locked ? '' : '<button class="icon-act-btn subtle" title="Chỉnh sửa người nhận" onclick="focusEditable(\'wzEmailTo\')">' + IC.edit + '</button>') + '</div>' +
+      '<div class="em-row"><span class="em-k">Tiêu đề</span><input id="wzEmailSubject" class="em-input" value="' + esc(w.emailSubject) + '" ' + (locked ? 'disabled' : 'oninput="wzInput(\'emailSubject\', this.value)"') + ' />' + (locked ? '' : '<button class="icon-act-btn subtle" title="Chỉnh sửa tiêu đề" onclick="focusEditable(\'wzEmailSubject\')">' + IC.edit + '</button>') + '</div>' +
+      '<div class="em-body-bar"><span>Nội dung email</span><div style="display:flex;gap:4px"><button class="icon-act-btn subtle" title="Sao chép nội dung" onclick="copyText(state.wizard.emailBody, this)">' + IC.copy + '</button>' + (locked ? '' : '<button class="icon-act-btn subtle" title="Chỉnh sửa nội dung" onclick="focusEditable(\'wzEmailBody6\')">' + IC.edit + '</button>') + '</div></div>' +
+      '<div class="em-body" id="wzEmailBody6" contenteditable="' + (locked ? 'false' : 'true') + '"' + (locked ? '' : ' oninput="wzInput(\'emailBody\', this.innerText)"') + '>' + esc(w.emailBody) + '</div>' +
       '<div class="em-attach">Đính kèm: Biên bản đầy đủ · Transcript · ' + w.tasks.length + ' task</div>' +
     '</div>' +
     (w.emailSent
       ? '<div class="done-card"><span class="done-ic">' + IC.check + '</span><div><div class="done-title">Đã gửi email follow-up</div><div class="done-sub">Gửi lúc ' + esc(w.emailSentAt || '') + ' · Bản đầy đủ đã chuyển về email cá nhân của bạn.</div></div></div>'
-      : '<div class="row-actions"><button class="btn btn-primary" id="sendBtn" onclick="sendEmail()">Gửi email follow-up</button><span class="foot-hint">Email được gửi ngay, không cần duyệt thêm.</span></div>') +
+      : '<div class="row-actions"><button class="btn btn-secondary" id="sendBtn" onclick="sendEmail()" ' + (w.emailSending ? 'disabled' : '') + '>' + (w.emailSending ? '<span class="spinner"></span> Đang gửi…' : 'Gửi email follow-up') + '</button><span class="foot-hint">Không bắt buộc gửi trước khi lưu cuộc gặp.</span></div>') +
     wzFoot(w);
 }
 
 function sendEmail() {
-  const w = state.wizard; if (!w || w.emailSent) return;
+  const w = state.wizard; if (!w || w.emailSent || w.emailSending) return;
   captureCurrentStep();
+  if (!(w.emailTo || '').trim()) { showToast('Vui lòng nhập người nhận email'); focusEditable('wzEmailTo'); return; }
+  if (!(w.emailSubject || '').trim()) { showToast('Vui lòng nhập tiêu đề email'); focusEditable('wzEmailSubject'); return; }
+  if (!(w.emailBody || '').trim()) { showToast('Vui lòng nhập nội dung email'); focusEditable('wzEmailBody6'); return; }
+  w.emailSending = true;
   const btn = document.getElementById('sendBtn');
-  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner on-ink"></span> Đang gửi…'; }
-  setTimeout(() => { w.emailSent = true; w.emailSentAt = nowTime(); renderWizardStep(0, false); showToast('Đã gửi email follow-up'); }, 700);
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Đang gửi…'; }
+  clearTimeout(window._emailTimer);
+  window._emailTimer = setTimeout(() => {
+    window._emailTimer = null;
+    if (state.screen !== 'wizard' || state.wizard !== w) { w.emailSending = false; return; }
+    w.emailSending = false;
+    w.emailSent = true;
+    w.emailSentAt = nowTime();
+    saveWizardDraft();
+    if (w.step === 6) renderWizardStep(0, false);
+    showToast('Đã gửi email follow-up');
+  }, 700);
 }
 
 function wzNext() {
-  const w = state.wizard; if (!w || w.analyzing) return;
+  const w = state.wizard; if (!w || w.analyzing || w.processing || w.syncRunning || w.emailSending) return;
   captureCurrentStep();
-  if (w.step === 1) {
-    if (!w.name.trim()) { w.nameError = true; renderWizardStep(0, false); requestAnimationFrame(() => { const el = document.getElementById('wzName'); if (el) el.focus(); }); return; }
-    w.nameError = false; goStep(2, 1); return;
-  }
-  if (w.step === 2) {
-    if (w.meetingType === 'online' && (!w.onlineLink || !w.time)) { showToast('Nhập link phòng họp và chọn thời gian'); return; }
-    if (w.meetingType !== 'online') {
-      const ok = w.useCustomCafe ? !!w.customCafe.trim() : !!w.cafe;
-      if (!ok || !w.time) { showToast('Chọn quán cafe và thời gian'); return; }
-      if (w.useCustomCafe) w.cafe = w.customCafe.trim();
-    }
-    goStep(3, 1); return;
-  }
-  if (w.step === 3) { if (w.recorded && !w.processing) goStep(4, 1); return; }
+  if (w.step === 1) { w.nameError = false; goStep(2, 1); return; }
+  if (w.step === 2) { goStep(3, 1); return; }
+  if (w.step === 3) { if (!w.processing) goStep(4, 1); return; }
   if (w.step === 4) { ensureDraft(w); goStep(5, 1); return; }
   if (w.step === 5) { wzSyncAndNext(); }
 }
 
 function wzFinish() {
-  const w = state.wizard; if (!w || !w.emailSent) return;
+  const w = state.wizard; if (!w) return;
   captureCurrentStep(); ensureDraft(w);
+  const label = w.emailSent ? 'completed' : (w.syncDone ? 'synced' : 'review');
   const deal = {
     id: (w.mode === 'resume' && w.dealId) ? w.dealId : uid('d'),
-    name: w.name.trim() || 'Khách hàng',
-    industry: w.industry.trim() || 'Chưa phân loại',
-    contact: w.contact.trim(),
-    label: 'completed', updatedAt: 'Vừa xong',
+    name: (w.name || '').trim() || 'Khách hàng nháp',
+    industry: (w.industry || '').trim() || 'Chưa phân loại',
+    contact: (w.contact || '').trim(),
+    label, updatedAt: 'Vừa xong',
     context: w.context, insight: w.insight.slice(), pitch: w.pitch,
     meeting: { type: w.meetingType, place: w.meetingType === 'online' ? w.onlineLink : (w.useCustomCafe ? w.customCafe.trim() : w.cafe), time: w.time },
     minutes: w.minutes, tasks: w.tasks.map(t => Object.assign({}, t)),
-    email: { to: w.emailTo, subject: w.emailSubject, body: w.emailBody, sent: true, sentAt: w.emailSentAt || nowTime() }
+    email: { to: w.emailTo, subject: w.emailSubject, body: w.emailBody, sent: !!w.emailSent, sentAt: w.emailSent ? (w.emailSentAt || nowTime()) : '' }
   };
   if (w.mode === 'resume' && w.dealId) {
     const idx = deals.findIndex(d => d.id === w.dealId);
     if (idx >= 0) deals[idx] = deal; else deals.unshift(deal);
   } else deals.unshift(deal);
+  cleanupWizard(w);
+  clearWizardDraft();
   state.tab = 'deals'; state.screen = 'deal'; state.dealId = deal.id; state.wizard = null;
-  render(); window.scrollTo(0, 0); showToast('Đã lưu cuộc gặp · Đã gửi email follow-up');
+  render(); window.scrollTo(0, 0);
+  showToast(w.emailSent ? 'Đã lưu cuộc gặp · Đã gửi email follow-up' : 'Đã lưu nháp cuộc gặp (chưa gửi email)');
 }
 
 function resumeDeal(id) {
   const d = deals.find(x => x.id === id); if (!d) return;
+  cleanupWizard(state.wizard);
   const w = newWizard();
   w.mode = 'resume'; w.dealId = d.id; w.name = d.name; w.industry = d.industry; w.contact = d.contact || '';
   w.context = d.context; w.insight = (d.insight || []).slice(); w.pitch = d.pitch || ''; w.analyzed = w.insight.length > 0;
   w.meetingType = d.meeting.type || 'offline';
   const place = d.meeting.place || '';
-  if (w.meetingType === 'offline' && place && !CAFES.some(c => c.name === place)) { w.useCustomCafe = true; w.customCafe = place; w.cafe = place; }
-  else { w.cafe = w.meetingType === 'online' ? CAFES[0].name : (place || CAFES[0].name); }
+  if (w.meetingType === 'offline' && place) {
+    const cIdx = CAFES.findIndex(c => c.name === place);
+    if (cIdx === -1) { w.useCustomCafe = true; w.customCafe = place; w.cafe = place; }
+    else { w.cafe = place; if (cIdx >= 2) w.cafesExpanded = true; }
+  } else {
+    w.cafe = CAFES[0].name;
+  }
   w.onlineLink = w.meetingType === 'online' ? place : 'https://meet.google.com/abc-defg-hij';
   w.time = d.meeting.time || '';
   w.minutes = d.minutes || ''; w.tasks = (d.tasks || []).map(t => Object.assign({}, t));
-  w.emailTo = d.email.to || (d.contact || 'Anh/Chị phụ trách') + ' · ' + d.name;
-  w.emailSubject = d.email.subject || 'Biên bản buổi trao đổi & bước tiếp theo';
-  w.emailBody = d.email.body || ''; w.emailSent = !!d.email.sent; w.emailSentAt = d.email.sentAt || '';
+  if (d.email && d.email.to) {
+    w.emailTo = d.email.to;
+    w.emailToManual = d.email.to !== buildDefaultEmailTo(w);
+  } else {
+    w.emailTo = buildDefaultEmailTo(w);
+    w.emailToManual = false;
+  }
+  w.emailSubject = (d.email && d.email.subject) || 'Biên bản buổi trao đổi & bước tiếp theo';
+  w.emailBody = (d.email && d.email.body) || ''; w.emailSent = !!(d.email && d.email.sent); w.emailSentAt = (d.email && d.email.sentAt) || '';
   w.syncDone = (d.label === 'synced' || d.label === 'completed');
-  w.syncStates = { gtasks: w.syncDone ? 'done' : 'idle', trello: w.syncDone ? 'done' : 'idle', archive: w.syncDone ? 'done' : 'idle' };
+  w.syncStates = { gtasks: w.syncDone ? 'done' : 'idle', trello: w.syncDone ? 'done' : 'idle', crm: w.syncDone ? 'done' : 'idle', archive: w.syncDone ? 'done' : 'idle' };
   let start = 1;
   if (d.label === 'scheduled' || d.label === 'meeting') start = 3;
   if (d.label === 'review') start = 4;
@@ -2027,68 +2423,246 @@ function resumeDeal(id) {
   w.step = start; w.maxStep = start; w.recorded = start > 3;
   if (start >= 4) ensureDraft(w);
   state.tab = 'home'; state.screen = 'wizard'; state.dealId = null; state.wizard = w;
+  saveWizardDraft();
   render(); window.scrollTo(0, 0);
 }
 
 /* Ambient Recording (Real MediaRecorder + Fallback WAV) */
-let ambTimer = null, ambCapTimer = null, ambSec = 0, _mediaRec = null, _mediaChunks = [], _mediaStream = null;
+let ambTimer = null, ambCapTimer = null, ambFadeTimer = null, ambStopTimer = null, ambSec = 0;
+let _mediaRec = null, _mediaChunks = [], _mediaStream = null;
+let _ambActive = false, _ambSessionId = 0;
+
+function stopStreamTracks(stream) {
+  if (!stream) return;
+  try { stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); } catch (e) {}
+}
+
+function extFromMime(mime) {
+  const m = String(mime || '').toLowerCase();
+  if (m.indexOf('mp4') >= 0 || m.indexOf('m4a') >= 0 || m.indexOf('aac') >= 0) return 'm4a';
+  if (m.indexOf('ogg') >= 0) return 'ogg';
+  if (m.indexOf('wav') >= 0) return 'wav';
+  return 'webm';
+}
+
+function pickSupportedAudioMime() {
+  if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') return '';
+  const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+  for (let i = 0; i < candidates.length; i++) {
+    try { if (MediaRecorder.isTypeSupported(candidates[i])) return candidates[i]; } catch (e) {}
+  }
+  return '';
+}
+
+function setAmbUI(isSim, label, statusText) {
+  const dot = document.getElementById('ambDot');
+  const lbl = document.getElementById('ambLabel');
+  const st = document.getElementById('ambStatus');
+  if (dot) dot.classList.toggle('sim', !!isSim);
+  if (lbl) lbl.textContent = label || (isSim ? 'Ghi âm mô phỏng' : 'Đang ghi âm');
+  if (st) {
+    if (statusText) { st.textContent = statusText; st.classList.remove('hidden'); }
+    else { st.textContent = ''; st.classList.add('hidden'); }
+  }
+}
+
+function startAmbClockAndCaptions() {
+  clearInterval(ambTimer);
+  ambSec = 0;
+  document.getElementById('ambTimer').textContent = '00:00';
+  ambTimer = setInterval(() => {
+    ambSec++;
+    const el = document.getElementById('ambTimer');
+    if (el) el.textContent = fmtSec(ambSec);
+  }, 1000);
+
+  const cap = document.getElementById('ambCap');
+  let ci = 0;
+  if (cap) { cap.style.opacity = '1'; cap.textContent = AMB_CAPTIONS[0]; }
+  clearInterval(ambCapTimer);
+  clearTimeout(ambFadeTimer);
+  ambCapTimer = setInterval(() => {
+    if (!_ambActive || !cap) return;
+    ci = (ci + 1) % AMB_CAPTIONS.length;
+    cap.style.opacity = '0';
+    clearTimeout(ambFadeTimer);
+    ambFadeTimer = setTimeout(() => {
+      if (!_ambActive) return;
+      cap.textContent = AMB_CAPTIONS[ci];
+      cap.style.opacity = '1';
+    }, 220);
+  }, 3000);
+}
+
+function abortAmbient() {
+  _ambActive = false;
+  _ambSessionId++;
+  clearInterval(ambTimer); ambTimer = null;
+  clearInterval(ambCapTimer); ambCapTimer = null;
+  clearTimeout(ambFadeTimer); ambFadeTimer = null;
+  clearTimeout(ambStopTimer); ambStopTimer = null;
+  const rec = _mediaRec;
+  const stream = _mediaStream;
+  _mediaRec = null;
+  _mediaStream = null;
+  _mediaChunks = [];
+  if (rec) {
+    rec.onstop = null;
+    rec.onerror = null;
+    rec.ondataavailable = null;
+    try { if (rec.state !== 'inactive') rec.stop(); } catch (e) {}
+  }
+  stopStreamTracks(stream);
+  const ov = document.getElementById('ambient');
+  if (ov) ov.classList.add('hidden');
+  document.body.classList.remove('no-scroll');
+}
 
 function startAmbient() {
   const w = state.wizard; if (!w) return;
+  pauseAudioElement();
+  abortAmbient();
+  saveWizardDraft();
+
+  _ambActive = true;
+  const sid = ++_ambSessionId;
+  _mediaChunks = []; _mediaRec = null; _mediaStream = null;
+  ambSec = 0;
+
   document.getElementById('ambient').classList.remove('hidden');
   document.body.classList.add('no-scroll');
   document.getElementById('ambName').textContent = w.name || 'Cuộc gặp';
-  ambSec = 0; document.getElementById('ambTimer').textContent = '00:00';
-  clearInterval(ambTimer);
-  ambTimer = setInterval(() => { ambSec++; document.getElementById('ambTimer').textContent = fmtSec(ambSec); }, 1000);
-
+  document.getElementById('ambTimer').textContent = '00:00';
   document.getElementById('ambWave').innerHTML = Array.from({ length: 30 }).map((_, i) => '<span class="wb" style="height:' + (18 + Math.round(Math.random() * 68)) + '%;animation-delay:' + (i * 0.05).toFixed(2) + 's"></span>').join('');
-  const cap = document.getElementById('ambCap'); let ci = 0; cap.textContent = AMB_CAPTIONS[0];
-  clearInterval(ambCapTimer);
-  ambCapTimer = setInterval(() => { ci = (ci + 1) % AMB_CAPTIONS.length; cap.style.opacity = '0'; setTimeout(() => { cap.textContent = AMB_CAPTIONS[ci]; cap.style.opacity = '1'; }, 220); }, 3000);
+  document.getElementById('ambCap').textContent = 'Đang chờ cấp quyền micro…';
+  document.getElementById('ambCap').style.opacity = '1';
   document.getElementById('ambNotes').value = '';
+  setAmbUI(true, 'Chờ quyền micro', 'Vui lòng cho phép micro để ghi âm thật. Bạn có thể bấm kết thúc bất cứ lúc nào để dùng bản mô phỏng.');
 
-  _mediaChunks = []; _mediaRec = null; _mediaStream = null;
+  const enterFallback = (msg) => {
+    if (!_ambActive || sid !== _ambSessionId) return;
+    setAmbUI(true, 'Ghi âm mô phỏng', msg);
+    showToast(msg);
+    startAmbClockAndCaptions();
+  };
+
   try {
-    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined') {
-      navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
-        _mediaStream = stream;
-        _mediaRec = new MediaRecorder(stream);
-        _mediaRec.ondataavailable = e => { if (e.data && e.data.size > 0) _mediaChunks.push(e.data); };
-        _mediaRec.start();
-      }).catch(() => {});
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined')) {
+      enterFallback('Trình duyệt không hỗ trợ ghi âm — đang chạy chế độ mô phỏng.');
+      return;
     }
-  } catch (e) {}
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+      if (!_ambActive || sid !== _ambSessionId) {
+        stopStreamTracks(stream);
+        return;
+      }
+      try {
+        const mime = pickSupportedAudioMime();
+        const rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+        _mediaStream = stream;
+        _mediaRec = rec;
+        rec.ondataavailable = e => { if (e.data && e.data.size > 0) _mediaChunks.push(e.data); };
+        rec.onerror = () => {
+          showToast('Lỗi micro trong khi ghi âm — sẽ dùng bản mô phỏng nếu dữ liệu rỗng.');
+        };
+        rec.start();
+        setAmbUI(false, 'Đang ghi âm', '');
+        startAmbClockAndCaptions();
+      } catch (err) {
+        stopStreamTracks(stream);
+        enterFallback('Không khởi tạo được bộ ghi âm — đang chạy chế độ mô phỏng.');
+      }
+    }).catch(err => {
+      if (!_ambActive || sid !== _ambSessionId) return;
+      const denied = err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError');
+      enterFallback(denied
+        ? 'Bạn đã từ chối quyền micro — đang chạy chế độ mô phỏng.'
+        : 'Không truy cập được micro — đang chạy chế độ mô phỏng.');
+    });
+  } catch (e) {
+    enterFallback('Không truy cập được micro — đang chạy chế độ mô phỏng.');
+  }
 }
 
 function stopAmbient() {
-  clearInterval(ambTimer); clearInterval(ambCapTimer);
+  if (!_ambActive) return;
+  _ambActive = false;
+  const stopSid = ++_ambSessionId;
+
+  clearInterval(ambTimer); ambTimer = null;
+  clearInterval(ambCapTimer); ambCapTimer = null;
+  clearTimeout(ambFadeTimer); ambFadeTimer = null;
+  clearTimeout(ambStopTimer); ambStopTimer = null;
+
   document.getElementById('ambient').classList.add('hidden');
   document.body.classList.remove('no-scroll');
-  const w = state.wizard; if (!w) return;
+
+  const w = state.wizard;
+  const rec = _mediaRec;
+  const stream = _mediaStream;
+  const chunks = _mediaChunks;
+  const recordedSec = ambSec;
+  _mediaRec = null;
+  _mediaStream = null;
+  _mediaChunks = [];
+
+  if (!w) {
+    if (rec) {
+      rec.onstop = null; rec.onerror = null; rec.ondataavailable = null;
+      try { if (rec.state !== 'inactive') rec.stop(); } catch (e) {}
+    }
+    stopStreamTracks(stream);
+    return;
+  }
+
   const notes = document.getElementById('ambNotes').value.trim();
   if (notes) w.context = (w.context ? w.context + '\n' : '') + '[Ghi chú trong buổi gặp] ' + notes;
 
+  let finalized = false;
   const finalizeAudio = (blob, name, source, dur) => {
+    if (finalized) return;
+    finalized = true;
+    clearTimeout(ambStopTimer); ambStopTimer = null;
+    stopStreamTracks(stream);
+    if (stopSid !== _ambSessionId || state.screen !== 'wizard' || state.wizard !== w) return;
+    pauseAudioElement();
     if (w.audioUrl) try { URL.revokeObjectURL(w.audioUrl); } catch (e) {}
     w.audioUrl = URL.createObjectURL(blob);
     w.audioName = name;
     w.audioSource = source;
     w.audioDuration = Math.max(1, dur);
     ensureDraft(w);
-    w.processing = true; renderWizardStep(0, false); animateProcFill();
-    setTimeout(() => { w.processing = false; w.recorded = true; renderWizardStep(0, false); }, 1350);
+    w.processing = true;
+    saveWizardDraft();
+    if (w.step === 3) { renderWizardStep(0, false); animateProcFill(); }
+    clearTimeout(window._procTimer);
+    window._procTimer = setTimeout(() => {
+      window._procTimer = null;
+      if (state.screen !== 'wizard' || state.wizard !== w) { w.processing = false; return; }
+      w.processing = false; w.recorded = true;
+      saveWizardDraft();
+      if (w.step === 3) renderWizardStep(0, false);
+    }, 1350);
   };
 
-  if (_mediaRec && _mediaRec.state !== 'inactive') {
-    _mediaRec.onstop = () => {
-      if (_mediaStream) _mediaStream.getTracks().forEach(t => t.stop());
-      const blob = _mediaChunks.length ? new Blob(_mediaChunks, { type: _mediaRec.mimeType || 'audio/webm' }) : buildFallbackWavBlob(5);
-      finalizeAudio(blob, 'ghi-am-buoi-gap.webm', 'Bản ghi âm buổi gặp', ambSec || 5);
+  if (rec && rec.state !== 'inactive') {
+    const finishFromRec = () => {
+      const hasData = chunks.length > 0;
+      const mime = rec.mimeType || (hasData && chunks[0].type) || 'audio/webm';
+      if (hasData) {
+        const blob = new Blob(chunks, { type: mime });
+        finalizeAudio(blob, 'ghi-am-buoi-gap.' + extFromMime(mime), 'Bản ghi âm buổi gặp', recordedSec || 5);
+      } else {
+        showToast('Không thu được dữ liệu micro — đã chuyển sang bản ghi mô phỏng.');
+        finalizeAudio(buildFallbackWavBlob(5), 'ghi-am-mau-demo.wav', 'Bản ghi âm mô phỏng', recordedSec || 5);
+      }
     };
-    _mediaRec.stop();
+    rec.onstop = finishFromRec;
+    rec.onerror = finishFromRec;
+    ambStopTimer = setTimeout(finishFromRec, 1200);
+    try { rec.stop(); } catch (e) { finishFromRec(); }
   } else {
-    finalizeAudio(buildFallbackWavBlob(5), 'ghi-am-mau-demo.wav', 'Bản ghi âm mô phỏng', ambSec || 5);
+    finalizeAudio(buildFallbackWavBlob(5), 'ghi-am-mau-demo.wav', 'Bản ghi âm mô phỏng', recordedSec || 5);
   }
 }
 
@@ -2100,14 +2674,25 @@ function uploadAudio() {
 function handleAudioFile(inp) {
   const file = inp.files && inp.files[0];
   const w = state.wizard; if (!file || !w) return;
+  abortAmbient();
+  pauseAudioElement();
   if (w.audioUrl) try { URL.revokeObjectURL(w.audioUrl); } catch (e) {}
   w.audioUrl = URL.createObjectURL(file);
   w.audioName = file.name;
   w.audioSource = 'File tải lên';
   w.audioDuration = 0;
   ensureDraft(w);
-  w.processing = true; renderWizardStep(0, false); animateProcFill();
-  setTimeout(() => { w.processing = false; w.recorded = true; renderWizardStep(0, false); }, 1100);
+  w.processing = true;
+  saveWizardDraft();
+  if (w.step === 3) { renderWizardStep(0, false); animateProcFill(); }
+  clearTimeout(window._procTimer);
+  window._procTimer = setTimeout(() => {
+    window._procTimer = null;
+    if (state.screen !== 'wizard' || state.wizard !== w) { w.processing = false; return; }
+    w.processing = false; w.recorded = true;
+    saveWizardDraft();
+    if (w.step === 3) renderWizardStep(0, false);
+  }, 1100);
 }
 
 /* Meetings List */
@@ -2124,28 +2709,30 @@ function filteredDeals() {
 function dealListHTML() {
   const list = filteredDeals();
   if (!list.length) return '<div class="card empty">Không tìm thấy cuộc gặp phù hợp. Thử xóa bộ lọc hoặc bấm <button class="link" onclick="openNewDeal()">Cuộc gặp mới</button>.</div>';
-  return '<div class="deal-list card only-desktop"><div class="deal-head-row"><div>Khách hàng</div><div>Trạng thái</div><div>Lịch hẹn</div><div>Task</div><div style="text-align:right">Cập nhật</div></div>' + list.map(dealRowDesktop).join('') + '</div>' +
+  return '<div class="deal-list card only-desktop"><div class="deal-head-row"><div>Khách hàng</div><div>Trạng thái</div><div>Lịch hẹn</div><div>Task</div><div style="text-align:right">Hành động</div></div>' + list.map(dealRowDesktop).join('') + '</div>' +
     '<div class="deal-cards only-mobile">' + list.map(dealCardMobile).join('') + '</div>';
 }
 
 function dealRowDesktop(d) {
   const open = d.tasks.filter(t => !t.done).length, total = d.tasks.length;
-  return '<button class="deal-row" onclick="openDeal(\'' + d.id + '\')">' +
+  const actionFn = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
+  return '<div class="deal-row" onclick="openDeal(\'' + d.id + '\')">' +
     '<div class="deal-main"><span class="avatar">' + esc(initials(d.name)) + '</span><div style="min-width:0"><div class="deal-name">' + esc(d.name) + '</div><div class="deal-ind">' + esc(d.industry) + '</div></div></div>' +
     '<span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span>' +
     '<div class="deal-col"><div class="deal-v">' + esc(d.meeting.time || 'Chưa đặt') + '</div><div class="deal-v2">' + esc(d.meeting.place || '—') + '</div></div>' +
     '<div class="deal-col"><div class="deal-v">' + (total ? (total - open) + '/' + total + ' xong' : '—') + '</div><div class="deal-v2">' + (open ? open + ' còn mở' : '') + '</div></div>' +
-    '<div class="deal-col right"><div class="deal-v">' + esc(d.updatedAt) + '</div><span class="deal-cta">Chi tiết ' + IC.chev + '</span></div>' +
-  '</button>';
+    '<div class="deal-col right"><div class="deal-v">' + esc(d.updatedAt) + '</div><button type="button" class="deal-cta" onclick="event.stopPropagation();' + actionFn + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
+  '</div>';
 }
 
 function dealCardMobile(d) {
   const open = d.tasks.filter(t => !t.done).length, total = d.tasks.length;
-  return '<button class="deal-card" onclick="openDeal(\'' + d.id + '\')">' +
+  const actionFn = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
+  return '<div class="deal-card" onclick="openDeal(\'' + d.id + '\')">' +
     '<div class="dc-top"><span class="avatar">' + esc(initials(d.name)) + '</span><div class="dc-main"><div class="dc-name">' + esc(d.name) + '</div><div class="dc-ind">' + esc(d.industry) + '</div></div><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
     '<div class="dc-meta"><span class="dc-meta-item">' + IC.cal + ' ' + esc(d.meeting.time || 'Chưa đặt lịch') + '</span>' + (total ? '<span class="dc-meta-item">' + IC.task + ' ' + (total - open) + '/' + total + ' task xong</span>' : '') + '</div>' +
-    '<div class="dc-foot"><span class="dc-upd">Cập nhật ' + esc(d.updatedAt) + '</span><span class="dc-cta">Chi tiết ' + IC.chev + '</span></div>' +
-  '</button>';
+    '<div class="dc-foot"><span class="dc-upd">Cập nhật ' + esc(d.updatedAt) + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + actionFn + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
+  '</div>';
 }
 
 function renderDeals() {
@@ -2175,7 +2762,18 @@ function updateChipArrows() {
   ['chipArrowL', 'chipFadeL'].forEach(id => { const n = document.getElementById(id); if (n) n.classList.toggle('show', showL); });
   ['chipArrowR', 'chipFadeR'].forEach(id => { const n = document.getElementById(id); if (n) n.classList.toggle('show', showR); });
 }
-function setDealFilter(k) { state.dealsFilter = k; const y = window.scrollY; render(false); requestAnimationFrame(() => window.scrollTo(0, y)); }
+function setDealFilter(k) {
+  state.dealsFilter = k;
+  const y = window.scrollY;
+  const cs = document.getElementById('chipsScroll');
+  const cx = cs ? cs.scrollLeft : 0;
+  render(false);
+  requestAnimationFrame(() => {
+    window.scrollTo(0, y);
+    const cs2 = document.getElementById('chipsScroll');
+    if (cs2) { cs2.scrollLeft = cx; updateChipArrows(); }
+  });
+}
 function onDealSearch(v) { state.dealQuery = v; const wrap = document.getElementById('dealListWrap'); if (wrap) wrap.innerHTML = dealListHTML(); }
 
 /* Meeting Detail */
@@ -2214,8 +2812,9 @@ function renderDealDetail() {
       '<div class="detail-main">' +
         '<section class="card pad">' +
           '<div class="card-h"><div class="card-t">Thông tin & Insight</div>' + (d.insight.length ? '<div class="card-h-actions"><button class="icon-act-btn subtle" title="Sao chép insight" onclick="copyDealField(\'' + d.id + '\', \'insight\', this)">' + IC.copy + '</button></div>' : '') + '</div>' +
+          (d.contact ? '<div class="kv" style="margin-bottom:8px"><span>Liên hệ</span><b>' + esc(d.contact) + '</b></div>' : '') +
           (d.context ? '<p class="p">' + esc(d.context) + '</p>' : '') +
-          (d.insight.length ? '<ul class="ins-list">' + d.insight.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>' : '<p class="muted-sm">Chưa có Insight — tiếp tục xử lý để AI phân tích.</p>') +
+          (d.insight.length ? '<ul class="ins-list">' + d.insight.map((i, idx) => '<li>' + esc(i) + '<span class="cite-pill">Nguồn #' + (idx + 1) + '</span></li>').join('') + '</ul>' : '<p class="muted-sm">Chưa có Insight — tiếp tục xử lý để AI phân tích.</p>') +
           (d.pitch ? '<div class="pitch-read"><div class="pitch-read-bar"><span class="k">Kịch bản tiếp cận</span><button class="icon-act-btn subtle" title="Sao chép kịch bản" onclick="copyDealField(\'' + d.id + '\', \'pitch\', this)">' + IC.copy + '</button></div>' + esc(d.pitch) + '</div>' : '') +
         '</section>' +
         '<section class="card pad"><div class="card-h"><div class="card-t">Lịch hẹn</div></div>' +
@@ -2226,7 +2825,9 @@ function renderDealDetail() {
           (d.tasks.length ? '<div class="task-list">' + d.tasks.map((t, i) => '<label class="task-row"><input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="toggleDealTask(\'' + d.id + '\', ' + i + ', this.checked)"><div class="task-body"><div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div><div class="task-meta">' + esc(t.dest) + ' · Hạn ' + esc(t.due) + '</div></div></label>').join('') + '</div>' : '<p class="muted-sm">Chưa có task.</p>') +
         '</section>' +
         '<section class="card pad"><div class="card-h"><div class="card-t">Email follow-up</div>' + (d.email.sent ? '<span class="pill lb-completed"><i></i>Đã gửi</span><div class="card-h-actions"><button class="icon-act-btn subtle" title="Sao chép email" onclick="copyDealField(\'' + d.id + '\', \'email\', this)">' + IC.copy + '</button></div>' : '<span class="pill pill-slate"><i></i>Chưa gửi</span>') + '</div>' +
-          (d.email.sent ? '<div class="kv"><span>Gửi lúc</span><b>' + esc(d.email.sentAt || '—') + '</b></div><div class="pitch-read">' + esc(d.email.body || '') + '</div>' : '<p class="muted-sm">Email sẽ được gửi ở bước cuối của lộ trình.</p>') +
+          (d.email.to ? '<div class="kv"><span>Đến</span><b>' + esc(d.email.to) + '</b></div>' : '') +
+          (d.email.subject ? '<div class="kv"><span>Tiêu đề</span><b>' + esc(d.email.subject) + '</b></div>' : '') +
+          (d.email.sent ? '<div class="kv"><span>Gửi lúc</span><b>' + esc(d.email.sentAt || '—') + '</b></div><div class="pitch-read">' + esc(d.email.body || '') + '</div>' : '<p class="muted-sm" style="margin-top:' + ((d.email.to || d.email.subject) ? '8px' : '0') + '">Email sẽ được gửi ở bước cuối của lộ trình.</p>') +
         '</section>' +
       '</div>' +
     '</div>' +
@@ -2234,8 +2835,10 @@ function renderDealDetail() {
 }
 
 function toggleMobileRoad() {
+  const y = window.scrollY;
   state.roadExpanded = !state.roadExpanded;
-  render(false);
+  render(false, false);
+  requestAnimationFrame(() => window.scrollTo(0, y));
 }
 function copyDealField(id, field, btn) {
   const d = deals.find(x => x.id === id); if (!d) return;
@@ -2252,8 +2855,10 @@ function roadItemHTML(s, p, idx) {
 }
 function toggleDealTask(dealId, idx, checked) {
   const d = deals.find(x => x.id === dealId); if (!d || !d.tasks[idx]) return;
+  const y = window.scrollY;
   d.tasks[idx].done = checked; d.updatedAt = 'Vừa xong';
-  render(false);
+  render(false, false);
+  requestAnimationFrame(() => window.scrollTo(0, y));
 }
 
 /* Tasks Tab */
@@ -2265,12 +2870,33 @@ function renderTasks() {
     '<div class="card">' + (list.length ? list.map(t =>
       '<div class="task-item"><input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="toggleTaskGlobal(\'' + t.dealId + '\', ' + t.idx + ', this.checked)"><div class="task-body"><div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div><div class="task-meta"><button class="deal-link" onclick="openDeal(\'' + t.dealId + '\')">' + esc(t.dealName) + '</button> · ' + esc(t.dest) + ' · Hạn ' + esc(t.due) + '</div></div><button class="btn btn-sm btn-secondary" onclick="openDeal(\'' + t.dealId + '\')">Xem cuộc gặp</button></div>').join('') : '<div class="empty">Không có task nào.</div>') + '</div>';
 }
-function setTaskFilter(f) { state.tasksFilter = f; render(false); }
-function toggleTaskGlobal(dealId, idx, checked) { const d = deals.find(x => x.id === dealId); if (!d || !d.tasks[idx]) return; d.tasks[idx].done = checked; d.updatedAt = 'Vừa xong'; render(false); }
+function setTaskFilter(f) {
+  const y = window.scrollY;
+  state.tasksFilter = f;
+  render(false);
+  requestAnimationFrame(() => window.scrollTo(0, y));
+}
+function toggleTaskGlobal(dealId, idx, checked) {
+  const d = deals.find(x => x.id === dealId); if (!d || !d.tasks[idx]) return;
+  const y = window.scrollY;
+  d.tasks[idx].done = checked; d.updatedAt = 'Vừa xong';
+  render(false);
+  requestAnimationFrame(() => window.scrollTo(0, y));
+}
 
-document.addEventListener('DOMContentLoaded', () => { render(); });
+document.addEventListener('DOMContentLoaded', () => {
+  const fromSandbox = consumeSandboxHandoff();
+  const restored = fromSandbox ? false : restoreWizardDraft();
+  render();
+  if (fromSandbox) showToast('Đã mang dữ liệu từ Sandbox vào cuộc gặp');
+  else if (restored) showToast('Đã khôi phục bản nháp cuộc gặp');
+});
+window.addEventListener('pagehide', () => {
+  if (state.screen === 'wizard' && state.wizard) saveWizardDraft();
+});
 let _resizeTimer = null;
 window.addEventListener('resize', () => {
+  updateHeaderBrandVisibility();
   updateTabIndicator();
   updateChipArrows();
   clearTimeout(_resizeTimer);
@@ -2278,7 +2904,12 @@ window.addEventListener('resize', () => {
     if (state.screen === 'wizard' && state.wizard) updateWizardSteppers(false);
     if (state.screen === 'deal' && state.dealId) {
       const d = deals.find(x => x.id === state.dealId);
-      if (d) { const p = LABEL_PROGRESS[d.label]; mountRail('detailRoad', p.done === 6 ? 6 : p.active, false, false); }
+      if (d) {
+        const p = LABEL_PROGRESS[d.label];
+        const target = p.done === 6 ? 6 : p.active;
+        mountRail('detailRoad', target, false, false);
+        if (state.roadExpanded) mountRail('detailRoadMob', target, false, false);
+      }
     }
   }, 120);
 });
