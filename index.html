@@ -1017,6 +1017,20 @@
     .home-sketch .sk-line { stroke-dashoffset: 0 !important; }
     .home-sketch .sk-steam { opacity: .78 !important; }
   }
+  .gcal-modal-backdrop {
+  position: fixed; inset: 0; z-index: 150;
+  background: rgba(0, 0, 0, .55); backdrop-filter: blur(4px);
+  display: grid; place-items: center; padding: 16px;
+}
+.gcal-modal {
+  width: min(480px, 100%); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px; box-shadow: var(--shadow-lg);
+}
+.gcal-modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.gcal-modal-head b { font-size: 15px; color: var(--ink); }
+.gcal-modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+
 </style>
 </head>
 <body>
@@ -1449,15 +1463,15 @@ function saveWizardDraft() {
       insight: (w.insight || []).slice(),
       syncStates: Object.assign({}, w.syncStates)
     });
-    sessionStorage.setItem(DRAFT_KEY, JSON.stringify(copy));
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(copy));
   } catch (e) {}
 }
 function clearWizardDraft() {
-  try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
 }
 function restoreWizardDraft() {
   try {
-    const raw = sessionStorage.getItem(DRAFT_KEY);
+    const raw = localStorage.getItem(DRAFT_KEY);
     if (!raw) return false;
     const saved = JSON.parse(raw);
     if (!saved || typeof saved.step !== 'number') return false;
@@ -1477,6 +1491,17 @@ function restoreWizardDraft() {
     return false;
   }
 }
+
+// Chặn paste HTML rác vào contenteditable (wzPitch, wzMinutes, wzEmailBody6)
+document.addEventListener('paste', function (e) {
+  const t = e.target;
+  if (t && t.isContentEditable) {
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text);
+  }
+});
+
 
 function consumeSandboxHandoff() {
   try {
@@ -1944,7 +1969,14 @@ function step1HTML(w) {
           (w.analyzing ? '<span class="ai-working"><span class="spinner ai"></span> Đang phân tích…</span>' : '<button class="btn btn-sm ' + (w.analyzed ? 'btn-secondary' : 'btn-ai') + '" onclick="wzAnalyze()">' + (w.analyzed ? 'Phân tích lại' : 'Phân tích bằng AI') + '</button>') +
         '</div>' +
       '</div>' + aiBodyHTML(w) +
-    '</div>' + wzFoot(w);
+    '</div>' + (w.analyzed
+  ? '<div class="subcard"><div class="sub-head"><div class="sub-title">Battlecard nhanh</div><span class="pill pill-slate"><i></i>1 trang</span></div>' +
+      '<div class="kv"><span>Mục tiêu</span><b>Đặt pilot / hẹn demo 15 phút</b></div>' +
+      '<div class="kv"><span>Điểm đau</span><b>' + esc(w.insight[w.insight.length - 1] || 'Tốn thời gian làm biên bản & sót follow-up') + '</b></div>' +
+      '<div class="kv"><span>Bước tiếp</span><b>Ghi âm → duyệt biên bản → đẩy task & email</b></div>' +
+    '</div>'
+  : '')
+ + wzFoot(w);
 }
 
 function wzToggleDetails() {
@@ -2053,6 +2085,7 @@ function step2HTML(w) {
       (!w.customTimeOpen ? '<div class="row-actions" style="margin-top:8px"><button class="link-btn" onclick="wzOpenCustomTime()">+ Nhập thời gian khác</button></div>' :
         '<div style="margin-top:8px"><input id="wzCustomTime" class="input" value="' + esc(w.customTime || (TIMES.indexOf(w.time) === -1 ? w.time : '')) + '" placeholder="VD: 17:15 thứ Năm 18/12…" oninput="wzSetCustomTime(this.value)"><div class="row-actions" style="margin-top:6px"><button class="link-btn" onclick="wzCloseCustomTime()">Ẩn ô nhập</button></div></div>') +
     '</div>' + wzFoot(w);
+  '<div class="row-actions" style="margin-top:8px"><button type="button" class="btn btn-secondary btn-sm" onclick="openGCalInviteModal()">' + IC.cal + ' Thêm vào Google Calendar & Mời khách</button></div>'
 }
 
 function wzToggleMap() { state.wizard.mapOpen = !state.wizard.mapOpen; saveWizardDraft(); renderWizardStep(0, false); }
@@ -2913,6 +2946,44 @@ window.addEventListener('resize', () => {
     }
   }, 120);
 });
+  function buildGCalUrl(w) {
+  const title = encodeURIComponent('Gặp gỡ ' + (w.name || 'khách hàng') + ' — PopMinutes');
+  const place = w.meetingType === 'online' ? (w.onlineLink || '') : (w.useCustomCafe ? w.customCafe : w.cafe);
+  const details = encodeURIComponent(
+    'Khách hàng: ' + (w.name || '—') + '\n' +
+    (w.contact ? 'Liên hệ: ' + w.contact + '\n' : '') +
+    (w.pitch ? '\nKịch bản mở đầu:\n' + w.pitch : '')
+  );
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+    '&text=' + title +
+    '&location=' + encodeURIComponent(place || '') +
+    '&details=' + details;
+}
+
+function openGCalInviteModal() {
+  captureCurrentStep();
+  const w = state.wizard; if (!w) return;
+  const old = document.getElementById('gcalModalBackdrop');
+  if (old) old.remove();
+  const place = w.meetingType === 'online' ? (w.onlineLink || '') : (w.useCustomCafe ? w.customCafe : w.cafe);
+  const el = document.createElement('div');
+  el.id = 'gcalModalBackdrop';
+  el.className = 'gcal-modal-backdrop';
+  el.onclick = function (e) { if (e.target === el) el.remove(); };
+  el.innerHTML =
+    '<div class="gcal-modal">' +
+      '<div class="gcal-modal-head"><b>Thêm vào Google Calendar</b><button class="icon-act-btn subtle" onclick="document.getElementById(\'gcalModalBackdrop\').remove()">✕</button></div>' +
+      '<div class="kv"><span>Khách</span><b>' + esc(w.name || 'Chưa đặt tên') + '</b></div>' +
+      '<div class="kv"><span>Thời gian</span><b>' + esc(w.time || '—') + '</b></div>' +
+      '<div class="kv"><span>Địa điểm</span><b>' + esc(place || '—') + '</b></div>' +
+      '<div class="gcal-modal-actions">' +
+        '<button class="btn btn-secondary btn-sm" onclick="copyText(\'Lịch gặp ' + esc(w.name || '') + ' · ' + esc(w.time || '') + ' · ' + esc(place || '') + '\', this)">Sao chép lời mời</button>' +
+        '<a class="btn btn-primary btn-sm" href="' + buildGCalUrl(w) + '" target="_blank" rel="noopener">Mở Google Calendar</a>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(el);
+}
+
 </script>
 </body>
 </html>
