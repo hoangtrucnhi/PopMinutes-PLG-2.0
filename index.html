@@ -268,12 +268,17 @@
   /* Home */
   .home {
     position: relative;
-    min-height: calc(100vh - 58px - 128px);
-    display: flex; align-items: center; overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 20px;
+    padding-top: 8px;
+    padding-bottom: 18px;
+    overflow: visible;
   }
   .home-inner { position: relative; z-index: 2; max-width: 860px; width: 100%; }
   .home-h {
-    margin: 0 0 22px; padding: 0;
+    margin: 0 0 18px; padding: 0;
     display: flex; align-items: center; gap: .22em;
     font-size: clamp(20px, 4.3vw, 46px);
     font-weight: 600; letter-spacing: -.04em; line-height: 1.08;
@@ -301,16 +306,23 @@
     20%, 40% { transform: rotate(-7deg); }
   }
 
-  .home-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; }
-  .quick-entry-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; max-width: 720px; }
-  .quick-entry {
-    text-align: left; padding: 12px 14px; border-radius: 12px;
-    border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-sm);
-    transition: border-color .15s ease, background-color .15s ease;
+  .home-cta-row { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; z-index: 20; }
+  .new-meeting-wrap { position: relative; display: inline-flex; }
+  .new-meeting-menu {
+    position: absolute; top: calc(100% + 8px); left: 0; min-width: 268px;
+    padding: 6px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border-2);
+    box-shadow: var(--shadow-lg); z-index: 30;
+    display: flex; flex-direction: column; gap: 2px;
   }
-  .quick-entry:hover { border-color: var(--accent); background: var(--surface-2); }
-  .quick-entry b { display: block; font-size: 13px; color: var(--ink); }
-  .quick-entry span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .new-meeting-opt {
+    display: flex; flex-direction: column; align-items: flex-start;
+    width: 100%; text-align: left; padding: 10px 12px; border-radius: 9px;
+    transition: background-color .15s ease;
+  }
+  .new-meeting-opt:hover { background: var(--surface-2); }
+  .new-meeting-opt b { font-size: 13px; color: var(--ink); font-weight: 600; }
+  .new-meeting-opt span { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
   .home-pulse { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 720px; }
   .pulse-card { padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
@@ -319,27 +331,40 @@
   .pulse-item:last-child { border-bottom: none; }
 
   .home-sketch {
-    position: absolute; right: 12px; bottom: 0;
-    width: min(360px, 32vw); color: var(--ink); opacity: .34;
-    pointer-events: none; user-select: none; z-index: 0;
+    position: relative;
+    align-self: flex-end;
+    width: min(360px, 100%);
+    margin-top: 6px;
+    color: var(--ink); opacity: .42;
+    pointer-events: none; user-select: none; z-index: 1;
   }
-  [data-theme="dark"] .home-sketch { opacity: .44; }
+  [data-theme="dark"] .home-sketch { opacity: .52; }
   .home-sketch svg { width: 100%; height: auto; display: block; overflow: visible; }
   .home-sketch .sk-line {
     fill: none; stroke: currentColor; stroke-width: 1.7;
     stroke-linecap: round; stroke-linejoin: round;
-    stroke-dasharray: 1; stroke-dashoffset: 1;
-    animation: sketchDraw 1.15s cubic-bezier(.42, .02, .24, 1) forwards;
+    stroke-dasharray: 1;
+    animation: sketchLoop 5.2s cubic-bezier(.42, .02, .24, 1) infinite;
     animation-delay: var(--d, 0s);
   }
   .home-sketch .sk-steam {
     fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round;
-    opacity: 0; animation: steamIn .7s ease var(--d, 0s) forwards;
+    animation: steamLoop 5.2s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
   }
-  @keyframes sketchDraw { to { stroke-dashoffset: 0; } }
-  @keyframes steamIn { to { opacity: .78; } }
-
-  /* Wizard */
+  @keyframes sketchLoop {
+    0%   { stroke-dashoffset: 1; opacity: .35; }
+    24%  { stroke-dashoffset: 0; opacity: 1; }
+    82%  { stroke-dashoffset: 0; opacity: 1; }
+    100% { stroke-dashoffset: 1; opacity: .35; }
+  }
+  @keyframes steamLoop {
+    0%, 22% { opacity: 0; transform: translateY(4px); }
+    45%     { opacity: .82; transform: translateY(-2px); }
+    80%     { opacity: .55; transform: translateY(-6px); }
+    100%    { opacity: 0; transform: translateY(-8px); }
+  }
+/* Wizard */
   .wizard { max-width: 1060px; overflow-x: clip; }
   .wz-grid { display: grid; grid-template-columns: 262px minmax(0, 1fr); gap: 26px; align-items: start; }
   .wz-side { position: sticky; top: 82px; display: flex; flex-direction: column; gap: 10px; }
@@ -941,7 +966,7 @@
     .hs.only-mobile { display: block !important; }
     .detail-road-mobile.only-mobile { display: block !important; }
     .hero-card.only-mobile { display: block !important; }
-    .quick-entry-grid, .home-pulse { grid-template-columns: 1fr; }
+    .home-pulse { grid-template-columns: 1fr; }
 
     .hdr-inner { height: calc(52px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 14px 0; gap: 10px; }
     .brand-name { font-size: 14.5px; }
@@ -951,10 +976,11 @@
     .view { padding: 16px 14px calc(88px + env(safe-area-inset-bottom)); }
     .app.wizard-mode .view, .view.wizard-view { padding-left: 12px; padding-right: 12px; padding-bottom: 24px; }
 
-    .home { min-height: calc(100vh - 52px - 118px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding-bottom: 84px; }
-    .home-h { margin-bottom: 20px; white-space: normal; flex-wrap: wrap; }
-    .home-sketch { width: 215px; right: 4px; bottom: 0; opacity: .28; }
-    [data-theme="dark"] .home-sketch { opacity: .36; }
+    .home { padding-top: 4px; padding-bottom: 12px; gap: 16px; }
+    .home-h { margin-bottom: 14px; white-space: normal; flex-wrap: wrap; }
+    .home-sketch { width: min(260px, 82vw); align-self: center; opacity: .36; }
+    [data-theme="dark"] .home-sketch { opacity: .45; }
+
 
     .wz-grid { display: block; }
     .wz-panel { padding: 18px 15px 0; border-radius: 14px; }
@@ -1014,7 +1040,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
-    .home-sketch .sk-line { stroke-dashoffset: 0 !important; }
+    .home-sketch .sk-line { stroke-dashoffset: 0 !important; animation: none !important; }
     .home-sketch .sk-steam { opacity: .78 !important; }
   }
   .gcal-modal-backdrop {
@@ -1722,7 +1748,32 @@ function nextBestActionLabel(label) {
   return 'Chi tiết';
 }
 
+let _newMeetingMenuOpen = false;
+
+function toggleNewMeetingMenu(ev) {
+  if (ev) ev.stopPropagation();
+  _newMeetingMenuOpen = !_newMeetingMenuOpen;
+  const menu = document.getElementById('newMeetingMenu');
+  if (menu) menu.classList.toggle('hidden', !_newMeetingMenuOpen);
+}
+
+function pickNewMeetingOption(opts) {
+  _newMeetingMenuOpen = false;
+  openNewDeal(opts);
+}
+
+document.addEventListener('click', (ev) => {
+  if (!_newMeetingMenuOpen) return;
+  const wrap = document.getElementById('newMeetingWrap');
+  if (wrap && !wrap.contains(ev.target)) {
+    _newMeetingMenuOpen = false;
+    const menu = document.getElementById('newMeetingMenu');
+    if (menu) menu.classList.add('hidden');
+  }
+});
+
 function renderHome() {
+  _newMeetingMenuOpen = false;
   const upcoming = deals.filter(d => d.label === 'scheduled' || d.label === 'meeting').slice(0, 2);
   const pendingReview = deals.filter(d => d.label === 'review' || d.label === 'synced').slice(0, 2);
 
@@ -1730,12 +1781,14 @@ function renderHome() {
     '<div class="home-inner">' +
       '<h1 class="home-h"><span>Chào <span class="home-name">Minh</span>, hôm nay chúng ta gặp ai?</span>' + IC.hand + '</h1>' +
       '<div class="home-cta-row">' +
-        '<button class="btn btn-primary btn-lg" onclick="openNewDeal()">' + IC.plus + ' Cuộc gặp mới</button>' +
-      '</div>' +
-      '<div class="quick-entry-grid">' +
-        '<button class="quick-entry" onclick="openNewDeal({step:1})"><b>Chuẩn bị gặp khách</b><span>Vào thẳng Bước 1 · Research</span></button>' +
-        '<button class="quick-entry" onclick="openNewDeal({step:3})"><b>Đang ngồi gặp khách</b><span>Vào thẳng Bước 3 · Ghi âm</span></button>' +
-        '<button class="quick-entry" onclick="openNewDeal({step:3,uploadAudio:true})"><b>Đã có file họp / ghi chú</b><span>Tải file xuất biên bản + Task</span></button>' +
+        '<div class="new-meeting-wrap" id="newMeetingWrap">' +
+          '<button type="button" class="btn btn-primary btn-lg" onclick="toggleNewMeetingMenu(event)" aria-expanded="false" aria-controls="newMeetingMenu">' + IC.plus + ' Cuộc gặp mới ' + IC.chevDown + '</button>' +
+          '<div class="new-meeting-menu hidden" id="newMeetingMenu" role="menu">' +
+            '<button type="button" class="new-meeting-opt" role="menuitem" onclick="pickNewMeetingOption({step:1})"><b>Research khách</b><span>Tìm hiểu khách hàng & kịch bản tiếp cận</span></button>' +
+            '<button type="button" class="new-meeting-opt" role="menuitem" onclick="pickNewMeetingOption({step:3})"><b>Ghi âm</b><span>Vào thẳng màn hình ghi âm buổi gặp</span></button>' +
+            '<button type="button" class="new-meeting-opt" role="menuitem" onclick="pickNewMeetingOption({step:3,uploadAudio:true})"><b>Tải file họp / ghi chú</b><span>Tải file có sẵn để xuất biên bản & task</span></button>' +
+          '</div>' +
+        '</div>' +
       '</div>' +
       '<div class="home-pulse">' +
         '<div class="pulse-card"><div class="pulse-label">Hôm nay sắp gặp</div>' +
@@ -1748,6 +1801,7 @@ function renderHome() {
     '</div>' + HOME_SKETCH +
   '</section>';
 }
+
 
 /* Wizard */
 function newWizard() {
