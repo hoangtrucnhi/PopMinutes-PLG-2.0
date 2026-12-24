@@ -2166,19 +2166,13 @@ function aiBodyHTML(w) {
         '<div class="bc-block"><div class="bc-block-h"><span>Đòn bẩy &amp; Từ chối</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.negotiation.rejections || \'\', this)">' + IC.copy + '</button></div><div class="p" style="margin:0">' + esc(ne.leverage || '') + '\n' + esc(ne.rejections || '') + '</div></div>' +
         '<div class="bc-block"><div class="bc-block-h"><span>Nhượng bộ &amp; Chốt bước tiếp theo</span></div><div class="p" style="margin:0">' + esc(ne.concession || '') + ' → ' + esc(ne.nextStep || '') + '</div></div>';
     }
-        '<div class="bc-block"><div class="bc-block-h"><span>Định vị &amp; Rào cản ngầm</span></div><div class="p" style="margin:0">' + esc(bc.consultation.valuePitch) + ' · ' + esc(bc.consultation.hiddenObjection) + '</div></div>';
-    } else {
-      tabBody =
-        '<div class="bc-block"><div class="bc-block-h"><span>Đòn bẩy &amp; Từ chối</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.negotiation.rejections, this)">' + IC.copy + '</button></div><div class="p" style="margin:0">' + esc(bc.negotiation.leverage) + '\n' + esc(bc.negotiation.rejections) + '</div></div>' +
-        '<div class="bc-block"><div class="bc-block-h"><span>Nhượng bộ &amp; Chốt bước tiếp theo</span></div><div class="p" style="margin:0">' + esc(bc.negotiation.concession) + ' → ' + esc(bc.negotiation.nextStep) + '</div></div>';
-    }
 
     return '<div class="bc-top-grid">' +
         '<div class="bc-score"><div class="bc-score-num">' + bc.fitScore + '/100</div><div class="bc-score-lbl">' + esc(bc.priority) + '</div></div>' +
         '<div class="bc-block" style="margin:0"><div class="bc-block-h"><span>Cơ hội &amp; Gói đề xuất</span></div><div class="p" style="margin:0"><b>' + esc(bc.packageName) + ':</b> ' + esc(bc.opportunity) + '</div><div class="field-hint">' + esc(bc.scoreReason) + '</div></div>' +
       '</div>' +
       '<div class="bc-meta-grid">' +
-        '<div class="bc-meta-box"><div class="bc-meta-k">Lĩnh vực &amp; Quy mô</div><div class="bc-meta-v">' + esc((w.industry || 'B2B') + ' · ' + pr.scale || '') + '</div></div>' +
+        '<div class="bc-meta-box"><div class="bc-meta-k">Lĩnh vực &amp; Quy mô</div><div class="bc-meta-v">' + esc((w.industry || 'B2B') + ' · ' + (pr.scale || '')) + '</div> ```[span_2](start_span)[span_2](end_span)</div>' +
         '<div class="bc-meta-box"><div class="bc-meta-k">Tuyển dụng</div><div class="bc-meta-v">' + esc(pr.hiring || '') + '</div></div>' +
         '<div class="bc-meta-box"><div class="bc-meta-k">Điểm nghẽn</div><div class="bc-meta-v">' + esc(pains[0] || '') + '</div></div>' +
       '</div>' +
