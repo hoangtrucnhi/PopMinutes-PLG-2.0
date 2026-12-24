@@ -2020,7 +2020,6 @@ function step1HTML(w) {
     '<div class="ai-card">' + CORNERS +
       '<div class="ai-head">' +
         '<span class="ai-badge">' + IC.spark + ' Battlecard AI</span><span class="ai-title-txt">Chấm điểm &amp; Kịch bản</span>' +
-        (w.analyzed ? '<span class="trust-tag">Mở đủ 3 tab · Dùng thử</span>' : '') +
         '<div class="ai-actions">' +
           (w.analyzed ? '<button type="button" class="btn btn-sm btn-secondary" onclick="wzDeepScan()" ' + (w.deepScanning ? 'disabled' : '') + '>' + (w.deepScanning ? '<span class="spinner ai"></span> Đang đào sâu…' : 'Đào sâu thêm dữ liệu') + '</button>' : '') +
           (w.analyzing ? '<span class="ai-working"><span class="spinner ai"></span> Đang phân tích…</span>' : '<button type="button" class="btn btn-sm ' + (w.analyzed ? 'btn-secondary' : 'btn-ai') + '" onclick="wzAnalyze()">' + (w.analyzed ? 'Phân tích lại' : 'Phân tích bằng AI') + '</button>') +
@@ -2156,7 +2155,10 @@ function aiBodyHTML(w) {
         '<div class="bc-block"><div class="bc-block-h"><span>Góc mở lời &amp; Call 20s</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.call20s || \'\', this)">' + IC.copy + '</button></div><div class="p" style="margin:0">' + esc(ap.hook || '') + ' — ' + esc(ap.call20s || '') + '</div></div>' +
         '<div class="bc-block"><div class="bc-block-h"><span>Zalo / LinkedIn</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.social || \'\', this)">' + IC.copy + '</button></div><div class="p" style="margin:0">' + esc(ap.social || '') + '</div></div>' +
         '<div class="bc-block"><div class="bc-block-h"><span>Email &amp; Follow-up 3 ngày</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.emailBody || \'\', this)">' + IC.copy + '</button></div><div class="p" style="margin:0"><b>' + esc(ap.emailSubject || '') + '</b>\n' + esc(ap.emailBody || '') + '\n\n<i>Follow-up:</i> ' + esc(ap.followUp3d || '') + '</div>' +
-          '<div class="bc-quick-acts"><a class="btn btn-sm btn-secondary" href="' + mailto + '">Mở Email</a><button type="button" class="btn btn-sm btn-secondary" onclick="copyText(state.wizard.battlecard.approach.social || \'\', this)">Copy Zalo / LinkedIn</button></div></div>';
+          '<div class="bc-quick-acts"><a class="btn btn-sm btn-secondary" href="' + mailto + '">Mở Email</a>
+          <button type="button" onclick="openSocialAndCopy('zalo', this)">Zalo (Copy &amp; mở)</button>
+          <button type="button" onclick="openSocialAndCopy('linkedin', this)">LinkedIn (Copy &amp; mở)</button>
+</div></div>';
     } else if (tab === 'consult') {
       tabBody =
         '<div class="bc-block"><div class="bc-block-h"><span>Câu hỏi khai thác (4 tầng)</span><button type="button" class="btn btn-sm btn-secondary" onclick="wzPinConsultToNotes()">Ghim sang Ghi âm</button></div><ul class="ins-list">' + qs.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul></div>' +
@@ -2172,7 +2174,7 @@ function aiBodyHTML(w) {
         '<div class="bc-block" style="margin:0"><div class="bc-block-h"><span>Cơ hội &amp; Gói đề xuất</span></div><div class="p" style="margin:0"><b>' + esc(bc.packageName) + ':</b> ' + esc(bc.opportunity) + '</div><div class="field-hint">' + esc(bc.scoreReason) + '</div></div>' +
       '</div>' +
       '<div class="bc-meta-grid">' +
-        '<div class="bc-meta-box"><div class="bc-meta-k">Lĩnh vực &amp; Quy mô</div><div class="bc-meta-v">' + esc((w.industry || 'B2B') + ' · ' + (pr.scale || '')) + '</div> ```[span_2](start_span)[span_2](end_span)</div>' +
+        '<div class="bc-meta-box"><div class="bc-meta-k">Lĩnh vực &amp; Quy mô</div><div class="bc-meta-v">' + esc((w.industry || 'B2B') + ' · ' + (pr.scale || '')) + '</div></div>' +
         '<div class="bc-meta-box"><div class="bc-meta-k">Tuyển dụng</div><div class="bc-meta-v">' + esc(pr.hiring || '') + '</div></div>' +
         '<div class="bc-meta-box"><div class="bc-meta-k">Điểm nghẽn</div><div class="bc-meta-v">' + esc(pains[0] || '') + '</div></div>' +
       '</div>' +
@@ -3148,6 +3150,50 @@ function openGCalInviteModal() {
   document.body.appendChild(el);
   const copyBtn = document.getElementById('copyGcalBtn');
   if (copyBtn) copyBtn.onclick = function () { copyText(inviteSummary, copyBtn); };
+}
+  function openSocialAndCopy(channel, btn) {
+  // 1. Lấy đúng nội dung Zalo/LinkedIn đang hiển thị trên card
+  const card = btn ? btn.closest('.card, .bc-card, .section, [class*="card"]') : document;
+  const textEl =
+    (card && card.querySelector('[data-channel="social"]')) ||
+    document.querySelector('[data-channel="social"]');
+  const msg = (textEl ? textEl.innerText : '').trim();
+
+  // 2. Copy ngay trong lúc bấm
+  if (msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).catch(function () {});
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = msg;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+  }
+
+  // 3. Mở app / trang chat tương ứng
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (channel === 'zalo') {
+    if (isMobile) {
+      window.location.href = 'zalo://';
+      setTimeout(function () {
+        window.open('https://chat.zalo.me/', '_blank', 'noopener,noreferrer');
+      }, 700);
+    } else {
+      window.open('https://chat.zalo.me/', '_blank', 'noopener,noreferrer');
+    }
+  } else if (channel === 'linkedin') {
+    if (isMobile) {
+      window.location.href = 'linkedin://messaging';
+      setTimeout(function () {
+        window.open('https://www.linkedin.com/messaging/', '_blank', 'noopener,noreferrer');
+      }, 700);
+    } else {
+      window.open('https://www.linkedin.com/messaging/', '_blank', 'noopener,noreferrer');
+    }
+  }
 }
 </script>
 </body>
