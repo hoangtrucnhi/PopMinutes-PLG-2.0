@@ -640,43 +640,31 @@
     color: var(--ai-ink); background: var(--ai-badge-bg);
   }
   .pitch-wrap { margin-top: 12px; }
-  .pitch-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-  .pitch-lbl { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ai-ink); }
-  .pitch {
-    padding: 11px 13px; border-radius: 8px;
-    background: var(--ai-inner); border: 1px solid var(--ai-border);
-    border-left: 2.5px solid var(--ai-accent);
-    font-size: 13px; line-height: 1.55; color: var(--ink); white-space: pre-wrap;
+  .bc-top-grid { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }
+  .bc-score {
+    padding: 12px; border-radius: 10px; background: var(--ai-inner); border: 1px solid var(--ai-border);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
   }
-  .pitch:focus { outline: none; border-color: var(--ai-accent); box-shadow: 0 0 0 3px var(--ai-badge-bg); }
-  .skel { display: flex; flex-direction: column; gap: 8px; }
-  .skel-line { height: 10px; border-radius: 5px; background: var(--ai-badge-bg); position: relative; overflow: hidden; }
-  .skel-line::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(90deg, transparent, rgba(167, 139, 250, .28), transparent);
-    transform: translateX(-100%); animation: shim 1.2s linear infinite;
+  .bc-score-num { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 24px; font-weight: 700; color: var(--ai-accent); line-height: 1.1; }
+  .bc-score-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-top: 3px; }
+  .bc-meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 12px; }
+  .bc-meta-box { padding: 9px 11px; border-radius: 9px; background: var(--ai-inner); border: 1px solid var(--ai-border); }
+  .bc-meta-k { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--faint); }
+  .bc-meta-v { font-size: 12.5px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+  .bc-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 10px; }
+  .bc-tab {
+    height: 30px; padding: 0 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--ai-border); background: var(--ai-inner); color: var(--muted);
   }
-  .skel-line.w80 { width: 82%; } .skel-line.w60 { width: 62%; } .skel-line.w70 { width: 72%; }
-  @keyframes shim { to { transform: translateX(100%); } }
-
-  .minutes {
-    font-size: 13px; line-height: 1.6; color: var(--ink);
-    border-radius: 8px; padding: 12px 14px;
-    background: var(--ai-inner); border: 1px solid var(--ai-border);
-    border-left: 2.5px solid var(--ai-accent);
-    white-space: pre-wrap; max-height: 280px; overflow: auto;
+  .bc-tab.active { background: var(--ai-accent); border-color: var(--ai-accent); color: #FFFFFF; }
+  .bc-block { padding: 10px 12px; border-radius: 9px; background: var(--ai-inner); border: 1px solid var(--ai-border); margin-bottom: 8px; }
+  .bc-block:last-child { margin-bottom: 0; }
+  .bc-block-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ai-ink); }
+  .bc-quick-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  @media (max-width: 900px) {
+    .bc-top-grid { grid-template-columns: 1fr; }
+    .bc-meta-grid { grid-template-columns: 1fr; }
   }
-  .minutes:focus { outline: none; border-color: var(--ai-accent); box-shadow: 0 0 0 3px var(--ai-badge-bg); }
-  .minutes.ro { background: var(--surface-2); border-color: var(--border); border-left-color: var(--border-2); }
-  .min-line { margin-bottom: 6px; } .min-line:last-child { margin-bottom: 0; }
-  .min-line .tc { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; font-weight: 600; color: var(--accent); margin-right: 4px; }
-  .min-line.sum { color: var(--ink-2); font-weight: 500; }
-
-  .email-ta {
-    min-height: 220px; max-height: 380px; overflow-y: auto; line-height: 1.6;
-    display: block; width: 100%; background: var(--ai-inner); border-color: var(--ai-border);
-  }
-  .email-ta:focus { border-color: var(--ai-accent); box-shadow: 0 0 0 3px var(--ai-badge-bg); }
 
   /* Audio Player Card */
   .audio-card {
@@ -1377,6 +1365,7 @@ function mkDeal(o) {
     contact: o.contact || '',
     insight: o.insight || [],
     pitch: o.pitch || '',
+    sellerOffer: o.sellerOffer || '', battlecard: o.battlecard || null, 
     meeting: Object.assign({ type: 'offline', place: '', time: '' }, o.meeting || {}),
     minutes: o.minutes || '',
     tasks: o.tasks || [],
@@ -1808,7 +1797,9 @@ function newWizard() {
   return {
     mode: 'new', dealId: null, step: 1, maxStep: 1,
     name: '', industry: '', context: '', contact: '', detailsOpen: false,
-    insight: [], pitch: '', analyzed: false, analyzing: false, nameError: false,
+    insight: [], pitch: '', analyzed: false, analyzing: false, nameError: false, deepScanning: false,
+    sellerOffer: '', offerSaved: false,
+    battlecard: null, bcTab: 'approach', pinnedConsult: '',
     meetingType: 'offline', cafe: CAFES[0].name, cafesExpanded: false, mapOpen: false,
     useCustomCafe: false, customCafe: '',
     onlineLink: 'https://meet.google.com/abc-defg-hij',
@@ -2003,109 +1994,187 @@ function wzFoot(w) {
 }
 
 /* Step 1 */
+const OFFER_PRESETS = [
+  { label: 'Mẫu SaaS B2B', text: 'Gói Starter: 20k/user/tháng, tối thiểu 10 user.\nGói Business: 50k/user/tháng, đồng bộ CRM & báo cáo.' },
+  { label: 'Mẫu Dịch vụ / Agency', text: 'Gói Tháng: 18tr/tháng, tối ưu chuyển đổi & kịch bản sales.\nGói Dự án: 45tr/lần, triển khai trọn gói.' }
+];
+
 function step1HTML(w) {
-  return '<div class="step-head"><h2 class="step-title">Research khách hàng</h2><p class="step-desc">Chỉ cần 1 ô tối thiểu để AI xuất bản nháp. Bạn có thể bấm mẫu thử hoặc tinh chỉnh sâu hơn sau.</p></div>' +
+  const offerKey = 'pm_seller_offer_v1';
+  if (!w.sellerOffer) {
+    try { w.sellerOffer = localStorage.getItem(offerKey) || ''; } catch (e) {}
+  }
+  return '<div class="step-head"><h2 class="step-title">Research khách hàng</h2><p class="step-desc">Dán tên công ty, website hoặc mã số thuế — AI trả về Battlecard chấm điểm &amp; kịch bản 3 tab trong dưới 60 giây.</p></div>' +
     '<div class="form-grid">' +
-      '<div class="field span-2"><label class="lbl" for="wzName"><span>Tên công ty / website</span><button type="button" class="link-btn" onclick="wzFillSample()">Điền nhanh mẫu thử (Nova Tech)</button></label><input id="wzName" class="input ' + (w.nameError ? 'err' : '') + '" value="' + esc(w.name) + '" placeholder="VD: Nova Tech hoặc novatech.vn" autocomplete="off" oninput="wzInput(\'name\', this.value)"><div class="field-err ' + (w.nameError ? '' : 'hidden') + '" id="wzNameErr">Vui lòng nhập tên công ty hoặc bấm điền mẫu thử.</div></div>' +
-      '<div class="field span-2" style="margin-bottom:10px"><button type="button" class="link-btn" onclick="wzToggleDetails()">' + (w.detailsOpen ? 'Thu gọn tinh chỉnh sâu hơn ' + IC.chevUp : '+ Tinh chỉnh sâu hơn (Ngành, Liên hệ, Bối cảnh) ' + IC.chevDown) + '</button></div>' +
+      '<div class="field span-2"><label class="lbl" for="wzName"><span>Tên công ty, website hoặc mã số thuế</span><button type="button" class="link-btn" onclick="wzFillSample()">Điền nhanh mẫu thử (Nova Tech)</button></label><input id="wzName" class="input ' + (w.nameError ? 'err' : '') + '" value="' + esc(w.name) + '" placeholder="VD: Nova Tech, novatech.vn hoặc 0316xxxxxx" autocomplete="off" oninput="wzInput(\'name\', this.value)"><div class="field-err ' + (w.nameError ? '' : 'hidden') + '" id="wzNameErr">Vui lòng nhập tên công ty, website hoặc mã số thuế.</div></div>' +
+      '<div class="field span-2" style="margin-bottom:10px"><button type="button" class="link-btn" onclick="wzToggleDetails()">' + (w.detailsOpen ? 'Thu gọn tinh chỉnh sâu hơn ' + IC.chevUp : '+ Tinh chỉnh sâu hơn (Ngành, Liên hệ, Bối cảnh &amp; Bảng giá) ' + IC.chevDown) + '</button></div>' +
       (w.detailsOpen
         ? '<div class="field"><label class="lbl" for="wzIndustry">Ngành / lĩnh vực</label><input id="wzIndustry" class="input" value="' + esc(w.industry) + '" placeholder="VD: SaaS Logistics" oninput="wzInput(\'industry\', this.value)"></div>' +
           '<div class="field"><label class="lbl" for="wzContact">Người liên hệ <span class="opt">tùy chọn</span></label><input id="wzContact" class="input" value="' + esc(w.contact) + '" placeholder="VD: Anh Nam — Head of Sales" oninput="wzInput(\'contact\', this.value)"></div>' +
-          '<div class="field span-2"><label class="lbl" for="wzContext">Bối cảnh, website hoặc mã số thuế</label><textarea id="wzContext" class="input ta" placeholder="VD: Vừa gọi vốn Series A, đang mở rộng đội sales ra miền Nam…" oninput="wzInput(\'context\', this.value)">' + esc(w.context) + '</textarea></div>'
+          '<div class="field span-2"><label class="lbl" for="wzContext">Bối cảnh bổ sung (bài đăng, tuyển dụng, ghi chú)</label><textarea id="wzContext" class="input ta" placeholder="VD: Vừa gọi vốn Series A, đang mở rộng đội sales ra miền Nam…" oninput="wzInput(\'context\', this.value)">' + esc(w.context) + '</textarea></div>' +
+          '<div class="field span-2"><label class="lbl" for="wzOffer"><span>Giải pháp &amp; bảng giá của bạn <span class="opt">lưu 1 lần cho các lần sau</span></span><span style="display:flex;gap:6px">' +
+            OFFER_PRESETS.map((p, i) => '<button type="button" class="link-btn" onclick="wzApplyOfferPreset(' + i + ')">' + p.label + '</button>').join('') +
+          '</span></label><textarea id="wzOffer" class="input ta" placeholder="Nhập gói dịch vụ &amp; mức giá để AI chấm fit_score chính xác hơn…" oninput="wzSaveOffer(this.value)">' + esc(w.sellerOffer) + '</textarea></div>'
         : '') +
     '</div>' +
     '<div class="ai-card">' + CORNERS +
       '<div class="ai-head">' +
-        '<span class="ai-badge">' + IC.spark + ' Phân tích AI</span><span class="ai-title-txt">Insight & Kịch bản</span>' +
-        (w.analyzed ? '<span class="trust-tag">Độ tin cậy 84% · Mock</span>' : '') +
+        '<span class="ai-badge">' + IC.spark + ' Battlecard AI</span><span class="ai-title-txt">Chấm điểm &amp; Kịch bản</span>' +
+        (w.analyzed ? '<span class="trust-tag">Mở đủ 3 tab · Dùng thử</span>' : '') +
         '<div class="ai-actions">' +
-          (w.analyzed ? '<button class="icon-act-btn" title="Sao chép insight" onclick="copyText(state.wizard.insight.map(x => \'• \' + x).join(\'\\n\'), this)">' + IC.copy + '</button>' : '') +
-          (w.analyzing ? '<span class="ai-working"><span class="spinner ai"></span> Đang phân tích…</span>' : '<button class="btn btn-sm ' + (w.analyzed ? 'btn-secondary' : 'btn-ai') + '" onclick="wzAnalyze()">' + (w.analyzed ? 'Phân tích lại' : 'Phân tích bằng AI') + '</button>') +
+          (w.analyzed ? '<button type="button" class="btn btn-sm btn-secondary" onclick="wzDeepScan()" ' + (w.deepScanning ? 'disabled' : '') + '>' + (w.deepScanning ? '<span class="spinner ai"></span> Đang đào sâu…' : 'Đào sâu thêm dữ liệu') + '</button>' : '') +
+          (w.analyzing ? '<span class="ai-working"><span class="spinner ai"></span> Đang phân tích…</span>' : '<button type="button" class="btn btn-sm ' + (w.analyzed ? 'btn-secondary' : 'btn-ai') + '" onclick="wzAnalyze()">' + (w.analyzed ? 'Phân tích lại' : 'Phân tích bằng AI') + '</button>') +
         '</div>' +
       '</div>' + aiBodyHTML(w) +
-    '</div>' + (w.analyzed
-  ? '<div class="subcard"><div class="sub-head"><div class="sub-title">Battlecard nhanh</div><span class="pill pill-slate"><i></i>1 trang</span></div>' +
-      '<div class="kv"><span>Mục tiêu</span><b>Đặt pilot / hẹn demo 15 phút</b></div>' +
-      '<div class="kv"><span>Điểm đau</span><b>' + esc(w.insight[w.insight.length - 1] || 'Tốn thời gian làm biên bản & sót follow-up') + '</b></div>' +
-      '<div class="kv"><span>Bước tiếp</span><b>Ghi âm → duyệt biên bản → đẩy task & email</b></div>' +
-    '</div>'
-  : '')
- + wzFoot(w);
+    '</div>' + wzFoot(w);
 }
 
-function wzToggleDetails() {
-  captureCurrentStep();
-  state.wizard.detailsOpen = !state.wizard.detailsOpen;
+function wzApplyOfferPreset(i) {
+  const w = state.wizard; if (!w || !OFFER_PRESETS[i]) return;
+  wzSaveOffer(OFFER_PRESETS[i].text);
+  renderWizardStep(0, false);
+  showToast('Đã áp dụng ' + OFFER_PRESETS[i].label);
+}
+function wzSaveOffer(val) {
+  const w = state.wizard; if (!w) return;
+  w.sellerOffer = val;
+  try { localStorage.setItem('pm_seller_offer_v1', val); } catch (e) {}
+  saveWizardDraft();
+}
+function wzSetBcTab(tab) {
+  const w = state.wizard; if (!w) return;
+  w.bcTab = tab;
   saveWizardDraft();
   renderWizardStep(0, false);
 }
-function wzFillSample() {
-  const w = state.wizard; if (!w) return;
-  w.name = 'Nova Tech';
-  w.industry = 'SaaS Logistics';
-  w.contact = 'Anh Nam — Head of Sales';
-  w.context = 'SaaS logistics, vừa gọi vốn Series A, đang mở rộng đội sales ra miền Nam.';
-  w.nameError = false;
+function wzPinConsultToNotes() {
+  const w = state.wizard; if (!w || !w.battlecard) return;
+  const qs = (w.battlecard.consultation.questions || []).slice(0, 3).join(' | ');
+  w.pinnedConsult = qs;
+  w.context = (w.context ? w.context + '\n' : '') + '[Ghim câu hỏi tư vấn] ' + qs;
   saveWizardDraft();
-  renderWizardStep(0, false);
-  showToast('Đã điền mẫu thử Nova Tech');
+  showToast('Đã ghim câu hỏi tư vấn để dùng ở Bước Ghi âm');
+}
+
+function buildBattlecard(w, isDeep) {
+  const name = (w.name || 'Doanh nghiệp').trim();
+  const ind = (w.industry || '').trim() || 'B2B / Dịch vụ';
+  const fitScore = isDeep ? 88 : 82;
+  const priority = fitScore >= 85 ? 'Ưu tiên cao' : 'Tiềm năng';
+  const offerHint = (w.sellerOffer || '').trim() ? 'Khớp gói Đội nhóm theo bảng giá đã lưu.' : 'Dùng gói chuẩn (chưa cấu hình bảng giá riêng).';
+  const emailSubject = 'Trao đổi nhanh về quy trình họp & follow-up cho ' + name;
+  const emailBody = 'Chào anh/chị,\n\nEm thấy ' + name + ' đang mở rộng vận hành. PopMinutes giúp tự động hóa biên bản & task sau cuộc gặp.\n\nAnh/chị rảnh 15 phút cà phê tuần này để trao đổi không ạ?';
+  return {
+    fitScore,
+    priority,
+    scoreReason: offerHint + (isDeep ? ' Đã đối chiếu thêm tín hiệu tuyển dụng & tin tức.' : ' Chế độ quét nhanh dưới 60s.'),
+    opportunity: 'Rút ngắn 3–4 giờ/tuần tổng hợp biên bản và giảm sót action items sau cuộc gặp khách hàng.',
+    packageName: 'Gói Đội nhóm (Pilot 5–12 seats)',
+    packageReason: offerHint,
+    profile: {
+      scale: isDeep ? '50–150 nhân sự (ước lượng)' : 'Đang cập nhật quy mô',
+      hiring: isDeep ? 'Đang tuyển Account Executive & Ops' : 'Chưa đào sâu tuyển dụng',
+      signals: isDeep
+        ? ['Mở rộng đội kinh doanh khu vực phía Nam', 'Tăng tần suất họp đối tác / triển khai']
+        : ['Có dấu hiệu cần chuẩn hóa follow-up sau họp'],
+      pains: [
+        'Ghi chú rời rạc sau buổi gặp khách hàng',
+        'Chậm gửi email xác nhận & đồng bộ task sang CRM/Trello'
+      ]
+    },
+    approach: {
+      hook: 'Mở đầu bằng bài toán thất thoát thông tin sau cuộc gặp 1-1.',
+      call20s: '“Chào anh/chị, em là Minh từ PopMinutes — 20 giây thôi, bên em giúp đội sales chốt task ngay sau buổi cafe với khách.”',
+      social: 'Chào anh/chị, em thấy ' + name + ' đang đẩy mạnh ' + ind + '. Em có bản tóm tắt 1 trang cách rút gọn biên bản họp B2B — gửi anh/chị tham khảo nhé?',
+      emailSubject,
+      emailBody,
+      followUp3d: 'Em gửi lại gợi ý lịch demo 15 phút tuần này cho ' + name + ' để tiện đối chiếu.'
+    },
+    consultation: {
+      questions: [
+        '1. Hiện đội đang mất bao lâu để chuyển ghi chú buổi gặp thành task?',
+        '2. Điểm nghẽn lớn nhất khi bàn giao thông tin từ sales sang CS/Ops là gì?',
+        '3. Anh/chị đang đo lường tỷ lệ sót follow-up bằng cách nào?',
+        '4. Nếu rút ngắn 80% thời gian làm biên bản, đội sẽ ưu tiên việc gì?'
+      ],
+      valuePitch: 'Ghi âm tối giản, tự xóa audio sau phiên, xuất biên bản + task đúng ngữ cảnh.',
+      hiddenObjection: 'Ngại đổi thói quen công cụ → đề xuất pilot 1 đội nhỏ trong 14 ngày.'
+    },
+    negotiation: {
+      leverage: 'Bắt đầu bằng gói pilot có giới hạn seat để giảm rủi ro triển khai.',
+      rejections: '• “Đang dùng tool khác” → So sánh chi phí ẩn & thời gian dọn task.\n• “Chưa có ngân sách” → Tách giai đoạn đầu theo số người dùng thực tế.',
+      concession: 'Giữ nguyên giá pilot nếu chốt lịch kickoff trong tuần.',
+      nextStep: 'Chốt 15 phút demo trực tiếp + gửi bản tóm tắt điều khoản.'
+    }
+  };
 }
 
 function aiBodyHTML(w) {
   if (w.analyzing) return '<div class="skel"><div class="skel-line w80"></div><div class="skel-line w60"></div><div class="skel-line w70"></div></div>';
-  if (w.analyzed) {
-    return '<ul class="ins-list">' + w.insight.map((i, idx) => '<li>' + esc(i) + '<span class="cite-pill">Nguồn #' + (idx + 1) + '</span></li>').join('') + '</ul>' +
+  if (w.analyzed && w.battlecard) {
+    const bc = w.battlecard;
+    const tab = w.bcTab || 'approach';
+    let tabBody = '';
+    if (tab === 'approach') {
+      const mailto = 'mailto:?subject=' + encodeURIComponent(bc.approach.emailSubject) + '&body=' + encodeURIComponent(bc.approach.emailBody);
+      tabBody =
+        '<div class="bc-block"><div class="bc-block-h"><span>Góc mở lời &amp; Call 20s</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.call20s, this)">' + IC.copy + '</button></div><div class="p" style="margin:0">' + esc(bc.approach.hook) + ' — ' + esc(bc.approach.call20s) + '</div></div>' +
+        '<div class="bc-block"><div class="bc-block-h"><span>Zalo / LinkedIn</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.social, this)">' + IC.copy + '</button></div><div class="p" style="margin:0">' + esc(bc.approach.social) + '</div></div>' +
+        '<div class="bc-block"><div class="bc-block-h"><span>Email &amp; Follow-up 3 ngày</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.emailBody, this)">' + IC.copy + '</button></div><div class="p" style="margin:0"><b>' + esc(bc.approach.emailSubject) + '</b>\n' + esc(bc.approach.emailBody) + '\n\n<i>Follow-up:</i> ' + esc(bc.approach.followUp3d) + '</div>' +
+          '<div class="bc-quick-acts"><a class="btn btn-sm btn-secondary" href="' + mailto + '">Mở Email</a><button type="button" class="btn btn-sm btn-secondary" onclick="copyText(state.wizard.battlecard.approach.social, this)">Copy Zalo / LinkedIn</button></div></div>';
+    } else if (tab === 'consult') {
+      tabBody =
+        '<div class="bc-block"><div class="bc-block-h"><span>Câu hỏi khai thác (4 tầng)</span><button type="button" class="btn btn-sm btn-secondary" onclick="wzPinConsultToNotes()">Ghim sang Ghi âm</button></div><ul class="ins-list">' + bc.consultation.questions.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul></div>' +
+        '<div class="bc-block"><div class="bc-block-h"><span>Định vị &amp; Rào cản ngầm</span></div><div class="p" style="margin:0">' + esc(bc.consultation.valuePitch) + ' · ' + esc(bc.consultation.hiddenObjection) + '</div></div>';
+    } else {
+      tabBody =
+        '<div class="bc-block"><div class="bc-block-h"><span>Đòn bẩy &amp; Từ chối</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.negotiation.rejections, this)">' + IC.copy + '</button></div><div class="p" style="margin:0">' + esc(bc.negotiation.leverage) + '\n' + esc(bc.negotiation.rejections) + '</div></div>' +
+        '<div class="bc-block"><div class="bc-block-h"><span>Nhượng bộ &amp; Chốt bước tiếp theo</span></div><div class="p" style="margin:0">' + esc(bc.negotiation.concession) + ' → ' + esc(bc.negotiation.nextStep) + '</div></div>';
+    }
+
+    return '<div class="bc-top-grid">' +
+        '<div class="bc-score"><div class="bc-score-num">' + bc.fitScore + '/100</div><div class="bc-score-lbl">' + esc(bc.priority) + '</div></div>' +
+        '<div class="bc-block" style="margin:0"><div class="bc-block-h"><span>Cơ hội &amp; Gói đề xuất</span></div><div class="p" style="margin:0"><b>' + esc(bc.packageName) + ':</b> ' + esc(bc.opportunity) + '</div><div class="field-hint">' + esc(bc.scoreReason) + '</div></div>' +
+      '</div>' +
+      '<div class="bc-meta-grid">' +
+        '<div class="bc-meta-box"><div class="bc-meta-k">Lĩnh vực &amp; Quy mô</div><div class="bc-meta-v">' + esc((w.industry || 'B2B') + ' · ' + bc.profile.scale) + '</div></div>' +
+        '<div class="bc-meta-box"><div class="bc-meta-k">Tuyển dụng</div><div class="bc-meta-v">' + esc(bc.profile.hiring) + '</div></div>' +
+        '<div class="bc-meta-box"><div class="bc-meta-k">Điểm nghẽn</div><div class="bc-meta-v">' + esc(bc.profile.pains[0] || '') + '</div></div>' +
+      '</div>' +
+      '<div class="bc-tabs" role="tablist">' +
+        '<button type="button" class="bc-tab ' + (tab === 'approach' ? 'active' : '') + '" onclick="wzSetBcTab(\'approach\')">1. Tiếp cận</button>' +
+        '<button type="button" class="bc-tab ' + (tab === 'consult' ? 'active' : '') + '" onclick="wzSetBcTab(\'consult\')">2. Tư vấn</button>' +
+        '<button type="button" class="bc-tab ' + (tab === 'negotiate' ? 'active' : '') + '" onclick="wzSetBcTab(\'negotiate\')">3. Đàm phán</button>' +
+      '</div>' +
+      tabBody +
       '<div class="pitch-wrap">' +
-        '<div class="pitch-bar"><span class="pitch-lbl">Kịch bản tiếp cận</span>' +
-          '<div style="display:flex;gap:4px">' +
-            '<button class="icon-act-btn" title="Sao chép kịch bản" onclick="copyText(state.wizard.pitch, this)">' + IC.copy + '</button>' +
-            '<button class="icon-act-btn" title="Chỉnh sửa kịch bản" onclick="focusEditable(\'wzPitch\')">' + IC.edit + '</button>' +
-          '</div>' +
-        '</div>' +
+        '<div class="pitch-bar"><span class="pitch-lbl">Kịch bản mở đầu dùng cho cuộc gặp</span><button type="button" class="icon-act-btn" title="Sao chép kịch bản" onclick="copyText(state.wizard.pitch, this)">' + IC.copy + '</button></div>' +
         '<div class="pitch" id="wzPitch" contenteditable="true" oninput="wzInput(\'pitch\', this.innerText)">' + esc(w.pitch) + '</div>' +
       '</div>';
   }
-  return '<div class="ai-idle-row"><p class="ai-hint">AI sẽ đọc bối cảnh, tìm nổi đau và soạn kịch bản tiếp cận. Bạn có thể bỏ qua bước này và tiếp tục.</p></div>';
+  return '<div class="ai-idle-row"><p class="ai-hint">AI sẽ chấm điểm cơ hội, lập chân dung doanh nghiệp và soạn kịch bản 3 tab (mở sẵn trong hạn mức dùng thử). Có thể bỏ qua để đi tiếp.</p></div>';
 }
 
-function wzInput(key, val) {
-  const w = state.wizard; if (!w) return;
-  w[key] = val;
-  if (key === 'emailTo') w.emailToManual = true;
-  if ((key === 'name' || key === 'contact') && !w.emailToManual) {
-    w.emailTo = buildDefaultEmailTo(w);
-  }
-  if (key === 'name') {
-    w.nameError = false;
-    const err = document.getElementById('wzNameErr'); if (err) err.classList.add('hidden');
-    const inp = document.getElementById('wzName'); if (inp) inp.classList.remove('err');
-  }
-  saveWizardDraft();
-}
-
-function wzAnalyze() {
+function wzAnalyze(isDeep = false) {
   const w = state.wizard; if (!w || w.analyzing) return;
   captureCurrentStep();
   if (!w.name.trim()) { w.nameError = true; renderWizardStep(0, false); requestAnimationFrame(() => { const el = document.getElementById('wzName'); if (el) el.focus(); }); return; }
-  w.nameError = false; w.analyzing = true; renderWizardStep(0, false);
+  w.nameError = false; w.analyzing = true; w.deepScanning = !!isDeep; renderWizardStep(0, false);
   clearTimeout(window._analyzeTimer);
   window._analyzeTimer = setTimeout(() => {
     window._analyzeTimer = null;
     if (state.screen !== 'wizard' || state.wizard !== w) return;
     if (w.step === 1) captureCurrentStep();
-    const ind = (w.industry || '').trim() || 'doanh nghiệp';
-    const ctx = (w.context || '').replace(/\s+/g, ' ').trim();
-    w.insight = [
-      w.name + ' đang mở rộng hoạt động trong lĩnh vực ' + ind + (ctx ? ' — ' + ctx.slice(0, 80) : '') + '.',
-      'Đội sales xử lý nhiều cuộc gặp khách hàng mỗi tuần nhưng chưa có quy trình ghi biên bản tự động.',
-      'Nổi đau: mất 3–4 giờ/tuần tổng hợp ghi chú, dễ sót follow-up và cam kết sau cuộc gặp.'
-    ];
-    w.pitch = 'Chào anh/chị, em liên hệ từ PopMinutes. ' + w.name + ' đang đẩy mạnh đội sales — bên em giúp ghi biên bản cuộc họp tự động, tạo task follow-up ngay sau cuộc gọi và xóa audio để bảo mật. Anh/chị có 15 phút cà phê tuần này để em demo nhanh không ạ?';
-    w.analyzed = true; w.analyzing = false;
+    const bc = buildBattlecard(w, !!isDeep);
+    w.battlecard = bc;
+    w.insight = [bc.opportunity].concat(bc.profile.signals, bc.profile.pains);
+    w.pitch = bc.approach.call20s + ' ' + bc.consultation.valuePitch;
+    w.analyzed = true; w.analyzing = false; w.deepScanning = false;
     saveWizardDraft();
     if (w.step === 1) renderWizardStep(0, false);
-  }, 850);
+  }, isDeep ? 950 : 750);
 }
+function wzDeepScan() { wzAnalyze(true); }
 
 /* Step 2 */
 function step2HTML(w) {
@@ -2457,6 +2526,7 @@ function wzFinish() {
     name: (w.name || '').trim() || 'Khách hàng nháp',
     industry: (w.industry || '').trim() || 'Chưa phân loại',
     contact: (w.contact || '').trim(),
+    sellerOffer: w.sellerOffer || '', battlecard: w.battlecard || null,
     label, updatedAt: 'Vừa xong',
     context: w.context, insight: w.insight.slice(), pitch: w.pitch,
     meeting: { type: w.meetingType, place: w.meetingType === 'online' ? w.onlineLink : (w.useCustomCafe ? w.customCafe.trim() : w.cafe), time: w.time },
@@ -2480,6 +2550,7 @@ function resumeDeal(id) {
   const w = newWizard();
   w.mode = 'resume'; w.dealId = d.id; w.name = d.name; w.industry = d.industry; w.contact = d.contact || '';
   w.context = d.context; w.insight = (d.insight || []).slice(); w.pitch = d.pitch || ''; w.analyzed = w.insight.length > 0;
+  w.sellerOffer = d.sellerOffer || ''; w.battlecard = d.battlecard || null;
   w.meetingType = d.meeting.type || 'offline';
   const place = d.meeting.place || '';
   if (w.meetingType === 'offline' && place) {
