@@ -1999,6 +1999,11 @@ const OFFER_PRESETS = [
   { label: 'Mẫu Dịch vụ / Agency', text: 'Gói Tháng: 18tr/tháng, tối ưu chuyển đổi & kịch bản sales.\nGói Dự án: 45tr/lần, triển khai trọn gói.' }
 ];
 
+const OFFER_PRESETS = [
+  { label: 'Mẫu SaaS B2B', text: 'Gói Starter: 20k/user/tháng, tối thiểu 10 user.\nGói Business: 50k/user/tháng, đồng bộ CRM & báo cáo.' },
+  { label: 'Mẫu Dịch vụ / Agency', text: 'Gói Tháng: 18tr/tháng, tối ưu chuyển đổi & kịch bản sales.\nGói Dự án: 45tr/lần, triển khai trọn gói.' }
+];
+
 function step1HTML(w) {
   const offerKey = 'pm_seller_offer_v1';
   if (!w.sellerOffer) {
@@ -2014,7 +2019,7 @@ function step1HTML(w) {
           '<div class="field span-2"><label class="lbl" for="wzContext">Bối cảnh bổ sung (bài đăng, tuyển dụng, ghi chú)</label><textarea id="wzContext" class="input ta" placeholder="VD: Vừa gọi vốn Series A, đang mở rộng đội sales ra miền Nam…" oninput="wzInput(\'context\', this.value)">' + esc(w.context) + '</textarea></div>' +
           '<div class="field span-2"><label class="lbl" for="wzOffer"><span>Giải pháp &amp; bảng giá của bạn <span class="opt">lưu 1 lần cho các lần sau</span></span><span style="display:flex;gap:6px">' +
             OFFER_PRESETS.map((p, i) => '<button type="button" class="link-btn" onclick="wzApplyOfferPreset(' + i + ')">' + p.label + '</button>').join('') +
-          '</span></label><textarea id="wzOffer" class="input ta" placeholder="Nhập gói dịch vụ &amp; mức giá để AI chấm fit_score chính xác hơn…" oninput="wzSaveOffer(this.value)">' + esc(w.sellerOffer) + '</textarea></div>'
+          '</span></label><textarea id="wzOffer" class="input ta" placeholder="Nhập gói dịch vụ & mức giá để AI chấm fit_score chính xác hơn…" oninput="wzSaveOffer(this.value)">' + esc(w.sellerOffer) + '</textarea></div>'
         : '') +
     '</div>' +
     '<div class="ai-card">' + CORNERS +
@@ -2029,24 +2034,52 @@ function step1HTML(w) {
     '</div>' + wzFoot(w);
 }
 
+function wzToggleDetails() {
+  const w = state.wizard; if (!w) return;
+  captureCurrentStep();
+  w.detailsOpen = !w.detailsOpen;
+  saveWizardDraft();
+  renderWizardStep(0, false);
+}
+
+function wzFillSample() {
+  const w = state.wizard; if (!w) return;
+  w.name = 'Nova Tech';
+  w.industry = 'SaaS Logistics';
+  w.contact = 'Anh Nam — Head of Sales';
+  w.context = 'SaaS logistics, vừa gọi vốn Series A, đang mở rộng đội sales ra miền Nam.';
+  if (!w.sellerOffer) {
+    w.sellerOffer = OFFER_PRESETS[0].text;
+    try { localStorage.setItem('pm_seller_offer_v1', w.sellerOffer); } catch (e) {}
+  }
+  w.detailsOpen = true;
+  w.nameError = false;
+  saveWizardDraft();
+  renderWizardStep(0, false);
+  showToast('Đã điền mẫu thử Nova Tech');
+}
+
 function wzApplyOfferPreset(i) {
   const w = state.wizard; if (!w || !OFFER_PRESETS[i]) return;
   wzSaveOffer(OFFER_PRESETS[i].text);
   renderWizardStep(0, false);
   showToast('Đã áp dụng ' + OFFER_PRESETS[i].label);
 }
+
 function wzSaveOffer(val) {
   const w = state.wizard; if (!w) return;
   w.sellerOffer = val;
   try { localStorage.setItem('pm_seller_offer_v1', val); } catch (e) {}
   saveWizardDraft();
 }
+
 function wzSetBcTab(tab) {
   const w = state.wizard; if (!w) return;
   w.bcTab = tab;
   saveWizardDraft();
   renderWizardStep(0, false);
 }
+
 function wzPinConsultToNotes() {
   const w = state.wizard; if (!w || !w.battlecard) return;
   const qs = (w.battlecard.consultation.questions || []).slice(0, 3).join(' | ');
@@ -2175,6 +2208,7 @@ function wzAnalyze(isDeep = false) {
   }, isDeep ? 950 : 750);
 }
 function wzDeepScan() { wzAnalyze(true); }
+
 
 /* Step 2 */
 function step2HTML(w) {
