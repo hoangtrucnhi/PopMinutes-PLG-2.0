@@ -1999,11 +1999,6 @@ const OFFER_PRESETS = [
   { label: 'Mẫu Dịch vụ / Agency', text: 'Gói Tháng: 18tr/tháng, tối ưu chuyển đổi & kịch bản sales.\nGói Dự án: 45tr/lần, triển khai trọn gói.' }
 ];
 
-const OFFER_PRESETS = [
-  { label: 'Mẫu SaaS B2B', text: 'Gói Starter: 20k/user/tháng, tối thiểu 10 user.\nGói Business: 50k/user/tháng, đồng bộ CRM & báo cáo.' },
-  { label: 'Mẫu Dịch vụ / Agency', text: 'Gói Tháng: 18tr/tháng, tối ưu chuyển đổi & kịch bản sales.\nGói Dự án: 45tr/lần, triển khai trọn gói.' }
-];
-
 function step1HTML(w) {
   const offerKey = 'pm_seller_offer_v1';
   if (!w.sellerOffer) {
@@ -2148,16 +2143,29 @@ function aiBodyHTML(w) {
     const bc = w.battlecard;
     const tab = w.bcTab || 'approach';
     let tabBody = '';
+    const ap = bc.approach || {};
+    const co = bc.consultation || {};
+    const ne = bc.negotiation || {};
+    const pr = bc.profile || {};
+    const qs = Array.isArray(co.questions) ? co.questions : [];
+    const pains = Array.isArray(pr.pains) ? pr.pains : [];
+
     if (tab === 'approach') {
-      const mailto = 'mailto:?subject=' + encodeURIComponent(bc.approach.emailSubject) + '&body=' + encodeURIComponent(bc.approach.emailBody);
+      const mailto = 'mailto:?subject=' + encodeURIComponent(ap.emailSubject || '') + '&body=' + encodeURIComponent(ap.emailBody || '');
       tabBody =
-        '<div class="bc-block"><div class="bc-block-h"><span>Góc mở lời &amp; Call 20s</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.call20s, this)">' + IC.copy + '</button></div><div class="p" style="margin:0">' + esc(bc.approach.hook) + ' — ' + esc(bc.approach.call20s) + '</div></div>' +
-        '<div class="bc-block"><div class="bc-block-h"><span>Zalo / LinkedIn</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.social, this)">' + IC.copy + '</button></div><div class="p" style="margin:0">' + esc(bc.approach.social) + '</div></div>' +
-        '<div class="bc-block"><div class="bc-block-h"><span>Email &amp; Follow-up 3 ngày</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.emailBody, this)">' + IC.copy + '</button></div><div class="p" style="margin:0"><b>' + esc(bc.approach.emailSubject) + '</b>\n' + esc(bc.approach.emailBody) + '\n\n<i>Follow-up:</i> ' + esc(bc.approach.followUp3d) + '</div>' +
-          '<div class="bc-quick-acts"><a class="btn btn-sm btn-secondary" href="' + mailto + '">Mở Email</a><button type="button" class="btn btn-sm btn-secondary" onclick="copyText(state.wizard.battlecard.approach.social, this)">Copy Zalo / LinkedIn</button></div></div>';
+        '<div class="bc-block"><div class="bc-block-h"><span>Góc mở lời &amp; Call 20s</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.call20s || \'\', this)">' + IC.copy + '</button></div><div class="p" style="margin:0">' + esc(ap.hook || '') + ' — ' + esc(ap.call20s || '') + '</div></div>' +
+        '<div class="bc-block"><div class="bc-block-h"><span>Zalo / LinkedIn</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.social || \'\', this)">' + IC.copy + '</button></div><div class="p" style="margin:0">' + esc(ap.social || '') + '</div></div>' +
+        '<div class="bc-block"><div class="bc-block-h"><span>Email &amp; Follow-up 3 ngày</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.emailBody || \'\', this)">' + IC.copy + '</button></div><div class="p" style="margin:0"><b>' + esc(ap.emailSubject || '') + '</b>\n' + esc(ap.emailBody || '') + '\n\n<i>Follow-up:</i> ' + esc(ap.followUp3d || '') + '</div>' +
+          '<div class="bc-quick-acts"><a class="btn btn-sm btn-secondary" href="' + mailto + '">Mở Email</a><button type="button" class="btn btn-sm btn-secondary" onclick="copyText(state.wizard.battlecard.approach.social || \'\', this)">Copy Zalo / LinkedIn</button></div></div>';
     } else if (tab === 'consult') {
       tabBody =
-        '<div class="bc-block"><div class="bc-block-h"><span>Câu hỏi khai thác (4 tầng)</span><button type="button" class="btn btn-sm btn-secondary" onclick="wzPinConsultToNotes()">Ghim sang Ghi âm</button></div><ul class="ins-list">' + bc.consultation.questions.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul></div>' +
+        '<div class="bc-block"><div class="bc-block-h"><span>Câu hỏi khai thác (4 tầng)</span><button type="button" class="btn btn-sm btn-secondary" onclick="wzPinConsultToNotes()">Ghim sang Ghi âm</button></div><ul class="ins-list">' + qs.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul></div>' +
+        '<div class="bc-block"><div class="bc-block-h"><span>Định vị &amp; Rào cản ngầm</span></div><div class="p" style="margin:0">' + esc(co.valuePitch || '') + ' · ' + esc(co.hiddenObjection || '') + '</div></div>';
+    } else {
+      tabBody =
+        '<div class="bc-block"><div class="bc-block-h"><span>Đòn bẩy &amp; Từ chối</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.negotiation.rejections || \'\', this)">' + IC.copy + '</button></div><div class="p" style="margin:0">' + esc(ne.leverage || '') + '\n' + esc(ne.rejections || '') + '</div></div>' +
+        '<div class="bc-block"><div class="bc-block-h"><span>Nhượng bộ &amp; Chốt bước tiếp theo</span></div><div class="p" style="margin:0">' + esc(ne.concession || '') + ' → ' + esc(ne.nextStep || '') + '</div></div>';
+    }
         '<div class="bc-block"><div class="bc-block-h"><span>Định vị &amp; Rào cản ngầm</span></div><div class="p" style="margin:0">' + esc(bc.consultation.valuePitch) + ' · ' + esc(bc.consultation.hiddenObjection) + '</div></div>';
     } else {
       tabBody =
@@ -2170,9 +2178,9 @@ function aiBodyHTML(w) {
         '<div class="bc-block" style="margin:0"><div class="bc-block-h"><span>Cơ hội &amp; Gói đề xuất</span></div><div class="p" style="margin:0"><b>' + esc(bc.packageName) + ':</b> ' + esc(bc.opportunity) + '</div><div class="field-hint">' + esc(bc.scoreReason) + '</div></div>' +
       '</div>' +
       '<div class="bc-meta-grid">' +
-        '<div class="bc-meta-box"><div class="bc-meta-k">Lĩnh vực &amp; Quy mô</div><div class="bc-meta-v">' + esc((w.industry || 'B2B') + ' · ' + bc.profile.scale) + '</div></div>' +
-        '<div class="bc-meta-box"><div class="bc-meta-k">Tuyển dụng</div><div class="bc-meta-v">' + esc(bc.profile.hiring) + '</div></div>' +
-        '<div class="bc-meta-box"><div class="bc-meta-k">Điểm nghẽn</div><div class="bc-meta-v">' + esc(bc.profile.pains[0] || '') + '</div></div>' +
+        '<div class="bc-meta-box"><div class="bc-meta-k">Lĩnh vực &amp; Quy mô</div><div class="bc-meta-v">' + esc((w.industry || 'B2B') + ' · ' + pr.scale || '') + '</div></div>' +
+        '<div class="bc-meta-box"><div class="bc-meta-k">Tuyển dụng</div><div class="bc-meta-v">' + esc(pr.hiring || '') + '</div></div>' +
+        '<div class="bc-meta-box"><div class="bc-meta-k">Điểm nghẽn</div><div class="bc-meta-v">' + esc(pains[0] || '') + '</div></div>' +
       '</div>' +
       '<div class="bc-tabs" role="tablist">' +
         '<button type="button" class="bc-tab ' + (tab === 'approach' ? 'active' : '') + '" onclick="wzSetBcTab(\'approach\')">1. Tiếp cận</button>' +
@@ -2241,9 +2249,11 @@ function step2HTML(w) {
     '<div class="field"><label class="lbl">Thời gian</label><div class="time-row">' + timesHTML + '</div>' +
       (!w.customTimeOpen ? '<div class="row-actions" style="margin-top:8px"><button class="link-btn" onclick="wzOpenCustomTime()">+ Nhập thời gian khác</button></div>' :
         '<div style="margin-top:8px"><input id="wzCustomTime" class="input" value="' + esc(w.customTime || (TIMES.indexOf(w.time) === -1 ? w.time : '')) + '" placeholder="VD: 17:15 thứ Năm 18/12…" oninput="wzSetCustomTime(this.value)"><div class="row-actions" style="margin-top:6px"><button class="link-btn" onclick="wzCloseCustomTime()">Ẩn ô nhập</button></div></div>') +
-    '</div>' + wzFoot(w);
-  '<div class="row-actions" style="margin-top:8px"><button type="button" class="btn btn-secondary btn-sm" onclick="openGCalInviteModal()">' + IC.cal + ' Thêm vào Google Calendar & Mời khách</button></div>'
+    '</div>' +
+    '<div class="row-actions" style="margin-top:8px"><button type="button" class="btn btn-secondary btn-sm" onclick="openGCalInviteModal()">' + IC.cal + ' Thêm vào Google Calendar & Mời khách</button></div>' +
+    wzFoot(w);
 }
+
 
 function wzToggleMap() { state.wizard.mapOpen = !state.wizard.mapOpen; saveWizardDraft(); renderWizardStep(0, false); }
 function wzToggleCafes() { state.wizard.cafesExpanded = !state.wizard.cafesExpanded; saveWizardDraft(); renderWizardStep(0, false); }
@@ -3125,6 +3135,7 @@ function openGCalInviteModal() {
   const old = document.getElementById('gcalModalBackdrop');
   if (old) old.remove();
   const place = w.meetingType === 'online' ? (w.onlineLink || '') : (w.useCustomCafe ? w.customCafe : w.cafe);
+  const inviteSummary = 'Lịch gặp ' + (w.name || '') + ' · ' + (w.time || '') + ' · ' + (place || '');
   const el = document.createElement('div');
   el.id = 'gcalModalBackdrop';
   el.className = 'gcal-modal-backdrop';
@@ -3136,13 +3147,14 @@ function openGCalInviteModal() {
       '<div class="kv"><span>Thời gian</span><b>' + esc(w.time || '—') + '</b></div>' +
       '<div class="kv"><span>Địa điểm</span><b>' + esc(place || '—') + '</b></div>' +
       '<div class="gcal-modal-actions">' +
-        '<button class="btn btn-secondary btn-sm" onclick="copyText(\'Lịch gặp ' + esc(w.name || '') + ' · ' + esc(w.time || '') + ' · ' + esc(place || '') + '\', this)">Sao chép lời mời</button>' +
+        '<button type="button" class="btn btn-secondary btn-sm" id="copyGcalBtn">Sao chép lời mời</button>' +
         '<a class="btn btn-primary btn-sm" href="' + buildGCalUrl(w) + '" target="_blank" rel="noopener">Mở Google Calendar</a>' +
       '</div>' +
     '</div>';
   document.body.appendChild(el);
+  const copyBtn = document.getElementById('copyGcalBtn');
+  if (copyBtn) copyBtn.onclick = function () { copyText(inviteSummary, copyBtn); };
 }
-
 </script>
 </body>
 </html>
