@@ -976,10 +976,11 @@
     .view { padding: 16px 14px calc(88px + env(safe-area-inset-bottom)); }
     .app.wizard-mode .view, .view.wizard-view { padding-left: 12px; padding-right: 12px; padding-bottom: 24px; }
 
-    .home { padding-top: 4px; padding-bottom: 12px; gap: 16px; }
+    .home { padding-top: 4px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); gap: 16px; }
     .home-h { margin-bottom: 14px; white-space: normal; flex-wrap: wrap; }
-    .home-sketch { width: min(260px, 82vw); align-self: center; opacity: .36; }
+    .home-sketch { width: min(260px, 82vw); align-self: center; opacity: .36; margin-bottom: 16px; }
     [data-theme="dark"] .home-sketch { opacity: .45; }
+    .home.no-pulse .home-sketch { display: none; }
 
 
     .wz-grid { display: block; }
@@ -1776,8 +1777,9 @@ function renderHome() {
   _newMeetingMenuOpen = false;
   const upcoming = deals.filter(d => d.label === 'scheduled' || d.label === 'meeting').slice(0, 2);
   const pendingReview = deals.filter(d => d.label === 'review' || d.label === 'synced').slice(0, 2);
+  const hasPulse = upcoming.length > 0 || pendingReview.length > 0;
 
-  return '<section class="home">' +
+  return '<section class="home' + (hasPulse ? '' : ' no-pulse') + '">' +
     '<div class="home-inner">' +
       '<h1 class="home-h"><span>Chào <span class="home-name">Minh</span>, hôm nay chúng ta gặp ai?</span>' + IC.hand + '</h1>' +
       '<div class="home-cta-row">' +
