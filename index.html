@@ -2156,9 +2156,9 @@ function aiBodyHTML(w) {
         '<div class="bc-block"><div class="bc-block-h"><span>Zalo / LinkedIn</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.social || \'\', this)">' + IC.copy + '</button></div><div class="p" data-channel="social" style="margin:0">' + esc(ap.social || '') + '</div></div>' +
         '<div class="bc-block"><div class="bc-block-h"><span>Email &amp; Follow-up 3 ngày</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.emailBody || \'\', this)">' + IC.copy + '</button></div><div class="p" style="margin:0"><b>' + esc(ap.emailSubject || '') + '</b>\n' + esc(ap.emailBody || '') + '\n\n<i>Follow-up:</i> ' + esc(ap.followUp3d || '') + '</div>' +
         '<div class="bc-quick-acts">' +
-          '<a class="btn btn-sm btn-secondary" href="' + mailto + '">Mở Email</a>' +
-          '<button type="button" class="btn btn-sm btn-secondary" onclick="openSocialAndCopy(\'zalo\', this)">Zalo (Copy &amp; mở)</button>' +
-          '<button type="button" class="btn btn-sm btn-secondary" onclick="openSocialAndCopy(\'linkedin\', this)">LinkedIn (Copy &amp; mở)</button>' +
+          '<a class="btn btn-sm btn-secondary" href="' + mailto + '">Email</a>' +
+          '<button type="button" class="btn btn-sm btn-secondary" onclick="openSocialAndCopy(\'zalo\', this)">Zalo</button>' +
+          '<button type="button" class="btn btn-sm btn-secondary" onclick="openSocialAndCopy(\'linkedin\', this)">LinkedIn</button>' +
         '</div></div>';
     } else if (tab === 'consult') {
       tabBody =
@@ -3152,7 +3152,7 @@ function openGCalInviteModal() {
   const copyBtn = document.getElementById('copyGcalBtn');
   if (copyBtn) copyBtn.onclick = function () { copyText(inviteSummary, copyBtn); };
 }
-  function openSocialAndCopy(channel, btn) {
+function openSocialAndCopy(channel, btn) {
   const el = document.querySelector('[data-channel="social"]');
   const text = (el ? el.textContent : (state.wizard?.battlecard?.approach?.social || '')).trim();
   if (text && navigator.clipboard) {
@@ -3160,43 +3160,28 @@ function openGCalInviteModal() {
   }
 
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  const webUrl = channel === 'zalo'
-    ? 'https://chat.zalo.me/'
-    : 'https://www.linkedin.com/messaging/';
-  const appUrl = channel === 'zalo'
-    ? 'zalo://'
-    : (isMobile ? 'linkedin://messaging' : null);
+  const url = channel === 'zalo'
+    ? 'https://zalo.me/'
+    : (isMobile ? 'linkedin://messaging' : 'https://www.linkedin.com/messaging/');
 
   if (btn) {
     const old = btn.textContent;
-    btn.textContent = 'Đã copy — đang mở...';
-    setTimeout(() => { btn.textContent = old; }, 2000);
+    btn.textContent = 'Đã copy';
+    setTimeout(() => { btn.textContent = old; }, 1500);
   }
 
-  // Nếu không có app scheme (ví dụ LinkedIn trên PC) -> mở web luôn
-  if (!appUrl) {
-    window.open(webUrl, '_blank', 'noopener');
-    return;
+  // Tạo click trực tiếp giống thẻ <a> của Email
+  const a = document.createElement('a');
+  a.href = url;
+  if (url.startsWith('http')) {
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
   }
-
-  let appOpened = false;
-  const onHide = () => {
-    appOpened = true;
-    document.removeEventListener('visibilitychange', onHide);
-  };
-  document.addEventListener('visibilitychange', onHide);
-
-  // Thử mở app trước
-  window.location.href = appUrl;
-
-  // Nếu sau 1.5s trang vẫn đang mở -> fallback sang web
-  setTimeout(() => {
-    document.removeEventListener('visibilitychange', onHide);
-    if (!appOpened && !document.hidden) {
-      window.open(webUrl, '_blank', 'noopener');
-    }
-  }, 1500);
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
 }
+
 function wzInput(field, val) {
   const w = state.wizard;
   if (!w) return;
