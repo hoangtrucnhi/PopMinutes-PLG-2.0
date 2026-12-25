@@ -3153,48 +3153,49 @@ function openGCalInviteModal() {
   if (copyBtn) copyBtn.onclick = function () { copyText(inviteSummary, copyBtn); };
 }
   function openSocialAndCopy(channel, btn) {
-  // 1. Lấy đúng nội dung Zalo/LinkedIn đang hiển thị trên card
-  const card = btn ? btn.closest('.card, .bc-card, .section, [class*="card"]') : document;
-  const textEl =
-    (card && card.querySelector('[data-channel="social"]')) ||
-    document.querySelector('[data-channel="social"]');
-  const msg = (textEl ? textEl.innerText : '').trim();
-
-  // 2. Copy ngay trong lúc bấm
-  if (msg) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(msg).catch(function () {});
-    } else {
-      const ta = document.createElement('textarea');
-      ta.value = msg;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-    }
+  const el = document.querySelector('[data-channel="social"]');
+  const text = (el ? el.textContent : (state.wizard?.battlecard?.approach?.social || '')).trim();
+  if (text && navigator.clipboard) {
+    navigator.clipboard.writeText(text).catch(() => {});
   }
 
-  // 3. Mở app / trang chat tương ứng
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  if (channel === 'zalo') {
-    if (isMobile) {
-      window.location.href = 'zalo://';
-      setTimeout(function () {
-        window.open('https://chat.zalo.me/', '_blank', 'noopener,noreferrer');
-      }, 700);
-    } else {
-      window.open('https://chat.zalo.me/', '_blank', 'noopener,noreferrer');
-    }
-  } else if (channel === 'linkedin') {
-    if (isMobile) {
-      window.location.href = 'linkedin://messaging';
-      setTimeout(function () {
-        window.open('https://www.linkedin.com/messaging/', '_blank', 'noopener,noreferrer');
-      }, 700);
-    } else {
-      window.open('https://www.linkedin.com/messaging/', '_blank', 'noopener,noreferrer');
-    }
+  const webUrl = channel === 'zalo'
+    ? 'https://chat.zalo.me/'
+    : 'https://www.linkedin.com/messaging/';
+  const appUrl = channel === 'zalo'
+    ? 'zalo://'
+    : (isMobile ? 'linkedin://messaging' : null);
+
+  if (btn) {
+    const old = btn.textContent;
+    btn.textContent = 'Đã copy — đang mở...';
+    setTimeout(() => { btn.textContent = old; }, 2000);
   }
+
+  // Nếu không có app scheme (ví dụ LinkedIn trên PC) -> mở web luôn
+  if (!appUrl) {
+    window.open(webUrl, '_blank', 'noopener');
+    return;
+  }
+
+  let appOpened = false;
+  const onHide = () => {
+    appOpened = true;
+    document.removeEventListener('visibilitychange', onHide);
+  };
+  document.addEventListener('visibilitychange', onHide);
+
+  // Thử mở app trước
+  window.location.href = appUrl;
+
+  // Nếu sau 1.5s trang vẫn đang mở -> fallback sang web
+  setTimeout(() => {
+    document.removeEventListener('visibilitychange', onHide);
+    if (!appOpened && !document.hidden) {
+      window.open(webUrl, '_blank', 'noopener');
+    }
+  }, 1500);
 }
 function wzInput(field, val) {
   const w = state.wizard;
