@@ -323,11 +323,69 @@
   .new-meeting-opt b { font-size: 13px; color: var(--ink); font-weight: 600; }
   .new-meeting-opt span { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
-  .home-pulse { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 720px; }
-  .pulse-card { padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
-  .pulse-label { font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; }
-  .pulse-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; font-size: 12.5px; border-bottom: 1px solid var(--border); }
-  .pulse-item:last-child { border-bottom: none; }
+  .home-pulse {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start; /* tránh cột nhiều dòng kéo dài cột kia */
+    max-width: 820px;
+  }
+  .pulse-card {
+    padding: 13px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .pulse-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 6px;
+  }
+  .pulse-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+  }
+  .pulse-item:last-child { border-bottom: none; padding-bottom: 2px; }
+  .pulse-main {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+    line-height: 1.38;
+  }
+  .pulse-name {
+    font-weight: 600;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .pulse-meta {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .pulse-item .pulse-act {
+    flex: none;
+    white-space: nowrap; /* khóa nút "Ghi âm ngay" luôn trên 1 dòng */
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 4px 8px;
+    margin-right: -8px;
+    border-radius: 6px;
+    transition: background-color .15s ease;
+  }
+  .pulse-item .pulse-act:hover { background: var(--accent-soft); }
 
   .home-sketch {
     position: relative;
@@ -727,22 +785,29 @@
   .muted { color: var(--muted); }
   .row-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
 
-  /* Pills */
-  .pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
-  .pill i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; display: inline-block; flex: none; }
-  .pill-slate { color: var(--muted); background: var(--surface-2); }
-  .lb-research { color: #52525B; background: #F1F1EF; }
-  .lb-scheduled { color: #1D4ED8; background: #EFF6FF; }
-  .lb-meeting { color: #B45309; background: #FFFBEB; }
-  .lb-review { color: #334155; background: #E2E8F0; }
-  .lb-synced { color: #0E7490; background: #ECFEFF; }
-  .lb-completed { color: #047857; background: #ECFDF5; }
-  [data-theme="dark"] .lb-research { color: #A1A1AA; background: rgba(161, 161, 170, .12); }
-  [data-theme="dark"] .lb-scheduled { color: #93C5FD; background: rgba(59, 130, 246, .14); }
-  [data-theme="dark"] .lb-meeting { color: #FCD34D; background: rgba(245, 158, 11, .13); }
-  [data-theme="dark"] .lb-review { color: #CBD5E1; background: rgba(148, 163, 184, .16); }
-  [data-theme="dark"] .lb-synced { color: #67E8F9; background: rgba(6, 182, 212, .13); }
-  [data-theme="dark"] .lb-completed { color: #6EE7B7; background: rgba(16, 185, 129, .14); }
+  /* Pills — Neutral hairline + muted status dot */
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 22px; padding: 0 8px; border-radius: 6px;
+    font-size: 11.5px; font-weight: 500; white-space: nowrap;
+    color: var(--ink-2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); display: inline-block; flex: none; }
+  .pill-slate { color: var(--muted); background: transparent; border-color: var(--border); }
+  .lb-research i  { background: #A1A1AA; }
+  .lb-scheduled i { background: #5B7BA8; }
+  .lb-meeting i   { background: #B8863B; }
+  .lb-review i    { background: #52525B; }
+  .lb-synced i    { background: #4F8A8B; }
+  .lb-completed i { background: #3F7D63; }
+  [data-theme="dark"] .lb-research i  { background: #71717A; }
+  [data-theme="dark"] .lb-scheduled i { background: #7BA3D6; }
+  [data-theme="dark"] .lb-meeting i   { background: #D6A55C; }
+  [data-theme="dark"] .lb-review i    { background: #CBD5E1; }
+  [data-theme="dark"] .lb-synced i    { background: #6FB3B4; }
+  [data-theme="dark"] .lb-completed i { background: #62B592; }
 
   /* Wizard footer */
   .wz-foot {
@@ -788,9 +853,14 @@
   .deal-v { font-size: 12.5px; color: var(--ink); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .deal-v2 { font-size: 11.5px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .deal-col.right { text-align: right; }
-  .deal-cta, .dc-cta { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; flex-shrink: 0; }
+  .deal-cta, .dc-cta {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 12px; font-weight: 500; color: var(--ink-2);
+    white-space: nowrap; flex-shrink: 0;
+    transition: color .15s ease;
+  }
   .deal-cta { margin-top: 4px; }
-  .deal-row:hover .deal-cta { text-decoration: underline; }
+  .deal-cta:hover, .dc-cta:hover, .deal-row:hover .deal-cta { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
   .deal-cards { display: grid; gap: 10px; }
   .deal-card { display: block; width: 100%; text-align: left; padding: 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-sm); }
@@ -906,7 +976,8 @@
     .hs.only-mobile { display: block !important; }
     .detail-road-mobile.only-mobile { display: block !important; }
     .hero-card.only-mobile { display: block !important; }
-    .home-pulse { grid-template-columns: 1fr; }
+    .home-pulse { grid-template-columns: 1fr; gap: 10px; }
+    .pulse-main { flex-direction: column; gap: 2px; }
 
     .hdr-inner { height: calc(52px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 14px 0; gap: 10px; }
     .brand-name { font-size: 14.5px; }
@@ -1099,35 +1170,36 @@ select.input { cursor: pointer; padding-right: 30px; }
 .cust-toggle-btn svg { width: 13px; height: 13px; transition: transform .18s ease; }
 .cust-toggle-btn.open svg { transform: rotate(90deg); }
 .cust-count-badge {
-  display: inline-flex; align-items: center; height: 19px; padding: 0 7px;
-  border-radius: 999px; font-size: 10.5px; font-weight: 600; flex: none;
-  color: var(--accent); background: var(--accent-soft);
+  display: inline-flex; align-items: center; height: 19px; padding: 0 6px;
+  border-radius: 5px; font-size: 10.5px; font-weight: 500; flex: none;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  color: var(--muted); background: var(--surface-2); border: 1px solid var(--border);
 }
 .cust-name-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .cust-group-child-wrap {
-  background: var(--surface-2);
-  border-top: 1px dashed var(--border-2);
-  padding: 10px 18px 12px 54px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 12px 18px 14px 54px;
 }
 .cust-group-child-wrap.mob {
   margin: 10px -14px -14px;
-  padding: 10px 14px 12px;
+  padding: 12px 14px;
   border-radius: 0 0 14px 14px;
 }
 .cust-group-bar {
   display: flex; align-items: center; justify-content: space-between;
   gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
 }
-.cust-group-bar-lbl { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.cust-group-bar-lbl { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .cust-group-bar-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .cust-child-list {
   display: flex; flex-direction: column;
-  border: 1px solid var(--border); border-radius: 10px;
+  border: 1px solid var(--border); border-radius: 9px;
   background: var(--surface); overflow: hidden;
 }
 .cust-child-row {
-  display: grid; grid-template-columns: 150px 120px minmax(0, 1fr) 92px 120px;
-  gap: 12px; align-items: center; padding: 9px 12px;
+  display: grid; grid-template-columns: 156px 120px minmax(0, 1fr) 92px 124px;
+  gap: 12px; align-items: center; padding: 10px 12px;
   border-bottom: 1px solid var(--border); cursor: pointer;
   transition: background-color .15s ease;
 }
@@ -1139,21 +1211,22 @@ select.input { cursor: pointer; padding-right: 30px; }
 .cust-child-mob-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .cust-child-mob-bot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); }
 .cust-latest-tag {
-  display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 999px;
-  font-size: 10px; font-weight: 600; color: var(--good); background: var(--good-soft);
+  display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 4px;
+  font-size: 10px; font-weight: 500; color: var(--muted);
+  background: transparent; border: 1px solid var(--border);
 }
 .summary-modal {
   width: min(640px, 100%); max-height: 86vh; overflow-y: auto;
 }
 .summary-section {
-  padding: 11px 13px; border-radius: 10px;
+  padding: 12px 14px; border-radius: 9px;
   border: 1px solid var(--border); background: var(--surface-2);
   margin-bottom: 10px;
 }
 .summary-section:last-child { margin-bottom: 0; }
 .summary-sec-t {
-  font-size: 10.5px; font-weight: 700; letter-spacing: .06em;
-  text-transform: uppercase; color: var(--ai-accent); margin-bottom: 6px;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
 }
 .summary-sec-body { font-size: 13px; line-height: 1.55; color: var(--ink-2); white-space: pre-wrap; }
 .summary-meta-line { font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
@@ -2080,10 +2153,31 @@ function renderHome() {
       '</div>' +
       '<div class="home-pulse">' +
         '<div class="pulse-card"><div class="pulse-label">Hôm nay sắp gặp</div>' +
-          (upcoming.length ? upcoming.map(d => '<div class="pulse-item"><span><b>' + esc(d.name) + '</b> · ' + esc(d.meeting.time || '—') + '</span><button class="link" onclick="resumeDeal(\'' + d.id + '\')">Ghi âm ngay</button></div>').join('') : '<div class="muted-sm">Không có lịch hẹn hôm nay.</div>') +
+          (upcoming.length
+            ? upcoming.map(d => {
+                const tClean = String(d.meeting.time || '').replace(/\s*\(GMT[+\-]?\d+\)\s*/gi, '').trim();
+                return '<div class="pulse-item">' +
+                  '<div class="pulse-main">' +
+                    '<span class="pulse-name">' + esc(d.name) + '</span>' +
+                    '<span class="pulse-meta">' + esc(tClean || 'Chưa đặt giờ') + '</span>' +
+                  '</div>' +
+                  '<button type="button" class="link pulse-act" onclick="resumeDeal(\'' + d.id + '\')">Ghi âm ngay</button>' +
+                '</div>';
+              }).join('')
+            : '<div class="muted-sm">Không có lịch hẹn hôm nay.</div>') +
         '</div>' +
         '<div class="pulse-card"><div class="pulse-label">Chờ duyệt / gửi tiếp</div>' +
-          (pendingReview.length ? pendingReview.map(d => '<div class="pulse-item"><span><b>' + esc(d.name) + '</b> · ' + LABELS[d.label].name + '</span><button class="link" onclick="resumeDeal(\'' + d.id + '\')">' + nextBestActionLabel(d.label) + '</button></div>').join('') : '<div class="muted-sm">Đã xử lý hết.</div>') +
+          (pendingReview.length
+            ? pendingReview.map(d =>
+                '<div class="pulse-item">' +
+                  '<div class="pulse-main">' +
+                    '<span class="pulse-name">' + esc(d.name) + '</span>' +
+                    '<span class="pulse-meta">' + esc(LABELS[d.label].name) + '</span>' +
+                  '</div>' +
+                  '<button type="button" class="link pulse-act" onclick="resumeDeal(\'' + d.id + '\')">' + nextBestActionLabel(d.label) + '</button>' +
+                '</div>'
+              ).join('')
+            : '<div class="muted-sm">Đã xử lý hết.</div>') +
         '</div>' +
       '</div>' +
     '</div>' + HOME_SKETCH +
@@ -3502,13 +3596,15 @@ function wzFinish(fromSend = false) {
     const idx = deals.findIndex(d => d.id === w.dealId);
     if (idx >= 0) deals[idx] = deal; else deals.unshift(deal);
   } else deals.unshift(deal);
+  saveDeals();
+  state.expandedGroups[customerKeyOf(deal.name)] = true;
   cleanupWizard(w);
   clearWizardDraft();
   state.dealsFilter = 'all'; state.dealQuery = '';
   state.tab = 'deals'; state.screen = 'root'; state.dealId = null; state.wizard = null;
   render(); window.scrollTo(0, 0);
-  if (!fromSend) showToast(w.emailSent ? 'Đã lưu cuộc gặp · Đã gửi email' : 'Đã lưu nháp cuộc gặp');
-}
+  const modeTxt = deal.meeting.mode === 'offline' ? 'Offline' : (deal.meeting.type === 'zoom' ? 'Zoom' : 'Online');
+  if (!fromSend) showToast((w.emailSent ? 'Đã lưu & gửi email · ' : 'Đã lưu nháp · ') + deal.name + ' (' + modeTxt + ')');
 function resumeDeal(id) {
   const d = deals.find(x => x.id === id); if (!d) return;
   cleanupWizard(state.wizard);
@@ -3870,8 +3966,8 @@ function dealGroupDesktop(g) {
         '<div class="cust-group-bar">' +
           '<span class="cust-group-bar-lbl">Danh sách ' + g.items.length + ' cuộc gặp (gần → xa)' + (hasSummary ? ' · Đã tổng hợp lúc ' + esc(customerSummaries[g.key].createdAt) : '') + '</span>' +
           '<div class="cust-group-bar-acts">' +
-            '<button type="button" class="btn btn-sm btn-ai" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'))">' + IC.spark + ' Tổng hợp cuộc gặp</button>' +
-            '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Xem tổng hợp</button>' +
+            '<button type="button" class="btn btn-sm btn-primary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'))">Tổng hợp cuộc gặp</button>' +
+          (hasSummary ? '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Xem tổng hợp</button>' : '') +
           '</div>' +
         '</div>' +
         '<div class="cust-child-list">' +
@@ -3881,7 +3977,7 @@ function dealGroupDesktop(g) {
             return '<div class="cust-child-row" onclick="openDeal(\'' + d.id + '\')">' +
               '<div class="deal-v">' + esc(formatMeetingDateOnly(d)) + (idx === 0 ? '<span class="cust-latest-tag">Gần nhất</span>' : '') + '</div>' +
               '<div><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
-              '<div class="deal-v2" style="margin:0">' + esc(d.meeting.place || 'Chưa có địa điểm/link') + '</div>' +
+              '<div class="deal-v2" style="margin:0">' + esc((d.meeting.mode === 'offline' || d.meeting.type === 'offline' ? 'Offline · ' : (d.meeting.type === 'zoom' ? 'Zoom · ' : (d.meeting.place || d.meeting.date ? 'Online · ' : ''))) + (d.meeting.place || 'Chưa có địa điểm/link')) + '</div>' +
               '<div class="deal-v2" style="margin:0">' + (ct ? (ct - co) + '/' + ct + ' xong' : '—') + '</div>' +
               '<div style="text-align:right"><button type="button" class="deal-cta" style="margin:0" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
             '</div>';
@@ -3922,17 +4018,22 @@ function dealGroupMobile(g) {
         '<div class="cust-group-bar">' +
           '<span class="cust-group-bar-lbl">' + g.items.length + ' cuộc gặp (gần → xa)' + (hasSummary ? ' · Đã có tổng hợp' : '') + '</span>' +
           '<div class="cust-group-bar-acts">' +
-            '<button type="button" class="btn btn-sm btn-ai" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'))">' + IC.spark + ' Tổng hợp cuộc gặp</button>' +
-            '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Xem tổng hợp</button>' +
+            '<button type="button" class="btn btn-sm btn-primary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'))">Tổng hợp cuộc gặp</button>' +
+            (hasSummary ? '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Xem tổng hợp</button>' : '') +
           '</div>' +
         '</div>' +
         '<div class="cust-child-list">' +
           g.items.map((d, idx) => {
             const co = d.tasks.filter(t => !t.done).length, ct = d.tasks.length;
             const cAct = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
+            const hasMeetInfo = !!(d.meeting && (d.meeting.place || d.meeting.date || d.meeting.time));
+            const modePrefix = hasMeetInfo
+              ? (d.meeting.mode === 'offline' || d.meeting.type === 'offline' ? 'Offline · ' : (d.meeting.type === 'zoom' ? 'Zoom · ' : 'Online · '))
+              : '';
+            const placeTxt = modePrefix + ((d.meeting && d.meeting.place) || '—');
             return '<div class="cust-child-row mob" onclick="openDeal(\'' + d.id + '\')">' +
               '<div class="cust-child-mob-top"><span class="deal-v">' + esc(formatMeetingDateOnly(d)) + (idx === 0 ? '<span class="cust-latest-tag">Gần nhất</span>' : '') + '</span><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
-              '<div class="cust-child-mob-bot"><span>' + esc(d.meeting.place || '—') + (ct ? ' · ' + (ct - co) + '/' + ct + ' task' : '') + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
+              '<div class="cust-child-mob-bot"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(placeTxt) + (ct ? ' · ' + (ct - co) + '/' + ct + ' task' : '') + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
             '</div>';
           }).join('') +
         '</div>' +
@@ -3957,7 +4058,7 @@ function renderDeals() {
   LABEL_KEYS.forEach(k => { counts[k] = deals.filter(d => d.label === k).length; });
   const chips = ['all'].concat(LABEL_KEYS).map(k => '<button class="chip ' + (state.dealsFilter === k ? 'sel' : '') + '" onclick="setDealFilter(\'' + k + '\')">' + (k === 'all' ? 'Tất cả' : LABELS[k].name) + '<span class="chip-c">' + counts[k] + '</span></button>').join('');
 
-  return '<div class="page-head"><div><h1 class="page-title">Cuộc gặp</h1><p class="page-sub">Gom nhóm theo khách hàng · Bấm vào dòng để xổ các ngày gặp từ gần đến xa</p></div><button class="btn btn-primary" onclick="openNewDeal()">' + IC.plus + ' Cuộc gặp mới</button></div>' +
+  return '<div class="page-head"><div><h1 class="page-title">Cuộc gặp</h1><p class="page-sub">Nhóm theo khách hàng · Chọn dòng để xem lịch sử</p></div><button class="btn btn-primary" onclick="openNewDeal()">' + IC.plus + ' Cuộc gặp mới</button></div>' +
     '<div class="toolbar">' +
       '<div class="chips-wrap">' +
         '<div class="chip-fade left" id="chipFadeL"></div>' +
@@ -4030,7 +4131,7 @@ function renderDealDetail() {
         '<section class="card pad">' +
         '<div class="card-h"><div class="card-t">Thông tin &amp; Insight</div>' +
         '<div class="card-h-actions">' +
-        '<button type="button" class="btn btn-sm btn-ai" onclick="summarizeDealMeetings(\'' + d.id + '\')">' + IC.spark + ' AI tổng hợp các cuộc gặp</button>' +
+        '<button type="button" class="btn btn-sm btn-secondary" onclick="summarizeDealMeetings(\'' + d.id + '\')">Tổng hợp các cuộc gặp</button>' +
         (d.insight.length ? '<button class="icon-act-btn subtle" title="Sao chép insight" onclick="copyDealField(\'' + d.id + '\', \'insight\', this)">' + IC.copy + '</button>' : '') +
         '</div></div>' +
           (d.contact ? '<div class="kv" style="margin-bottom:8px"><span>Liên hệ</span><b>' + esc(d.contact) + '</b></div>' : '') +
@@ -4085,6 +4186,7 @@ function toggleDealTask(dealId, idx, checked) {
   const d = deals.find(x => x.id === dealId); if (!d || !d.tasks[idx]) return;
   const y = window.scrollY;
   d.tasks[idx].done = checked; d.updatedAt = 'Vừa xong';
+  saveDeals();
   render(false, false);
   requestAnimationFrame(() => window.scrollTo(0, y));
 }
@@ -4108,11 +4210,13 @@ function toggleTaskGlobal(dealId, idx, checked) {
   const d = deals.find(x => x.id === dealId); if (!d || !d.tasks[idx]) return;
   const y = window.scrollY;
   d.tasks[idx].done = checked; d.updatedAt = 'Vừa xong';
+  saveDeals();
   render(false);
   requestAnimationFrame(() => window.scrollTo(0, y));
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  loadDeals();
   loadCustomerSummaries();
   const fromSandbox = consumeSandboxHandoff();
   const restored = fromSandbox ? false : restoreWizardDraft();
@@ -4234,7 +4338,13 @@ function saveCustomerSummaries() {
 }
 
 function customerKeyOf(name) {
-  return String(name || 'Khách hàng').trim().toLowerCase();
+  return String(name || 'Khách hàng')
+    .toLowerCase()
+    .normalize('NFC')
+    .replace(/^(công\s*ty\s*(tnhh(\s*mtv)?|cổ\s*phần|cp)?|cty\s*(tnhh|cp)?|ctcp|tnhh)\s+/gi, '')
+    .replace(/[.,;:()\-–—]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim() || 'khách hàng';
 }
 
 function getDealRankTs(d, fallbackIdx) {
