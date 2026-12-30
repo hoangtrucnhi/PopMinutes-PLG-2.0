@@ -24,10 +24,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-.sync-circle-btn { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--muted); padding: 4px 8px; border-radius: 999px; border: 1px solid var(--border-2); background: var(--surface); }
-.sync-circle-btn.checked { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
-.sync-circle { width: 14px; height: 14px; border-radius: 50%; border: 1.8px solid currentColor; position: relative; }
-.sync-circle-btn.checked .sync-circle::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: currentColor; }
   :root,
   [data-theme="light"] {
     --bg: #F6F6F4;
@@ -239,7 +235,6 @@
   .btn-primary:hover:not(:disabled) { opacity: .88; }
   .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-2); }
   .btn-secondary:hover:not(:disabled) { background: var(--surface-2); }
-  .btn-secondary.btn-alt-active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
   .btn-ghost { background: transparent; color: var(--ink-2); }
   .btn-ghost:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); }
   .btn-ai {
@@ -506,43 +501,6 @@
   .seg-btn:hover { color: var(--ink); }
   .seg-btn.active { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: var(--shadow-sm), 0 0 0 1px var(--border); }
 
-  .pick-list { display: flex; flex-direction: column; gap: 7px; }
-  .pick {
-    display: flex; align-items: center; gap: 11px; width: 100%; text-align: left;
-    padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
-  }
-  .pick:hover { border-color: var(--border-2); background: var(--surface-2); }
-  .pick.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; background: var(--accent-soft); }
-  .pick-ic {
-    width: 32px; height: 32px; border-radius: 8px; flex: none;
-    background: var(--surface-2); border: 1px solid var(--border);
-    display: grid; place-items: center; color: var(--amber);
-  }
-  .pick-ic svg { width: 16px; height: 16px; }
-  .pick-main { flex: 1; min-width: 0; }
-  .pick-title { display: block; font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pick-sub { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pick-radio { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--border-2); flex: none; position: relative; }
-  .pick.sel .pick-radio { border-color: var(--accent); }
-  .pick.sel .pick-radio::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent); }
-
-  .map-mock {
-    margin-top: 10px; padding: 12px; border-radius: 10px;
-    border: 1px solid var(--border); background: var(--surface-2);
-    font-size: 12px; color: var(--ink-2);
-  }
-  .map-grid {
-    position: relative; height: 110px; border-radius: 8px; margin-bottom: 8px;
-    background: linear-gradient(135deg, var(--accent-soft), var(--surface));
-    border: 1px solid var(--border); overflow: hidden;
-  }
-  .map-pin {
-    position: absolute; transform: translate(-50%, -50%);
-    padding: 4px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
-    background: var(--surface); border: 1px solid var(--border-2); color: var(--ink);
-  }
-  .map-pin.sel { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chips-wrap { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; }
   .chips-scroll { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none; padding: 2px 0; scroll-behavior: smooth; width: 100%; }
@@ -617,11 +575,6 @@
   }
   .ai-badge svg { width: 13px; height: 13px; color: var(--ai-accent); }
   .ai-title-txt { font-size: 12.5px; font-weight: 600; color: var(--ink); }
-  .trust-tag {
-    font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px;
-    padding: 2px 7px; border-radius: 999px;
-    background: var(--good-soft); color: var(--good); border: 1px solid var(--good-border);
-  }
   .ai-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
   .ai-idle-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .ai-hint { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; flex: 1; min-width: 180px; }
@@ -643,7 +596,6 @@
     font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px;
     color: var(--ai-ink); background: var(--ai-badge-bg);
   }
-  .pitch-wrap { margin-top: 12px; }
   .bc-top-grid { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }
   .bc-score {
     padding: 12px; border-radius: 10px; background: var(--ai-inner); border: 1px solid var(--ai-border);
@@ -655,12 +607,6 @@
   .bc-meta-box { padding: 9px 11px; border-radius: 9px; background: var(--ai-inner); border: 1px solid var(--ai-border); }
   .bc-meta-k { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--faint); }
   .bc-meta-v { font-size: 12.5px; font-weight: 600; color: var(--ink); margin-top: 2px; }
-  .bc-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 10px; }
-  .bc-tab {
-    height: 30px; padding: 0 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
-    border: 1px solid var(--ai-border); background: var(--ai-inner); color: var(--muted);
-  }
-  .bc-tab.active { background: var(--ai-accent); border-color: var(--ai-accent); color: #FFFFFF; }
   .bc-block { padding: 10px 12px; border-radius: 9px; background: var(--ai-inner); border: 1px solid var(--ai-border); margin-bottom: 8px; }
   .bc-block:last-child { margin-bottom: 0; }
   .bc-block-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ai-ink); }
@@ -982,7 +928,6 @@
     .form-grid .span-2 { grid-column: auto; }
     .input { height: 44px; font-size: 16px; }
     .ta { font-size: 16px; min-height: 96px; }
-    .email-ta { min-height: 200px; }
     .em-input { font-size: 16px; }
     .amb-notes { font-size: 16px; }
     .seg { display: flex; width: 100%; }
@@ -1124,6 +1069,20 @@
   content: ""; position: absolute; inset: 2.5px;
   border-radius: 50%; background: currentColor;
 }
+.skel { display: flex; flex-direction: column; gap: 10px; padding: 6px 0; }
+.skel-line { height: 12px; border-radius: 6px; background: var(--ai-badge-bg); animation: skelPulse 1.2s ease-in-out infinite; }
+.skel-line.w80 { width: 80%; }
+.skel-line.w70 { width: 70%; }
+.skel-line.w60 { width: 60%; }
+@keyframes skelPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+
+.minutes { padding: 12px 14px; min-height: 120px; border-radius: 10px; border: 1px solid var(--ai-border); background: var(--ai-inner); font-size: 13px; line-height: 1.6; color: var(--ink); outline: none; }
+.minutes:focus { border-color: var(--ai-accent); box-shadow: 0 0 0 2px var(--ai-badge-bg); }
+.minutes.ro { border-color: var(--border); background: var(--surface-2); }
+.min-line { margin-bottom: 6px; }
+.min-line:last-child { margin-bottom: 0; }
+.min-line .tc { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; color: var(--ai-accent); font-weight: 600; margin-right: 4px; }
+.min-line.sum { font-weight: 600; color: var(--ink); margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--border-2); }
 </style>
 </head>
 <body>
@@ -1558,6 +1517,20 @@ const state = {
 };
 const DRAFT_KEY = 'pm_wizard_draft_v1';
 const SANDBOX_KEY = 'pm_sandbox_handoff_v1';
+const DEALS_KEY = 'pm_deals_v1';
+function saveDeals() {
+  try { localStorage.setItem(DEALS_KEY, JSON.stringify(deals)); } catch (e) {}
+}
+function loadDeals() {
+  try {
+    const raw = localStorage.getItem(DEALS_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (!Array.isArray(saved) || !saved.length) return;
+    deals.length = 0;
+    saved.forEach(d => deals.push(mkDeal(d)));
+  } catch (e) {}
+}
 window._syncTimer = null;
 window._analyzeTimer = null;
 window._procTimer = null;
@@ -1902,7 +1875,7 @@ function newWizard() {
     battlecard: null, bcTab: 'approach', pinnedConsult: '',
     meetingType: 'offline', cafe: CAFES[0].name, cafesExpanded: false, mapOpen: false,
     useCustomCafe: false, customCafe: '',
-    onlineLink: 'https://meet.google.com/abc-defg-hij',
+    onlineLink: 'https://zoom.us/j/8492017741',
     time: '14:30 hôm nay', customTimeOpen: false, customTime: '',
     recorded: false, processing: false,
     audioUrl: '', audioName: '', audioDuration: 0, audioSource: '',
@@ -1975,23 +1948,6 @@ function captureCurrentStep() {
   }
 }
 
-function validateStep2(w) {
-  if (w.meetingType === 'online') {
-    if (!(w.onlineLink || '').trim() || !(w.time || '').trim()) {
-      showToast('Nhập link phòng họp và chọn thời gian');
-      return false;
-    }
-    return true;
-  }
-  const cafeVal = w.useCustomCafe ? (w.customCafe || '').trim() : (w.cafe || '').trim();
-  if (!cafeVal || !(w.time || '').trim()) {
-    showToast(w.useCustomCafe ? 'Nhập tên quán cafe và chọn thời gian' : 'Chọn quán cafe và thời gian');
-    return false;
-  }
-  if (w.useCustomCafe) w.cafe = cafeVal;
-  return true;
-}
-
 function goStep(n, dir) {
   const w = state.wizard; if (!w || n < 1 || n > 6) return;
   if (n >= 4) ensureDraft(w);
@@ -2029,7 +1985,7 @@ function updateWizardSteppers(reset = false) {
     tlv.querySelectorAll('.tl-item').forEach(el => {
       const n = Number(el.dataset.step);
       el.classList.remove('done', 'active', 'pending', 'clickable');
-      el.classList.add(n < w.step ? 'done' : n === w.step ? 'active' : 'pending');
+      el.classList.add((n < w.step || (n === 6 && w.emailSent)) ? 'done' : n === w.step ? 'active' : 'pending');
       el.classList.add('clickable');
     });
     mountRail('tlv', w.step, true, reset);
@@ -2039,7 +1995,7 @@ function updateWizardSteppers(reset = false) {
     hs.querySelectorAll('.hs-item').forEach(el => {
       const n = Number(el.dataset.step);
       el.classList.remove('done', 'active', 'pending', 'clickable');
-      el.classList.add(n < w.step ? 'done' : n === w.step ? 'active' : 'pending');
+      el.classList.add((n < w.step || (n === 6 && w.emailSent)) ? 'done' : n === w.step ? 'active' : 'pending');
       el.classList.add('clickable');
     });
     const fill = document.getElementById('hsFill');
@@ -2210,7 +2166,8 @@ function wzPinConsultToNotes() {
   const w = state.wizard; if (!w || !w.battlecard) return;
   const qs = (w.battlecard.consultation.questions || []).slice(0, 3).join(' | ');
   w.pinnedConsult = qs;
-  w.context = (w.context ? w.context + '\n' : '') + '[Ghim câu hỏi tư vấn] ' + qs;
+  const cleaned = String(w.context || '').replace(/(^|\n)\[Ghim câu hỏi tư vấn\][^\n]*/g, '').trim();
+  w.context = (cleaned ? cleaned + '\n' : '') + '[Ghim câu hỏi tư vấn] ' + qs;
   saveWizardDraft();
   showToast('Đã ghim câu hỏi tư vấn để dùng ở Bước Ghi âm');
 }
@@ -2511,13 +2468,6 @@ function wzRegenCalInvite() {
   showToast('Đã cập nhật lời mời từ phần Research');
 }
 
-function wzToggleGcalTwoWay(checked) {
-  const w = state.wizard; if (!w) return;
-  w.gcalTwoWaySync = !!checked;
-  saveWizardDraft();
-  renderWizardStep(0, false);
-}
-
 function wzSyncCalTime() {
   const w = state.wizard; if (!w) return;
   const dt = document.getElementById('wzCalDate');
@@ -2550,68 +2500,6 @@ function wzSetTime(t) {
   renderWizardStep(0, false);
 }
 
-function wzBookAndSyncCalendar() {
-  captureCurrentStep();
-  const w = state.wizard; if (!w) return;
-  w.gcalSyncedAt = nowTime();
-  saveWizardDraft();
-  renderWizardStep(0, false);
-  showToast('Đã chốt lịch hẹn' + (w.gcalTwoWaySync ? ' & đồng bộ Google Calendar' : ''));
-}
-
-function buildGCalUrl(w) {
-  wzEnsureStep2Defaults(w);
-  const title = encodeURIComponent(w.calTitle || ('Gặp gỡ ' + (w.name || 'khách hàng') + ' — PopMinutes'));
-  const place = w.meetingType === 'zoom' ? (w.onlineLink || '') : '';
-  const details = encodeURIComponent(w.calDescription || buildCalInviteDraft(w));
-  const add = (Array.isArray(w.calGuests) && w.calGuests.length)
-    ? '&add=' + encodeURIComponent(w.calGuests.join(','))
-    : '';
-  let datesParam = '';
-  if (w.calDate && w.calStartTime) {
-    const startObj = new Date(w.calDate + 'T' + w.calStartTime + ':00');
-    const durMin = Math.max(15, parseInt(w.calDuration, 10) || 45);
-    const endObj = new Date(startObj.getTime() + durMin * 60000);
-    const fmt = (dt) => dt.getFullYear() +
-      String(dt.getMonth() + 1).padStart(2, '0') +
-      String(dt.getDate()).padStart(2, '0') + 'T' +
-      String(dt.getHours()).padStart(2, '0') +
-      String(dt.getMinutes()).padStart(2, '0') + '00';
-    datesParam = '&dates=' + fmt(startObj) + '/' + fmt(endObj);
-  }
-  return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-    '&text=' + title + datesParam +
-    '&location=' + encodeURIComponent(place) +
-    '&details=' + details + add;
-}
-
-function openGCalInviteModal() {
-  captureCurrentStep();
-  const w = state.wizard; if (!w) return;
-  wzEnsureStep2Defaults(w);
-  const old = document.getElementById('gcalModalBackdrop');
-  if (old) old.remove();
-  const guestTxt = (w.calGuests || []).length ? w.calGuests.join(', ') : (w.contact || 'Chưa thêm email');
-  const inviteSummary = w.calTitle + '\nThời gian: ' + (w.time || '—') + ' (' + w.calDuration + ' phút)\nKhách mời: ' + guestTxt + '\n\n' + (w.calDescription || '');
-  const el = document.createElement('div');
-  el.id = 'gcalModalBackdrop';
-  el.className = 'gcal-modal-backdrop';
-  el.onclick = function (e) { if (e.target === el) el.remove(); };
-  el.innerHTML =
-    '<div class="gcal-modal">' +
-      '<div class="gcal-modal-head"><b>Thêm vào Google Calendar</b><button type="button" class="icon-act-btn subtle" onclick="document.getElementById(\'gcalModalBackdrop\').remove()">✕</button></div>' +
-      '<div class="kv"><span>Tiêu đề</span><b>' + esc(w.calTitle) + '</b></div>' +
-      '<div class="kv"><span>Thời gian</span><b>' + esc(w.time || '—') + ' (' + esc(w.calDuration) + ' phút)</b></div>' +
-      '<div class="kv"><span>Email mời</span><b>' + esc(guestTxt) + '</b></div>' +
-      '<div class="gcal-modal-actions">' +
-        '<button type="button" class="btn btn-secondary btn-sm" id="copyGcalBtn">Sao chép lời mời</button>' +
-        '<a class="btn btn-primary btn-sm" href="' + buildGCalUrl(w) + '" target="_blank" rel="noopener">Mở Google Calendar</a>' +
-      '</div>' +
-    '</div>';
-  document.body.appendChild(el);
-  const copyBtn = document.getElementById('copyGcalBtn');
-  if (copyBtn) copyBtn.onclick = function () { copyText(inviteSummary, copyBtn); };
-}
 function makeMockMeetLink(w) {
   const seed = String(w.dealId || w.name || 'pop').toLowerCase().replace(/[^a-z0-9]/g, '');
   const seg = (s, start, len) => (s + 'abcdefghij').slice(start, start + len);
@@ -3083,9 +2971,11 @@ function wzUndoTasks() {
 }
 function wzToggleTask(i, checked) {
   const w = state.wizard; if (!w || !w.tasks || !w.tasks[i]) return;
+  const hadPrev = !!w.tasksPrev;
   wzBackupTasks(w);
   w.tasks[i].done = checked;
   saveWizardDraft();
+  if (!hadPrev) { renderWizardStep(0, false); return; }
   const rows = document.querySelectorAll('#wzTaskList .task-row');
   if (rows[i]) { const txt = rows[i].querySelector('.task-text'); if (txt) txt.classList.toggle('done', checked); }
   const pill = document.getElementById('taskCountPill');
@@ -3117,12 +3007,6 @@ function step5HTML(w) {
     '</div>' +
     (w.syncDone ? '<div class="row-actions"><span class="inline-ok">' + IC.check + ' Đã đồng bộ lúc ' + esc(w.syncAt || '') + '</span></div>' : '') +
     wzFoot(w);
-}
-
-function syncStateHTML(st) {
-  if (st === 'running') return '<span class="spinner"></span><span class="muted">Đang đồng bộ…</span>';
-  if (st === 'done') return '<span class="inline-ok">' + IC.check + ' Đã đồng bộ</span>';
-  return '<span class="pill pill-slate"><i></i>Chờ đồng bộ</span>';
 }
 
 function syncRowSelectorHTML(w, id) {
@@ -3233,28 +3117,6 @@ function step6HTML(w) {
 '</div></div>';
 }
 
-function sendEmail() {
-  const w = state.wizard; if (!w || w.emailSent || w.emailSending) return;
-  captureCurrentStep();
-  if (!(w.emailTo || '').trim()) { showToast('Vui lòng nhập người nhận email'); focusEditable('wzEmailTo'); return; }
-  if (!(w.emailSubject || '').trim()) { showToast('Vui lòng nhập tiêu đề email'); focusEditable('wzEmailSubject'); return; }
-  if (!(w.emailBody || '').trim()) { showToast('Vui lòng nhập nội dung email'); focusEditable('wzEmailBody6'); return; }
-  w.emailSending = true;
-  const btn = document.getElementById('sendBtn');
-  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Đang gửi…'; }
-  clearTimeout(window._emailTimer);
-  window._emailTimer = setTimeout(() => {
-    window._emailTimer = null;
-    if (state.screen !== 'wizard' || state.wizard !== w) { w.emailSending = false; return; }
-    w.emailSending = false;
-    w.emailSent = true;
-    w.emailSentAt = nowTime();
-    saveWizardDraft();
-    if (w.step === 6) renderWizardStep(0, false);
-    showToast('Đã gửi email follow-up');
-  }, 700);
-}
-
 function wzNext() {
   const w = state.wizard;
   if (!w || w.analyzing || w.processing || w.syncRunning || w.emailSending) return;
@@ -3281,54 +3143,49 @@ function wzNext() {
 }
 
 function wzSendAndFinish() {
- const w = state.wizard; if (!w || w.emailSending) return;
- if (w.emailSent) { wzFinish(true); return; }
- captureCurrentStep();
- if (!(w.emailTo || '').trim()) { showToast('Vui lòng nhập người nhận email'); focusEditable('wzEmailTo'); return; }
- if (!(w.emailSubject || '').trim()) { showToast('Vui lòng nhập tiêu đề email'); focusEditable('wzEmailSubject'); return; }
- if (!(w.emailBody || '').trim()) { showToast('Vui lòng nhập nội dung email'); focusEditable('wzEmailBody6'); return; }
- w.emailSending = true;
- const btn = document.getElementById('sendAndFinishBtn');
- if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner on-ink"></span> Đang gửi…'; }
- clearTimeout(window._emailTimer);
- window._emailTimer = setTimeout(() => {
- window._emailTimer = null;
- if (state.screen !== 'wizard' || state.wizard !== w) { w.emailSending = false; return; }
- w.emailSending = false;
- w.emailSent = true;
- w.emailSentAt = nowTime();
- showToast('Đã gửi email follow-up');
- wzFinish(true);
- }, 550);
+  const w = state.wizard; if (!w || w.emailSending) return;
+  if (w.emailSent) { wzFinish(true); return; }
+  captureCurrentStep();
+  if (!(w.emailTo || '').trim()) { showToast('Vui lòng nhập người nhận email'); focusEditable('wzEmailTo'); return; }
+  if (!(w.emailSubject || '').trim()) { showToast('Vui lòng nhập tiêu đề email'); focusEditable('wzEmailSubject'); return; }
+  if (!(w.emailBody || '').trim()) { showToast('Vui lòng nhập nội dung email'); focusEditable('wzEmailBody6'); return; }
+  w.emailSending = false;
+  w.emailSent = true;
+  w.emailSentAt = nowTimeVN();
+  saveWizardDraft();
+  updateWizardSteppers(false);
+  showToast('Đã gửi email & lưu cuộc gặp');
+  wzFinish(true);
 }
 
 function wzFinish(fromSend = false) {
- const md = getMeetingDisplay(w.meetingType, w.useCustomCafe ? w.customCafe.trim() : w.cafe, w.onlineLink, w.meetLink);
- const w = state.wizard; if (!w) return;
- captureCurrentStep(); ensureDraft(w);
- const label = w.emailSent ? 'completed' : (w.syncDone ? 'synced' : 'review');
- const deal = {
- id: (w.mode === 'resume' && w.dealId) ? w.dealId : uid('d'),
- name: (w.name || '').trim() || 'Khách hàng nháp',
- industry: (w.industry || '').trim() || 'Chưa phân loại',
- contact: (w.contact || '').trim(),
- sellerOffer: w.sellerOffer || '', battlecard: w.battlecard || null,
- pinnedConsult: w.pinnedConsult || '',
- label, updatedAt: 'Vừa xong',
- context: w.context, insight: w.insight.slice(), pitch: w.pitch,
- meeting: { type: w.meetingType, place: md.place, time: w.time },
- minutes: w.minutes, tasks: w.tasks.map(t => Object.assign({}, t)),
- email: { to: w.emailTo, subject: w.emailSubject, body: w.emailBody, sent: !!w.emailSent, sentAt: w.emailSent ? (w.emailSentAt || nowTime()) : '' }
- };
- if (w.mode === 'resume' && w.dealId) {
- const idx = deals.findIndex(d => d.id === w.dealId);
- if (idx >= 0) deals[idx] = deal; else deals.unshift(deal);
- } else deals.unshift(deal);
- cleanupWizard(w);
- clearWizardDraft();
- state.tab = 'deals'; state.screen = 'root'; state.dealId = null; state.wizard = null;
- render(); window.scrollTo(0, 0);
- if (!fromSend) showToast(w.emailSent ? 'Đã lưu cuộc gặp · Đã gửi email' : 'Đã lưu nháp cuộc gặp');
+  const w = state.wizard; if (!w) return;
+  captureCurrentStep(); ensureDraft(w);
+  const md = getMeetingDisplay(w.meetingType, w.useCustomCafe ? w.customCafe.trim() : w.cafe, w.onlineLink, w.meetLink);
+  const label = w.emailSent ? 'completed' : (w.syncDone ? 'synced' : 'review');
+  const deal = {
+    id: (w.mode === 'resume' && w.dealId) ? w.dealId : ('d_' + Date.now()),
+    name: (w.name || '').trim() || 'Khách hàng nháp',
+    industry: (w.industry || '').trim() || 'Chưa phân loại',
+    contact: (w.contact || '').trim(),
+    sellerOffer: w.sellerOffer || '', battlecard: w.battlecard || null,
+    pinnedConsult: w.pinnedConsult || '',
+    label, updatedAt: 'Vừa xong',
+    context: w.context, insight: w.insight.slice(), pitch: w.pitch,
+    meeting: { type: w.meetingType, place: md.place, time: w.time },
+    minutes: w.minutes, tasks: w.tasks.map(t => Object.assign({}, t)),
+    email: { to: w.emailTo, subject: w.emailSubject, body: w.emailBody, sent: !!w.emailSent, sentAt: w.emailSent ? (w.emailSentAt || nowTimeVN()) : '' }
+  };
+  if (w.mode === 'resume' && w.dealId) {
+    const idx = deals.findIndex(d => d.id === w.dealId);
+    if (idx >= 0) deals[idx] = deal; else deals.unshift(deal);
+  } else deals.unshift(deal);
+  cleanupWizard(w);
+  clearWizardDraft();
+  state.dealsFilter = 'all'; state.dealQuery = '';
+  state.tab = 'deals'; state.screen = 'root'; state.dealId = null; state.wizard = null;
+  render(); window.scrollTo(0, 0);
+  if (!fromSend) showToast(w.emailSent ? 'Đã lưu cuộc gặp · Đã gửi email' : 'Đã lưu nháp cuộc gặp');
 }
 
 function resumeDeal(id) {
@@ -3944,7 +3801,11 @@ function saveProfileOffer() {
  const ta = document.getElementById('profOffer');
  const val = ta ? ta.value.trim() : '';
  try { localStorage.setItem('pm_seller_offer_v1', val); } catch (e) {}
- if (state.wizard) state.wizard.sellerOffer = val;
+ if (state.wizard) {
+   state.wizard.sellerOffer = val;
+   const offerEl = document.getElementById('wzOffer');
+   if (offerEl) offerEl.value = val;
+ }
  const el = document.getElementById('profileModalBackdrop');
  if (el) el.remove();
  showToast('Đã lưu mẫu bảng giá vào Profile');
