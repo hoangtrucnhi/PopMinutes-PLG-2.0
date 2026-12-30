@@ -1679,7 +1679,7 @@ function renderHeader() {
     contextHTML +
     '<div class="tb-right">' +
       '<button class="icon-btn" id="themeBtn" onclick="toggleTheme()"></button>' +
-      '<span class="avatar avatar-sm" title="Minh — Sales">M</span>' +
+      '<button type="button" class="avatar avatar-sm" title="Profile & Cài đặt" onclick="openProfileModal()">M</button>' +
     '</div>';
 
   updateThemeButton();
@@ -1976,27 +1976,39 @@ function wzFoot(w) {
   let disabled = false, label = 'Tiếp tục', action = 'wzNext()', hint = '', showChev = true;
   if (w.step === 1) { disabled = !!w.analyzing; hint = 'Có thể bỏ qua phân tích AI'; }
   if (w.step === 3) { disabled = !!w.processing; hint = w.recorded ? '' : 'Có thể bỏ qua ghi âm để lưu nháp'; }
-  if (w.step === 5) {
-    if (w.syncRunning) { disabled = true; label = '<span class="spinner on-ink"></span> Đang đồng bộ…'; showChev = false; }
-    else if (!w.syncDone) { label = 'Đồng bộ & Tiếp tục'; action = 'wzSyncAndNext()'; }
-    else { label = 'Tiếp tục'; action = 'goStep(6, 1)'; }
-  }
-  if (w.step === 6) { label = 'Hoàn tất & Lưu cuộc gặp'; action = 'wzFinish()'; hint = w.emailSent ? '' : 'Có thể lưu nháp không cần gửi email'; }
-
-  const back = w.step > 1 ? '<button class="btn btn-ghost" onclick="wizardBack()">' + IC.back + ' Quay lại</button>' : '<span class="foot-step">Bước 1 / 6</span>';
-  const extraRight = (w.step === 2 && w.meetingType !== 'online')
-    ? '<button class="btn btn-secondary' + (w.useCustomCafe ? ' btn-alt-active' : '') + '" onclick="wzUseCustomCafe()">Tôi đã đặt quán khác</button>' : '';
-
-  return '<div class="wz-foot"><div class="foot-left">' + back + '</div><div class="foot-right">' +
-    (hint ? '<span class="foot-hint">' + hint + '</span>' : '') +
-    '<button class="btn btn-primary" onclick="' + action + '" ' + (disabled ? 'disabled' : '') + '>' + label + (showChev ? ' ' + IC.chev : '') + '</button>' +
-    extraRight + '</div></div>';
+  let skipBtn = '';
+if (w.step === 5) {
+if (w.syncRunning) { disabled = true; label = '<span class="spinner on-ink"></span> Đang đồng bộ…'; showChev = false; }
+else if (!w.syncDone) {
+label = 'Đồng bộ & Tiếp tục';
+action = 'wzSyncAndNext()';
+skipBtn = '<button type="button" class="btn btn-secondary" onclick="goStep(6, 1)">Bỏ qua</button>';
 }
+else { label = 'Tiếp tục'; action = 'goStep(6, 1)'; }
+}
+
+const back = w.step > 1 ? '<button class="btn btn-ghost" onclick="wizardBack()">' + IC.back + ' Quay lại</button>' : '<span class="foot-step">Bước 1 / 6</span>';
+const extraRight = (w.step === 2 && w.meetingType !== 'online')
+? '<button class="btn btn-secondary' + (w.useCustomCafe ? ' btn-alt-active' : '') + '" onclick="wzUseCustomCafe()">Tôi đã đặt quán khác</button>' : '';
+
+return '<div class="wz-foot"><div class="foot-left">' + back + '</div><div class="foot-right">' +
+(hint ? '<span class="foot-hint">' + hint + '</span>' : '') +
+skipBtn +
+'<button class="btn btn-primary" onclick="' + action + '" ' + (disabled ? 'disabled' : '') + '>' + label + (showChev ? ' ' + IC.chev : '') + '</button>' +
+extraRight + '</div></div>';
 
 /* Step 1 */
 const OFFER_PRESETS = [
-  { label: 'Mẫu SaaS B2B', text: 'Gói Starter: 20k/user/tháng, tối thiểu 10 user.\nGói Business: 50k/user/tháng, đồng bộ CRM & báo cáo.' },
-  { label: 'Mẫu Dịch vụ / Agency', text: 'Gói Tháng: 18tr/tháng, tối ưu chuyển đổi & kịch bản sales.\nGói Dự án: 45tr/lần, triển khai trọn gói.' }
+ {
+ id: 'saas',
+ label: 'Mẫu SaaS B2B',
+ text: 'Starter: 20k/user/tháng (tối thiểu 10 user) · Business: 50k/user/tháng (CRM & báo cáo) · Pilot 14 ngày cho 5–12 seats.'
+ },
+ {
+ id: 'agency',
+ label: 'Mẫu Dịch vụ / Agency',
+ text: 'Gói Tháng: 18tr/tháng (tối ưu chuyển đổi & kịch bản sales) · Gói Dự án: 45tr/lần (triển khai trọn gói).'
+ }
 ];
 
 function step1HTML(w) {
@@ -2137,60 +2149,66 @@ function buildBattlecard(w, isDeep) {
 }
 
 function aiBodyHTML(w) {
-  if (w.analyzing) return '<div class="skel"><div class="skel-line w80"></div><div class="skel-line w60"></div><div class="skel-line w70"></div></div>';
-  if (w.analyzed && w.battlecard) {
-    const bc = w.battlecard;
-    const tab = w.bcTab || 'approach';
-    let tabBody = '';
-    const ap = bc.approach || {};
-    const co = bc.consultation || {};
-    const ne = bc.negotiation || {};
-    const pr = bc.profile || {};
-    const qs = Array.isArray(co.questions) ? co.questions : [];
-    const pains = Array.isArray(pr.pains) ? pr.pains : [];
+ if (w.analyzing) return '<div class="skel"><div class="skel-line w80"></div><div class="skel-line w60"></div><div class="skel-line w70"></div></div>';
+ if (w.analyzed && w.battlecard) {
+ const bc = w.battlecard;
+ const tab = w.bcTab || 'approach';
+ let tabBody = '';
+ const ap = bc.approach || {};
+ const co = bc.consultation || {};
+ const ne = bc.negotiation || {};
+ const pr = bc.profile || {};
+ const qs = Array.isArray(co.questions) ? co.questions : [];
+ const pains = Array.isArray(pr.pains) ? pr.pains : [];
 
-    if (tab === 'approach') {
-      const mailto = 'mailto:?subject=' + encodeURIComponent(ap.emailSubject || '') + '&body=' + encodeURIComponent(ap.emailBody || '');
-      tabBody =
-        '<div class="bc-block"><div class="bc-block-h"><span>Góc mở lời &amp; Call 20s</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.call20s || \'\', this)">' + IC.copy + '</button></div><div class="p" style="margin:0">' + esc(ap.hook || '') + ' — ' + esc(ap.call20s || '') + '</div></div>' +
-        '<div class="bc-block"><div class="bc-block-h"><span>Zalo / LinkedIn</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.social || \'\', this)">' + IC.copy + '</button></div><div class="p" data-channel="social" style="margin:0">' + esc(ap.social || '') + '</div></div>' +
-        '<div class="bc-block"><div class="bc-block-h"><span>Email &amp; Follow-up 3 ngày</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.emailBody || \'\', this)">' + IC.copy + '</button></div><div class="p" style="margin:0"><b>' + esc(ap.emailSubject || '') + '</b>\n' + esc(ap.emailBody || '') + '\n\n<i>Follow-up:</i> ' + esc(ap.followUp3d || '') + '</div>' +
-        '<div class="bc-quick-acts">' +
-          '<a class="btn btn-sm btn-secondary" href="' + mailto + '">Email</a>' +
-          '<button type="button" class="btn btn-sm btn-secondary" onclick="openSocialAndCopy(\'zalo\', this)">Zalo</button>' +
-          '<button type="button" class="btn btn-sm btn-secondary" onclick="openSocialAndCopy(\'linkedin\', this)">LinkedIn</button>' +
-        '</div></div>';
-    } else if (tab === 'consult') {
-      tabBody =
-        '<div class="bc-block"><div class="bc-block-h"><span>Câu hỏi khai thác (4 tầng)</span><button type="button" class="btn btn-sm btn-secondary" onclick="wzPinConsultToNotes()">Ghim sang Ghi âm</button></div><ul class="ins-list">' + qs.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul></div>' +
-        '<div class="bc-block"><div class="bc-block-h"><span>Định vị &amp; Rào cản ngầm</span></div><div class="p" style="margin:0">' + esc(co.valuePitch || '') + ' · ' + esc(co.hiddenObjection || '') + '</div></div>';
-    } else {
-      tabBody =
-        '<div class="bc-block"><div class="bc-block-h"><span>Đòn bẩy &amp; Từ chối</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.negotiation.rejections || \'\', this)">' + IC.copy + '</button></div><div class="p" style="margin:0">' + esc(ne.leverage || '') + '\n' + esc(ne.rejections || '') + '</div></div>' +
-        '<div class="bc-block"><div class="bc-block-h"><span>Nhượng bộ &amp; Chốt bước tiếp theo</span></div><div class="p" style="margin:0">' + esc(ne.concession || '') + ' → ' + esc(ne.nextStep || '') + '</div></div>';
-    }
+ if (tab === 'approach') {
+ const mailto = 'mailto:?subject=' + encodeURIComponent(ap.emailSubject || '') + '&body=' + encodeURIComponent(ap.emailBody || '');
+ tabBody =
+ '<div class="bc-block"><div class="bc-block-h"><span>Góc mở lời &amp; Call 20s</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.call20s || \'\', this)">' + IC.copy + '</button></div><div class="p" style="margin:0">' + esc(ap.hook || '') + ' — ' + esc(ap.call20s || '') + '</div></div>' +
+ '<div class="bc-block"><div class="bc-block-h"><span>Zalo / LinkedIn</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.social || \'\', this)">' + IC.copy + '</button></div><div class="p" data-channel="social" style="margin:0">' + esc(ap.social || '') + '</div></div>' +
+ '<div class="bc-block"><div class="bc-block-h"><span>Email &amp; Follow-up 3 ngày</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.emailBody || \'\', this)">' + IC.copy + '</button></div><div class="p" style="margin:0"><b>' + esc(ap.emailSubject || '') + '</b>\n' + esc(ap.emailBody || '') + '\n\n<i>Follow-up:</i> ' + esc(ap.followUp3d || '') + '</div>' +
+ '<div class="bc-quick-acts">' +
+ '<a class="btn btn-sm btn-secondary" href="' + mailto + '">Email</a>' +
+ '<button type="button" class="btn btn-sm btn-secondary" onclick="openSocialAndCopy(\'zalo\', this)">Zalo</button>' +
+ '<button type="button" class="btn btn-sm btn-secondary" onclick="openSocialAndCopy(\'linkedin\', this)">LinkedIn</button>' +
+ '</div></div>';
+ } else if (tab === 'consult') {
+ tabBody =
+ '<div class="bc-block"><div class="bc-block-h"><span>Câu hỏi khai thác (4 tầng)</span><button type="button" class="btn btn-sm btn-secondary" onclick="wzPinConsultToNotes()">Ghim sang Ghi âm</button></div><ul class="ins-list">' + qs.map(q => '<li>' + esc(q) + '</li>').join('') + '</ul></div>' +
+ '<div class="bc-block"><div class="bc-block-h"><span>Định vị &amp; Rào cản ngầm</span></div><div class="p" style="margin:0">' + esc(co.valuePitch || '') + ' · ' + esc(co.hiddenObjection || '') + '</div></div>';
+ } else if (tab === 'negotiate') {
+ tabBody =
+ '<div class="bc-block"><div class="bc-block-h"><span>Đòn bẩy &amp; Từ chối</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.negotiation.rejections || \'\', this)">' + IC.copy + '</button></div><div class="p" style="margin:0">' + esc(ne.leverage || '') + '\n' + esc(ne.rejections || '') + '</div></div>' +
+ '<div class="bc-block"><div class="bc-block-h"><span>Nhượng bộ &amp; Chốt bước tiếp theo</span></div><div class="p" style="margin:0">' + esc(ne.concession || '') + ' → ' + esc(ne.nextStep || '') + '</div></div>';
+ } else {
+ const offerText = (w.sellerOffer || '').trim() || OFFER_PRESETS[0].text;
+ tabBody =
+ '<div class="bc-block"><div class="bc-block-h"><span>Mẫu SaaS B2B (đang dùng)</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.sellerOffer || \'\', this)">' + IC.copy + '</button></div>' +
+ '<div class="bc-quick-acts" style="margin-top:0;margin-bottom:8px">' +
+ OFFER_PRESETS.map((p, i) => '<button type="button" class="btn btn-sm btn-secondary" onclick="wzApplyOfferPreset(' + i + ')">' + p.label + '</button>').join('') +
+ '</div>' +
+ '<div class="p" style="margin:0;white-space:pre-line">' + esc(offerText) + '</div>' +
+ '<div class="field-hint" style="margin-top:8px">Sau này sẽ đồng bộ từ <b>Profile → Cài đặt bảng giá &amp; sản phẩm</b>.</div></div>';
+ }
 
-    return '<div class="bc-top-grid">' +
-        '<div class="bc-score"><div class="bc-score-num">' + bc.fitScore + '/100</div><div class="bc-score-lbl">' + esc(bc.priority) + '</div></div>' +
-        '<div class="bc-block" style="margin:0"><div class="bc-block-h"><span>Cơ hội &amp; Gói đề xuất</span></div><div class="p" style="margin:0"><b>' + esc(bc.packageName) + ':</b> ' + esc(bc.opportunity) + '</div><div class="field-hint">' + esc(bc.scoreReason) + '</div></div>' +
-      '</div>' +
-      '<div class="bc-meta-grid">' +
-        '<div class="bc-meta-box"><div class="bc-meta-k">Lĩnh vực &amp; Quy mô</div><div class="bc-meta-v">' + esc((w.industry || 'B2B') + ' · ' + (pr.scale || '')) + '</div></div>' +
-        '<div class="bc-meta-box"><div class="bc-meta-k">Tuyển dụng</div><div class="bc-meta-v">' + esc(pr.hiring || '') + '</div></div>' +
-        '<div class="bc-meta-box"><div class="bc-meta-k">Điểm nghẽn</div><div class="bc-meta-v">' + esc(pains[0] || '') + '</div></div>' +
-      '</div>' +
-      '<div class="bc-tabs" role="tablist">' +
-        '<button type="button" class="bc-tab ' + (tab === 'approach' ? 'active' : '') + '" onclick="wzSetBcTab(\'approach\')">1. Tiếp cận</button>' +
-        '<button type="button" class="bc-tab ' + (tab === 'consult' ? 'active' : '') + '" onclick="wzSetBcTab(\'consult\')">2. Tư vấn</button>' +
-        '<button type="button" class="bc-tab ' + (tab === 'negotiate' ? 'active' : '') + '" onclick="wzSetBcTab(\'negotiate\')">3. Đàm phán</button>' +
-      '</div>' +
-      tabBody +
-      '<div class="pitch-wrap">' +
-        '<div class="pitch-bar"><span class="pitch-lbl">Kịch bản mở đầu dùng cho cuộc gặp</span><button type="button" class="icon-act-btn" title="Sao chép kịch bản" onclick="copyText(state.wizard.pitch, this)">' + IC.copy + '</button></div>' +
-        '<div class="pitch" id="wzPitch" contenteditable="true" oninput="wzInput(\'pitch\', this.innerText)">' + esc(w.pitch) + '</div>' +
-      '</div>';
-  }
-  return '<div class="ai-idle-row"><p class="ai-hint">AI sẽ chấm điểm cơ hội, lập chân dung doanh nghiệp và soạn kịch bản 3 tab (mở sẵn trong hạn mức dùng thử). Có thể bỏ qua để đi tiếp.</p></div>';
+ return '<div class="bc-top-grid">' +
+ '<div class="bc-score"><div class="bc-score-num">' + bc.fitScore + '/100</div><div class="bc-score-lbl">' + esc(bc.priority) + '</div></div>' +
+ '<div class="bc-block" style="margin:0"><div class="bc-block-h"><span>Cơ hội &amp; Gói đề xuất</span></div><div class="p" style="margin:0"><b>' + esc(bc.packageName) + ':</b> ' + esc(bc.opportunity) + '</div><div class="field-hint">' + esc(bc.scoreReason) + '</div></div>' +
+ '</div>' +
+ '<div class="bc-meta-grid">' +
+ '<div class="bc-meta-box"><div class="bc-meta-k">Lĩnh vực &amp; Quy mô</div><div class="bc-meta-v">' + esc((w.industry || 'B2B') + ' · ' + (pr.scale || '')) + '</div></div>' +
+ '<div class="bc-meta-box"><div class="bc-meta-k">Tuyển dụng</div><div class="bc-meta-v">' + esc(pr.hiring || '') + '</div></div>' +
+ '<div class="bc-meta-box"><div class="bc-meta-k">Điểm nghẽn</div><div class="bc-meta-v">' + esc(pains[0] || '') + '</div></div>' +
+ '</div>' +
+ '<div class="bc-tabs" role="tablist">' +
+ '<button type="button" class="bc-tab ' + (tab === 'approach' ? 'active' : '') + '" onclick="wzSetBcTab(\'approach\')">1. Tiếp cận</button>' +
+ '<button type="button" class="bc-tab ' + (tab === 'consult' ? 'active' : '') + '" onclick="wzSetBcTab(\'consult\')">2. Tư vấn</button>' +
+ '<button type="button" class="bc-tab ' + (tab === 'negotiate' ? 'active' : '') + '" onclick="wzSetBcTab(\'negotiate\')">3. Đàm phán</button>' +
+ '<button type="button" class="bc-tab ' + (tab === 'pricing' ? 'active' : '') + '" onclick="wzSetBcTab(\'pricing\')">4. Giải pháp &amp; bảng giá</button>' +
+ '</div>' +
+ tabBody;
+ }
+ return '<div class="ai-idle-row"><p class="ai-hint">AI sẽ chấm điểm cơ hội, lập chân dung doanh nghiệp và soạn kịch bản 3 tab + bảng giá mẫu. Có thể bỏ qua để đi tiếp.</p></div>';
 }
 
 function wzAnalyze(isDeep = false) {
@@ -2445,9 +2463,7 @@ function step5HTML(w) {
   ];
   return '<div class="step-head"><h2 class="step-title">Đồng bộ kết quả</h2><p class="step-desc">Chọn nơi nhận task, CRM và bản lưu trữ. Bạn có thể xem lại nội dung trước khi đồng bộ.</p></div>' +
     '<div class="sync-list">' + rows.map(r => '<div class="sync-row" id="sync-' + r.id + '"><div class="sync-ic">' + syncIcon(r.id) + '</div><div class="sync-body"><div class="sync-name">' + r.name + '</div><div class="sync-sub">' + esc(r.sub) + '</div></div><div class="sync-state">' + syncStateHTML(w.syncStates[r.id]) + '</div></div>').join('') + '</div>' +
-    '<div class="row-actions"><button class="btn btn-primary" onclick="runSync()" ' + ((w.syncRunning || w.syncDone) ? 'disabled' : '') + '>' +
-      (w.syncRunning ? '<span class="spinner on-ink"></span> Đang đồng bộ…' : (w.syncDone ? 'Đã đồng bộ' : 'Đồng bộ ngay')) +
-    '</button>' + (w.syncDone ? '<span class="inline-ok">' + IC.check + ' Đã đồng bộ lúc ' + esc(w.syncAt || '') + '</span>' : '') + '</div>' + wzFoot(w);
+    (w.syncDone ? '<div class="row-actions"><span class="inline-ok">' + IC.check + ' Đã đồng bộ lúc ' + esc(w.syncAt || '') + '</span></div>' : '') + wzFoot(w);
 }
 
 function syncStateHTML(st) {
@@ -2521,9 +2537,14 @@ function step6HTML(w) {
       '<div class="em-attach">Đính kèm: Biên bản đầy đủ · Transcript · ' + w.tasks.length + ' task</div>' +
     '</div>' +
     (w.emailSent
-      ? '<div class="done-card"><span class="done-ic">' + IC.check + '</span><div><div class="done-title">Đã gửi email follow-up</div><div class="done-sub">Gửi lúc ' + esc(w.emailSentAt || '') + ' · Bản đầy đủ đã chuyển về email cá nhân của bạn.</div></div></div>'
-      : '<div class="row-actions"><button class="btn btn-secondary" id="sendBtn" onclick="sendEmail()" ' + (w.emailSending ? 'disabled' : '') + '>' + (w.emailSending ? '<span class="spinner"></span> Đang gửi…' : 'Gửi email follow-up') + '</button><span class="foot-hint">Không bắt buộc gửi trước khi lưu cuộc gặp.</span></div>') +
-    wzFoot(w);
+? '<div class="done-card"><span class="done-ic">' + IC.check + '</span><div><div class="done-title">Đã gửi email follow-up</div><div class="done-sub">Gửi lúc ' + esc(w.emailSentAt || '') + ' · Bản đầy đủ đã chuyển về email cá nhân của bạn.</div></div></div>'
+: '') +
+'<div class="wz-foot"><div class="foot-left"><button class="btn btn-ghost" onclick="wizardBack()">' + IC.back + ' Quay lại</button></div><div class="foot-right">' +
+'<button type="button" class="btn btn-secondary" onclick="wzFinish(false)">Lưu nháp</button>' +
+'<button type="button" class="btn btn-primary" id="sendAndFinishBtn" onclick="wzSendAndFinish()" ' + (w.emailSending ? 'disabled' : '') + '>' +
+(w.emailSending ? '<span class="spinner on-ink"></span> Đang gửi…' : 'Gửi và hoàn tất') +
+'</button>' +
+'</div></div>';
 }
 
 function sendEmail() {
@@ -2558,31 +2579,53 @@ function wzNext() {
   if (w.step === 5) { wzSyncAndNext(); }
 }
 
-function wzFinish() {
-  const w = state.wizard; if (!w) return;
-  captureCurrentStep(); ensureDraft(w);
-  const label = w.emailSent ? 'completed' : (w.syncDone ? 'synced' : 'review');
-  const deal = {
-    id: (w.mode === 'resume' && w.dealId) ? w.dealId : uid('d'),
-    name: (w.name || '').trim() || 'Khách hàng nháp',
-    industry: (w.industry || '').trim() || 'Chưa phân loại',
-    contact: (w.contact || '').trim(),
-    sellerOffer: w.sellerOffer || '', battlecard: w.battlecard || null,
-    label, updatedAt: 'Vừa xong',
-    context: w.context, insight: w.insight.slice(), pitch: w.pitch,
-    meeting: { type: w.meetingType, place: w.meetingType === 'online' ? w.onlineLink : (w.useCustomCafe ? w.customCafe.trim() : w.cafe), time: w.time },
-    minutes: w.minutes, tasks: w.tasks.map(t => Object.assign({}, t)),
-    email: { to: w.emailTo, subject: w.emailSubject, body: w.emailBody, sent: !!w.emailSent, sentAt: w.emailSent ? (w.emailSentAt || nowTime()) : '' }
-  };
-  if (w.mode === 'resume' && w.dealId) {
-    const idx = deals.findIndex(d => d.id === w.dealId);
-    if (idx >= 0) deals[idx] = deal; else deals.unshift(deal);
-  } else deals.unshift(deal);
-  cleanupWizard(w);
-  clearWizardDraft();
-  state.tab = 'deals'; state.screen = 'deal'; state.dealId = deal.id; state.wizard = null;
-  render(); window.scrollTo(0, 0);
-  showToast(w.emailSent ? 'Đã lưu cuộc gặp · Đã gửi email follow-up' : 'Đã lưu nháp cuộc gặp (chưa gửi email)');
+function wzSendAndFinish() {
+ const w = state.wizard; if (!w || w.emailSending) return;
+ if (w.emailSent) { wzFinish(true); return; }
+ captureCurrentStep();
+ if (!(w.emailTo || '').trim()) { showToast('Vui lòng nhập người nhận email'); focusEditable('wzEmailTo'); return; }
+ if (!(w.emailSubject || '').trim()) { showToast('Vui lòng nhập tiêu đề email'); focusEditable('wzEmailSubject'); return; }
+ if (!(w.emailBody || '').trim()) { showToast('Vui lòng nhập nội dung email'); focusEditable('wzEmailBody6'); return; }
+ w.emailSending = true;
+ const btn = document.getElementById('sendAndFinishBtn');
+ if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner on-ink"></span> Đang gửi…'; }
+ clearTimeout(window._emailTimer);
+ window._emailTimer = setTimeout(() => {
+ window._emailTimer = null;
+ if (state.screen !== 'wizard' || state.wizard !== w) { w.emailSending = false; return; }
+ w.emailSending = false;
+ w.emailSent = true;
+ w.emailSentAt = nowTime();
+ showToast('Đã gửi email follow-up');
+ wzFinish(true);
+ }, 550);
+}
+
+function wzFinish(fromSend = false) {
+ const w = state.wizard; if (!w) return;
+ captureCurrentStep(); ensureDraft(w);
+ const label = w.emailSent ? 'completed' : (w.syncDone ? 'synced' : 'review');
+ const deal = {
+ id: (w.mode === 'resume' && w.dealId) ? w.dealId : uid('d'),
+ name: (w.name || '').trim() || 'Khách hàng nháp',
+ industry: (w.industry || '').trim() || 'Chưa phân loại',
+ contact: (w.contact || '').trim(),
+ sellerOffer: w.sellerOffer || '', battlecard: w.battlecard || null,
+ label, updatedAt: 'Vừa xong',
+ context: w.context, insight: w.insight.slice(), pitch: w.pitch,
+ meeting: { type: w.meetingType, place: w.meetingType === 'online' ? w.onlineLink : (w.useCustomCafe ? w.customCafe.trim() : w.cafe), time: w.time },
+ minutes: w.minutes, tasks: w.tasks.map(t => Object.assign({}, t)),
+ email: { to: w.emailTo, subject: w.emailSubject, body: w.emailBody, sent: !!w.emailSent, sentAt: w.emailSent ? (w.emailSentAt || nowTime()) : '' }
+ };
+ if (w.mode === 'resume' && w.dealId) {
+ const idx = deals.findIndex(d => d.id === w.dealId);
+ if (idx >= 0) deals[idx] = deal; else deals.unshift(deal);
+ } else deals.unshift(deal);
+ cleanupWizard(w);
+ clearWizardDraft();
+ state.tab = 'deals'; state.screen = 'root'; state.dealId = null; state.wizard = null;
+ render(); window.scrollTo(0, 0);
+ if (!fromSend) showToast(w.emailSent ? 'Đã lưu cuộc gặp · Đã gửi email' : 'Đã lưu nháp cuộc gặp');
 }
 
 function resumeDeal(id) {
@@ -3010,7 +3053,11 @@ function renderDealDetail() {
       '</aside>' +
       '<div class="detail-main">' +
         '<section class="card pad">' +
-          '<div class="card-h"><div class="card-t">Thông tin & Insight</div>' + (d.insight.length ? '<div class="card-h-actions"><button class="icon-act-btn subtle" title="Sao chép insight" onclick="copyDealField(\'' + d.id + '\', \'insight\', this)">' + IC.copy + '</button></div>' : '') + '</div>' +
+        '<div class="card-h"><div class="card-t">Thông tin &amp; Insight</div>' +
+        '<div class="card-h-actions">' +
+        '<button type="button" class="btn btn-sm btn-ai" onclick="summarizeDealMeetings(\'' + d.id + '\')">' + IC.spark + ' AI tổng hợp các cuộc gặp</button>' +
+        (d.insight.length ? '<button class="icon-act-btn subtle" title="Sao chép insight" onclick="copyDealField(\'' + d.id + '\', \'insight\', this)">' + IC.copy + '</button>' : '') +
+        '</div></div>' +
           (d.contact ? '<div class="kv" style="margin-bottom:8px"><span>Liên hệ</span><b>' + esc(d.contact) + '</b></div>' : '') +
           (d.context ? '<p class="p">' + esc(d.context) + '</p>' : '') +
           (d.insight.length ? '<ul class="ins-list">' + d.insight.map((i, idx) => '<li>' + esc(i) + '<span class="cite-pill">Nguồn #' + (idx + 1) + '</span></li>').join('') + '</ul>' : '<p class="muted-sm">Chưa có Insight — tiếp tục xử lý để AI phân tích.</p>') +
@@ -3031,6 +3078,16 @@ function renderDealDetail() {
       '</div>' +
     '</div>' +
   '</div>';
+}
+
+function summarizeDealMeetings(dealId) {
+ const d = deals.find(x => x.id === dealId); if (!d) return;
+ const openTasks = (d.tasks || []).filter(t => !t.done).map(t => '• ' + t.text).join('\n') || '• Không còn task mở';
+ const summary = 'Tổng hợp cho ' + d.name + ' (' + LABELS[d.label].name + '):\n' +
+ (d.minutes ? d.minutes + '\n\n' : '') +
+ 'Task còn mở:\n' + openTasks;
+ copyText(summary, null);
+ showToast('Đã tổng hợp & copy nội dung các cuộc gặp của ' + d.name);
 }
 
 function toggleMobileRoad() {
@@ -3195,6 +3252,33 @@ function wzInput(field, val) {
     if (inpEl) inpEl.classList.remove('err');
   }
   saveWizardDraft();
+}
+  function openProfileModal() {
+ const old = document.getElementById('profileModalBackdrop');
+ if (old) old.remove();
+ const savedOffer = (state.wizard && state.wizard.sellerOffer) || localStorage.getItem('pm_seller_offer_v1') || OFFER_PRESETS[0].text;
+ const el = document.createElement('div');
+ el.id = 'profileModalBackdrop';
+ el.className = 'gcal-modal-backdrop';
+ el.onclick = function (e) { if (e.target === el) el.remove(); };
+ el.innerHTML =
+ '<div class="gcal-modal">' +
+ '<div class="gcal-modal-head"><b>Profile &amp; Cài đặt bảng giá</b><button class="icon-act-btn subtle" onclick="document.getElementById(\'profileModalBackdrop\').remove()">✕</button></div>' +
+ '<div class="kv"><span>Tài khoản</span><b>Minh — Sales</b></div>' +
+ '<div class="field" style="margin-top:12px;margin-bottom:0"><label class="lbl" for="profOffer">Mẫu giải pháp &amp; bảng giá mặc định</label><textarea id="profOffer" class="input ta">' + esc(savedOffer) + '</textarea></div>' +
+ '<div class="gcal-modal-actions">' +
+ '<button type="button" class="btn btn-primary btn-sm" onclick="saveProfileOffer()">Lưu cấu hình</button>' +
+ '</div></div>';
+ document.body.appendChild(el);
+}
+function saveProfileOffer() {
+ const ta = document.getElementById('profOffer');
+ const val = ta ? ta.value.trim() : '';
+ try { localStorage.setItem('pm_seller_offer_v1', val); } catch (e) {}
+ if (state.wizard) state.wizard.sellerOffer = val;
+ const el = document.getElementById('profileModalBackdrop');
+ if (el) el.remove();
+ showToast('Đã lưu mẫu bảng giá vào Profile');
 }
 </script>
 </body>
