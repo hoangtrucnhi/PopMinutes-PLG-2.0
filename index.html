@@ -1035,7 +1035,6 @@
     .task-item .task-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .task-item .task-meta { display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .task-item .btn-sm { order: 0; margin-left: 0; height: 30px; padding: 0 10px; flex: none; white-space: nowrap; }
-    .task-item .btn-sm { order: 3; margin-left: 27px; height: 32px; }
     .deal-link { font-size: 12px; }
 
     .amb-top { padding: calc(14px + env(safe-area-inset-top)) 16px 13px; }
@@ -1234,12 +1233,13 @@ select.input { cursor: pointer; padding-right: 30px; }
 }
 .summary-sec-body { font-size: 13px; line-height: 1.55; color: var(--ink-2); white-space: pre-wrap; }
 .summary-meta-line { font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
-@media (max-width: 900px)
-.cust-group-bar { flex-wrap: nowrap; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-.cust-group-bar::-webkit-scrollbar { display: none; }
-.cust-group-bar-lbl { white-space: nowrap; flex: none; }
-.cust-group-bar-acts { flex-wrap: nowrap; flex: none; }
-.cust-group-bar-acts .btn { white-space: nowrap; flex: none; }
+@media (max-width: 900px) {
+  .cust-group-bar { flex-wrap: nowrap; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .cust-group-bar::-webkit-scrollbar { display: none; }
+  .cust-group-bar-lbl { white-space: nowrap; flex: none; }
+  .cust-group-bar-acts { flex-wrap: nowrap; flex: none; }
+  .cust-group-bar-acts .btn { white-space: nowrap; flex: none; }
+}
 </style>
 </head>
 <body>
@@ -4069,18 +4069,18 @@ function renderDeals() {
   LABEL_KEYS.forEach(k => { counts[k] = deals.filter(d => d.label === k).length; });
   const chips = ['all'].concat(LABEL_KEYS).map(k => '<button class="chip ' + (state.dealsFilter === k ? 'sel' : '') + '" onclick="setDealFilter(\'' + k + '\')">' + (k === 'all' ? 'Tất cả' : LABELS[k].name) + '<span class="chip-c">' + counts[k] + '</span></button>').join('');
 
-  return '<div class="page-head"><div><h1 class="page-title">Cuộc gặp</h1><p class="page-sub">Nhóm theo khách hàng · Chọn dòng để xem lịch sử</p></div><button class="btn btn-primary" onclick="openNewDeal()">' + IC.plus + ' Cuộc gặp mới</button></div>' +
-    '<div class="toolbar">' +
-      '<div class="chips-wrap">' +
-        '<div class="chip-fade left" id="chipFadeL"></div>' +
-        '<button class="chip-arrow left" id="chipArrowL" onclick="scrollChips(-1)" aria-label="Cuộn trái">' + IC.back + '</button>' +
-        '<div class="chips-scroll" id="chipsScroll" onscroll="updateChipArrows()">' + chips + '</div>' +
-        '<div class="chip-fade right" id="chipFadeR"></div>' +
-        '<button class="chip-arrow right" id="chipArrowR" onclick="scrollChips(1)" aria-label="Cuộn phải">' + IC.chev + '</button>' +
-      '</div>' +
-      '<div class="search-box">' + IC.search + '<input id="dealSearch" class="search-input" placeholder="Tìm khách hàng, ngành…" value="' + esc(state.dealQuery) + '" oninput="onDealSearch(this.value)"></div>' +
-    '</div>' +
-    '<div id="dealListWrap">' + dealListHTML() + '</div>';
+  return '<div class="page-head"><div><h1 class="page-title">Task</h1><p class="page-sub">Công việc từ tất cả cuộc gặp</p></div></div>' +
+    '<div class="toolbar"><div class="seg"><button class="seg-btn ' + (f === 'all' ? 'active' : '') + '" onclick="setTaskFilter(\'all\')">Tất cả ' + all.length + '</button><button class="seg-btn ' + (f === 'open' ? 'active' : '') + '" onclick="setTaskFilter(\'open\')">Đang mở ' + open + '</button><button class="seg-btn ' + (f === 'done' ? 'active' : '') + '" onclick="setTaskFilter(\'done\')">Hoàn tất ' + done + '</button></div></div>' +
+    '<div class="card">' + (list.length ? list.map(t =>
+      '<div class="task-item">' +
+        '<input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="toggleTaskGlobal(\'' + t.dealId + '\', ' + t.idx + ', this.checked)">' +
+        '<div class="task-body">' +
+          '<div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div>' +
+          '<div class="task-meta"><button type="button" class="deal-link" onclick="openDeal(\'' + t.dealId + '\')">' + esc(t.dealName) + '</button> · ' + esc(formatTaskDueVN(t.due)) + '</div>' +
+        '</div>' +
+        '<button type="button" class="btn btn-sm btn-secondary" onclick="openDeal(\'' + t.dealId + '\')">Xem</button>' +
+      '</div>'
+    ).join('') : '<div class="empty">Không có task nào.</div>') + '</div>';
 }
 
 function scrollChips(dir) { const el = document.getElementById('chipsScroll'); if (el) el.scrollBy({ left: dir * 180, behavior: 'smooth' }); }
