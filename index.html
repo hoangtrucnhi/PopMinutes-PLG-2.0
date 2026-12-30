@@ -1188,7 +1188,7 @@ select.input { cursor: pointer; padding-right: 30px; }
 .cust-group-child-wrap {
   background: var(--bg);
   border-top: 1px solid var(--border);
-  padding: 12px 18px 14px 54px;
+  padding: 0;
 }
 .cust-group-child-wrap.mob {
   margin: 10px -14px -14px;
@@ -1197,19 +1197,26 @@ select.input { cursor: pointer; padding-right: 30px; }
 }
 .cust-group-bar {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+  gap: 8px; flex-wrap: wrap;
+  padding: 10px 18px;
+  margin-bottom: 0;
 }
 .cust-group-bar-lbl { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .cust-group-bar-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .cust-child-list {
   display: flex; flex-direction: column;
-  border: 1px solid var(--border); border-radius: 9px;
-  background: var(--surface); overflow: hidden;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
 }
 .cust-child-row {
-  display: grid; grid-template-columns: 156px 120px minmax(0, 1fr) 92px 124px;
-  gap: 12px; align-items: center; padding: 10px 12px;
-  border-bottom: 1px solid var(--border); cursor: pointer;
+  display: grid;
+  grid-template-columns: minmax(200px, 1.6fr) 128px minmax(150px, 1.2fr) 110px 146px;
+  gap: 16px;
+  align-items: center;
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
   transition: background-color .15s ease;
 }
 .cust-child-row:last-child { border-bottom: none; }
@@ -1244,6 +1251,17 @@ select.input { cursor: pointer; padding-right: 30px; }
   .cust-group-bar-lbl { white-space: normal; line-height: 1.35; }
   .cust-group-bar-acts { display: flex; flex-wrap: wrap; gap: 6px; }
   .cust-group-bar-acts .btn { flex: 1 1 auto; justify-content: center; white-space: nowrap; }
+  .ai-actions {
+    width: 100%;
+    margin-left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ai-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
 }
 </style>
 </head>
@@ -2424,22 +2442,26 @@ function step1HTML(w) {
   return '<div class="step-head"><h2 class="step-title">Research khách hàng</h2><p class="step-desc">Dán tên công ty, website hoặc mã số thuế — AI trả về Battlecard chấm điểm &amp; kịch bản 3 tab trong dưới 60 giây.</p></div>' +
     '<div class="form-grid">' +
       '<div class="field span-2">' +
-        '<label class="lbl" for="wzName"><span>Công ty, website hoặc mã số thuế</span><button type="button" class="link-btn" onclick="wzFillSample()">Mẫu thử: Công ty TNHH Nova Tech</button></label>' +
+        '<label class="lbl" for="wzName"><span>Công ty, website hoặc mã số thuế</span><button type="button" class="link-btn only-desktop" onclick="wzFillSample()">Mẫu thử: Công ty TNHH Nova Tech</button></label>' +
         '<input id="wzName" class="input ' + (w.nameError ? 'err' : '') + '" value="' + esc(w.name) + '" placeholder="VD: Công ty TNHH Nova Tech · novatech.vn · 0316849201" autocomplete="off" oninput="wzInput(\'name\', this.value)">' +
+        '<div class="only-mobile" style="margin-top:6px"><button type="button" class="link-btn" onclick="wzFillSample()">Mẫu thử: Công ty TNHH Nova Tech</button></div>' +
         '<div class="field-err ' + (w.nameError ? '' : 'hidden') + '" id="wzNameErr">Vui lòng nhập tên công ty, website hoặc mã số thuế.</div>' +
       '</div>' +
       '<div class="field span-2" style="margin-bottom:10px">' +
         '<button type="button" class="link-btn" onclick="wzToggleDetails()">' +
-          (w.detailsOpen ? 'Thu gọn tinh chỉnh sâu hơn ' + IC.chevUp : '+ Tinh chỉnh sâu hơn (Ngành, Liên hệ, Bối cảnh &amp; Bảng giá) ' + IC.chevDown) +
+          (w.detailsOpen ? 'Thu gọn tinh chỉnh sâu hơn ' + IC.chevUp : '+ Tinh chỉnh sâu hơn ' + IC.chevDown) +
         '</button>' +
       '</div>' +
       (w.detailsOpen
         ? '<div class="field"><label class="lbl" for="wzIndustry">Ngành / lĩnh vực</label><input id="wzIndustry" class="input" value="' + esc(w.industry) + '" placeholder="VD: SaaS Logistics" oninput="wzInput(\'industry\', this.value)"></div>' +
           '<div class="field"><label class="lbl" for="wzContact">Người liên hệ <span class="opt">tùy chọn</span></label><input id="wzContact" class="input" value="' + esc(w.contact) + '" placeholder="VD: Anh Nam — Head of Sales" oninput="wzInput(\'contact\', this.value)"></div>' +
           '<div class="field span-2"><label class="lbl" for="wzContext">Bối cảnh bổ sung (website, MST, bài đăng, tuyển dụng)</label><textarea id="wzContext" class="input ta" placeholder="VD: Website, MST, vừa gọi vốn Series A, đang mở rộng đội sales…" oninput="wzInput(\'context\', this.value)">' + esc(w.context) + '</textarea></div>' +
-          '<div class="field span-2"><label class="lbl" for="wzOffer"><span>Giải pháp &amp; bảng giá của bạn <span class="opt">lưu 1 lần cho các lần sau</span></span><span style="display:flex;gap:8px">' +
+          '<div class="field span-2"><label class="lbl" for="wzOffer"><span>Giải pháp &amp; bảng giá của bạn <span class="opt">lưu 1 lần cho các lần sau</span></span><span class="only-desktop" style="gap:8px">' +
             OFFER_PRESETS.map((p, i) => '<button type="button" class="link-btn" onclick="wzApplyOfferPreset(' + i + ')">' + p.label + '</button>').join('') +
-          '</span></label><textarea id="wzOffer" class="input ta" placeholder="Nhập gói dịch vụ &amp; mức giá để AI chấm fit_score chính xác hơn…" oninput="wzSaveOffer(this.value)">' + esc(w.sellerOffer) + '</textarea></div>'
+          '</span></label><textarea id="wzOffer" class="input ta" placeholder="Nhập gói dịch vụ &amp; mức giá để AI chấm fit_score chính xác hơn…" oninput="wzSaveOffer(this.value)">' + esc(w.sellerOffer) + '</textarea>' +
+          '<div class="only-mobile" style="margin-top:6px;gap:12px;flex-wrap:wrap">' +
+            OFFER_PRESETS.map((p, i) => '<button type="button" class="link-btn" onclick="wzApplyOfferPreset(' + i + ')">' + p.label + '</button>').join('') +
+          '</div></div>'
         : '') +
     '</div>' +
     '<div class="ai-card">' + CORNERS +
@@ -3982,7 +4004,6 @@ function dealGroupDesktop(g) {
   const childrenHTML = isOpen
     ? '<div class="cust-group-child-wrap">' +
         '<div class="cust-group-bar">' +
-          '<span class="cust-group-bar-lbl">Danh sách ' + g.items.length + ' cuộc gặp (gần → xa)' + (hasSummary ? ' · Đã tổng hợp lúc ' + esc(customerSummaries[g.key].createdAt) : '') + '</span>' +
           '<div class="cust-group-bar-acts">' +
             '<button type="button" class="btn btn-sm btn-ai" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'))">Tổng hợp cuộc gặp</button>' +
           (hasSummary ? '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Xem tổng hợp</button>' : '') +
@@ -4056,11 +4077,11 @@ function dealGroupMobile(g) {
 
   return '<div class="deal-card" data-gkey="' + gkAttr + '" onclick="toggleCustomerGroup(this.getAttribute(\'data-gkey\'))">' +
     '<div class="dc-top">' +
-      '<button type="button" class="cust-toggle-btn ' + (isOpen ? 'open' : '') + '" aria-label="Xổ xuống / Thu gọn" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();toggleCustomerGroup(this.getAttribute(\'data-gkey\'))">' + IC.chev + '</button>' +
       '<div class="dc-main">' +
         '<div class="dc-name">' + esc(g.name) + '</div>' +
         '<div class="dc-ind">' + esc(g.industry) + '</div>' +
       '</div>' +
+      '<button type="button" class="cust-toggle-btn ' + (isOpen ? 'open' : '') + '" aria-label="Xổ xuống / Thu gọn" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();toggleCustomerGroup(this.getAttribute(\'data-gkey\'))">' + IC.chev + '</button>' +
     '</div>' +
     '<div class="dc-meta">' +
       '<span class="dc-meta-item">' + IC.task + ' <span>' + (total ? (total - open) + '/' + total + ' task xong' + (open ? ' (' + open + ' còn mở)' : '') : 'Chưa có task') + '</span></span>' +
