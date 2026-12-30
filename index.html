@@ -62,7 +62,6 @@
     --ai-inner: rgba(255, 255, 255, .9);
     --ai-border: rgba(109, 40, 217, .28);
     --ai-border-strong: rgba(109, 40, 217, .48);
-    --ai-grid: rgba(109, 40, 217, .055);
     --ai-badge-bg: rgba(109, 40, 217, .11);
     --ai-shadow: 0 1px 2px rgba(109, 40, 217, .07), 0 12px 28px -18px rgba(76, 29, 149, .30);
   }
@@ -104,7 +103,6 @@
     --ai-inner: rgba(14, 13, 22, .78);
     --ai-border: rgba(167, 139, 250, .36);
     --ai-border-strong: rgba(167, 139, 250, .56);
-    --ai-grid: rgba(167, 139, 250, .065);
     --ai-badge-bg: rgba(139, 92, 246, .22);
     --ai-shadow: 0 2px 6px rgba(0, 0, 0, .45), 0 14px 32px -18px rgba(124, 58, 237, .42);
   }
@@ -603,13 +601,6 @@
     border-radius: 12px; border: 1px solid var(--ai-border);
     background: var(--ai-bg); box-shadow: var(--ai-shadow); overflow: hidden;
   }
-  .ai-card::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
-    background-image:
-      linear-gradient(to right, var(--ai-grid) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--ai-grid) 1px, transparent 1px);
-    background-size: 20px 20px;
-  }
   .ai-card > * { position: relative; z-index: 1; }
   .corner-tl, .corner-tr, .corner-bl, .corner-br {
     position: absolute; width: 10px; height: 10px; pointer-events: none; z-index: 2;
@@ -855,12 +846,15 @@
   .deal-col.right { text-align: right; }
   .deal-cta, .dc-cta {
     display: inline-flex; align-items: center; gap: 3px;
-    font-size: 12px; font-weight: 500; color: var(--ink-2);
+    font-size: 12px; font-weight: 600; color: var(--accent);
     white-space: nowrap; flex-shrink: 0;
-    transition: color .15s ease;
+    padding: 3px 6px; margin-right: -6px; border-radius: 6px;
+    transition: color .15s ease, background-color .15s ease;
   }
   .deal-cta { margin-top: 4px; }
-  .deal-cta:hover, .dc-cta:hover, .deal-row:hover .deal-cta { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .deal-cta:hover, .dc-cta:hover { background: var(--accent-soft); }
+  .deal-row:hover .deal-cta { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .deal-row:hover .deal-cta:hover { text-decoration: none; }
 
   .deal-cards { display: grid; gap: 10px; }
   .deal-card { display: block; width: 100%; text-align: left; padding: 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-sm); }
@@ -3967,7 +3961,7 @@ function dealGroupDesktop(g) {
         '<div class="cust-group-bar">' +
           '<span class="cust-group-bar-lbl">Danh sách ' + g.items.length + ' cuộc gặp (gần → xa)' + (hasSummary ? ' · Đã tổng hợp lúc ' + esc(customerSummaries[g.key].createdAt) : '') + '</span>' +
           '<div class="cust-group-bar-acts">' +
-            '<button type="button" class="btn btn-sm btn-primary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'))">Tổng hợp cuộc gặp</button>' +
+            '<button type="button" class="btn btn-sm btn-ai" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'))">Tổng hợp cuộc gặp</button>' +
           (hasSummary ? '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Xem tổng hợp</button>' : '') +
           '</div>' +
         '</div>' +
@@ -4019,7 +4013,7 @@ function dealGroupMobile(g) {
         '<div class="cust-group-bar">' +
           '<span class="cust-group-bar-lbl">' + g.items.length + ' cuộc gặp (gần → xa)' + (hasSummary ? ' · Đã có tổng hợp' : '') + '</span>' +
           '<div class="cust-group-bar-acts">' +
-            '<button type="button" class="btn btn-sm btn-primary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'))">Tổng hợp cuộc gặp</button>' +
+            '<button type="button" class="btn btn-sm btn-ai" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'))">Tổng hợp cuộc gặp</button>' +
             (hasSummary ? '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Xem tổng hợp</button>' : '') +
           '</div>' +
         '</div>' +
@@ -4132,7 +4126,7 @@ function renderDealDetail() {
         '<section class="card pad">' +
         '<div class="card-h"><div class="card-t">Thông tin &amp; Insight</div>' +
         '<div class="card-h-actions">' +
-        '<button type="button" class="btn btn-sm btn-secondary" onclick="summarizeDealMeetings(\'' + d.id + '\')">Tổng hợp các cuộc gặp</button>' +
+        '<button type="button" class="btn btn-sm btn-ai" onclick="summarizeDealMeetings(\'' + d.id + '\')">Tổng hợp các cuộc gặp</button>' +
         (d.insight.length ? '<button class="icon-act-btn subtle" title="Sao chép insight" onclick="copyDealField(\'' + d.id + '\', \'insight\', this)">' + IC.copy + '</button>' : '') +
         '</div></div>' +
           (d.contact ? '<div class="kv" style="margin-bottom:8px"><span>Liên hệ</span><b>' + esc(d.contact) + '</b></div>' : '') +
@@ -4499,7 +4493,7 @@ function viewCustomerSummary(key) {
       '<div class="summary-section"><div class="summary-sec-t">Task còn mở</div><div class="summary-sec-body">' + esc(sum.openTasks) + '</div></div>' +
       '<div class="summary-section"><div class="summary-sec-t">Insight chốt deal</div><div class="summary-sec-body">' + esc(sum.dealInsight) + '</div></div>' +
       '<div class="gcal-modal-actions">' +
-        '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + esc(key) + '" onclick="synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'));viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Tổng hợp lại</button>' +
+        '<button type="button" class="btn btn-sm btn-ai" data-gkey="' + esc(key) + '" onclick="synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'));viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Tổng hợp lại</button>' +
         '<button type="button" class="btn btn-sm btn-primary" id="copySumBtn">' + IC.copy + ' Sao chép insight</button>' +
       '</div>' +
     '</div>';
