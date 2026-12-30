@@ -277,8 +277,8 @@
   .home-h {
     margin: 0 0 18px; padding: 0;
     display: flex; align-items: center; gap: .22em;
-    font-size: clamp(20px, 4.3vw, 46px);
-    font-weight: 600; letter-spacing: -.04em; line-height: 1.08;
+    font-size: clamp(24px, 6.2vw, 46px);
+    font-weight: 600; letter-spacing: -.04em; line-height: 1.16;
     color: var(--ink); white-space: nowrap;
   }
   .home-name {
@@ -966,7 +966,9 @@
     .only-desktop { display: none !important; }
     .deal-list.only-desktop { display: none !important; }
     .only-mobile { display: flex !important; }
-    .deal-cards.only-mobile { display: grid !important; }
+    .deal-cards.only-mobile { width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+    .deal-card, .dc-top, .dc-main, .cust-name-line { min-width: 0; max-width: 100%; }
+    .cust-group-child-wrap.mob { margin: 10px 0 0; border-radius: 10px; border-top: 1px solid var(--border); }
     .hs.only-mobile { display: block !important; }
     .detail-road-mobile.only-mobile { display: block !important; }
     .hero-card.only-mobile { display: block !important; }
@@ -975,7 +977,7 @@
 
     .hdr-inner { height: calc(52px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 14px 0; gap: 10px; }
     .brand-name { font-size: 14.5px; }
-    .bottom-nav { display: block; }
+    .bottom-nav { z-index: 60; }
     .app.wizard-mode .bottom-nav { display: none; }
 
     .view { padding: 16px 14px calc(88px + env(safe-area-inset-bottom)); }
@@ -984,6 +986,10 @@
     .home { padding-top: 4px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); gap: 16px; }
     .home-h { margin-bottom: 14px; white-space: normal; flex-wrap: wrap; }
     .home-sketch { display: none !important; }
+    .home-cta-row { width: 100%; }
+    .new-meeting-wrap,
+    .new-meeting-wrap > .btn { width: 100%; justify-content: space-between; }
+    .new-meeting-menu { left: 0; right: 0; min-width: 0; width: 100%; }
 
 
     .wz-grid { display: block; }
@@ -1024,7 +1030,11 @@
     .detail-main { gap: 12px; }
     .pad { padding: 15px; }
 
-    .task-item { padding: 12px 14px; flex-wrap: wrap; }
+    .task-item { padding: 12px 14px; flex-wrap: nowrap; align-items: center; gap: 10px; }
+    .task-item .task-body { min-width: 0; flex: 1; }
+    .task-item .task-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .task-item .task-meta { display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .task-item .btn-sm { order: 0; margin-left: 0; height: 30px; padding: 0 10px; flex: none; white-space: nowrap; }
     .task-item .btn-sm { order: 3; margin-left: 27px; height: 32px; }
     .deal-link { font-size: 12px; }
 
@@ -1224,6 +1234,12 @@ select.input { cursor: pointer; padding-right: 30px; }
 }
 .summary-sec-body { font-size: 13px; line-height: 1.55; color: var(--ink-2); white-space: pre-wrap; }
 .summary-meta-line { font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+@media (max-width: 900px)
+.cust-group-bar { flex-wrap: nowrap; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.cust-group-bar::-webkit-scrollbar { display: none; }
+.cust-group-bar-lbl { white-space: nowrap; flex: none; }
+.cust-group-bar-acts { flex-wrap: nowrap; flex: none; }
+.cust-group-bar-acts .btn { white-space: nowrap; flex: none; }
 </style>
 </head>
 <body>
@@ -4193,7 +4209,7 @@ function renderTasks() {
   return '<div class="page-head"><div><h1 class="page-title">Task</h1><p class="page-sub">Công việc từ tất cả cuộc gặp</p></div></div>' +
     '<div class="toolbar"><div class="seg"><button class="seg-btn ' + (f === 'all' ? 'active' : '') + '" onclick="setTaskFilter(\'all\')">Tất cả ' + all.length + '</button><button class="seg-btn ' + (f === 'open' ? 'active' : '') + '" onclick="setTaskFilter(\'open\')">Đang mở ' + open + '</button><button class="seg-btn ' + (f === 'done' ? 'active' : '') + '" onclick="setTaskFilter(\'done\')">Hoàn tất ' + done + '</button></div></div>' +
     '<div class="card">' + (list.length ? list.map(t =>
-      '<div class="task-item"><input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="toggleTaskGlobal(\'' + t.dealId + '\', ' + t.idx + ', this.checked)"><div class="task-body"><div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div><div class="task-meta"><button class="deal-link" onclick="openDeal(\'' + t.dealId + '\')">' + esc(t.dealName) + '</button> · ' + esc(t.dest) + ' · ' + esc(formatTaskDueVN(t.due)) + '</div></div><button class="btn btn-sm btn-secondary" onclick="openDeal(\'' + t.dealId + '\')">Xem cuộc gặp</button></div>').join('') : '<div class="empty">Không có task nào.</div>') + '</div>';
+      '<div class="task-meta"><button class="deal-link" onclick="openDeal(\'' + t.dealId + '\')">' + esc(t.dealName) + '</button> · ' + esc(formatTaskDueVN(t.due)) + '</div></div><button class="btn btn-sm btn-secondary" onclick="openDeal(\'' + t.dealId + '\')">Xem</button></div>';
 }
 function setTaskFilter(f) {
   const y = window.scrollY;
