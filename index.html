@@ -4067,20 +4067,27 @@ function dealGroupMobile(g) {
 function renderDeals() {
   const counts = { all: deals.length };
   LABEL_KEYS.forEach(k => { counts[k] = deals.filter(d => d.label === k).length; });
-  const chips = ['all'].concat(LABEL_KEYS).map(k => '<button class="chip ' + (state.dealsFilter === k ? 'sel' : '') + '" onclick="setDealFilter(\'' + k + '\')">' + (k === 'all' ? 'Tất cả' : LABELS[k].name) + '<span class="chip-c">' + counts[k] + '</span></button>').join('');
+  const chips = ['all'].concat(LABEL_KEYS).map(k =>
+    '<button type="button" class="chip ' + (state.dealsFilter === k ? 'sel' : '') + '" onclick="setDealFilter(\'' + k + '\')">' +
+      (k === 'all' ? 'Tất cả' : LABELS[k].name) + '<span class="chip-c">' + counts[k] + '</span>' +
+    '</button>'
+  ).join('');
 
-  return '<div class="page-head"><div><h1 class="page-title">Task</h1><p class="page-sub">Công việc từ tất cả cuộc gặp</p></div></div>' +
-    '<div class="toolbar"><div class="seg"><button class="seg-btn ' + (f === 'all' ? 'active' : '') + '" onclick="setTaskFilter(\'all\')">Tất cả ' + all.length + '</button><button class="seg-btn ' + (f === 'open' ? 'active' : '') + '" onclick="setTaskFilter(\'open\')">Đang mở ' + open + '</button><button class="seg-btn ' + (f === 'done' ? 'active' : '') + '" onclick="setTaskFilter(\'done\')">Hoàn tất ' + done + '</button></div></div>' +
-    '<div class="card">' + (list.length ? list.map(t =>
-      '<div class="task-item">' +
-        '<input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="toggleTaskGlobal(\'' + t.dealId + '\', ' + t.idx + ', this.checked)">' +
-        '<div class="task-body">' +
-          '<div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div>' +
-          '<div class="task-meta"><button type="button" class="deal-link" onclick="openDeal(\'' + t.dealId + '\')">' + esc(t.dealName) + '</button> · ' + esc(formatTaskDueVN(t.due)) + '</div>' +
-        '</div>' +
-        '<button type="button" class="btn btn-sm btn-secondary" onclick="openDeal(\'' + t.dealId + '\')">Xem</button>' +
-      '</div>'
-    ).join('') : '<div class="empty">Không có task nào.</div>') + '</div>';
+  return '<div class="page-head">' +
+      '<div><h1 class="page-title">Cuộc gặp</h1><p class="page-sub">Nhóm theo khách hàng, xem lịch sử &amp; tổng hợp</p></div>' +
+      '<button type="button" class="btn btn-primary" onclick="openNewDeal({step:1})">' + IC.plus + ' Cuộc gặp mới</button>' +
+    '</div>' +
+    '<div class="toolbar">' +
+      '<div class="search-box">' + IC.search + '<input class="search-input" value="' + esc(state.dealQuery) + '" placeholder="Tìm khách hàng, ngành, trạng thái…" oninput="onDealSearch(this.value)"></div>' +
+      '<div class="chips-wrap">' +
+        '<button type="button" class="chip-arrow left" id="chipArrowL" onclick="scrollChips(-1)">' + IC.back + '</button>' +
+        '<div class="chip-fade left" id="chipFadeL"></div>' +
+        '<div class="chips-scroll" id="chipsScroll" onscroll="updateChipArrows()">' + chips + '</div>' +
+        '<div class="chip-fade right" id="chipFadeR"></div>' +
+        '<button type="button" class="chip-arrow right" id="chipArrowR" onclick="scrollChips(1)">' + IC.chev + '</button>' +
+      '</div>' +
+    '</div>' +
+    '<div id="dealListWrap">' + dealListHTML() + '</div>';
 }
 
 function scrollChips(dir) { const el = document.getElementById('chipsScroll'); if (el) el.scrollBy({ left: dir * 180, behavior: 'smooth' }); }
@@ -4209,7 +4216,15 @@ function renderTasks() {
   return '<div class="page-head"><div><h1 class="page-title">Task</h1><p class="page-sub">Công việc từ tất cả cuộc gặp</p></div></div>' +
     '<div class="toolbar"><div class="seg"><button class="seg-btn ' + (f === 'all' ? 'active' : '') + '" onclick="setTaskFilter(\'all\')">Tất cả ' + all.length + '</button><button class="seg-btn ' + (f === 'open' ? 'active' : '') + '" onclick="setTaskFilter(\'open\')">Đang mở ' + open + '</button><button class="seg-btn ' + (f === 'done' ? 'active' : '') + '" onclick="setTaskFilter(\'done\')">Hoàn tất ' + done + '</button></div></div>' +
     '<div class="card">' + (list.length ? list.map(t =>
-      '<div class="task-meta"><button class="deal-link" onclick="openDeal(\'' + t.dealId + '\')">' + esc(t.dealName) + '</button> · ' + esc(formatTaskDueVN(t.due)) + '</div></div><button class="btn btn-sm btn-secondary" onclick="openDeal(\'' + t.dealId + '\')">Xem</button></div>';
+      '<div class="task-item">' +
+        '<input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="toggleTaskGlobal(\'' + t.dealId + '\', ' + t.idx + ', this.checked)">' +
+        '<div class="task-body">' +
+          '<div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div>' +
+          '<div class="task-meta"><button type="button" class="deal-link" onclick="openDeal(\'' + t.dealId + '\')">' + esc(t.dealName) + '</button> · ' + esc(formatTaskDueVN(t.due)) + '</div>' +
+        '</div>' +
+        '<button type="button" class="btn btn-sm btn-secondary" onclick="openDeal(\'' + t.dealId + '\')">Xem</button>' +
+      '</div>'
+    ).join('') : '<div class="empty">Không có task nào.</div>') + '</div>';
 }
 function setTaskFilter(f) {
   const y = window.scrollY;
