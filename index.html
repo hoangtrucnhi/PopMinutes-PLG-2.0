@@ -124,7 +124,7 @@
     transition: background-color .2s ease, color .2s ease;
   }
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-  input, textarea { font: inherit; color: inherit; }
+  input, textarea, select { font: inherit; color: inherit; }
   a { color: inherit; text-decoration: none; }
   ::selection { background: var(--accent-soft); color: var(--ink); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -1083,6 +1083,80 @@
 .min-line:last-child { margin-bottom: 0; }
 .min-line .tc { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; color: var(--ai-accent); font-weight: 600; margin-right: 4px; }
 .min-line.sum { font-weight: 600; color: var(--ink); margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--border-2); }
+
+/* Dropdown, Customer Grouping & Summary Modal */
+select.input { cursor: pointer; padding-right: 30px; }
+.cust-group { border-bottom: 1px solid var(--border); }
+.cust-group:last-child { border-bottom: none; }
+.cust-group .deal-row { border-bottom: none; }
+.cust-toggle-btn {
+  width: 24px; height: 24px; border-radius: 6px; flex: none;
+  display: inline-grid; place-items: center;
+  color: var(--muted); border: 1px solid var(--border); background: var(--surface);
+  transition: background-color .15s ease, color .15s ease, transform .18s ease;
+}
+.cust-toggle-btn:hover { background: var(--surface-2); color: var(--ink); }
+.cust-toggle-btn svg { width: 13px; height: 13px; transition: transform .18s ease; }
+.cust-toggle-btn.open svg { transform: rotate(90deg); }
+.cust-count-badge {
+  display: inline-flex; align-items: center; height: 19px; padding: 0 7px;
+  border-radius: 999px; font-size: 10.5px; font-weight: 600; flex: none;
+  color: var(--accent); background: var(--accent-soft);
+}
+.cust-name-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.cust-group-child-wrap {
+  background: var(--surface-2);
+  border-top: 1px dashed var(--border-2);
+  padding: 10px 18px 12px 54px;
+}
+.cust-group-child-wrap.mob {
+  margin: 10px -14px -14px;
+  padding: 10px 14px 12px;
+  border-radius: 0 0 14px 14px;
+}
+.cust-group-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+}
+.cust-group-bar-lbl { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.cust-group-bar-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cust-child-list {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); overflow: hidden;
+}
+.cust-child-row {
+  display: grid; grid-template-columns: 150px 120px minmax(0, 1fr) 92px 120px;
+  gap: 12px; align-items: center; padding: 9px 12px;
+  border-bottom: 1px solid var(--border); cursor: pointer;
+  transition: background-color .15s ease;
+}
+.cust-child-row:last-child { border-bottom: none; }
+.cust-child-row:hover { background: var(--surface-2); }
+.cust-child-row.mob {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.cust-child-mob-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cust-child-mob-bot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); }
+.cust-latest-tag {
+  display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 999px;
+  font-size: 10px; font-weight: 600; color: var(--good); background: var(--good-soft);
+}
+.summary-modal {
+  width: min(640px, 100%); max-height: 86vh; overflow-y: auto;
+}
+.summary-section {
+  padding: 11px 13px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface-2);
+  margin-bottom: 10px;
+}
+.summary-section:last-child { margin-bottom: 0; }
+.summary-sec-t {
+  font-size: 10.5px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--ai-accent); margin-bottom: 6px;
+}
+.summary-sec-body { font-size: 13px; line-height: 1.55; color: var(--ink-2); white-space: pre-wrap; }
+.summary-meta-line { font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
 </style>
 </head>
 <body>
@@ -1251,11 +1325,123 @@ function getStep3CueLines(w) {
   return pitch ? [pitch] : [];
 }
 
-function getMeetingDisplay(type, cafe, onlineLink, meetLink) {
+const VN_TZ = 'Asia/Ho_Chi_Minh';
+
+function getVNNowParts(addDays = 0) {
+  const base = new Date(Date.now() + addDays * 86400000);
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: VN_TZ,
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hour12: false
+  }).formatToParts(base);
+  const map = {};
+  parts.forEach(p => { map[p.type] = p.value; });
+  return {
+    day: map.day,
+    month: map.month,
+    year: map.year,
+    hour: map.hour === '24' ? '00' : map.hour,
+    minute: map.minute
+  };
+}
+
+function localTodayStr(addDays = 0) {
+  const p = getVNNowParts(addDays);
+  return p.year + '-' + p.month + '-' + p.day;
+}
+
+function localTodayVN(addDays = 0) {
+  const p = getVNNowParts(addDays);
+  return p.day + '/' + p.month + '/' + p.year;
+}
+
+function nowTimeVN() {
+  const p = getVNNowParts(0);
+  return p.hour + ':' + p.minute;
+}
+
+function formatMeetingTimeLabel(dateStr, timeStr) {
+  if (!dateStr && !timeStr) return '';
+  if (!dateStr) return timeStr + ' (GMT+7)';
+  if (dateStr === localTodayStr(0)) return (timeStr ? timeStr + ' · ' : '') + localTodayVN(0) + ' (GMT+7)';
+  if (dateStr === localTodayStr(1)) return (timeStr ? timeStr + ' · ' : '') + localTodayVN(1) + ' (GMT+7)';
+  const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (m) return (timeStr ? timeStr + ' · ' : '') + m[3] + '/' + m[2] + '/' + m[1] + ' (GMT+7)';
+  return (timeStr ? timeStr + ' · ' : '') + dateStr + ' (GMT+7)';
+}
+
+function formatTaskDueVN(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return localTodayVN(0);
+  const low = s.toLowerCase();
+  if (low === 'hôm nay' || low === 'hom nay') return localTodayVN(0);
+  if (low === 'ngày mai' || low === 'ngay mai') return localTodayVN(1);
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (m) return m[3].padStart(2, '0') + '/' + m[2].padStart(2, '0') + '/' + m[1];
+  m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+  if (m) return m[1].padStart(2, '0') + '/' + m[2].padStart(2, '0') + '/' + m[3];
+  m = s.match(/^(\d{1,2})[\/\-](\d{1,2})$/);
+  if (m) return m[1].padStart(2, '0') + '/' + m[2].padStart(2, '0') + '/' + getVNNowParts(0).year;
+  return s;
+}
+
+function parseDateTimeToTs(dateStr, timeStr) {
+  let y, mo, d, hh = '09', mm = '00';
+  const tm = String(timeStr || '').match(/(\d{1,2}):(\d{2})/);
+  if (tm) { hh = tm[1].padStart(2, '0'); mm = tm[2].padStart(2, '0'); }
+  const dm = String(dateStr || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (dm) {
+    y = dm[1]; mo = dm[2].padStart(2, '0'); d = dm[3].padStart(2, '0');
+    return Date.parse(y + '-' + mo + '-' + d + 'T' + hh + ':' + mm + ':00+07:00') || 0;
+  }
+  const vnFull = String(timeStr || '').match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+  if (vnFull) {
+    d = vnFull[1].padStart(2, '0'); mo = vnFull[2].padStart(2, '0'); y = vnFull[3];
+    return Date.parse(y + '-' + mo + '-' + d + 'T' + hh + ':' + mm + ':00+07:00') || 0;
+  }
+  const vnShort = String(timeStr || '').match(/(\d{1,2})[\/\-](\d{1,2})/);
+  if (vnShort) {
+    d = vnShort[1].padStart(2, '0'); mo = vnShort[2].padStart(2, '0'); y = getVNNowParts(0).year;
+    return Date.parse(y + '-' + mo + '-' + d + 'T' + hh + ':' + mm + ':00+07:00') || 0;
+  }
+  if (/ngày mai/i.test(String(timeStr || ''))) {
+    const p = getVNNowParts(1);
+    return Date.parse(p.year + '-' + p.month + '-' + p.day + 'T' + hh + ':' + mm + ':00+07:00') || 0;
+  }
+  if (/hôm nay/i.test(String(timeStr || ''))) {
+    const p = getVNNowParts(0);
+    return Date.parse(p.year + '-' + p.month + '-' + p.day + 'T' + hh + ':' + mm + ':00+07:00') || 0;
+  }
+  return 0;
+}
+
+function extractDateAndTimeFromLabel(label, fallbackDate) {
+  const s = String(label || '');
+  const tm = s.match(/(\d{1,2}):(\d{2})/);
+  const time = tm ? (tm[1].padStart(2, '0') + ':' + tm[2]) : '14:30';
+  if (fallbackDate && /^\d{4}-\d{2}-\d{2}$/.test(fallbackDate)) {
+    return { date: fallbackDate, time };
+  }
+  const vnFull = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+  if (vnFull) {
+    return { date: vnFull[3] + '-' + vnFull[2].padStart(2, '0') + '-' + vnFull[1].padStart(2, '0'), time };
+  }
+  const vnShort = s.match(/(\d{1,2})[\/\-](\d{1,2})/);
+  if (vnShort) {
+    return { date: getVNNowParts(0).year + '-' + vnShort[2].padStart(2, '0') + '-' + vnShort[1].padStart(2, '0'), time };
+  }
+  if (/ngày mai/i.test(s)) return { date: localTodayStr(1), time };
+  return { date: localTodayStr(0), time };
+}
+
+function getMeetingDisplay(type, cafe, onlineLink, meetLink, mode) {
   if (type === 'zoom') return { label: 'Zoom', place: onlineLink || '', isOnline: true };
-  if (type === 'gcal') return { label: 'Google Meet', place: meetLink || onlineLink || '', isOnline: true };
+  if (type === 'gcal') {
+    if (mode === 'offline') return { label: 'Offline', place: cafe || '', isOnline: false };
+    return { label: 'Google Meet', place: meetLink || onlineLink || '', isOnline: true };
+  }
   if (type === 'online') return { label: 'Online', place: onlineLink || '', isOnline: true };
-  return { label: 'Tại quán', place: cafe || '', isOnline: false };
+  return { label: 'Offline', place: cafe || '', isOnline: false };
 }
 
 function esc(s) {
@@ -1368,7 +1554,7 @@ function buildFallbackWavBlob(seconds = 5) {
 
 let _uid = 1;
 function uid(p) { return p + (_uid++); }
-function task(text, dest, due, done) { return { id: uid('t'), text, dest, due, done: !!done }; }
+function task(text, dest, due, done) { return { id: uid('t'), text, dest, due: formatTaskDueVN(due), done: !!done }; }
 function defaultMinutes() {
   return [
     '[04:12] Khách: “Bên anh cần triển khai trước tháng 2, budget khoảng 150 triệu/năm.”',
@@ -1379,9 +1565,9 @@ function defaultMinutes() {
 }
 function defaultTasks() {
   return [
-    task('Gửi báo giá gói Đội nhóm trước thứ Năm', 'Google Tasks', '18/12', false),
-    task('Đặt lịch demo bản đội nhóm cho đội sales', 'Google Tasks', '19/12', false),
-    task('Gửi biên bản & transcript chi tiết cho khách', 'Trello', 'Hôm nay', false)
+    task('Gửi báo giá gói Đội nhóm trước thứ Năm', 'Google Tasks', '18/12/2026', false),
+    task('Đặt lịch demo bản đội nhóm cho đội sales', 'Google Tasks', '19/12/2026', false),
+    task('Gửi biên bản & transcript chi tiết cho khách', 'Trello', localTodayVN(0), false)
   ];
 }
 function defaultEmail(tasks) {
@@ -1413,8 +1599,11 @@ function updateThemeButton() {
 }
 
 function mkDeal(o) {
+  const m = Object.assign({ type: 'offline', mode: '', date: '', place: '', time: '' }, o.meeting || {});
+  const ts = o.ts || parseDateTimeToTs(m.date, m.time);
   return {
     id: o.id || uid('d'),
+    ts: ts || 0,
     name: o.name,
     industry: o.industry || 'Chưa phân loại',
     label: o.label || 'research',
@@ -1425,9 +1614,9 @@ function mkDeal(o) {
     pitch: o.pitch || '',
     sellerOffer: o.sellerOffer || '', battlecard: o.battlecard || null,
     pinnedConsult: o.pinnedConsult || '',
-    meeting: Object.assign({ type: 'offline', place: '', time: '' }, o.meeting || {}),
+    meeting: m,
     minutes: o.minutes || '',
-    tasks: o.tasks || [],
+    tasks: (o.tasks || []).map(t => Object.assign({}, t, { due: formatTaskDueVN(t.due) })),
     email: Object.assign({ to: '', subject: 'Biên bản buổi trao đổi & bước tiếp theo', body: '', sent: false, sentAt: '' }, o.email || {})
   };
 }
@@ -1441,9 +1630,45 @@ const deals = [
       'Đội sales 12 người, quản lý pipeline bằng Google Sheets nên dễ sót follow-up.',
       'Không có biên bản họp tự động, mất 3–4 giờ/tuần tổng hợp.'
     ],
-    pitch: 'Chào anh/chị, em thấy Nova Tech vừa gọi vốn Series A và đang mở rộng đội sales. PopMinutes giúp đội sales tự động ghi biên bản cuộc họp, tạo task follow-up ngay sau cuộc gọi — tiết kiệm 3–4 giờ/tuần. Anh/chị có 15 phút cà phê tuần này để em demo nhanh không ạ?',
-    meeting: { type: 'offline', place: 'The Coffee House — Q1', time: '14:30 hôm nay' }
+    pitch: 'Chào anh/chị, em thấy Nova Tech vừa gọi vốn Series A và đang mở rộng đội sales. PopMinutes giúp đội sales tự động ghi biên bản cuộc họp, tạo task follow-up ngay sau cuộc gọi — tiết kiệm 3–4 giờ/tuần. Anh/chị có 15 phút trao đổi tuần này để em demo nhanh không ạ?',
+    meeting: { type: 'gcal', mode: 'offline', date: '2026-12-30', place: 'The Coffee House — Q1', time: '14:30 · 30/12/2026 (GMT+7)' }
   }),
+  (function () {
+    const t = [
+      task('Gửi phương án tích hợp Google Workspace cho IT Nova Tech', 'Google Tasks', '28/12/2026', false),
+      task('Chốt phạm vi pilot 5 tài khoản', 'Trello', '26/12/2026', true)
+    ];
+    return mkDeal({
+      name: 'Nova Tech', industry: 'SaaS Logistics', contact: 'Anh Nam — Head of Sales', label: 'review', updatedAt: '6 ngày trước',
+      context: 'Buổi gặp lần 2 trao đổi sâu về quy trình triển khai cho đội sales miền Nam.',
+      insight: ['Cần đồng bộ biên bản trực tiếp về Google Tasks và CRM nội bộ.', 'Ngân sách dự kiến chốt trong đầu Q1/2027.'],
+      meeting: { type: 'gcal', mode: 'online', date: '2026-12-24', place: 'https://meet.google.com/nov-tech-024', time: '10:00 · 24/12/2026 (GMT+7)' },
+      minutes: [
+        '[06:15] Khách: “Bên anh muốn thử nghiệm 5 sales senior trước khi nhân rộng cho cả 12 người.”',
+        '[19:40] Khách: “Yêu cầu bắt buộc là có biên bản tiếng Việt + task có hạn rõ ràng.”',
+        '→ Chốt: gửi bảng phân quyền IT & chuẩn bị buổi gặp chốt trực tiếp ngày 30/12.'
+      ].join('\n'),
+      tasks: t,
+      email: { to: 'nam@novatech.vn', subject: 'Biên bản buổi trao đổi lần 2 — Nova Tech', body: defaultEmail(t), sent: false }
+    });
+  })(),
+  (function () {
+    const t = [
+      task('Gửi deck giới thiệu PopMinutes gói Đội nhóm', 'Google Tasks', '19/12/2026', true)
+    ];
+    return mkDeal({
+      name: 'Nova Tech', industry: 'SaaS Logistics', contact: 'Anh Nam — Head of Sales', label: 'completed', updatedAt: '12 ngày trước',
+      context: 'Buổi discovery call đầu tiên tìm hiểu bài toán ghi chép họp.',
+      insight: ['Đội sales hay bị sót action item sau các buổi demo khách hàng.', 'Quản lý mất 3–4 giờ cuối tuần để rà lại báo cáo.'],
+      meeting: { type: 'gcal', mode: 'online', date: '2026-12-18', place: 'https://meet.google.com/nov-tech-018', time: '09:00 · 18/12/2026 (GMT+7)' },
+      minutes: [
+        '[04:10] Khách: “Hiện mỗi người tự note tay trên sổ hoặc Zalo cá nhân.”',
+        '→ Chốt: đặt buổi gặp sâu hơn để demo luồng tạo task.'
+      ].join('\n'),
+      tasks: t,
+      email: { to: 'nam@novatech.vn', subject: 'Cảm ơn buổi trao đổi đầu tiên — Nova Tech', body: defaultEmail(t), sent: true, sentAt: '18/12/2026 · 10:15' }
+    });
+  })(),
   mkDeal({
     name: 'Lumia Studio', industry: 'Thiết kế & Branding', contact: 'Chị Linh — Founder', label: 'meeting', updatedAt: '25 phút trước',
     context: 'Studio thiết kế 15 người, nhiều cuộc họp brief khách hàng hằng tuần.',
@@ -1451,21 +1676,21 @@ const deals = [
       'Mỗi tuần có 6–8 buổi brief với khách, founder phải ghi chú rồi viết lại biên bản.',
       'Nổi đau: sót yêu cầu sửa thiết kế và chậm gửi báo giá follow-up.'
     ],
-    pitch: 'Chào anh/chị, Lumia Studio có nhiều buổi brief khách hàng mỗi tuần. Bên em giúp ghi âm tối giản tại quán cafe, AI xuất biên bản + task ngay sau khi kết thúc và tự xóa audio. Anh/chị có 15 phút cà phê tuần này để xem demo không ạ?',
-    meeting: { type: 'offline', place: 'The Coffee House — Q1', time: '15:00 hôm nay' }
+    pitch: 'Chào anh/chị, Lumia Studio có nhiều buổi brief khách hàng mỗi tuần. Bên em giúp ghi âm tối giản, AI xuất biên bản + task ngay sau khi kết thúc và tự xóa audio. Anh/chị có 15 phút trao đổi tuần này để xem demo không ạ?',
+    meeting: { type: 'gcal', mode: 'offline', date: '2026-12-30', place: 'The Coffee House — Q1', time: '15:00 · 30/12/2026 (GMT+7)' }
   }),
   (function () {
     const t = [
-      task('Gửi bảng báo giá cước tuyến Bắc–Nam', 'Google Tasks', '18/12', true),
-      task('Đặt lịch demo bản đội nhóm cho 20 điều phối', 'Google Tasks', '19/12', true),
-      task('Gửi biên bản & transcript chi tiết cho khách', 'Trello', 'Hôm nay', false)
+      task('Gửi bảng báo giá cước tuyến Bắc–Nam', 'Google Tasks', '18/12/2026', true),
+      task('Đặt lịch demo bản đội nhóm cho 20 điều phối', 'Google Tasks', '19/12/2026', true),
+      task('Gửi biên bản & transcript chi tiết cho khách', 'Trello', '30/12/2026', false)
     ];
     return mkDeal({
       name: 'Green Logistics', industry: 'Vận tải', contact: 'Anh Hùng — Giám đốc điều phối', label: 'review', updatedAt: '40 phút trước',
       context: 'Đội điều phối vận tải 20 người, họp khách hàng B2B hằng ngày.',
       insight: ['Đội điều phối xử lý cuộc gọi đối tác liên tục.', 'Thông tin chốt cước và thời gian giao bị thất lạc trong ghi chú giấy.'],
       pitch: 'Bên em giúp đội điều phối ghi nhận nội dung trao đổi với đối tác, tự động tạo task và gửi email xác nhận ngay sau cuộc gặp.',
-      meeting: { type: 'offline', place: 'Highlands — Bitexco', time: '10:00 hôm nay' },
+      meeting: { type: 'gcal', mode: 'offline', date: '2026-12-30', place: 'Highlands — Bitexco', time: '10:00 · 30/12/2026 (GMT+7)' },
       minutes: defaultMinutes(),
       tasks: t,
       email: { to: 'hung@greenlogistics.vn', subject: 'Biên bản buổi trao đổi & bước tiếp theo', body: defaultEmail(t), sent: false }
@@ -1477,16 +1702,16 @@ const deals = [
   }),
   (function () {
     const t = [
-      task('Gửi tài liệu bảo mật & DPA cho pháp chế đối tác', 'Google Tasks', '17/12', true),
-      task('Chốt lịch demo kỹ thuật với đội Integration', 'Trello', '18/12', true),
-      task('Gửi báo giá bản Enterprise', 'Google Tasks', '20/12', false)
+      task('Gửi tài liệu bảo mật & DPA cho pháp chế đối tác', 'Google Tasks', '17/12/2026', true),
+      task('Chốt lịch demo kỹ thuật với đội Integration', 'Trello', '18/12/2026', true),
+      task('Gửi báo giá bản Enterprise', 'Google Tasks', '20/12/2026', false)
     ];
     return mkDeal({
       name: 'Beta Corp', industry: 'Fintech', contact: 'Chị Thảo — Partnership', label: 'synced', updatedAt: 'Hôm qua',
       context: 'Fintech, đội Partnership đàm phán nhiều hợp đồng tích hợp ngân hàng.',
       insight: ['Đội Partnership 6 người, mỗi tuần họp 3–4 cuộc với đối tác ngân hàng.', 'Mất nhiều thời gian viết lại email follow-up sau mỗi cuộc họp.'],
       pitch: 'PopMinutes giúp đội Partnership tự động hóa biên bản và email follow-up sau cuộc họp.',
-      meeting: { type: 'online', place: 'https://meet.google.com/abc-defg-hij', time: '09:00 15/12' },
+      meeting: { type: 'gcal', mode: 'online', date: '2026-12-15', place: 'https://meet.google.com/abc-defg-hij', time: '09:00 · 15/12/2026 (GMT+7)' },
       minutes: defaultMinutes(),
       tasks: t,
       email: { to: 'thao@betacorp.vn', subject: 'Biên bản buổi trao đổi & bước tiếp theo', body: defaultEmail(t), sent: false }
@@ -1494,26 +1719,27 @@ const deals = [
   })(),
   (function () {
     const t = [
-      task('Pilot 5 cửa hàng khu vực Hà Nội', 'Google Tasks', '20/12', true),
-      task('Gửi tài liệu hướng dẫn cho cửa hàng trưởng', 'Trello', '22/12', false),
-      task('Lên lịch review sau 2 tuần', 'Google Tasks', '30/12', false)
+      task('Pilot 5 cửa hàng khu vực Hà Nội', 'Google Tasks', '20/12/2026', true),
+      task('Gửi tài liệu hướng dẫn cho cửa hàng trưởng', 'Trello', '22/12/2026', false),
+      task('Lên lịch review sau 2 tuần', 'Google Tasks', '30/12/2026', false)
     ];
     return mkDeal({
       name: 'Hanoi Retail', industry: 'Bán lẻ', contact: 'Anh Minh — Operations', label: 'completed', updatedAt: 'Hôm qua',
       context: 'Chuỗi bán lẻ 25 cửa hàng, đang tối ưu vận hành khu vực phía Bắc.',
       insight: ['Quản lý vùng họp cửa hàng trưởng mỗi tuần.', 'Action items sau họp không được theo dõi tập trung.'],
       pitch: 'PopMinutes giúp chuỗi bán lẻ chuyển biên bản họp thành task tự động, đồng bộ Google Tasks / Trello.',
-      meeting: { type: 'online', place: 'https://meet.google.com/xyz-1234-abc', time: '09:00 15/12' },
+      meeting: { type: 'gcal', mode: 'online', date: '2026-12-15', place: 'https://meet.google.com/xyz-1234-abc', time: '09:00 · 15/12/2026 (GMT+7)' },
       minutes: defaultMinutes(),
       tasks: t,
-      email: { to: 'ops@hanoiretail.vn', subject: 'Biên bản buổi trao đổi & bước tiếp theo', body: defaultEmail(t), sent: true, sentAt: '15/12 · 09:45' }
+      email: { to: 'ops@hanoiretail.vn', subject: 'Biên bản buổi trao đổi & bước tiếp theo', body: defaultEmail(t), sent: true, sentAt: '15/12/2026 · 09:45' }
     });
   })()
 ];
 
 const state = {
   tab: 'home', screen: 'root', dealId: null, wizard: null,
-  dealsFilter: 'all', dealQuery: '', tasksFilter: 'all', roadExpanded: false
+  dealsFilter: 'all', dealQuery: '', tasksFilter: 'all', roadExpanded: false,
+  expandedGroups: {}
 };
 const DRAFT_KEY = 'pm_wizard_draft_v1';
 const SANDBOX_KEY = 'pm_sandbox_handoff_v1';
@@ -1873,10 +2099,12 @@ function newWizard() {
     insight: [], pitch: '', analyzed: false, analyzing: false, nameError: false, deepScanning: false,
     sellerOffer: '', offerSaved: false,
     battlecard: null, bcTab: 'approach', pinnedConsult: '',
-    meetingType: 'offline', cafe: CAFES[0].name, cafesExpanded: false, mapOpen: false,
+    meetingType: 'gcal', gcalMode: 'online', gcalAddress: '',
+    meetLink: '', meetCreating: false, meetLinkIsDemo: false,
+    cafe: CAFES[0].name, cafesExpanded: false, mapOpen: false,
     useCustomCafe: false, customCafe: '',
     onlineLink: 'https://zoom.us/j/8492017741',
-    time: '14:30 hôm nay', customTimeOpen: false, customTime: '',
+    time: '14:30 · ' + localTodayVN(0) + ' (GMT+7)', customTimeOpen: false, customTime: '',
     recorded: false, processing: false,
     audioUrl: '', audioName: '', audioDuration: 0, audioSource: '',
     minutes: '', minutesPrev: '', tasks: [], tasksPrev: null,
@@ -1930,6 +2158,8 @@ function captureCurrentStep() {
       wzAddGuestEmails(guestInput.value, true);
       guestInput.value = '';
     }
+    const gm = document.getElementById('wzGcalMode'); if (gm) w.gcalMode = gm.value === 'offline' ? 'offline' : 'online';
+    const ga = document.getElementById('wzGcalAddress'); if (ga) w.gcalAddress = ga.value;
     const ml = document.getElementById('wzMeetLink'); if (ml) w.meetLink = ml.value.trim();
     const dt = document.getElementById('wzCalDate'); if (dt && dt.value) w.calDate = dt.value;
     const st = document.getElementById('wzCalStart'); if (st && st.value) w.calStartTime = st.value;
@@ -2313,66 +2543,6 @@ function wzDeepScan() { wzAnalyze(true); }
 /* Step 2 */
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const VN_TZ = 'Asia/Ho_Chi_Minh';
-
-function getVNNowParts(addDays = 0) {
-  const base = new Date(Date.now() + addDays * 86400000);
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: VN_TZ,
-    year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', hour12: false
-  }).formatToParts(base);
-  const map = {};
-  parts.forEach(p => { map[p.type] = p.value; });
-  return {
-    day: map.day,
-    month: map.month,
-    year: map.year,
-    hour: map.hour === '24' ? '00' : map.hour,
-    minute: map.minute
-  };
-}
-
-function localTodayStr(addDays = 0) {
-  const p = getVNNowParts(addDays);
-  return p.year + '-' + p.month + '-' + p.day; // yyyy-mm-dd cho input[type="date"]
-}
-
-function localTodayVN(addDays = 0) {
-  const p = getVNNowParts(addDays);
-  return p.day + '/' + p.month + '/' + p.year; // dd/mm/yyyy
-}
-
-function nowTimeVN() {
-  const p = getVNNowParts(0);
-  return p.hour + ':' + p.minute;
-}
-
-function formatMeetingTimeLabel(dateStr, timeStr) {
-  if (!dateStr && !timeStr) return '';
-  if (!dateStr) return timeStr + ' (GMT+7)';
-  if (dateStr === localTodayStr(0)) return (timeStr ? timeStr + ' · ' : '') + localTodayVN(0) + ' (GMT+7)';
-  if (dateStr === localTodayStr(1)) return (timeStr ? timeStr + ' · ' : '') + localTodayVN(1) + ' (GMT+7)';
-  const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (m) return (timeStr ? timeStr + ' · ' : '') + m[3] + '/' + m[2] + '/' + m[1] + ' (GMT+7)';
-  return (timeStr ? timeStr + ' · ' : '') + dateStr + ' (GMT+7)';
-}
-
-function formatTaskDueVN(raw) {
-  const s = String(raw || '').trim();
-  if (!s) return localTodayVN(0);
-  const low = s.toLowerCase();
-  if (low === 'hôm nay' || low === 'hom nay') return localTodayVN(0);
-  if (low === 'ngày mai' || low === 'ngay mai') return localTodayVN(1);
-  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-  if (m) return m[3].padStart(2, '0') + '/' + m[2].padStart(2, '0') + '/' + m[1];
-  m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-  if (m) return m[1].padStart(2, '0') + '/' + m[2].padStart(2, '0') + '/' + m[3];
-  m = s.match(/^(\d{1,2})[\/\-](\d{1,2})$/);
-  if (m) return m[1].padStart(2, '0') + '/' + m[2].padStart(2, '0') + '/' + getVNNowParts(0).year;
-  return s;
-}
-
 function wzGuestChipsInnerHTML(w) {
   const chips = (w.calGuests || []).map((em, i) =>
     '<span class="email-chip"><span>' + esc(em) + '</span><button type="button" aria-label="Xóa email" onclick="wzRemoveGuestEmail(' + i + ')">×</button></span>'
@@ -2483,10 +2653,38 @@ function wzSyncCalTime() {
 
 function wzSetMeetType(type) {
   const w = state.wizard; if (!w) return;
+  captureCurrentStep();
   w.meetingType = type === 'zoom' ? 'zoom' : 'gcal';
   if (!w.calDescManual) w.calDescription = buildCalInviteDraft(w);
   saveWizardDraft();
   renderWizardStep(0, false);
+}
+
+function wzSetGcalMode(mode) {
+  const w = state.wizard; if (!w) return;
+  captureCurrentStep();
+  w.gcalMode = mode === 'offline' ? 'offline' : 'online';
+  if (w.gcalMode === 'online' && !w.meetLink) {
+    if (!w.calDescManual) w.calDescription = buildCalInviteDraft(w);
+    saveWizardDraft();
+    renderWizardStep(0, false);
+    wzCreateGoogleMeetLink(false);
+    return;
+  }
+  if (!w.calDescManual) w.calDescription = buildCalInviteDraft(w);
+  saveWizardDraft();
+  renderWizardStep(0, false);
+}
+
+function wzSetGcalAddress(val) {
+  const w = state.wizard; if (!w) return;
+  w.gcalAddress = val;
+  if (!w.calDescManual) {
+    w.calDescription = buildCalInviteDraft(w);
+    const ta = document.getElementById('wzCalDesc');
+    if (ta) ta.value = w.calDescription;
+  }
+  saveWizardDraft();
 }
 
 function wzSetTime(t) {
@@ -2500,14 +2698,112 @@ function wzSetTime(t) {
   renderWizardStep(0, false);
 }
 
-function makeMockMeetLink(w) {
-  const seed = String(w.dealId || w.name || 'pop').toLowerCase().replace(/[^a-z0-9]/g, '');
+function makeMockMeetLink(w, forceNew) {
+  const letters = 'abcdefghijkmnpqrstuvwxyz';
+  const rand = (n) => Array.from({ length: n }, () => letters[Math.floor(Math.random() * letters.length)]).join('');
+  if (forceNew) {
+    return 'https://meet.google.com/' + rand(3) + '-' + rand(4) + '-' + rand(3);
+  }
+  const seed = String(w.dealId || w.name || 'pop').toLowerCase().replace(/[^a-z]/g, '');
   const seg = (s, start, len) => (s + 'abcdefghij').slice(start, start + len);
   return 'https://meet.google.com/' + seg(seed, 0, 3) + '-' + seg(seed, 3, 4) + '-' + seg(seed, 7, 3);
 }
 
+function buildGcalEventPayload(w) {
+  const dateStr = w.calDate || localTodayStr(0);
+  const startStr = w.calStartTime || '14:30';
+  const durMin = Math.max(15, parseInt(w.calDuration || '45', 10) || 45);
+  const startMs = Date.parse(dateStr + 'T' + startStr + ':00+07:00');
+  const endMs = (isFinite(startMs) ? startMs : Date.now()) + durMin * 60000;
+  const endIso = new Date(endMs + 7 * 3600000).toISOString().slice(0, 19) + '+07:00';
+  return {
+    summary: w.calTitle || ('Gặp gỡ ' + ((w.name || '').trim() || 'khách hàng')),
+    description: w.calDescription || '',
+    start: { dateTime: dateStr + 'T' + startStr + ':00+07:00', timeZone: VN_TZ },
+    end: { dateTime: endIso, timeZone: VN_TZ },
+    attendees: (w.calGuests || []).map(email => ({ email })),
+    conferenceData: {
+      createRequest: {
+        requestId: 'pm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
+        conferenceSolutionKey: { type: 'hangoutsMeet' }
+      }
+    }
+  };
+}
+
+async function wzCreateGoogleMeetLink(forceNew) {
+  const w = state.wizard;
+  if (!w || w.meetCreating) return;
+  captureCurrentStep();
+  w.meetCreating = true;
+  if (w.step === 2 && w.meetingType === 'gcal' && w.gcalMode === 'online') renderWizardStep(0, false);
+
+  try {
+    let createdLink = '';
+    let isDemo = false;
+    const payload = buildGcalEventPayload(w);
+
+    // 1) Ưu tiên gọi backend nếu đã cấu hình window.PM_API_BASE (vd: Render backend)
+    if (window.PM_API_BASE) {
+      const res = await fetch(String(window.PM_API_BASE).replace(/\/$/, '') + '/api/google-calendar/meet-link', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('Backend HTTP ' + res.status);
+      const data = await res.json();
+      createdLink = data.hangoutLink || data.meetLink || '';
+    }
+    // 2) Hoặc gọi thẳng Google Calendar API v3 nếu đã có OAuth access token (window.PM_GCAL_TOKEN)
+    else if (window.PM_GCAL_TOKEN) {
+      const res = await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events?conferenceDataVersion=1', {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer ' + window.PM_GCAL_TOKEN,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('Google API HTTP ' + res.status);
+      const data = await res.json();
+      const videoEntry = data.conferenceData && Array.isArray(data.conferenceData.entryPoints)
+        ? data.conferenceData.entryPoints.find(e => e.entryPointType === 'video')
+        : null;
+      createdLink = data.hangoutLink || (videoEntry && videoEntry.uri) || '';
+    }
+    // 3) Fallback mô phỏng khi chưa nối OAuth/backend
+    else {
+      createdLink = makeMockMeetLink(w, !!forceNew);
+      isDemo = true;
+    }
+
+    if (state.screen !== 'wizard' || state.wizard !== w) return;
+    if (!createdLink) throw new Error('Không nhận được link Google Meet');
+    w.meetLink = createdLink;
+    w.meetLinkIsDemo = isDemo;
+    if (!w.calDescManual) w.calDescription = buildCalInviteDraft(w);
+    showToast(isDemo
+      ? 'Đã tạo link Meet mô phỏng (cần nối OAuth/backend API để tạo phòng thật)'
+      : 'Đã tạo link Google Meet qua Google Calendar API');
+  } catch (err) {
+    if (state.screen !== 'wizard' || state.wizard !== w) return;
+    w.meetLink = makeMockMeetLink(w, !!forceNew);
+    w.meetLinkIsDemo = true;
+    if (!w.calDescManual) w.calDescription = buildCalInviteDraft(w);
+    showToast('Gọi API lỗi (' + (err.message || 'unknown') + ') — đã dùng link Meet tạm');
+  } finally {
+    w.meetCreating = false;
+    saveWizardDraft();
+    if (state.screen === 'wizard' && state.wizard === w && w.step === 2 && w.meetingType === 'gcal' && w.gcalMode === 'online') {
+      renderWizardStep(0, false);
+    }
+  }
+}
+
 function getMeetingJoinLink(w) {
-  return w.meetingType === 'zoom' ? (w.onlineLink || '') : (w.meetLink || '');
+  if (w.meetingType === 'zoom') return w.onlineLink || '';
+  if (w.gcalMode === 'offline') return w.gcalAddress || '';
+  return w.meetLink || '';
 }
 
 function buildCalInviteDraft(w) {
@@ -2519,7 +2815,10 @@ function buildCalInviteDraft(w) {
   const questions = (bc && bc.consultation && Array.isArray(bc.consultation.questions))
     ? bc.consultation.questions.slice(0, 3).map(q => q.replace(/^\d+\.\s*/, '• '))
     : [];
-  const rawPitch = (w.pitch || '').replace(/cà phê|quán cafe|tại quán/gi, 'buổi trao đổi online').trim();
+  const isOffline = w.meetingType === 'gcal' && w.gcalMode === 'offline';
+  const rawPitch = isOffline
+    ? (w.pitch || '').trim()
+    : (w.pitch || '').replace(/cà phê|quán cafe|tại quán/gi, 'buổi trao đổi online').trim();
   const intro = opp
     ? ('Em gửi lời mời trao đổi cùng ' + name + ' về hướng ' + opp.charAt(0).toLowerCase() + opp.slice(1))
     : (rawPitch
@@ -2529,10 +2828,10 @@ function buildCalInviteDraft(w) {
     ? questions.join('\n')
     : '• Cập nhật nhu cầu hiện tại & bài toán ưu tiên\n• Demo nhanh quy trình phù hợp\n• Thống nhất bước triển khai tiếp theo';
   const dur = w.calDuration || '45';
-  const joinLink = getMeetingJoinLink(w) || 'Đang cập nhật';
+  const whereVal = getMeetingJoinLink(w) || 'Đang cập nhật';
   const whereLine = w.meetingType === 'zoom'
-    ? ('Phòng Zoom: ' + joinLink)
-    : ('Google Meet: ' + joinLink);
+    ? ('Phòng Zoom: ' + whereVal)
+    : (isOffline ? ('Địa chỉ gặp mặt: ' + whereVal) : ('Google Meet: ' + whereVal));
   return [
     greeting,
     '',
@@ -2550,15 +2849,18 @@ function buildCalInviteDraft(w) {
 
 function buildCalInviteCopyText(w) {
   wzEnsureStep2Defaults(w);
-  const joinLink = getMeetingJoinLink(w) || 'Đang cập nhật';
-  const platformLabel = w.meetingType === 'zoom' ? 'Zoom' : 'Google Meet (Google Calendar)';
+  const isOffline = w.meetingType === 'gcal' && w.gcalMode === 'offline';
+  const whereVal = getMeetingJoinLink(w) || 'Đang cập nhật';
+  const platformLabel = w.meetingType === 'zoom'
+    ? 'Zoom'
+    : (isOffline ? 'Offline (Google Calendar)' : 'Online · Google Meet (Google Calendar)');
   const guests = (w.calGuests || []).length ? w.calGuests.join(', ') : (w.contact || 'Chưa thêm email');
   return [
     w.calTitle,
     'Thời gian: ' + formatMeetingTimeLabel(w.calDate, w.calStartTime) + ' (' + (w.calDuration || '45') + ' phút)',
     'Múi giờ: Việt Nam (Asia/Ho_Chi_Minh, GMT+7)',
     'Hình thức: ' + platformLabel,
-    'Link tham gia: ' + joinLink,
+    (isOffline ? 'Địa chỉ: ' : 'Link tham gia: ') + whereVal,
     'Khách mời: ' + guests,
     '',
     w.calDescription || buildCalInviteDraft(w)
@@ -2570,11 +2872,16 @@ function wzCopyCalInvite(btn) {
   const w = state.wizard; if (!w) return;
   const text = buildCalInviteCopyText(w);
   copyText(text, btn);
-  showToast('Đã sao chép lời mời kèm link ' + (w.meetingType === 'zoom' ? 'Zoom' : 'Google Meet'));
+  const msg = w.meetingType === 'zoom'
+    ? 'Đã sao chép lời mời kèm link Zoom'
+    : (w.gcalMode === 'offline' ? 'Đã sao chép lời mời kèm địa chỉ gặp' : 'Đã sao chép lời mời kèm link Google Meet');
+  showToast(msg);
 }
 
 function wzEnsureStep2Defaults(w) {
   if (w.meetingType !== 'gcal' && w.meetingType !== 'zoom') w.meetingType = 'gcal';
+  if (w.gcalMode !== 'offline' && w.gcalMode !== 'online') w.gcalMode = 'online';
+  if (typeof w.gcalAddress !== 'string') w.gcalAddress = '';
   if (!w.calTitle || !w.calTitleManual) {
     w.calTitle = 'Gặp gỡ ' + ((w.name || '').trim() || 'khách hàng') + ' — PopMinutes';
   }
@@ -2587,7 +2894,10 @@ function wzEnsureStep2Defaults(w) {
   if (!w.calStartTime) w.calStartTime = '14:30';
   if (!w.calDuration) w.calDuration = '45';
   if (!w.onlineLink) w.onlineLink = 'https://zoom.us/j/8492017741';
-  if (!w.meetLink) w.meetLink = makeMockMeetLink(w);
+  if (w.meetingType === 'gcal' && w.gcalMode === 'online' && !w.meetLink) {
+    w.meetLink = makeMockMeetLink(w, false);
+    w.meetLinkIsDemo = true;
+  }
   if (typeof w.gcalTwoWaySync !== 'boolean') {
     w.gcalTwoWaySync = true;
     w.gcalSyncedAt = nowTimeVN();
@@ -2614,6 +2924,7 @@ function wzToggleGcalTwoWay(checked) {
 function wzSetMeetLink(val) {
   const w = state.wizard; if (!w) return;
   w.meetLink = val.trim();
+  w.meetLinkIsDemo = false;
   if (!w.calDescManual) {
     w.calDescription = buildCalInviteDraft(w);
     const ta = document.getElementById('wzCalDesc');
@@ -2636,6 +2947,7 @@ function wzSetZoomLink(val) {
 function step2HTML(w) {
   wzEnsureStep2Defaults(w);
   const isZoom = w.meetingType === 'zoom';
+  const isOffline = !isZoom && w.gcalMode === 'offline';
   const timesHTML = TIMES.map(t => {
     const tTime = (t.match(/(\d{2}:\d{2})/) || [])[1];
     const tDate = /ngày mai/i.test(t) ? localTodayStr(1) : localTodayStr(0);
@@ -2643,9 +2955,31 @@ function step2HTML(w) {
     return '<button type="button" class="chip ' + (active ? 'sel' : '') + '" onclick="wzSetTime(\'' + t + '\')">' + t + '</button>';
   }).join('');
 
-  const syncStatusText = w.gcalTwoWaySync
-    ? (w.gcalSyncedAt ? 'Đã đồng bộ lúc ' + esc(w.gcalSyncedAt) + ' (GMT+7)' : 'Đang bật đồng bộ 2 chiều (GMT+7)')
-    : 'Chưa bật đồng bộ 2 chiều';
+  const syncMetaHint = w.gcalTwoWaySync
+    ? (w.gcalSyncedAt ? ' · Đã đồng bộ lúc ' + esc(w.gcalSyncedAt) : ' · Đang bật')
+    : ' · Chưa bật';
+
+  const gcalModeOrZoomField = isZoom
+    ? '<div class="field"><label class="lbl" for="wzLink">Link phòng Zoom</label><input id="wzLink" class="input" value="' + esc(w.onlineLink) + '" oninput="wzSetZoomLink(this.value)"></div>'
+    : '<div class="field"><label class="lbl" for="wzGcalMode">Hình thức</label><select id="wzGcalMode" class="input" onchange="wzSetGcalMode(this.value)">' +
+        '<option value="offline" ' + (isOffline ? 'selected' : '') + '>Offline</option>' +
+        '<option value="online" ' + (!isOffline ? 'selected' : '') + '>Online</option>' +
+      '</select></div>';
+
+  const gcalDetailField = isZoom
+    ? '<div class="field span-2"><label class="lbl">Trạng thái đồng bộ</label><div class="input" style="display:flex;align-items:center;color:var(--muted);font-size:12.5px">Đồng bộ phòng Zoom theo lịch đã chọn (GMT+7)</div></div>'
+    : (isOffline
+        ? '<div class="field span-2">' +
+            '<label class="lbl" for="wzGcalAddress"><span>Địa chỉ</span><span class="opt">hiển thị trên lời mời Google Calendar</span></label>' +
+            '<input id="wzGcalAddress" class="input" value="' + esc(w.gcalAddress) + '" placeholder="VD: The Coffee House — 123 Nguyễn Du, Quận 1, TP.HCM" oninput="wzSetGcalAddress(this.value)">' +
+          '</div>'
+        : '<div class="field span-2">' +
+            '<label class="lbl" for="wzMeetLink">' +
+              '<span>Link Google Meet' + (w.meetLinkIsDemo ? ' <span class="opt">link mô phỏng · nối API để tạo thật</span>' : '') + '</span>' +
+              '<button type="button" class="link-btn" onclick="wzCreateGoogleMeetLink(true)" ' + (w.meetCreating ? 'disabled' : '') + '>' + (w.meetCreating ? 'Đang tạo link…' : 'Tạo link Google Meet') + '</button>' +
+            '</label>' +
+            '<input id="wzMeetLink" class="input" value="' + esc(w.meetLink) + '" placeholder="Tự động tạo qua API hoặc dán link Google Meet" oninput="wzSetMeetLink(this.value)">' +
+          '</div>');
 
   return '<div class="step-head"><h2 class="step-title">Đặt lịch gặp</h2><p class="step-desc">Đặt lịch trực tiếp qua Google Calendar hoặc Zoom (múi giờ Việt Nam GMT+7), mời nhiều email và tự soạn lời mời từ bước Research.</p></div>' +
     '<div class="field"><label class="lbl">Nền tảng đặt lịch</label><div class="seg">' +
@@ -2662,17 +2996,15 @@ function step2HTML(w) {
       '<div class="field"><label class="lbl" for="wzCalDate"><span>Ngày hẹn</span><span class="opt">' + esc(formatTaskDueVN(w.calDate)) + '</span></label><input id="wzCalDate" type="date" class="input" value="' + esc(w.calDate) + '" onchange="wzSyncCalTime()"></div>' +
       '<div class="field"><label class="lbl" for="wzCalStart"><span>Giờ bắt đầu</span><span class="opt">GMT+7 (VN)</span></label><input id="wzCalStart" type="time" class="input" value="' + esc(w.calStartTime) + '" onchange="wzSyncCalTime()"></div>' +
       '<div class="field"><label class="lbl" for="wzCalDur">Thời lượng (phút)</label><input id="wzCalDur" type="number" min="15" step="15" class="input" value="' + esc(w.calDuration) + '" oninput="wzSyncCalTime()"></div>' +
-      (isZoom
-        ? '<div class="field"><label class="lbl" for="wzLink">Link phòng Zoom</label><input id="wzLink" class="input" value="' + esc(w.onlineLink) + '" oninput="wzSetZoomLink(this.value)"></div>'
-        : '<div class="field"><label class="lbl" for="wzMeetLink">Link Google Meet</label><input id="wzMeetLink" class="input" value="' + esc(w.meetLink) + '" oninput="wzSetMeetLink(this.value)"></div>') +
-      '<div class="field span-2"><label class="lbl">Trạng thái đồng bộ</label><div class="input" style="display:flex;align-items:center;color:var(--muted);font-size:12.5px">' + syncStatusText + '</div></div>' +
+      gcalModeOrZoomField +
+      gcalDetailField +
       '<div class="field span-2">' +
         '<label class="lbl" for="wzCalDesc"><span>Lời mời gặp mặt <span class="opt">tự gợi ý từ Research</span></span><button type="button" class="link-btn" onclick="wzRegenCalInvite()">Tạo lại từ Research</button></label>' +
         '<textarea id="wzCalDesc" class="input ta" style="min-height:168px" oninput="wzSetCalDesc(this.value)">' + esc(w.calDescription) + '</textarea>' +
       '</div>' +
     '</div>' +
     (!isZoom
-      ? '<div class="field"><label class="task-row" style="padding:10px 12px;border:1px solid var(--border);border-radius:10px"><input type="checkbox" ' + (w.gcalTwoWaySync ? 'checked' : '') + ' onchange="wzToggleGcalTwoWay(this.checked)"><div class="task-body"><div class="task-text">Đồng bộ 2 chiều Google Calendar</div><div class="task-meta">Tự đẩy lịch mới (GMT+7) &amp; cập nhật khi đổi giờ trên Google Calendar</div></div></label></div>'
+      ? '<div class="field"><label class="task-row" style="padding:10px 12px;border:1px solid var(--border);border-radius:10px"><input type="checkbox" ' + (w.gcalTwoWaySync ? 'checked' : '') + ' onchange="wzToggleGcalTwoWay(this.checked)"><div class="task-body"><div class="task-text">Đồng bộ 2 chiều Google Calendar</div><div class="task-meta">Tự đẩy lịch mới (GMT+7) &amp; cập nhật khi đổi giờ trên Google Calendar' + syncMetaHint + '</div></div></label></div>'
       : '') +
     '<div class="field"><label class="lbl">Khung giờ gợi ý nhanh (GMT+7)</label><div class="time-row">' + timesHTML + '</div></div>' +
     '<div class="row-actions" style="margin-top:8px">' +
@@ -2682,7 +3014,8 @@ function step2HTML(w) {
 }
 /* Step 3 */
 function step3HTML(w) {
-  const md = getMeetingDisplay(w.meetingType, w.cafe, w.onlineLink, w.meetLink);
+  const offlinePlace = w.meetingType === 'gcal' ? (w.gcalAddress || '').trim() : (w.useCustomCafe ? w.customCafe.trim() : w.cafe);
+  const md = getMeetingDisplay(w.meetingType, offlinePlace, w.onlineLink, w.meetLink, w.gcalMode);
   if (w.processing) {
     return '<div class="step-head"><h2 class="step-title">Gặp khách</h2><p class="step-desc">AI đang xử lý bản ghi âm và trích xuất biên bản, task, email.</p></div>' +
       '<div class="proc-card"><div class="proc-head"><span class="spinner"></span> AI đang xử lý bản ghi âm…</div>' +
@@ -2815,7 +3148,7 @@ function step4HTML(w) {
       return '<div class="task-row" style="cursor:default">' +
         '<div class="task-edit-row">' +
           '<input id="wzEditTaskText" class="input" style="flex:1;min-width:180px;height:34px;font-size:13px" value="' + esc(t.text) + '" onkeydown="if(event.key===\'Enter\'){event.preventDefault();wzSaveTaskEdit(' + i + ');}">' +
-          '<input id="wzEditTaskDue" class="input" style="width:116px;height:34px;font-size:13px" placeholder="Hạn" value="' + esc(t.due || '') + '" onkeydown="if(event.key===\'Enter\'){event.preventDefault();wzSaveTaskEdit(' + i + ');}">' +
+          '<input id="wzEditTaskDue" class="input" style="width:132px;height:34px;font-size:13px" placeholder="dd/mm/yyyy" value="' + esc(formatTaskDueVN(t.due)) + '" onkeydown="if(event.key===\'Enter\'){event.preventDefault();wzSaveTaskEdit(' + i + ');}">' +
           '<button type="button" class="btn btn-sm btn-primary" onclick="wzSaveTaskEdit(' + i + ')">Lưu</button>' +
           '<button type="button" class="btn btn-sm btn-ghost" onclick="wzCancelTaskEdit()">Hủy</button>' +
         '</div>' +
@@ -2827,7 +3160,7 @@ function step4HTML(w) {
       '<div class="task-body">' +
         '<div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div>' +
         '<div class="task-meta-row">' +
-          '<span class="task-due-txt">Hạn ' + esc(t.due || 'Hôm nay') + '</span>' +
+          '<span class="task-due-txt">' + esc(formatTaskDueVN(t.due)) + '</span>' +
           '<span class="task-meta-sep">·</span>' +
           '<div class="task-apps">' + appBtns + '</div>' +
         '</div>' +
@@ -2851,25 +3184,19 @@ function step4HTML(w) {
       '</div>' +
       '<div class="minutes" id="wzMinutes" contenteditable="true" onfocus="wzSnapshotMinutes()" oninput="wzInput(\'minutes\', this.innerText)">' + minutesHTML(w.minutes) + '</div>' +
     '</div>' +
-    '<div class="subcard"><div class="sub-head"><div><div class="sub-title">Task đề xuất</div><div class="sub-desc">Chọn ứng dụng đồng bộ ngay cạnh hạn deadline</div></div>' +
-      (w.tasksPrev ? '<button type="button" class="btn btn-sm btn-secondary" onclick="wzUndoTasks()">Hoàn tác</button>' : '') +
+    '<div class="subcard"><div class="sub-head"><div><div class="sub-title">Task đề xuất</div><div class="sub-desc">Chọn ứng dụng đồng bộ ngay cạnh ngày hoàn thành (dd/mm/yyyy)</div></div>' +
       '<span class="pill pill-slate" id="taskCountPill"><i></i>' + open + ' task còn mở</span></div>' +
       '<div class="task-list" id="wzTaskList">' + (taskRows || '<div class="muted-sm" style="padding:10px 8px">Chưa có task nào. Thêm task bên dưới.</div>') + '</div>' +
       '<div class="task-add-row">' +
         '<input id="wzNewTaskText" class="input" style="flex:1;min-width:200px;height:36px" placeholder="Thêm task mới…" onkeydown="wzAddTaskKeydown(event)">' +
-        '<input id="wzNewTaskDue" class="input" style="width:124px;height:36px" placeholder="Hạn (VD: 22/12)" onkeydown="wzAddTaskKeydown(event)">' +
+        '<input id="wzNewTaskDue" class="input" style="width:136px;height:36px" placeholder="dd/mm/yyyy" onkeydown="wzAddTaskKeydown(event)">' +
         '<button type="button" class="btn btn-sm btn-primary" onclick="wzAddTask()">+ Thêm task</button>' +
       '</div>' +
     '</div>' + wzFoot(w);
 }
 
-function wzBackupTasks(w) {
-  w.tasksPrev = (w.tasks || []).map(t => Object.assign({}, t, { apps: wzGetTaskApps(t).slice() }));
-}
-
 function wzToggleTaskApp(i, app) {
   const w = state.wizard; if (!w || !w.tasks || !w.tasks[i]) return;
-  wzBackupTasks(w);
   const t = w.tasks[i];
   const cur = wzGetTaskApps(t).slice();
   const idx = cur.indexOf(app);
@@ -2897,9 +3224,8 @@ function wzSaveTaskEdit(i) {
   const dueEl = document.getElementById('wzEditTaskDue');
   const text = txtEl ? txtEl.value.trim() : '';
   if (!text) { showToast('Nội dung task không được để trống'); if (txtEl) txtEl.focus(); return; }
-  wzBackupTasks(w);
   w.tasks[i].text = text;
-  w.tasks[i].due = (dueEl && dueEl.value.trim()) ? dueEl.value.trim() : 'Hôm nay';
+  w.tasks[i].due = formatTaskDueVN(dueEl ? dueEl.value : '');
   w.editingTaskIdx = -1;
   saveWizardDraft();
   renderWizardStep(0, false);
@@ -2914,7 +3240,6 @@ function wzCancelTaskEdit() {
 
 function wzDeleteTask(i) {
   const w = state.wizard; if (!w || !w.tasks || !w.tasks[i]) return;
-  wzBackupTasks(w);
   w.tasks.splice(i, 1);
   if (w.editingTaskIdx === i) w.editingTaskIdx = -1;
   saveWizardDraft();
@@ -2928,9 +3253,8 @@ function wzAddTask() {
   const dueEl = document.getElementById('wzNewTaskDue');
   const text = txtEl ? txtEl.value.trim() : '';
   if (!text) { showToast('Nhập nội dung task trước khi thêm'); if (txtEl) txtEl.focus(); return; }
-  const due = (dueEl && dueEl.value.trim()) ? dueEl.value.trim() : 'Hôm nay';
+  const due = formatTaskDueVN(dueEl ? dueEl.value : '');
   if (!Array.isArray(w.tasks)) w.tasks = [];
-  wzBackupTasks(w);
   w.tasks.push({ id: uid('t'), text, dest: 'Google Tasks', apps: ['Google Tasks'], due, done: false });
   saveWizardDraft();
   renderWizardStep(0, false);
@@ -2960,22 +3284,10 @@ function wzUndoMinutes() {
   renderWizardStep(0, false);
   showToast('Đã hoàn tác biên bản');
 }
-function wzUndoTasks() {
-  const w = state.wizard; if (!w || !w.tasksPrev) return;
-  w.tasks = w.tasksPrev.map(t => Object.assign({}, t, { apps: wzGetTaskApps(t).slice() }));
-  w.tasksPrev = null;
-  w.editingTaskIdx = -1;
-  saveWizardDraft();
-  renderWizardStep(0, false);
-  showToast('Đã hoàn tác danh sách task');
-}
 function wzToggleTask(i, checked) {
   const w = state.wizard; if (!w || !w.tasks || !w.tasks[i]) return;
-  const hadPrev = !!w.tasksPrev;
-  wzBackupTasks(w);
   w.tasks[i].done = checked;
   saveWizardDraft();
-  if (!hadPrev) { renderWizardStep(0, false); return; }
   const rows = document.querySelectorAll('#wzTaskList .task-row');
   if (rows[i]) { const txt = rows[i].querySelector('.task-text'); if (txt) txt.classList.toggle('done', checked); }
   const pill = document.getElementById('taskCountPill');
@@ -3161,10 +3473,13 @@ function wzSendAndFinish() {
 function wzFinish(fromSend = false) {
   const w = state.wizard; if (!w) return;
   captureCurrentStep(); ensureDraft(w);
-  const md = getMeetingDisplay(w.meetingType, w.useCustomCafe ? w.customCafe.trim() : w.cafe, w.onlineLink, w.meetLink);
+  const offlinePlace = w.meetingType === 'gcal' ? (w.gcalAddress || '').trim() : (w.useCustomCafe ? w.customCafe.trim() : w.cafe);
+  const md = getMeetingDisplay(w.meetingType, offlinePlace, w.onlineLink, w.meetLink, w.gcalMode);
   const label = w.emailSent ? 'completed' : (w.syncDone ? 'synced' : 'review');
+  const meetingDate = w.calDate || localTodayStr(0);
   const deal = {
     id: (w.mode === 'resume' && w.dealId) ? w.dealId : ('d_' + Date.now()),
+    ts: parseDateTimeToTs(meetingDate, w.calStartTime || w.time) || Date.now(),
     name: (w.name || '').trim() || 'Khách hàng nháp',
     industry: (w.industry || '').trim() || 'Chưa phân loại',
     contact: (w.contact || '').trim(),
@@ -3172,8 +3487,15 @@ function wzFinish(fromSend = false) {
     pinnedConsult: w.pinnedConsult || '',
     label, updatedAt: 'Vừa xong',
     context: w.context, insight: w.insight.slice(), pitch: w.pitch,
-    meeting: { type: w.meetingType, place: md.place, time: w.time },
-    minutes: w.minutes, tasks: w.tasks.map(t => Object.assign({}, t)),
+    meeting: {
+      type: w.meetingType,
+      mode: w.meetingType === 'gcal' ? (w.gcalMode === 'offline' ? 'offline' : 'online') : '',
+      date: meetingDate,
+      place: md.place,
+      time: w.time || formatMeetingTimeLabel(meetingDate, w.calStartTime)
+    },
+    minutes: w.minutes,
+    tasks: w.tasks.map(t => Object.assign({}, t, { due: formatTaskDueVN(t.due) })),
     email: { to: w.emailTo, subject: w.emailSubject, body: w.emailBody, sent: !!w.emailSent, sentAt: w.emailSent ? (w.emailSentAt || nowTimeVN()) : '' }
   };
   if (w.mode === 'resume' && w.dealId) {
@@ -3187,7 +3509,6 @@ function wzFinish(fromSend = false) {
   render(); window.scrollTo(0, 0);
   if (!fromSend) showToast(w.emailSent ? 'Đã lưu cuộc gặp · Đã gửi email' : 'Đã lưu nháp cuộc gặp');
 }
-
 function resumeDeal(id) {
   const d = deals.find(x => x.id === id); if (!d) return;
   cleanupWizard(state.wizard);
@@ -3196,18 +3517,33 @@ function resumeDeal(id) {
   w.context = d.context; w.insight = (d.insight || []).slice(); w.pitch = d.pitch || ''; w.analyzed = w.insight.length > 0;
   w.sellerOffer = d.sellerOffer || ''; w.battlecard = d.battlecard || null;
   w.pinnedConsult = d.pinnedConsult || '';
-  w.meetingType = d.meeting.type || 'offline';
   const place = d.meeting.place || '';
-  if (w.meetingType === 'offline' && place) {
-    const cIdx = CAFES.findIndex(c => c.name === place);
-    if (cIdx === -1) { w.useCustomCafe = true; w.customCafe = place; w.cafe = place; }
-    else { w.cafe = place; if (cIdx >= 2) w.cafesExpanded = true; }
+  if (d.meeting.type === 'zoom') {
+    w.meetingType = 'zoom';
+    w.onlineLink = place || 'https://zoom.us/j/8492017741';
+    w.gcalMode = 'online';
+    w.gcalAddress = '';
+    w.meetLink = '';
+  } else if (d.meeting.type === 'gcal') {
+    w.meetingType = 'gcal';
+    w.gcalMode = d.meeting.mode === 'offline' ? 'offline' : 'online';
+    if (w.gcalMode === 'offline') { w.gcalAddress = place; w.meetLink = ''; }
+    else { w.meetLink = place; w.gcalAddress = ''; }
+  } else if (d.meeting.type === 'online') {
+    w.meetingType = 'gcal';
+    w.gcalMode = 'online';
+    w.meetLink = place;
+    w.gcalAddress = '';
   } else {
-    w.cafe = CAFES[0].name;
+    w.meetingType = 'gcal';
+    w.gcalMode = 'offline';
+    w.gcalAddress = place;
+    w.meetLink = '';
   }
-  w.onlineLink = (w.meetingType === 'zoom' || w.meetingType === 'online') ? place : 'https://zoom.us/j/8492017741';
-  w.meetLink = (w.meetingType === 'gcal' || w.meetingType === 'online') ? place : '';
-  w.time = d.meeting.time || '';
+  const dtParsed = extractDateAndTimeFromLabel(d.meeting.time, d.meeting.date);
+  w.calDate = dtParsed.date;
+  w.calStartTime = dtParsed.time;
+  w.time = d.meeting.time || formatMeetingTimeLabel(w.calDate, w.calStartTime);
   w.minutes = d.minutes || ''; w.tasks = (d.tasks || []).map(t => Object.assign({}, t));
   if (d.email && d.email.to) {
     w.emailTo = d.email.to;
@@ -3516,29 +3852,103 @@ function filteredDeals() {
 function dealListHTML() {
   const list = filteredDeals();
   if (!list.length) return '<div class="card empty">Không tìm thấy cuộc gặp phù hợp. Thử xóa bộ lọc hoặc bấm <button class="link" onclick="openNewDeal()">Cuộc gặp mới</button>.</div>';
-  return '<div class="deal-list card only-desktop"><div class="deal-head-row"><div>Khách hàng</div><div>Trạng thái</div><div>Lịch hẹn</div><div>Task</div><div style="text-align:right">Hành động</div></div>' + list.map(dealRowDesktop).join('') + '</div>' +
-    '<div class="deal-cards only-mobile">' + list.map(dealCardMobile).join('') + '</div>';
+  const groups = groupDealsByCustomer(list);
+  return '<div class="deal-list card only-desktop"><div class="deal-head-row"><div>Khách hàng</div><div>Trạng thái mới nhất</div><div>Lịch gần nhất</div><div>Task (lần mới)</div><div style="text-align:right">Hành động</div></div>' + groups.map(dealGroupDesktop).join('') + '</div>' +
+    '<div class="deal-cards only-mobile">' + groups.map(dealGroupMobile).join('') + '</div>';
 }
 
-function dealRowDesktop(d) {
-  const open = d.tasks.filter(t => !t.done).length, total = d.tasks.length;
-  const actionFn = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
-  return '<div class="deal-row" onclick="openDeal(\'' + d.id + '\')">' +
-    '<div class="deal-main"><span class="avatar">' + esc(initials(d.name)) + '</span><div style="min-width:0"><div class="deal-name">' + esc(d.name) + '</div><div class="deal-ind">' + esc(d.industry) + '</div></div></div>' +
-    '<span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span>' +
-    '<div class="deal-col"><div class="deal-v">' + esc(d.meeting.time || 'Chưa đặt') + '</div><div class="deal-v2">' + esc(d.meeting.place || '—') + '</div></div>' +
-    '<div class="deal-col"><div class="deal-v">' + (total ? (total - open) + '/' + total + ' xong' : '—') + '</div><div class="deal-v2">' + (open ? open + ' còn mở' : '') + '</div></div>' +
-    '<div class="deal-col right"><div class="deal-v">' + esc(d.updatedAt) + '</div><button type="button" class="deal-cta" onclick="event.stopPropagation();' + actionFn + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
+function dealGroupDesktop(g) {
+  const latest = g.items[0];
+  const open = latest.tasks.filter(t => !t.done).length, total = latest.tasks.length;
+  const actionFn = latest.label === 'completed' ? "openDeal('" + latest.id + "')" : "resumeDeal('" + latest.id + "')";
+  const isOpen = !!state.expandedGroups[g.key];
+  const hasSummary = !!customerSummaries[g.key];
+  const gkAttr = esc(g.key);
+
+  const childrenHTML = isOpen
+    ? '<div class="cust-group-child-wrap">' +
+        '<div class="cust-group-bar">' +
+          '<span class="cust-group-bar-lbl">Danh sách ' + g.items.length + ' cuộc gặp (gần → xa)' + (hasSummary ? ' · Đã tổng hợp lúc ' + esc(customerSummaries[g.key].createdAt) : '') + '</span>' +
+          '<div class="cust-group-bar-acts">' +
+            '<button type="button" class="btn btn-sm btn-ai" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'))">' + IC.spark + ' Tổng hợp cuộc gặp</button>' +
+            '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Xem tổng hợp</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cust-child-list">' +
+          g.items.map((d, idx) => {
+            const co = d.tasks.filter(t => !t.done).length, ct = d.tasks.length;
+            const cAct = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
+            return '<div class="cust-child-row" onclick="openDeal(\'' + d.id + '\')">' +
+              '<div class="deal-v">' + esc(formatMeetingDateOnly(d)) + (idx === 0 ? '<span class="cust-latest-tag">Gần nhất</span>' : '') + '</div>' +
+              '<div><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
+              '<div class="deal-v2" style="margin:0">' + esc(d.meeting.place || 'Chưa có địa điểm/link') + '</div>' +
+              '<div class="deal-v2" style="margin:0">' + (ct ? (ct - co) + '/' + ct + ' xong' : '—') + '</div>' +
+              '<div style="text-align:right"><button type="button" class="deal-cta" style="margin:0" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
+            '</div>';
+          }).join('') +
+        '</div>' +
+      '</div>'
+    : '';
+
+  return '<div class="cust-group">' +
+    '<div class="deal-row" data-gkey="' + gkAttr + '" onclick="toggleCustomerGroup(this.getAttribute(\'data-gkey\'))">' +
+      '<div class="deal-main">' +
+        '<button type="button" class="cust-toggle-btn ' + (isOpen ? 'open' : '') + '" aria-label="Xổ xuống / Thu gọn" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();toggleCustomerGroup(this.getAttribute(\'data-gkey\'))">' + IC.chev + '</button>' +
+        '<span class="avatar">' + esc(initials(g.name)) + '</span>' +
+        '<div style="min-width:0">' +
+          '<div class="cust-name-line"><span class="deal-name">' + esc(g.name) + '</span><span class="cust-count-badge">' + g.items.length + ' lần gặp</span></div>' +
+          '<div class="deal-ind">' + esc(g.industry) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<span class="pill ' + LABELS[latest.label].cls + '"><i></i>' + LABELS[latest.label].name + '</span>' +
+      '<div class="deal-col"><div class="deal-v">' + esc(formatMeetingDateOnly(latest)) + '</div><div class="deal-v2">' + esc(latest.meeting.place || '—') + '</div></div>' +
+      '<div class="deal-col"><div class="deal-v">' + (total ? (total - open) + '/' + total + ' xong' : '—') + '</div><div class="deal-v2">' + (open ? open + ' còn mở' : '') + '</div></div>' +
+      '<div class="deal-col right"><div class="deal-v">' + esc(latest.updatedAt) + '</div><button type="button" class="deal-cta" onclick="event.stopPropagation();' + actionFn + '">' + nextBestActionLabel(latest.label) + ' ' + IC.chev + '</button></div>' +
+    '</div>' +
+    childrenHTML +
   '</div>';
 }
 
-function dealCardMobile(d) {
-  const open = d.tasks.filter(t => !t.done).length, total = d.tasks.length;
-  const actionFn = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
-  return '<div class="deal-card" onclick="openDeal(\'' + d.id + '\')">' +
-    '<div class="dc-top"><span class="avatar">' + esc(initials(d.name)) + '</span><div class="dc-main"><div class="dc-name">' + esc(d.name) + '</div><div class="dc-ind">' + esc(d.industry) + '</div></div><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
-    '<div class="dc-meta"><span class="dc-meta-item">' + IC.cal + ' ' + esc(d.meeting.time || 'Chưa đặt lịch') + '</span>' + (total ? '<span class="dc-meta-item">' + IC.task + ' ' + (total - open) + '/' + total + ' task xong</span>' : '') + '</div>' +
-    '<div class="dc-foot"><span class="dc-upd">Cập nhật ' + esc(d.updatedAt) + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + actionFn + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
+function dealGroupMobile(g) {
+  const latest = g.items[0];
+  const open = latest.tasks.filter(t => !t.done).length, total = latest.tasks.length;
+  const actionFn = latest.label === 'completed' ? "openDeal('" + latest.id + "')" : "resumeDeal('" + latest.id + "')";
+  const isOpen = !!state.expandedGroups[g.key];
+  const hasSummary = !!customerSummaries[g.key];
+  const gkAttr = esc(g.key);
+
+  const childrenHTML = isOpen
+    ? '<div class="cust-group-child-wrap mob">' +
+        '<div class="cust-group-bar">' +
+          '<span class="cust-group-bar-lbl">' + g.items.length + ' cuộc gặp (gần → xa)' + (hasSummary ? ' · Đã có tổng hợp' : '') + '</span>' +
+          '<div class="cust-group-bar-acts">' +
+            '<button type="button" class="btn btn-sm btn-ai" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'))">' + IC.spark + ' Tổng hợp cuộc gặp</button>' +
+            '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Xem tổng hợp</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cust-child-list">' +
+          g.items.map((d, idx) => {
+            const co = d.tasks.filter(t => !t.done).length, ct = d.tasks.length;
+            const cAct = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
+            return '<div class="cust-child-row mob" onclick="openDeal(\'' + d.id + '\')">' +
+              '<div class="cust-child-mob-top"><span class="deal-v">' + esc(formatMeetingDateOnly(d)) + (idx === 0 ? '<span class="cust-latest-tag">Gần nhất</span>' : '') + '</span><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
+              '<div class="cust-child-mob-bot"><span>' + esc(d.meeting.place || '—') + (ct ? ' · ' + (ct - co) + '/' + ct + ' task' : '') + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
+            '</div>';
+          }).join('') +
+        '</div>' +
+      '</div>'
+    : '';
+
+  return '<div class="deal-card" data-gkey="' + gkAttr + '" onclick="toggleCustomerGroup(this.getAttribute(\'data-gkey\'))">' +
+    '<div class="dc-top">' +
+      '<button type="button" class="cust-toggle-btn ' + (isOpen ? 'open' : '') + '" aria-label="Xổ xuống / Thu gọn" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();toggleCustomerGroup(this.getAttribute(\'data-gkey\'))">' + IC.chev + '</button>' +
+      '<span class="avatar">' + esc(initials(g.name)) + '</span>' +
+      '<div class="dc-main"><div class="cust-name-line"><span class="dc-name">' + esc(g.name) + '</span><span class="cust-count-badge">' + g.items.length + '</span></div><div class="dc-ind">' + esc(g.industry) + '</div></div>' +
+      '<span class="pill ' + LABELS[latest.label].cls + '"><i></i>' + LABELS[latest.label].name + '</span>' +
+    '</div>' +
+    '<div class="dc-meta"><span class="dc-meta-item">' + IC.cal + ' ' + esc(formatMeetingDateOnly(latest)) + '</span>' + (total ? '<span class="dc-meta-item">' + IC.task + ' ' + (total - open) + '/' + total + ' task xong</span>' : '') + '</div>' +
+    '<div class="dc-foot"><span class="dc-upd">Cập nhật ' + esc(latest.updatedAt) + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + actionFn + '">' + nextBestActionLabel(latest.label) + ' ' + IC.chev + '</button></div>' +
+    childrenHTML +
   '</div>';
 }
 
@@ -3547,7 +3957,7 @@ function renderDeals() {
   LABEL_KEYS.forEach(k => { counts[k] = deals.filter(d => d.label === k).length; });
   const chips = ['all'].concat(LABEL_KEYS).map(k => '<button class="chip ' + (state.dealsFilter === k ? 'sel' : '') + '" onclick="setDealFilter(\'' + k + '\')">' + (k === 'all' ? 'Tất cả' : LABELS[k].name) + '<span class="chip-c">' + counts[k] + '</span></button>').join('');
 
-  return '<div class="page-head"><div><h1 class="page-title">Cuộc gặp</h1><p class="page-sub">Tất cả cuộc gặp đã và đang làm việc</p></div><button class="btn btn-primary" onclick="openNewDeal()">' + IC.plus + ' Cuộc gặp mới</button></div>' +
+  return '<div class="page-head"><div><h1 class="page-title">Cuộc gặp</h1><p class="page-sub">Gom nhóm theo khách hàng · Bấm vào dòng để xổ các ngày gặp từ gần đến xa</p></div><button class="btn btn-primary" onclick="openNewDeal()">' + IC.plus + ' Cuộc gặp mới</button></div>' +
     '<div class="toolbar">' +
       '<div class="chips-wrap">' +
         '<div class="chip-fade left" id="chipFadeL"></div>' +
@@ -3629,11 +4039,11 @@ function renderDealDetail() {
           (d.pitch ? '<div class="pitch-read"><div class="pitch-read-bar"><span class="k">Kịch bản tiếp cận</span><button class="icon-act-btn subtle" title="Sao chép kịch bản" onclick="copyDealField(\'' + d.id + '\', \'pitch\', this)">' + IC.copy + '</button></div>' + esc(d.pitch) + '</div>' : '') +
         '</section>' +
         '<section class="card pad"><div class="card-h"><div class="card-t">Lịch hẹn</div></div>' +
-          ((d.meeting.time || d.meeting.place) ? '<div class="kv"><span>Hình thức</span><b>' + (d.meeting.type === 'zoom' ? 'Online · Zoom' : d.meeting.type === 'gcal' ? 'Online · Google Meet' : d.meeting.type === 'online' ? 'Online' : 'Offline · Quán cafe') + '</b></div><div class="kv"><span>Địa điểm</span><b>' + esc(place) + '</b></div><div class="kv"><span>Thời gian</span><b>' + esc(d.meeting.time || '—') + '</b></div>' : '<p class="muted-sm">Chưa đặt lịch.</p>') +
+          ((d.meeting.time || d.meeting.place) ? '<div class="kv"><span>Hình thức</span><b>' + (d.meeting.type === 'zoom' ? 'Online · Zoom' : d.meeting.type === 'gcal' ? (d.meeting.mode === 'offline' ? 'Offline · Google Calendar' : 'Online · Google Meet') : d.meeting.type === 'online' ? 'Online' : 'Offline') + '</b></div><div class="kv"><span>' + ((d.meeting.mode === 'offline' || d.meeting.type === 'offline') ? 'Địa chỉ' : 'Link họp') + '</span><b>' + esc(place) + '</b></div><div class="kv"><span>Thời gian</span><b>' + esc(d.meeting.time || '—') + '</b></div>' : '<p class="muted-sm">Chưa đặt lịch.</p>') +
         '</section>' +
         (d.minutes ? '<section class="card pad"><div class="card-h"><div class="card-t">Biên bản</div><div class="card-h-actions"><button class="icon-act-btn subtle" title="Sao chép biên bản" onclick="copyDealField(\'' + d.id + '\', \'minutes\', this)">' + IC.copy + '</button></div></div><div class="minutes ro">' + minutesHTML(d.minutes) + '</div></section>' : '') +
         '<section class="card pad"><div class="card-h"><div class="card-t">Task</div><span class="pill pill-slate"><i></i>' + open + ' còn mở</span></div>' +
-          (d.tasks.length ? '<div class="task-list">' + d.tasks.map((t, i) => '<label class="task-row"><input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="toggleDealTask(\'' + d.id + '\', ' + i + ', this.checked)"><div class="task-body"><div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div><div class="task-meta">' + esc(t.dest) + ' · Hạn ' + esc(t.due) + '</div></div></label>').join('') + '</div>' : '<p class="muted-sm">Chưa có task.</p>') +
+          (d.tasks.length ? '<div class="task-list">' + d.tasks.map((t, i) => '<label class="task-row"><input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="toggleDealTask(\'' + d.id + '\', ' + i + ', this.checked)"><div class="task-body"><div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div><div class="task-meta">' + esc(t.dest) + ' · ' + esc(formatTaskDueVN(t.due)) + '</div></div></label>').join('') + '</div>' : '<p class="muted-sm">Chưa có task.</p>') +
         '</section>' +
         '<section class="card pad"><div class="card-h"><div class="card-t">Email follow-up</div>' + (d.email.sent ? '<span class="pill lb-completed"><i></i>Đã gửi</span><div class="card-h-actions"><button class="icon-act-btn subtle" title="Sao chép email" onclick="copyDealField(\'' + d.id + '\', \'email\', this)">' + IC.copy + '</button></div>' : '<span class="pill pill-slate"><i></i>Chưa gửi</span>') + '</div>' +
           (d.email.to ? '<div class="kv"><span>Đến</span><b>' + esc(d.email.to) + '</b></div>' : '') +
@@ -3646,13 +4056,10 @@ function renderDealDetail() {
 }
 
 function summarizeDealMeetings(dealId) {
- const d = deals.find(x => x.id === dealId); if (!d) return;
- const openTasks = (d.tasks || []).filter(t => !t.done).map(t => '• ' + t.text).join('\n') || '• Không còn task mở';
- const summary = 'Tổng hợp cho ' + d.name + ' (' + LABELS[d.label].name + '):\n' +
- (d.minutes ? d.minutes + '\n\n' : '') +
- 'Task còn mở:\n' + openTasks;
- copyText(summary, null);
- showToast('Đã tổng hợp & copy nội dung các cuộc gặp của ' + d.name);
+  const d = deals.find(x => x.id === dealId); if (!d) return;
+  const key = customerKeyOf(d.name);
+  synthesizeCustomerMeetings(key);
+  viewCustomerSummary(key);
 }
 
 function toggleMobileRoad() {
@@ -3689,7 +4096,7 @@ function renderTasks() {
   return '<div class="page-head"><div><h1 class="page-title">Task</h1><p class="page-sub">Công việc từ tất cả cuộc gặp</p></div></div>' +
     '<div class="toolbar"><div class="seg"><button class="seg-btn ' + (f === 'all' ? 'active' : '') + '" onclick="setTaskFilter(\'all\')">Tất cả ' + all.length + '</button><button class="seg-btn ' + (f === 'open' ? 'active' : '') + '" onclick="setTaskFilter(\'open\')">Đang mở ' + open + '</button><button class="seg-btn ' + (f === 'done' ? 'active' : '') + '" onclick="setTaskFilter(\'done\')">Hoàn tất ' + done + '</button></div></div>' +
     '<div class="card">' + (list.length ? list.map(t =>
-      '<div class="task-item"><input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="toggleTaskGlobal(\'' + t.dealId + '\', ' + t.idx + ', this.checked)"><div class="task-body"><div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div><div class="task-meta"><button class="deal-link" onclick="openDeal(\'' + t.dealId + '\')">' + esc(t.dealName) + '</button> · ' + esc(t.dest) + ' · Hạn ' + esc(t.due) + '</div></div><button class="btn btn-sm btn-secondary" onclick="openDeal(\'' + t.dealId + '\')">Xem cuộc gặp</button></div>').join('') : '<div class="empty">Không có task nào.</div>') + '</div>';
+      '<div class="task-item"><input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="toggleTaskGlobal(\'' + t.dealId + '\', ' + t.idx + ', this.checked)"><div class="task-body"><div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div><div class="task-meta"><button class="deal-link" onclick="openDeal(\'' + t.dealId + '\')">' + esc(t.dealName) + '</button> · ' + esc(t.dest) + ' · ' + esc(formatTaskDueVN(t.due)) + '</div></div><button class="btn btn-sm btn-secondary" onclick="openDeal(\'' + t.dealId + '\')">Xem cuộc gặp</button></div>').join('') : '<div class="empty">Không có task nào.</div>') + '</div>';
 }
 function setTaskFilter(f) {
   const y = window.scrollY;
@@ -3706,6 +4113,7 @@ function toggleTaskGlobal(dealId, idx, checked) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  loadCustomerSummaries();
   const fromSandbox = consumeSandboxHandoff();
   const restored = fromSandbox ? false : restoreWizardDraft();
   render();
@@ -3811,17 +4219,182 @@ function saveProfileOffer() {
  showToast('Đã lưu mẫu bảng giá vào Profile');
 }
 
+const SUMMARIES_KEY = 'pm_customer_summaries_v1';
+let customerSummaries = {};
+
+function loadCustomerSummaries() {
+  try {
+    const raw = localStorage.getItem(SUMMARIES_KEY);
+    if (raw) customerSummaries = JSON.parse(raw) || {};
+  } catch (e) { customerSummaries = {}; }
+}
+
+function saveCustomerSummaries() {
+  try { localStorage.setItem(SUMMARIES_KEY, JSON.stringify(customerSummaries)); } catch (e) {}
+}
+
+function customerKeyOf(name) {
+  return String(name || 'Khách hàng').trim().toLowerCase();
+}
+
+function getDealRankTs(d, fallbackIdx) {
+  if (d.ts && d.ts > 0) return d.ts;
+  const parsed = parseDateTimeToTs(d.meeting && d.meeting.date, d.meeting && d.meeting.time);
+  if (parsed > 0) return parsed;
+  return 1000 - (fallbackIdx || 0);
+}
+
+function formatMeetingDateOnly(d) {
+  const m = d && d.meeting ? d.meeting : {};
+  if (m.date && /^\d{4}-\d{2}-\d{2}$/.test(m.date)) {
+    const p = m.date.split('-');
+    return p[2] + '/' + p[1] + '/' + p[0];
+  }
+  const t = String(m.time || '');
+  const full = t.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+  if (full) return full[1].padStart(2, '0') + '/' + full[2].padStart(2, '0') + '/' + full[3];
+  const short = t.match(/(\d{1,2})[\/\-](\d{1,2})/);
+  if (short) return short[1].padStart(2, '0') + '/' + short[2].padStart(2, '0') + '/' + getVNNowParts(0).year;
+  if (/ngày mai/i.test(t)) return localTodayVN(1);
+  if (/hôm nay/i.test(t)) return localTodayVN(0);
+  return 'Chưa đặt ngày';
+}
+
 function groupDealsByCustomer(list) {
   const map = new Map();
   list.forEach((d, idx) => {
-    const key = (d.name || 'Khách hàng').trim().toLowerCase();
+    const key = customerKeyOf(d.name);
     if (!map.has(key)) map.set(key, { key, name: d.name, industry: d.industry, items: [] });
-    map.get(key).items.push(Object.assign({}, d, { _rank: d.ts || (1000 - idx) }));
+    map.get(key).items.push(Object.assign({}, d, { _rank: getDealRankTs(d, idx) }));
   });
   const groups = Array.from(map.values());
   groups.forEach(g => g.items.sort((a, b) => b._rank - a._rank));
-  groups.sort((a, b) => (b.items[0]?._rank || 0) - (a.items[0]?._rank || 0));
+  groups.sort((a, b) => (b.items[0] ? b.items[0]._rank : 0) - (a.items[0] ? a.items[0]._rank : 0));
   return groups;
+}
+
+function toggleCustomerGroup(key) {
+  if (!key) return;
+  const y = window.scrollY;
+  state.expandedGroups[key] = !state.expandedGroups[key];
+  const wrap = document.getElementById('dealListWrap');
+  if (wrap) wrap.innerHTML = dealListHTML();
+  else render(false);
+  requestAnimationFrame(() => window.scrollTo(0, y));
+}
+
+function buildCustomerSummary(items, customerName) {
+  // items đã sắp xếp gần -> xa; lấy toàn bộ cuộc gặp của khách hàng này
+  const latest = items[0];
+  const oldest = items[items.length - 1];
+  const allInsights = [];
+  const timelineLines = [];
+  const conclusionLines = [];
+  const openTasks = [];
+  let totalTaskCount = 0;
+  let doneTaskCount = 0;
+
+  items.forEach(d => {
+    const dt = formatMeetingDateOnly(d);
+    const lbl = LABELS[d.label] ? LABELS[d.label].name : d.label;
+    const minLines = String(d.minutes || '').split('\n').map(s => s.trim()).filter(Boolean);
+    const arrows = minLines.filter(l => l.startsWith('→'));
+    arrows.forEach(a => conclusionLines.push('[' + dt + '] ' + a.replace(/^→\s*/, '')));
+    const firstPoint = minLines.find(l => !l.startsWith('→')) || (d.context ? d.context : 'Chưa có biên bản.');
+    timelineLines.push('• ' + dt + ' (' + lbl + '): ' + firstPoint);
+    (d.insight || []).forEach(ins => {
+      if (ins && !allInsights.includes(ins)) allInsights.push(ins);
+    });
+    (d.tasks || []).forEach(t => {
+      totalTaskCount++;
+      if (t.done) doneTaskCount++;
+      else openTasks.push('• [' + formatTaskDueVN(t.due) + '] ' + t.text + ' (' + dt + ')');
+    });
+  });
+
+  const overview = 'Tổng cộng ' + items.length + ' cuộc gặp (từ ' + formatMeetingDateOnly(oldest) + ' đến ' + formatMeetingDateOnly(latest) + '). ' +
+    'Trạng thái mới nhất: ' + (LABELS[latest.label] ? LABELS[latest.label].name : latest.label) + '. ' +
+    'Tiến độ task toàn chuỗi: ' + doneTaskCount + '/' + totalTaskCount + ' hoàn tất.';
+
+  const dealInsight = [
+    conclusionLines.length ? 'Điểm chốt qua các buổi:\n' + conclusionLines.map(c => '• ' + c).join('\n') : '',
+    allInsights.length ? 'Insight tích lũy:\n' + allInsights.slice(0, 6).map(i => '• ' + i).join('\n') : '',
+    'Đề xuất bước chốt deal: ' + (openTasks.length
+      ? 'Ưu tiên xử lý ' + openTasks.length + ' task còn mở và bám sát mốc gần nhất trước khi gửi đề xuất cuối.'
+      : 'Toàn bộ task đã hoàn tất — sẵn sàng gửi hợp đồng / chốt pilot.')
+  ].filter(Boolean).join('\n\n');
+
+  const plainText = [
+    'TỔNG HỢP CHUỖI CUỘC GẶP — ' + customerName.toUpperCase(),
+    overview,
+    '',
+    '1. DIỄN BIẾN TỪ GẦN ĐẾN XA',
+    timelineLines.join('\n'),
+    '',
+    '2. TASK CÒN MỞ (' + openTasks.length + ')',
+    openTasks.length ? openTasks.join('\n') : '• Không còn task mở.',
+    '',
+    '3. INSIGHT CHỐT DEAL',
+    dealInsight
+  ].join('\n');
+
+  return {
+    key: customerKeyOf(customerName),
+    name: customerName,
+    count: items.length,
+    createdAt: nowTimeVN() + ' · ' + localTodayVN(0),
+    overview,
+    timeline: timelineLines.join('\n'),
+    openTasks: openTasks.length ? openTasks.join('\n') : 'Không còn task mở.',
+    dealInsight,
+    plainText
+  };
+}
+
+function synthesizeCustomerMeetings(key) {
+  if (!key) return;
+  const allItems = deals
+    .filter(d => customerKeyOf(d.name) === key)
+    .map((d, idx) => Object.assign({}, d, { _rank: getDealRankTs(d, idx) }))
+    .sort((a, b) => b._rank - a._rank);
+  if (!allItems.length) { showToast('Không tìm thấy cuộc gặp nào của khách hàng này'); return; }
+  const summary = buildCustomerSummary(allItems, allItems[0].name);
+  customerSummaries[key] = summary;
+  saveCustomerSummaries();
+  const wrap = document.getElementById('dealListWrap');
+  if (wrap) wrap.innerHTML = dealListHTML();
+  showToast('Đã tổng hợp ' + allItems.length + ' cuộc gặp của ' + summary.name + ' — bấm Xem tổng hợp để mở');
+}
+
+function viewCustomerSummary(key) {
+  if (!key) return;
+  const sum = customerSummaries[key];
+  if (!sum) {
+    showToast('Chưa có bản tổng hợp. Bấm "Tổng hợp cuộc gặp" trước nhé.');
+    return;
+  }
+  const old = document.getElementById('custSummaryBackdrop');
+  if (old) old.remove();
+  const el = document.createElement('div');
+  el.id = 'custSummaryBackdrop';
+  el.className = 'gcal-modal-backdrop';
+  el.onclick = function (e) { if (e.target === el) el.remove(); };
+  el.innerHTML =
+    '<div class="gcal-modal summary-modal">' +
+      '<div class="gcal-modal-head"><b>Tổng hợp cuộc gặp · ' + esc(sum.name) + '</b><button class="icon-act-btn subtle" onclick="document.getElementById(\'custSummaryBackdrop\').remove()">✕</button></div>' +
+      '<div class="summary-meta-line">Cập nhật lúc ' + esc(sum.createdAt) + ' · Gộp từ ' + sum.count + ' cuộc gặp</div>' +
+      '<div class="summary-section"><div class="summary-sec-t">Tổng quan chuỗi trao đổi</div><div class="summary-sec-body">' + esc(sum.overview) + '</div></div>' +
+      '<div class="summary-section"><div class="summary-sec-t">Diễn biến theo ngày (gần → xa)</div><div class="summary-sec-body">' + esc(sum.timeline) + '</div></div>' +
+      '<div class="summary-section"><div class="summary-sec-t">Task còn mở</div><div class="summary-sec-body">' + esc(sum.openTasks) + '</div></div>' +
+      '<div class="summary-section"><div class="summary-sec-t">Insight chốt deal</div><div class="summary-sec-body">' + esc(sum.dealInsight) + '</div></div>' +
+      '<div class="gcal-modal-actions">' +
+        '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + esc(key) + '" onclick="synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'));viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Tổng hợp lại</button>' +
+        '<button type="button" class="btn btn-sm btn-primary" id="copySumBtn">' + IC.copy + ' Sao chép insight</button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(el);
+  const copyBtn = document.getElementById('copySumBtn');
+  if (copyBtn) copyBtn.onclick = () => copyText(sum.plainText, copyBtn);
 }
 </script>
 </body>
