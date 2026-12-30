@@ -968,10 +968,13 @@
     .only-mobile { display: flex !important; }
     .deal-cards.only-mobile { display: grid !important; width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .deal-card, .dc-top, .dc-main, .cust-name-line { min-width: 0; max-width: 100%; }
-    .deal-card .dc-name, .deal-card .dc-ind { white-space: normal; overflow-wrap: anywhere; }
-    .deal-card .dc-meta { flex-direction: column; gap: 6px; margin-top: 12px; }
+    .deal-card .dc-top { align-items: center; gap: 8px; }
+    .deal-card .avatar { display: none; }
+    .deal-card .dc-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; }
+    .deal-card .dc-ind { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .deal-card .dc-meta { flex-direction: column; gap: 8px; margin-top: 12px; }
     .deal-card .dc-meta-item { font-size: 12.5px; line-height: 1.4; align-items: flex-start; }
-    .deal-card .dc-meta-item svg { margin-top: 2px; }
+    .deal-card .dc-meta-status { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
     .cust-group-child-wrap.mob { margin: 12px 0 0; padding: 12px; border-radius: 10px; border: 1px solid var(--border); }
     .hs.only-mobile { display: block !important; }
     .detail-road-mobile.only-mobile { display: block !important; }
@@ -1237,11 +1240,10 @@ select.input { cursor: pointer; padding-right: 30px; }
 .summary-sec-body { font-size: 13px; line-height: 1.55; color: var(--ink-2); white-space: pre-wrap; }
 .summary-meta-line { font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
 @media (max-width: 900px) {
-  .cust-group-bar { flex-wrap: nowrap; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-  .cust-group-bar::-webkit-scrollbar { display: none; }
-  .cust-group-bar-lbl { white-space: nowrap; flex: none; }
-  .cust-group-bar-acts { flex-wrap: nowrap; flex: none; }
-  .cust-group-bar-acts .btn { white-space: nowrap; flex: none; }
+  .cust-group-bar { display: flex; flex-direction: column; align-items: stretch; gap: 8px; overflow: visible; }
+  .cust-group-bar-lbl { white-space: normal; line-height: 1.35; }
+  .cust-group-bar-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cust-group-bar-acts .btn { flex: 1 1 auto; justify-content: center; white-space: nowrap; }
 }
 </style>
 </head>
@@ -4028,28 +4030,24 @@ function dealGroupMobile(g) {
   const isOpen = !!state.expandedGroups[g.key];
   const hasSummary = !!customerSummaries[g.key];
   const gkAttr = esc(g.key);
-  const meetPlace = (latest.meeting && latest.meeting.place) ? latest.meeting.place : 'Chưa có địa điểm / link';
-  const meetMode = (latest.meeting && (latest.meeting.mode === 'offline' || latest.meeting.type === 'offline'))
-    ? 'Offline'
-    : (latest.meeting && latest.meeting.type === 'zoom' ? 'Zoom' : 'Online');
 
   const childrenHTML = isOpen
     ? '<div class="cust-group-child-wrap mob">' +
         '<div class="cust-group-bar">' +
-          '<span class="cust-group-bar-lbl">' + g.items.length + ' cuộc gặp (gần → xa)' + (hasSummary ? ' · Đã có tổng hợp' : '') + '</span>' +
           '<div class="cust-group-bar-acts">' +
             '<button type="button" class="btn btn-sm btn-ai" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'))">Tổng hợp cuộc gặp</button>' +
             (hasSummary ? '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Xem tổng hợp</button>' : '') +
           '</div>' +
+          '<span class="cust-group-bar-lbl">' + g.items.length + ' cuộc gặp (gần → xa)' + (hasSummary ? ' · Đã có tổng hợp' : '') + '</span>' +
         '</div>' +
         '<div class="cust-child-list">' +
           g.items.map((d, idx) => {
             const co = d.tasks.filter(t => !t.done).length, ct = d.tasks.length;
             const cAct = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
-            const placeTxt = (d.meeting && d.meeting.place) || 'Chưa có địa điểm / link';
+            const taskTxt = ct ? ((ct - co) + '/' + ct + ' task xong' + (co ? ' · ' + co + ' còn mở' : '')) : 'Chưa có task';
             return '<div class="cust-child-row mob" onclick="event.stopPropagation();openDeal(\'' + d.id + '\')">' +
               '<div class="cust-child-mob-top"><span class="deal-v">' + esc(formatMeetingDateOnly(d)) + (idx === 0 ? '<span class="cust-latest-tag">Gần nhất</span>' : '') + '</span><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
-              '<div class="cust-child-mob-bot"><span style="min-width:0;white-space:normal;overflow-wrap:anywhere">' + esc(placeTxt) + (ct ? ' · ' + (ct - co) + '/' + ct + ' task' : '') + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
+              '<div class="cust-child-mob-bot"><span style="min-width:0">' + esc(taskTxt) + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
             '</div>';
           }).join('') +
         '</div>' +
@@ -4059,13 +4057,17 @@ function dealGroupMobile(g) {
   return '<div class="deal-card" data-gkey="' + gkAttr + '" onclick="toggleCustomerGroup(this.getAttribute(\'data-gkey\'))">' +
     '<div class="dc-top">' +
       '<button type="button" class="cust-toggle-btn ' + (isOpen ? 'open' : '') + '" aria-label="Xổ xuống / Thu gọn" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();toggleCustomerGroup(this.getAttribute(\'data-gkey\'))">' + IC.chev + '</button>' +
-      '<span class="avatar">' + esc(initials(g.name)) + '</span>' +
-      '<div class="dc-main"><div class="cust-name-line"><span class="dc-name">' + esc(g.name) + '</span><span class="cust-count-badge">' + g.items.length + ' lần gặp</span></div><div class="dc-ind">' + esc(g.industry) + (latest.contact ? ' · ' + esc(latest.contact) : '') + '</div></div>' +
-      '<span class="pill ' + LABELS[latest.label].cls + '"><i></i>' + LABELS[latest.label].name + '</span>' +
+      '<div class="dc-main">' +
+        '<div class="dc-name">' + esc(g.name) + '</div>' +
+        '<div class="dc-ind">' + esc(g.industry) + '</div>' +
+      '</div>' +
     '</div>' +
     '<div class="dc-meta">' +
-      '<span class="dc-meta-item">' + IC.cal + ' <span><b>' + esc(formatMeetingDateOnly(latest)) + '</b> · ' + meetMode + ' · ' + esc(meetPlace) + '</span></span>' +
       '<span class="dc-meta-item">' + IC.task + ' <span>' + (total ? (total - open) + '/' + total + ' task xong' + (open ? ' (' + open + ' còn mở)' : '') : 'Chưa có task') + '</span></span>' +
+      '<div class="dc-meta-status">' +
+        '<span class="cust-count-badge">' + g.items.length + ' lần gặp</span>' +
+        '<span class="pill ' + LABELS[latest.label].cls + '"><i></i>' + LABELS[latest.label].name + '</span>' +
+      '</div>' +
     '</div>' +
     '<div class="dc-foot"><span class="dc-upd">Cập nhật ' + esc(latest.updatedAt) + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + actionFn + '">' + nextBestActionLabel(latest.label) + ' ' + IC.chev + '</button></div>' +
     childrenHTML +
