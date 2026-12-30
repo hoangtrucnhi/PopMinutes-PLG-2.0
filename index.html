@@ -966,9 +966,13 @@
     .only-desktop { display: none !important; }
     .deal-list.only-desktop { display: none !important; }
     .only-mobile { display: flex !important; }
-    .deal-cards.only-mobile { width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+    .deal-cards.only-mobile { display: grid !important; width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .deal-card, .dc-top, .dc-main, .cust-name-line { min-width: 0; max-width: 100%; }
-    .cust-group-child-wrap.mob { margin: 10px 0 0; border-radius: 10px; border-top: 1px solid var(--border); }
+    .deal-card .dc-name, .deal-card .dc-ind { white-space: normal; overflow-wrap: anywhere; }
+    .deal-card .dc-meta { flex-direction: column; gap: 6px; margin-top: 12px; }
+    .deal-card .dc-meta-item { font-size: 12.5px; line-height: 1.4; align-items: flex-start; }
+    .deal-card .dc-meta-item svg { margin-top: 2px; }
+    .cust-group-child-wrap.mob { margin: 12px 0 0; padding: 12px; border-radius: 10px; border: 1px solid var(--border); }
     .hs.only-mobile { display: block !important; }
     .detail-road-mobile.only-mobile { display: block !important; }
     .hero-card.only-mobile { display: block !important; }
@@ -977,11 +981,10 @@
 
     .hdr-inner { height: calc(52px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 14px 0; gap: 10px; }
     .brand-name { font-size: 14.5px; }
-    .bottom-nav { z-index: 60; }
-    .app.wizard-mode .bottom-nav { display: none; }
+    .bottom-nav { display: block; z-index: 60; }
 
     .view { padding: 16px 14px calc(88px + env(safe-area-inset-bottom)); }
-    .app.wizard-mode .view, .view.wizard-view { padding-left: 12px; padding-right: 12px; padding-bottom: 24px; }
+    .app.wizard-mode .view, .view.wizard-view { padding-left: 12px; padding-right: 12px; padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 
     .home { padding-top: 4px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); gap: 16px; }
     .home-h { margin-bottom: 14px; white-space: normal; flex-wrap: wrap; }
@@ -3948,7 +3951,9 @@ function handleAudioFile(inp) {
 /* Meetings List */
 function filteredDeals() {
   let list = deals.slice();
-  if (state.dealsFilter !== 'all') list = list.filter(d => d.label === state.dealsFilter);
+  if (state.dealsFilter === 'open') list = list.filter(d => d.label !== 'completed');
+  else if (state.dealsFilter === 'done') list = list.filter(d => d.label === 'completed');
+  else if (state.dealsFilter !== 'all') list = list.filter(d => d.label === state.dealsFilter);
   if (state.dealQuery) {
     const q = state.dealQuery.trim().toLowerCase();
     list = list.filter(d => d.name.toLowerCase().includes(q) || (d.industry || '').toLowerCase().includes(q) || LABELS[d.label].name.toLowerCase().includes(q));
@@ -4023,6 +4028,10 @@ function dealGroupMobile(g) {
   const isOpen = !!state.expandedGroups[g.key];
   const hasSummary = !!customerSummaries[g.key];
   const gkAttr = esc(g.key);
+  const meetPlace = (latest.meeting && latest.meeting.place) ? latest.meeting.place : 'Chưa có địa điểm / link';
+  const meetMode = (latest.meeting && (latest.meeting.mode === 'offline' || latest.meeting.type === 'offline'))
+    ? 'Offline'
+    : (latest.meeting && latest.meeting.type === 'zoom' ? 'Zoom' : 'Online');
 
   const childrenHTML = isOpen
     ? '<div class="cust-group-child-wrap mob">' +
@@ -4037,14 +4046,10 @@ function dealGroupMobile(g) {
           g.items.map((d, idx) => {
             const co = d.tasks.filter(t => !t.done).length, ct = d.tasks.length;
             const cAct = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
-            const hasMeetInfo = !!(d.meeting && (d.meeting.place || d.meeting.date || d.meeting.time));
-            const modePrefix = hasMeetInfo
-              ? (d.meeting.mode === 'offline' || d.meeting.type === 'offline' ? 'Offline · ' : (d.meeting.type === 'zoom' ? 'Zoom · ' : 'Online · '))
-              : '';
-            const placeTxt = modePrefix + ((d.meeting && d.meeting.place) || '—');
-            return '<div class="cust-child-row mob" onclick="openDeal(\'' + d.id + '\')">' +
+            const placeTxt = (d.meeting && d.meeting.place) || 'Chưa có địa điểm / link';
+            return '<div class="cust-child-row mob" onclick="event.stopPropagation();openDeal(\'' + d.id + '\')">' +
               '<div class="cust-child-mob-top"><span class="deal-v">' + esc(formatMeetingDateOnly(d)) + (idx === 0 ? '<span class="cust-latest-tag">Gần nhất</span>' : '') + '</span><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
-              '<div class="cust-child-mob-bot"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(placeTxt) + (ct ? ' · ' + (ct - co) + '/' + ct + ' task' : '') + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
+              '<div class="cust-child-mob-bot"><span style="min-width:0;white-space:normal;overflow-wrap:anywhere">' + esc(placeTxt) + (ct ? ' · ' + (ct - co) + '/' + ct + ' task' : '') + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
             '</div>';
           }).join('') +
         '</div>' +
@@ -4055,23 +4060,38 @@ function dealGroupMobile(g) {
     '<div class="dc-top">' +
       '<button type="button" class="cust-toggle-btn ' + (isOpen ? 'open' : '') + '" aria-label="Xổ xuống / Thu gọn" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();toggleCustomerGroup(this.getAttribute(\'data-gkey\'))">' + IC.chev + '</button>' +
       '<span class="avatar">' + esc(initials(g.name)) + '</span>' +
-      '<div class="dc-main"><div class="cust-name-line"><span class="dc-name">' + esc(g.name) + '</span><span class="cust-count-badge">' + g.items.length + '</span></div><div class="dc-ind">' + esc(g.industry) + '</div></div>' +
+      '<div class="dc-main"><div class="cust-name-line"><span class="dc-name">' + esc(g.name) + '</span><span class="cust-count-badge">' + g.items.length + ' lần gặp</span></div><div class="dc-ind">' + esc(g.industry) + (latest.contact ? ' · ' + esc(latest.contact) : '') + '</div></div>' +
       '<span class="pill ' + LABELS[latest.label].cls + '"><i></i>' + LABELS[latest.label].name + '</span>' +
     '</div>' +
-    '<div class="dc-meta"><span class="dc-meta-item">' + IC.cal + ' ' + esc(formatMeetingDateOnly(latest)) + '</span>' + (total ? '<span class="dc-meta-item">' + IC.task + ' ' + (total - open) + '/' + total + ' task xong</span>' : '') + '</div>' +
+    '<div class="dc-meta">' +
+      '<span class="dc-meta-item">' + IC.cal + ' <span><b>' + esc(formatMeetingDateOnly(latest)) + '</b> · ' + meetMode + ' · ' + esc(meetPlace) + '</span></span>' +
+      '<span class="dc-meta-item">' + IC.task + ' <span>' + (total ? (total - open) + '/' + total + ' task xong' + (open ? ' (' + open + ' còn mở)' : '') : 'Chưa có task') + '</span></span>' +
+    '</div>' +
     '<div class="dc-foot"><span class="dc-upd">Cập nhật ' + esc(latest.updatedAt) + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + actionFn + '">' + nextBestActionLabel(latest.label) + ' ' + IC.chev + '</button></div>' +
     childrenHTML +
   '</div>';
 }
-
+  
 function renderDeals() {
-  const counts = { all: deals.length };
+  const counts = {
+    all: deals.length,
+    open: deals.filter(d => d.label !== 'completed').length,
+    done: deals.filter(d => d.label === 'completed').length
+  };
   LABEL_KEYS.forEach(k => { counts[k] = deals.filter(d => d.label === k).length; });
+
   const chips = ['all'].concat(LABEL_KEYS).map(k =>
     '<button type="button" class="chip ' + (state.dealsFilter === k ? 'sel' : '') + '" onclick="setDealFilter(\'' + k + '\')">' +
       (k === 'all' ? 'Tất cả' : LABELS[k].name) + '<span class="chip-c">' + counts[k] + '</span>' +
     '</button>'
   ).join('');
+
+  const mobTabs =
+    '<div class="seg only-mobile" role="tablist" aria-label="Lọc cuộc gặp">' +
+      '<button type="button" class="seg-btn ' + (state.dealsFilter === 'all' ? 'active' : '') + '" onclick="setDealFilter(\'all\')">Tất cả ' + counts.all + '</button>' +
+      '<button type="button" class="seg-btn ' + (state.dealsFilter === 'open' ? 'active' : '') + '" onclick="setDealFilter(\'open\')">Chưa xong ' + counts.open + '</button>' +
+      '<button type="button" class="seg-btn ' + (state.dealsFilter === 'done' ? 'active' : '') + '" onclick="setDealFilter(\'done\')">Hoàn tất ' + counts.done + '</button>' +
+    '</div>';
 
   return '<div class="page-head">' +
       '<div><h1 class="page-title">Cuộc gặp</h1><p class="page-sub">Nhóm theo khách hàng, xem lịch sử &amp; tổng hợp</p></div>' +
@@ -4079,7 +4099,8 @@ function renderDeals() {
     '</div>' +
     '<div class="toolbar">' +
       '<div class="search-box">' + IC.search + '<input class="search-input" value="' + esc(state.dealQuery) + '" placeholder="Tìm khách hàng, ngành, trạng thái…" oninput="onDealSearch(this.value)"></div>' +
-      '<div class="chips-wrap">' +
+      mobTabs +
+      '<div class="chips-wrap only-desktop">' +
         '<button type="button" class="chip-arrow left" id="chipArrowL" onclick="scrollChips(-1)">' + IC.back + '</button>' +
         '<div class="chip-fade left" id="chipFadeL"></div>' +
         '<div class="chips-scroll" id="chipsScroll" onscroll="updateChipArrows()">' + chips + '</div>' +
