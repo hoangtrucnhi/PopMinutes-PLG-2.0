@@ -3125,7 +3125,7 @@ function step2HTML(w) {
             '<input id="wzMeetLink" class="input" value="' + esc(w.meetLink) + '" placeholder="Tự động tạo qua API hoặc dán link Google Meet" oninput="wzSetMeetLink(this.value)">' +
           '</div>');
 
-  return '<div class="step-head"><h2 class="step-title">Đặt lịch gặp</h2><p class="step-desc">Đặt lịch trực tiếp qua Google Calendar hoặc Zoom (múi giờ Việt Nam GMT+7)</p></div>' +
+  return '<div class="step-head"><h2 class="step-title">Đặt lịch gặp</h2><p class="step-desc">Đặt lịch và đồng bộ trực tiếp qua Google Calendar hoặc Zoom (múi giờ Việt Nam GMT+7).</p></div>' +
     '<div class="field"><label class="lbl">Nền tảng đặt lịch</label><div class="seg">' +
       '<button type="button" class="seg-btn ' + (!isZoom ? 'active' : '') + '" onclick="wzSetMeetType(\'gcal\')">Google Calendar</button>' +
       '<button type="button" class="seg-btn ' + (isZoom ? 'active' : '') + '" onclick="wzSetMeetType(\'zoom\')">Zoom</button>' +
@@ -3147,7 +3147,7 @@ function step2HTML(w) {
       '</div>' +
     '</div>' +
     (!isZoom
-      ? '<div class="field"><label class="task-row" style="padding:10px 12px;border:1px solid var(--border);border-radius:10px"><input type="checkbox" ' + (w.gcalTwoWaySync ? 'checked' : '') + ' onchange="wzToggleGcalTwoWay(this.checked)"><div class="task-body"><div class="task-text">Đồng bộ 2 chiều Google Calendar</div><div class="task-meta">Tự đẩy lịch mới (GMT+7) &amp; cập nhật khi đổi giờ trên Google Calendar' + syncMetaHint + '</div></div></label></div>'
+      ? '<div class="field"><label class="task-row" style="padding:10px 12px;border:1px solid var(--border);border-radius:10px"><input type="checkbox" ' + (w.gcalTwoWaySync ? 'checked' : '') + ' onchange="wzToggleGcalTwoWay(this.checked)"><div class="task-body"><div class="task-text">Đồng bộ 2 chiều Google Calendar</div><div class="task-meta">Cập nhật khi có thay đổi' + syncMetaHint + '</div></div></label></div>'
       : '') +
     '<div class="field"><label class="lbl">Khung giờ gợi ý nhanh (GMT+7)</label><div class="time-row">' + timesHTML + '</div></div>' +
     '<div class="row-actions" style="margin-top:8px">' +
