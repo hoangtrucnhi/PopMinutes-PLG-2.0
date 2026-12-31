@@ -1534,305 +1534,630 @@ select.input { cursor: pointer; padding-right: 30px; }
     color: #FAFAFA;
   }
 }
-/* ===== MICRO E-LEARNING (TAB HỌC NHANH) ===== */
-.lrn-head-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.lrn-stats {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px; margin-bottom: 14px;
+/* ===== MICRO E-LEARNING (COURSERA-STYLE LMS) ===== */
+.lrn-shell {
+  --cr-blue: #0056d2;
+  --cr-blue-hover: #00419e;
+  --cr-blue-soft: rgba(0, 86, 210, .09);
+  --cr-blue-border: rgba(0, 86, 210, .24);
+  --cr-hero-bg: linear-gradient(125deg, #e8f1fc 0%, #f3f7fd 58%, #e4eefb 100%);
+  color: var(--ink);
 }
-.lrn-stat {
-  padding: 12px 14px; border-radius: 12px;
-  border: 1px solid var(--border); background: var(--surface);
+[data-theme="dark"] .lrn-shell {
+  --cr-blue: #2563eb;
+  --cr-blue-hover: #1d4ed8;
+  --cr-blue-soft: rgba(96, 165, 250, .14);
+  --cr-blue-border: rgba(96, 165, 250, .32);
+  --cr-hero-bg: linear-gradient(125deg, rgba(37, 99, 235, .18) 0%, rgba(15, 23, 42, .85) 100%);
 }
-.lrn-stat-k {
-  font-size: 10.5px; font-weight: 700; letter-spacing: .06em;
-  text-transform: uppercase; color: var(--faint);
+main:has(.lrn-player-shell), .wrap:has(.lrn-player-shell), .container:has(.lrn-player-shell) {
+  max-width: 1440px;
 }
-.lrn-stat-v {
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 20px; font-weight: 700; color: var(--ink);
-  margin-top: 3px; line-height: 1.2;
-}
-.lrn-stat-s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
-.lrn-trigger {
-  border: 1px solid var(--border-2); border-radius: 14px;
-  background: var(--surface); padding: 15px 17px;
-  margin-bottom: 16px; box-shadow: var(--shadow-sm);
+/* Buttons */
+.cr-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 16px; border-radius: 6px;
+  font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  border: 1px solid transparent; transition: background-color .15s ease, border-color .15s ease, color .15s ease;
 }
-.lrn-trig-top {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+.cr-btn svg { width: 15px; height: 15px; flex: none; }
+.cr-btn-primary { background: var(--cr-blue); color: #fff; }
+.cr-btn-primary:hover { background: var(--cr-blue-hover); }
+.cr-btn-outline { background: var(--surface); color: var(--cr-blue); border-color: var(--cr-blue); }
+.cr-btn-outline:hover { background: var(--cr-blue-soft); }
+.cr-btn-ghost { background: transparent; color: var(--ink-2); border-color: var(--border-2); }
+.cr-btn-ghost:hover { background: var(--surface-2); color: var(--ink); }
+.cr-btn-sm { height: 32px; padding: 0 12px; font-size: 12.5px; }
+.cr-link-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: none; border: 0; padding: 4px 6px; border-radius: 6px;
+  color: var(--cr-blue); font-size: 13px; font-weight: 600; cursor: pointer;
 }
-.lrn-trig-badge {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 10.5px; font-weight: 600; letter-spacing: .05em;
-  text-transform: uppercase; color: var(--accent);
-  background: var(--accent-soft); padding: 3px 8px; border-radius: 6px;
-}
-.lrn-trig-pills { display: flex; gap: 5px; flex-wrap: wrap; }
-.lrn-trig-pill {
-  height: 26px; padding: 0 9px; border-radius: 999px;
-  font-size: 11.5px; font-weight: 500; color: var(--muted);
-  border: 1px solid var(--border); background: var(--surface-2);
-  transition: border-color .15s ease, color .15s ease, background-color .15s ease;
-}
-.lrn-trig-pill:hover { color: var(--ink); border-color: var(--border-2); }
-.lrn-trig-pill.active {
-  background: var(--ink); color: var(--bg);
-  border-color: var(--ink); font-weight: 600;
-}
-.lrn-trig-body {
+.cr-link-btn:hover { background: var(--cr-blue-soft); }
+.cr-link-btn svg { width: 15px; height: 15px; }
+
+/* Hub top navigation */
+.cr-subnav {
   display: flex; align-items: center; justify-content: space-between;
   gap: 16px; flex-wrap: wrap;
-}
-.lrn-trig-main { min-width: 0; flex: 1; }
-.lrn-trig-msg { font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.4; }
-.lrn-trig-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
-
-.lrn-sr-bar {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
-  padding: 11px 14px; border-radius: 11px;
-  border: 1px solid var(--amber-border); background: var(--amber-soft);
-}
-.lrn-sr-txt { font-size: 12.5px; color: var(--ink); line-height: 1.45; }
-.lrn-sr-txt b { color: var(--amber); }
-
-.lrn-mod-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-.lrn-mod-block { margin-bottom: 22px; }
-.lrn-mod-block:last-child { margin-bottom: 0; }
-.lrn-mod-head {
-  display: flex; align-items: baseline; justify-content: space-between;
-  gap: 8px; margin-bottom: 10px; padding-bottom: 6px;
   border-bottom: 1px solid var(--border);
+  margin-bottom: 22px; padding-bottom: 0;
 }
-.lrn-mod-title { font-size: 14px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
-.lrn-mod-count { font-size: 11.5px; color: var(--faint); font-family: 'Geist Mono', ui-monospace, monospace; }
-
-.lrn-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 11px;
+.cr-tabs { display: flex; align-items: center; gap: 22px; overflow-x: auto; scrollbar-width: none; }
+.cr-tabs::-webkit-scrollbar { display: none; }
+.cr-tab {
+  position: relative; padding: 10px 2px 12px;
+  background: none; border: 0; cursor: pointer; white-space: nowrap;
+  font-size: 14px; font-weight: 500; color: var(--muted);
+  transition: color .15s ease;
 }
-.lrn-card {
-  display: flex; flex-direction: column; text-align: left;
-  padding: 15px 16px; border-radius: 13px;
-  border: 1px solid var(--border); background: var(--surface);
-  box-shadow: var(--shadow-sm);
-  transition: border-color .15s ease, transform .15s ease, background-color .15s ease;
+.cr-tab:hover { color: var(--ink); }
+.cr-tab.active { color: var(--ink); font-weight: 600; }
+.cr-tab.active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px;
+  height: 2.5px; border-radius: 2px 2px 0 0; background: var(--cr-blue);
 }
-.lrn-card:hover { border-color: var(--border-2); background: var(--bg-elev); transform: translateY(-1px); }
-.lrn-card.done { border-color: var(--good-border); }
-.lrn-card-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 9px; }
-.lrn-code {
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 11px; font-weight: 700; color: var(--ink);
-  background: var(--surface-2); border: 1px solid var(--border);
-  padding: 2px 7px; border-radius: 6px;
+.cr-tab-cnt {
+  margin-left: 5px; font-size: 11px; font-weight: 600;
+  padding: 1px 6px; border-radius: 999px;
+  background: var(--surface-2); color: var(--muted);
 }
-.lrn-tag {
-  display: inline-flex; align-items: center; gap: 4px;
-  font-size: 11px; font-weight: 500; padding: 2px 7px; border-radius: 6px;
-  border: 1px solid var(--border); color: var(--muted); background: transparent;
+.cr-search {
+  position: relative; display: flex; align-items: center;
+  width: 280px; max-width: 100%; margin-bottom: 8px;
 }
-.lrn-tag svg { width: 11.5px; height: 11.5px; }
-.lrn-tag.accent { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
-.lrn-tag.good { color: var(--good); background: var(--good-soft); border-color: var(--good-border); }
-.lrn-tag.warn { color: var(--amber); background: var(--amber-soft); border-color: var(--amber-border); }
-.lrn-card-title { font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.38; margin-bottom: 6px; }
-.lrn-card-pain {
-  font-size: 12.5px; color: var(--muted); line-height: 1.48;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  flex: 1;
-}
-.lrn-card-foot {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
-  font-size: 11.5px; color: var(--faint);
-}
-.lrn-card-cta { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; color: var(--accent); font-size: 12px; }
-.lrn-card-cta svg { width: 13px; height: 13px; }
-
-/* Player */
-.lrn-player { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
-.lrn-p-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.lrn-p-title { margin: 8px 0 4px; font-size: 21px; font-weight: 600; letter-spacing: -.025em; color: var(--ink); line-height: 1.28; }
-.lrn-p-sub { font-size: 12.5px; color: var(--muted); margin: 0; }
-.lrn-hook-strip {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px; padding: 8px; border-radius: 11px;
-  border: 1px solid var(--border); background: var(--surface);
-}
-.lrn-hook-step {
-  display: flex; align-items: center; gap: 6px;
-  padding: 6px 8px; border-radius: 8px;
-  font-size: 11.5px; font-weight: 500; color: var(--faint);
-}
-.lrn-hook-step .num {
-  width: 19px; height: 19px; border-radius: 50%; flex: none;
-  display: grid; place-items: center; font-size: 10.5px; font-weight: 700;
-  border: 1px solid var(--border-2); background: var(--surface-2); color: var(--muted);
-}
-.lrn-hook-step.done { color: var(--ink-2); }
-.lrn-hook-step.done .num { background: var(--good); border-color: var(--good); color: #fff; }
-.lrn-hook-step.active { color: var(--ink); font-weight: 600; background: var(--surface-2); }
-.lrn-hook-step.active .num { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-
-.lrn-push {
-  padding: 11px 14px; border-radius: 11px;
-  border: 1px dashed var(--border-2); background: var(--surface-2);
-  font-size: 12.5px; color: var(--ink-2); line-height: 1.48;
-}
-.lrn-push-k {
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 10px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: .06em; color: var(--faint); margin-bottom: 3px; display: block;
-}
-.lrn-sec {
-  padding: 18px 20px; border-radius: 14px;
-  border: 1px solid var(--border); background: var(--surface);
-  box-shadow: var(--shadow-sm);
-}
-.lrn-sec-h {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
-}
-.lrn-sec-k {
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 10.5px; font-weight: 700; letter-spacing: .06em;
-  text-transform: uppercase; color: var(--accent);
-}
-.lrn-sec-t { font-size: 15.5px; font-weight: 600; color: var(--ink); margin: 0; }
-.lrn-sec-time { font-size: 11.5px; color: var(--faint); }
-.lrn-quote {
-  margin: 0; padding: 12px 14px; border-radius: 10px;
-  border-left: 3px solid var(--accent); background: var(--surface-2);
-  font-size: 13.5px; line-height: 1.62; color: var(--ink); white-space: pre-line;
-}
-.lrn-video-mock {
-  display: flex; align-items: center; gap: 14px;
-  padding: 14px; border-radius: 11px; margin-bottom: 12px;
-  border: 1px solid var(--border); background: var(--surface-2);
-}
-.lrn-video-thumb {
-  width: 72px; height: 96px; border-radius: 9px; flex: none;
-  background: var(--ink); color: var(--bg);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  font-size: 10px; font-weight: 600; letter-spacing: .03em;
-}
-.lrn-video-thumb svg { width: 20px; height: 20px; }
-.lrn-video-info b { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 3px; }
-.lrn-video-info span { display: block; font-size: 12px; color: var(--muted); line-height: 1.45; }
-
-.lrn-tts-speed {
-  height: 24px; padding: 0 8px; border-radius: 6px;
+.cr-search svg { position: absolute; left: 12px; width: 15px; height: 15px; color: var(--muted); pointer-events: none; }
+.cr-search input {
+  width: 100%; height: 36px; padding: 0 12px 0 36px; border-radius: 999px;
   border: 1px solid var(--border-2); background: var(--surface);
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 11px; font-weight: 600; color: var(--ink-2); flex: none;
+  font-size: 13px; color: var(--ink); outline: none;
 }
-.lrn-tts-speed:hover { border-color: var(--accent); color: var(--accent); }
+.cr-search input:focus { border-color: var(--cr-blue); box-shadow: 0 0 0 3px var(--cr-blue-soft); }
 
-.lrn-recap {
-  margin-top: 12px; padding: 12px 14px; border-radius: 11px;
-  border: 1px solid var(--border); background: var(--bg-elev);
-}
-.lrn-recap-h {
-  font-size: 10.5px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: .06em; color: var(--faint); margin-bottom: 7px;
-}
-.lrn-recap ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--ink); line-height: 1.45; }
-.lrn-transcript {
-  margin-top: 10px; padding: 12px 14px; border-radius: 10px;
-  background: var(--surface-2); border: 1px solid var(--border);
-  font-size: 13px; line-height: 1.65; color: var(--ink-2); white-space: pre-line;
-}
+/* Explore view */
+.cr-welcome { margin-bottom: 16px; }
+.cr-welcome h1 { margin: 0 0 4px; font-size: 22px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+.cr-welcome p { margin: 0; font-size: 13.5px; color: var(--muted); }
 
-.lrn-quiz-q { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.55; margin: 0 0 12px; }
-.lrn-opts { display: flex; flex-direction: column; gap: 8px; }
-.lrn-opt {
-  display: flex; align-items: flex-start; gap: 11px; width: 100%; text-align: left;
-  padding: 12px 13px; border-radius: 11px; min-height: 46px;
+.cr-goal-banner {
+  position: relative; padding: 16px 40px 16px 18px; margin-bottom: 24px;
+  border-radius: 10px; border: 1px solid var(--cr-blue-border);
+  background: var(--cr-hero-bg);
+}
+.cr-goal-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+.cr-goal-close {
+  position: absolute; top: 10px; right: 10px; width: 28px; height: 28px;
+  border-radius: 50%; border: 0; background: transparent; color: var(--muted);
+  display: grid; place-items: center; cursor: pointer;
+}
+.cr-goal-close:hover { background: var(--surface); color: var(--ink); }
+.cr-goal-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.cr-goal-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 32px; padding: 0 13px; border-radius: 999px; cursor: pointer;
   border: 1px solid var(--border-2); background: var(--surface);
-  font-size: 13px; line-height: 1.5; color: var(--ink);
+  font-size: 12.5px; font-weight: 500; color: var(--ink);
   transition: border-color .15s ease, background-color .15s ease;
 }
-.lrn-opt:hover { border-color: var(--accent); background: var(--surface-2); }
-.lrn-opt-key {
-  width: 24px; height: 24px; border-radius: 7px; flex: none;
-  display: grid; place-items: center; margin-top: 1px;
+.cr-goal-pill:hover { border-color: var(--cr-blue); }
+.cr-goal-pill.active { background: var(--cr-blue); border-color: var(--cr-blue); color: #fff; }
+.cr-goal-pill svg { width: 14px; height: 14px; }
+
+.cr-sec-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin: 0 0 12px;
+}
+.cr-sec-title { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.015em; color: var(--ink); }
+.cr-sec-sub { font-size: 12.5px; color: var(--muted); }
+.cr-filter-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+.cr-pill {
+  height: 30px; padding: 0 13px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border-2); background: var(--surface);
+  font-size: 12.5px; font-weight: 500; color: var(--ink-2);
+  transition: all .15s ease; white-space: nowrap;
+}
+.cr-pill:hover { border-color: var(--ink); color: var(--ink); }
+.cr-pill.active { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 600; }
+
+.cr-grid-4 {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px; margin-bottom: 28px;
+}
+.cr-course-card {
+  display: flex; flex-direction: column; overflow: hidden; text-align: left;
+  border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+  transition: box-shadow .18s ease, transform .18s ease, border-color .18s ease;
+  cursor: pointer; padding: 0;
+}
+.cr-course-card:hover { box-shadow: 0 8px 22px rgba(15, 23, 42, .08); transform: translateY(-2px); border-color: var(--border-2); }
+[data-theme="dark"] .cr-course-card:hover { box-shadow: 0 10px 26px rgba(0, 0, 0, .35); }
+.cr-cover {
+  position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden;
+  display: flex; align-items: flex-end; padding: 12px;
+}
+.cr-cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cr-cover-text { position: relative; z-index: 1; color: #fff; text-align: left; }
+.cr-cover-kicker {
+  display: inline-block; font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 4px; background: rgba(255, 255, 255, .18);
+  margin-bottom: 5px;
+}
+.cr-cover-label { font-size: 13.5px; font-weight: 700; line-height: 1.25; text-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.cr-cover-badge {
+  position: absolute; top: 9px; right: 9px; z-index: 1;
+  font-size: 10px; font-weight: 600; color: #fff;
+  padding: 2px 7px; border-radius: 4px; background: rgba(0, 0, 0, .42);
+}
+
+.cr-card-body { display: flex; flex-direction: column; flex: 1; padding: 12px 13px 13px; }
+.cr-provider {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11.5px; color: var(--muted); font-weight: 500; margin-bottom: 6px;
+}
+.cr-provider-dot {
+  width: 16px; height: 16px; border-radius: 4px; flex: none;
+  background: var(--cr-blue); color: #fff; font-size: 9px; font-weight: 800;
+  display: grid; place-items: center; letter-spacing: -.02em;
+}
+.cr-card-title {
+  font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.38;
+  margin-bottom: 6px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.cr-card-desc {
+  font-size: 12px; color: var(--muted); line-height: 1.48; flex: 1;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  margin-bottom: 10px;
+}
+.cr-card-meta { font-size: 11.5px; color: var(--faint); margin-bottom: 9px; }
+.cr-badges { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+.cr-badge {
+  font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 4px;
+  background: var(--surface-2); color: var(--ink-2);
+}
+.cr-badge.blue { background: var(--cr-blue-soft); color: var(--cr-blue); }
+.cr-badge.good { background: var(--good-soft); color: var(--good); }
+.cr-badge.amber { background: var(--amber-soft); color: var(--amber); }
+.cr-card-cta { margin-top: auto; }
+.cr-card-cta .cr-btn { width: 100%; height: 32px; font-size: 12.5px; }
+
+/* My Learning 2-column layout */
+.cr-ml-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) 292px;
+  gap: 20px; align-items: start;
+}
+.cr-ml-list { display: flex; flex-direction: column; gap: 14px; }
+.cr-ml-card {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .95fr) auto;
+  gap: 18px; align-items: center;
+  padding: 20px 22px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.cr-ml-card:hover { border-color: var(--border-2); box-shadow: 0 4px 14px rgba(15, 23, 42, .05); }
+.cr-ml-card.highlight { border-left: 3px solid var(--cr-blue); }
+.cr-ml-title { font-size: 15.5px; font-weight: 600; color: var(--ink); margin: 3px 0 6px; line-height: 1.35; }
+.cr-ml-meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.cr-ml-hint { font-size: 11.5px; font-weight: 600; color: var(--cr-blue); margin-bottom: 6px; }
+.cr-prog-track { width: 100%; max-width: 240px; height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.cr-prog-fill { height: 100%; border-radius: 99px; background: var(--cr-blue); transition: width .25s ease; }
+.cr-ml-next-t { font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.38; margin-bottom: 4px; }
+.cr-ml-next-m { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
+.cr-ml-next-m svg { width: 14px; height: 14px; flex: none; }
+.cr-ml-actions { display: flex; align-items: center; gap: 8px; }
+
+/* Right rail: Calendar + 4 weeks summary */
+.cr-cal-card {
+  padding: 16px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface);
+  margin-bottom: 14px;
+}
+.cr-cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.cr-cal-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+.cr-cal-nav { display: flex; gap: 4px; }
+.cr-cal-nav button {
+  width: 26px; height: 26px; border-radius: 50%; border: 0;
+  background: transparent; color: var(--muted); display: grid; place-items: center; cursor: pointer;
+}
+.cr-cal-nav button:hover { background: var(--surface-2); color: var(--ink); }
+.cr-cal-nav svg { width: 15px; height: 15px; }
+.cr-cal-dow {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  text-align: center; font-size: 11px; color: var(--faint); font-weight: 500; margin-bottom: 6px;
+}
+.cr-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
+.cr-cal-day {
+  position: relative; height: 32px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  border-radius: 50%; font-size: 12px; color: var(--ink-2);
+}
+.cr-cal-day.empty { color: transparent; }
+.cr-cal-day.today { border: 1.5px solid var(--ink); font-weight: 700; color: var(--ink); }
+.cr-cal-day.done::after {
+  content: ""; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--cr-blue); position: absolute; bottom: 2px;
+}
+.cr-cal-day.review::before {
+  content: ""; width: 22px; height: 2px; border-radius: 2px;
+  background: var(--amber); position: absolute; bottom: 2px;
+}
+.cr-cal-legend {
+  margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 5px; font-size: 11px; color: var(--muted);
+}
+.cr-cal-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.cr-leg-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cr-blue); flex: none; }
+.cr-leg-line { width: 12px; height: 2px; border-radius: 2px; background: var(--amber); flex: none; }
+
+.cr-stats-card {
+  padding: 16px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface);
+}
+.cr-stats-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 12px; }
+.cr-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cr-stat-num { font-size: 20px; font-weight: 700; color: var(--ink); line-height: 1.15; }
+.cr-stat-lbl { font-size: 11px; color: var(--muted); line-height: 1.3; margin-top: 3px; }
+
+/* Completed & Library */
+.cr-done-item {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; padding: 16px 18px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface); margin-bottom: 12px;
+}
+.cr-lib-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.cr-lib-card {
+  padding: 16px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.cr-lib-text {
+  font-size: 13px; line-height: 1.55; color: var(--ink-2);
+  white-space: pre-line; padding: 10px 12px; border-radius: 8px; background: var(--surface-2);
+}
+
+/* ===== COURSERA 3-COLUMN COURSE PLAYER ===== */
+.lrn-player-shell {
+  border: 1px solid var(--border); border-radius: 12px;
+  background: var(--surface); overflow: hidden;
+  min-height: calc(100vh - 118px);
+  box-shadow: var(--shadow-sm);
+}
+.cr-player-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--surface);
+}
+.cr-player-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.cr-player-brand strong { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cr-mob-syl-btn { display: none; }
+
+.cr-player-grid {
+  display: grid;
+  grid-template-columns: 276px minmax(0, 1fr) 68px;
+  min-height: calc(100vh - 170px);
+}
+.cr-player-grid.panel-open {
+  grid-template-columns: 276px minmax(0, 1fr) 310px 68px;
+}
+.cr-player-grid.quiz-focus {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Left Syllabus Sidebar */
+.cr-syl {
+  border-right: 1px solid var(--border); background: var(--surface);
+  overflow-y: auto; max-height: calc(100vh - 150px);
+}
+.cr-syl-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 16px 16px 12px;
+}
+.cr-syl-title { font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.cr-goal-card {
+  margin: 0 12px 12px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); overflow: hidden;
+}
+.cr-goal-card-h {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; padding: 11px 12px; border: 0; background: var(--surface-2);
+  font-size: 12.5px; font-weight: 600; color: var(--ink); cursor: pointer; text-align: left;
+}
+.cr-goal-card-b { padding: 10px 12px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+.cr-goal-ring { width: 22px; height: 22px; flex: none; }
+
+.cr-acc-mod { border-top: 1px solid var(--border); }
+.cr-acc-btn {
+  width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  padding: 13px 16px; background: var(--surface); border: 0; cursor: pointer; text-align: left;
+  transition: background-color .15s ease;
+}
+.cr-acc-btn:hover { background: var(--surface-2); }
+.cr-acc-btn.open { background: var(--cr-blue-soft); }
+.cr-acc-k { display: block; font-size: 11px; color: var(--muted); font-weight: 500; margin-bottom: 2px; }
+.cr-acc-t { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.cr-acc-chev { width: 15px; height: 15px; color: var(--muted); flex: none; margin-top: 3px; }
+.cr-acc-body { padding: 6px 8px 12px; }
+.cr-syl-lesson-h {
+  font-size: 11.5px; font-weight: 600; color: var(--muted);
+  padding: 10px 10px 5px; line-height: 1.35;
+}
+.cr-syl-item {
+  width: 100%; display: flex; align-items: flex-start; gap: 9px;
+  padding: 8px 10px; border-radius: 8px; border: 0; background: transparent;
+  cursor: pointer; text-align: left; transition: background-color .15s ease;
+}
+.cr-syl-item:hover { background: var(--surface-2); }
+.cr-syl-item.active { background: var(--cr-blue-soft); }
+.cr-syl-dot {
+  width: 16px; height: 16px; border-radius: 50%; flex: none; margin-top: 2px;
+  border: 1.5px solid var(--border-2); display: grid; place-items: center;
+  color: #fff; background: transparent;
+}
+.cr-syl-item.active .cr-syl-dot { border-color: var(--cr-blue); }
+.cr-syl-item.done .cr-syl-dot { background: var(--good); border-color: var(--good); }
+.cr-syl-dot svg { width: 10px; height: 10px; }
+.cr-syl-name { display: block; font-size: 12.5px; font-weight: 500; color: var(--ink); line-height: 1.35; }
+.cr-syl-item.active .cr-syl-name { font-weight: 600; color: var(--cr-blue); }
+.cr-syl-sub { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* Center Stage */
+.cr-stage {
+  display: flex; flex-direction: column; min-width: 0;
+  padding: 20px 26px 24px; background: var(--bg);
+  overflow-y: auto; max-height: calc(100vh - 150px);
+}
+.cr-stage-inner { max-width: 820px; width: 100%; margin: 0 auto; flex: 1; display: flex; flex-direction: column; }
+
+/* Video/Audio Stage (mirrors Coursera media player) */
+.cr-media-frame {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 410px;
+  border-radius: 10px; overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #1e293b 0%, #0b0f17 72%);
+  color: #fff; display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+}
+.cr-media-center {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 20px; text-align: center; cursor: pointer;
+}
+.cr-media-kicker {
   font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 11.5px; font-weight: 700;
-  background: var(--surface-2); border: 1px solid var(--border); color: var(--ink-2);
+  font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .68); margin-bottom: 12px;
 }
-.lrn-opt.picked-good { border-color: var(--good); background: var(--good-soft); }
-.lrn-opt.picked-good .lrn-opt-key { background: var(--good); border-color: var(--good); color: #fff; }
-.lrn-opt.picked-bad { border-color: var(--red); background: var(--red-soft); }
-.lrn-opt.picked-bad .lrn-opt-key { background: var(--red); border-color: var(--red); color: #fff; }
+.cr-media-play-big {
+  width: 66px; height: 66px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .85);
+  background: rgba(15, 23, 42, .55); color: #fff; display: grid; place-items: center;
+  cursor: pointer; transition: transform .15s ease, background-color .15s ease;
+}
+.cr-media-play-big:hover { transform: scale(1.06); background: rgba(0, 86, 210, .85); border-color: transparent; }
+.cr-media-play-big svg { width: 28px; height: 28px; }
+.cr-media-cap {
+  margin-top: 14px; font-size: 13.5px; color: rgba(255, 255, 255, .86);
+  max-width: 520px; line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.cr-media-bar {
+  padding: 6px 14px 10px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .88));
+}
+.cr-media-range {
+  width: 100%; height: 4px; accent-color: #3b82f6; cursor: pointer; margin-bottom: 7px;
+}
+.cr-media-ctrls {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.cr-mc-left, .cr-mc-right { display: flex; align-items: center; gap: 8px; }
+.cr-mc-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  min-width: 30px; height: 28px; padding: 0 5px; border-radius: 5px;
+  border: 0; background: transparent; color: rgba(255, 255, 255, .9);
+  font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.cr-mc-btn:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+.cr-mc-btn svg { width: 17px; height: 17px; }
+.cr-mc-time { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; color: rgba(255, 255, 255, .88); }
 
-.lrn-fb {
-  margin-top: 11px; padding: 11px 13px; border-radius: 10px;
-  font-size: 13px; line-height: 1.52;
+.cr-lecture-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 14px; flex-wrap: wrap; margin-top: 16px;
 }
-.lrn-fb.good { border: 1px solid var(--good-border); background: var(--good-soft); color: var(--ink); }
-.lrn-fb.bad { border: 1px solid rgba(220, 38, 38, .3); background: var(--red-soft); color: var(--ink); }
+.cr-lecture-title { margin: 0; font-size: 19px; font-weight: 600; color: var(--ink); line-height: 1.32; letter-spacing: -.015em; }
+.cr-lecture-acts { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+.cr-icon-act {
+  width: 32px; height: 32px; border-radius: 6px; border: 0; background: transparent;
+  color: var(--muted); display: grid; place-items: center; cursor: pointer;
+}
+.cr-icon-act:hover { background: var(--surface-2); color: var(--ink); }
+.cr-icon-act.active { color: var(--cr-blue); background: var(--cr-blue-soft); }
+.cr-icon-act svg { width: 16px; height: 16px; }
 
-.lrn-reward { margin-top: 14px; }
-.lrn-reward-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-.lrn-rw-box {
-  padding: 10px 12px; border-radius: 9px;
-  border: 1px solid var(--ai-border); background: var(--ai-inner);
-  font-size: 12.5px; line-height: 1.45; color: var(--ink);
+.cr-takeaway {
+  margin-top: 14px; padding: 14px 16px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface);
 }
-.lrn-rw-lbl {
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 10px; font-weight: 700; letter-spacing: .05em;
-  text-transform: uppercase; color: var(--ai-ink); margin-bottom: 3px;
-}
-.lrn-script-box {
-  padding: 11px 13px; border-radius: 9px;
-  border: 1px solid var(--ai-border); background: var(--ai-inner);
-  font-size: 13px; line-height: 1.55; color: var(--ink);
-}
-.lrn-tribe { font-size: 12px; color: var(--muted); margin-top: 9px; }
+.cr-takeaway-h { font-size: 12.5px; font-weight: 600; color: var(--ink); margin-bottom: 7px; }
+.cr-takeaway ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ink-2); line-height: 1.5; }
 
-.lrn-locked {
-  display: flex; align-items: center; gap: 10px;
-  padding: 14px 16px; border-radius: 13px;
-  border: 1px dashed var(--border-2); background: var(--surface-2);
-  font-size: 13px; color: var(--muted);
+/* Reading view */
+.cr-read-card {
+  padding: 28px 32px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface);
 }
-.lrn-locked svg { width: 17px; height: 17px; flex: none; color: var(--faint); }
+.cr-read-kicker {
+  font-size: 12px; font-weight: 600; color: var(--cr-blue);
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.cr-read-title { margin: 0 0 18px; font-size: 23px; font-weight: 600; color: var(--ink); line-height: 1.3; letter-spacing: -.02em; }
+.cr-read-body { font-size: 15px; line-height: 1.75; color: var(--ink-2); white-space: pre-line; margin-bottom: 20px; }
+.cr-read-callout {
+  padding: 14px 16px; border-radius: 8px;
+  border-left: 3px solid var(--cr-blue); background: var(--cr-blue-soft);
+  font-size: 13.5px; color: var(--ink); line-height: 1.55;
+}
 
-.lrn-p-foot {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 10px; flex-wrap: wrap; padding-top: 6px;
+/* Practice Assignment cover (mirrors Coursera quiz cover) */
+.cr-quiz-cover {
+  border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--border); background: var(--surface);
 }
-.lrn-lib-item {
-  padding: 12px 13px; border-radius: 10px;
+.cr-qc-hero {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 32px 34px; background: var(--cr-hero-bg);
+}
+.cr-qc-kicker { font-size: 12.5px; font-weight: 500; color: var(--muted); margin-bottom: 8px; }
+.cr-qc-title { margin: 0 0 18px; font-size: 26px; font-weight: 700; color: var(--ink); line-height: 1.24; letter-spacing: -.02em; max-width: 420px; }
+.cr-qc-art { width: 150px; height: 120px; flex: none; }
+.cr-qc-foot {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap; padding: 24px 34px;
+}
+.cr-qc-desc { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; max-width: 400px; }
+.cr-qc-expect {
+  padding: 14px 18px; border-radius: 10px; min-width: 220px;
   border: 1px solid var(--border); background: var(--surface-2);
-  margin-bottom: 9px;
 }
-.lrn-lib-item:last-child { margin-bottom: 0; }
-.lrn-lib-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
-.lrn-lib-body { font-size: 12.5px; line-height: 1.52; color: var(--ink-2); white-space: pre-line; }
+.cr-qc-expect-h { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.cr-qc-expect-row { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-2); margin-bottom: 5px; }
+.cr-qc-expect-row svg { width: 14px; height: 14px; color: var(--muted); }
 
-@media (max-width: 900px) {
-  .lrn-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lrn-grid { grid-template-columns: 1fr; }
-  .lrn-mod-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
-  .lrn-mod-chips::-webkit-scrollbar { display: none; }
-  .lrn-hook-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lrn-reward-grid { grid-template-columns: 1fr; }
-  .lrn-sec { padding: 15px; }
-  .lrn-p-title { font-size: 19px; }
-  .lrn-trig-body .btn { width: 100%; }
-  .lrn-head-acts { width: 100%; }
-  .lrn-head-acts .btn { flex: 1; }
-  .bn-item { font-size: 10px; white-space: nowrap; }
+/* Stage Footer */
+.cr-stage-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border);
 }
-@media (max-width: 380px) {
-  .bn-item { font-size: 9.5px; }
+
+/* Right Drawer + Vertical Utility Rail */
+.cr-drawer {
+  border-left: 1px solid var(--border); background: var(--surface);
+  display: flex; flex-direction: column; max-height: calc(100vh - 150px);
+}
+.cr-drawer-h {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
+  font-size: 13.5px; font-weight: 600; color: var(--ink);
+}
+.cr-drawer-b { padding: 14px 16px; overflow-y: auto; flex: 1; font-size: 13px; line-height: 1.65; color: var(--ink-2); }
+.cr-drawer-b textarea {
+  width: 100%; min-height: 160px; padding: 10px 12px; border-radius: 8px;
+  border: 1px solid var(--border-2); background: var(--bg); color: var(--ink);
+  font-size: 13px; line-height: 1.5; resize: vertical; margin-bottom: 10px;
+}
+
+.cr-rail {
+  border-left: 1px solid var(--border); background: var(--surface);
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px;
+}
+.cr-rail-btn {
+  width: 58px; padding: 9px 4px; border-radius: 8px; border: 0;
+  background: transparent; color: var(--muted); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  font-size: 10.5px; font-weight: 500; text-align: center;
+  transition: background-color .15s ease, color .15s ease;
+}
+.cr-rail-btn:hover { background: var(--surface-2); color: var(--ink); }
+.cr-rail-btn.active { background: var(--cr-blue-soft); color: var(--cr-blue); font-weight: 600; }
+.cr-rail-btn svg { width: 19px; height: 19px; }
+
+/* Quiz Attempt Distraction-Free View */
+.cr-quiz-attempt-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 12px 24px; border-bottom: 1px solid var(--border); background: var(--surface);
+}
+.cr-quiz-wrap { max-width: 780px; width: 100%; margin: 0 auto; padding: 32px 24px 44px; }
+.cr-q-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.cr-q-text { font-size: 15.5px; font-weight: 500; color: var(--ink); line-height: 1.55; margin: 0; }
+.cr-q-pts {
+  flex: none; font-size: 12px; font-weight: 600; color: var(--muted);
+  background: var(--surface-2); border: 1px solid var(--border);
+  padding: 3px 9px; border-radius: 6px;
+}
+.cr-radio-list { display: flex; flex-direction: column; gap: 4px; margin-bottom: 22px; }
+.cr-radio-row {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left;
+  padding: 11px 12px; border-radius: 8px; border: 1px solid transparent;
+  background: transparent; cursor: pointer; font-size: 14.5px; line-height: 1.5; color: var(--ink);
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.cr-radio-row:hover { background: var(--surface-2); }
+.cr-radio-row.selected { background: var(--cr-blue-soft); border-color: var(--cr-blue-border); }
+.cr-radio-row.is-good { background: var(--good-soft); border-color: var(--good-border); }
+.cr-radio-row.is-bad { background: var(--red-soft); border-color: rgba(220, 38, 38, .3); }
+.cr-radio-circle {
+  width: 19px; height: 19px; border-radius: 50%; flex: none; margin-top: 2px;
+  border: 2px solid var(--muted); display: grid; place-items: center;
+}
+.cr-radio-row.selected .cr-radio-circle { border-color: var(--cr-blue); }
+.cr-radio-row.selected .cr-radio-circle::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--cr-blue); }
+.cr-radio-row.is-good .cr-radio-circle { border-color: var(--good); }
+.cr-radio-row.is-good .cr-radio-circle::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--good); }
+.cr-radio-row.is-bad .cr-radio-circle { border-color: var(--red); }
+.cr-radio-row.is-bad .cr-radio-circle::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--red); }
+
+.cr-result-box {
+  padding: 16px 18px; border-radius: 10px; margin-bottom: 18px;
+  font-size: 13.5px; line-height: 1.58; color: var(--ink);
+}
+.cr-result-box.good { border: 1px solid var(--good-border); background: var(--good-soft); }
+.cr-result-box.bad { border: 1px solid rgba(220, 38, 38, .3); background: var(--red-soft); }
+
+.cr-unlock-card {
+  padding: 16px 18px; border-radius: 10px; margin-bottom: 18px;
+  border: 1px solid var(--cr-blue-border); background: var(--cr-blue-soft);
+}
+.cr-unlock-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.cr-unlock-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.cr-unlock-body {
+  font-size: 13.5px; line-height: 1.58; color: var(--ink);
+  padding: 11px 13px; border-radius: 8px; background: var(--surface);
+  border: 1px solid var(--border); white-space: pre-line;
+}
+.cr-unlock-foot { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+.cr-apply-card {
+  padding: 18px 20px; border-radius: 10px; margin-bottom: 20px;
+  border: 1px solid var(--border); background: var(--surface);
+}
+.cr-apply-title { font-size: 14.5px; font-weight: 600; color: var(--ink); margin: 0 0 6px; }
+.cr-apply-sub { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+
+.cr-commit-line {
+  display: flex; align-items: flex-start; gap: 9px; margin-bottom: 18px;
+  font-size: 13px; color: var(--ink-2); cursor: pointer;
+}
+.cr-commit-line input { margin-top: 3px; accent-color: var(--cr-blue); width: 15px; height: 15px; }
+.cr-quiz-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.cr-saved-ts { font-size: 12px; color: var(--faint); margin-top: 10px; }
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .cr-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cr-ml-layout { grid-template-columns: 1fr; }
+  .cr-player-grid.panel-open { grid-template-columns: 248px minmax(0, 1fr) 260px 60px; }
+}
+@media (max-width: 900px) {
+  .cr-search { width: 100%; }
+  .cr-ml-card { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
+  .cr-ml-actions .cr-btn { flex: 1; }
+  .cr-lib-grid { grid-template-columns: 1fr; }
+  .cr-mob-syl-btn { display: inline-flex; }
+  .cr-player-grid, .cr-player-grid.panel-open { grid-template-columns: 1fr; min-height: auto; }
+  .cr-syl { display: none; max-height: none; border-right: 0; border-bottom: 1px solid var(--border); }
+  .cr-syl.mob-open { display: block; }
+  .cr-drawer { border-left: 0; border-top: 1px solid var(--border); max-height: none; order: 4; }
+  .cr-rail {
+    flex-direction: row; justify-content: space-around; border-left: 0;
+    border-top: 1px solid var(--border); padding: 6px; order: 3;
+  }
+  .cr-rail-btn { flex-direction: row; width: auto; flex: 1; justify-content: center; padding: 8px; }
+  .cr-stage { padding: 16px; max-height: none; }
+  .cr-read-card { padding: 18px; }
+  .cr-qc-hero { flex-direction: column; align-items: flex-start; padding: 22px; }
+  .cr-qc-art { display: none; }
+  .cr-qc-foot { padding: 18px 22px; }
+  .cr-quiz-wrap { padding: 20px 16px 32px; }
+  .cr-grid-4 { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -5332,58 +5657,90 @@ function bindExpBox(el) {
 function syncExpandableBoxes() {
   document.querySelectorAll(EXP_SEL).forEach(bindExpBox);
 }
-/* ===== MICRO E-LEARNING (TAB HỌC NHANH) ===== */
+/* ===== MICRO E-LEARNING (COURSERA-STYLE LMS) ===== */
 const LEARN_KEY = 'pm_learn_v1';
 
-const LEARN_MODULES = [
-  { id: 'M1', name: 'Module 1: Chuẩn bị & Sàng lọc khách hàng' },
-  { id: 'M2', name: 'Module 2: Gặp mặt Cafe & Khai thác nhu cầu' },
-  { id: 'M3', name: 'Module 3: Bảo vệ Bảng giá SaaS & Xử lý từ chối' },
-  { id: 'M4', name: 'Module 4: Chốt Deal quyết đoán & Phản tư' }
+const LRN_IC = {
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+  playCircle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>',
+  read: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg>',
+  quiz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 13h5M8 17h3"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>',
+  chevDown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+  chevUp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>',
+  chevRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+  chevLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+  arrowRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
+  arrowLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  transcript: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg>',
+  notes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  files: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+  vol: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>',
+  rewind: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
+  fwd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  bookmark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>',
+  thumbUp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88z"/></svg>',
+  thumbDown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V2M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88z"/></svg>',
+  flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
+  list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>'
+};
+
+const LEARN_GOALS = [
+  { id: 'all', label: 'Tất cả kỹ năng' },
+  { id: 'M1', label: 'Chuẩn bị gặp khách' },
+  { id: 'M2', label: 'Khai thác nhu cầu' },
+  { id: 'M3', label: 'Bảo vệ bảng giá' },
+  { id: 'M4', label: 'Chốt deal & Phản tư' }
 ];
 
-const LEARN_TRIGGERS = [
+const LEARN_MODULES = [
   {
-    id: 'pre_meeting',
-    label: 'Trước lịch họp',
-    lessonId: 'M1.1',
-    push: '⏰ 30 phút nữa gặp khách: Bạn đã chốt "giá sàn" trong đầu chưa? Đừng để ngồi cafe 1 tiếng rồi bị ép giảm giá 25% mới ký. Nghe nhanh 90s trước khi vào bàn!',
-    reasonFn: (dealName) => dealName
-      ? 'Sắp có lịch gặp ' + dealName + '. Ôn nhanh 2 phút trước khi bước vào bàn.'
-      : 'Gửi tự động 30 phút trước lịch họp trên lịch làm việc.'
+    id: 'M1', short: 'Chuẩn bị & Sàng lọc',
+    name: 'Module 1: Chuẩn bị & Sàng lọc khách hàng',
+    desc: 'Thiết lập giá sàn, phương án dự phòng và xếp hạng ưu tiên trước khi gặp mặt.',
+    badge: 'Nền tảng',
+    coverLabel: 'Chuẩn bị & Điểm giới hạn',
+    coverArt: 'M1'
   },
   {
-    id: 'k1',
-    label: 'Kịch bản 1: Research nhiều',
-    lessonId: 'M2.1',
-    push: 'Bạn vừa tra cứu nhiều khách hàng nhưng chưa có bản ghi âm nào. Xem nhanh 4 tín hiệu đọc vị nhu cầu thật để khỏi lỡ ý chính khi gặp mặt.',
-    reasonFn: () => 'Tín hiệu hành vi (demo): Nhiều thao tác tra cứu nhưng thiếu ghi chép sau cuộc gặp.'
+    id: 'M2', short: 'Gặp mặt & Khai thác',
+    name: 'Module 2: Gặp mặt Cafe & Khai thác nhu cầu',
+    desc: 'Nhận diện tín hiệu thật đằng sau câu nói và tạo khung thỏa thuận nhanh.',
+    badge: 'Phổ biến',
+    coverLabel: 'Đọc vị & Khung thỏa thuận',
+    coverArt: 'M2'
   },
   {
-    id: 'k2',
-    label: 'Kịch bản 2: 1 phân khúc',
-    lessonId: 'M3.4',
-    push: 'Khách nhắn Zalo ép giá 20%? Đừng đôi co bằng chữ. Mở nhanh quy tắc chuyển kênh để kéo khách về cuộc gọi hoặc cafe.',
-    reasonFn: () => 'Tín hiệu hành vi (demo): Tập trung nhiều khách hàng thuộc nhóm B2B SaaS.'
+    id: 'M3', short: 'Bảo vệ bảng giá',
+    name: 'Module 3: Bảo vệ Bảng giá SaaS & Xử lý từ chối',
+    desc: 'Trao đổi chéo thay vì giảm giá sâu, định khung lợi ích và chuyển kênh chat.',
+    badge: 'Cập nhật mới',
+    coverLabel: 'Bảo vệ giá & Xử lý từ chối',
+    coverArt: 'M3'
   },
   {
-    id: 'k3',
-    label: 'Kịch bản 3: Lịch dày, trễ task',
-    lessonId: 'M4.1',
-    push: 'Lịch họp dày nhưng nhiều task follow-up đang mở? Dùng kỹ thuật Chốt Lựa chọn (Either-Or) để rút ngắn chu kỳ bán hàng.',
-    reasonFn: () => 'Tín hiệu hành vi (demo): Mật độ họp cao kèm đầu việc còn mở tăng.'
+    id: 'M4', short: 'Chốt Deal & Phản tư',
+    name: 'Module 4: Chốt Deal quyết đoán & Phản tư',
+    desc: 'Rút ngắn chu kỳ bán hàng, xử lý sức ép phút chót và coaching sau ca lớn.',
+    badge: 'Thực chiến',
+    coverLabel: 'Chốt deal & Phản tư đội ngũ',
+    coverArt: 'M4'
   }
 ];
 
 const LEARN_LESSONS = [
   {
-    id: 'M1.1', module: 'M1', role: 'rep', hasVideo: false, isFullDoc: true,
-    formatLabel: 'Audio TTS + Micro-Quiz',
-    duration: '~2 phút',
-    triggerLabel: 'Trước lịch họp / Lịch họp dày',
-    sourceRef: 'Getting to Yes; MIT Class 2; Giáo trình Negotiation (Lewicki)',
+    id: 'M1.1', module: 'M1', role: 'rep', hasVideo: false, minutes: 4,
+    formatLabel: 'Bài đọc · Audio · Bài tập',
+    sourceRef: 'Getting to Yes; MIT Class 2; Negotiation (Lewicki)',
     title: 'Xác định "Điểm giới hạn" & Phương án B trước khi vào bàn',
-    push: '⏰ 30 phút nữa gặp khách: Bạn đã chốt "giá sàn" trong đầu chưa? Đừng để ngồi cafe 1 tiếng rồi bị ép giảm giá 25% mới ký. Nghe nhanh 90s trước khi vào bàn!',
     pain: 'Bạn vừa tư vấn phần mềm SaaS rất suôn sẻ suốt 45 phút tại quán cafe. Khách hàng gật gù ưng ý, nhưng đến lúc nhìn bảng giá liền chốt một câu: "Tính năng ổn đấy, nhưng bên đối thủ đang chào rẻ hơn. Em giảm ngay 25% thì anh ký hợp đồng năm hôm nay luôn!"\n\nBạn đã mất công chạy đi gặp, lại sợ mất deal nên phân vân định bấm máy gọi xin sếp ngoại lệ — dù mức giảm đó khiến hợp đồng gần như không còn lời.',
     audioScript: 'Tại sao nhiều sales biết rõ mức giảm 25% là quá sâu nhưng vẫn dễ tặc lưỡi đồng ý ngay tại bàn cafe? Trong tâm lý đàm phán, đó là bẫy Thiên kiến đồng thuận — khi đã bỏ thời gian và công sức trò chuyện, bạn có xu hướng tự hạ tiêu chuẩn của mình xuống chỉ để "cho xong thỏa thuận", bất chấp thỏa thuận đó tệ hơn mức hợp lý.\n\nĐể không bao giờ bị cuốn theo áp lực ngay tại bàn, nguyên tắc số 1 bạn cần làm trước khi bước vào quán là tự trả lời 2 câu hỏi:\n\nThứ nhất: Phương án B của mình là gì? — tức là lựa chọn tốt nhất bạn sẽ làm nếu cuộc đàm phán này không thành (trong chuyên môn gọi là BATNA). Với sales SaaS, Phương án B không phải là sự lạc quan kiểu "chắc khách sẽ ký thôi", mà là dữ liệu thực tế: bạn đang có bao nhiêu khách hàng tiềm năng khác trong phễu, hoặc chi phí cơ hội nếu bạn dồn thời gian chăm sóc ca khác thay vì ôm ca lỗ này.\n\nThứ hai: Điểm giới hạn (RP) của mình ở đâu? Hãy quy đổi Phương án B thành một con số cụ thể — mức chiết khấu tối đa hoặc điều kiện tối thiểu bạn có thể chấp nhận. Lưu ý quan trọng: hãy tính điểm giới hạn trên tổng thể cả gói thỏa thuận (bao gồm giá, thời hạn hợp đồng, điều kiện thanh toán), chứ đừng chỉ khóa cứng vào mỗi phần trăm giảm giá. Có sẵn điểm giới hạn rõ ràng trước khi vào bàn sẽ giúp bạn giữ cái đầu lạnh trước mọi sức ép phút chót.\n\nNhớ quy tắc vàng: Bất kỳ thỏa thuận nào tệ hơn Phương án B, hãy sẵn sàng lịch sự từ chối và bước ra. Người nắm chắc Phương án B luôn là người có quyền lực lớn nhất trên bàn đàm phán.',
     recap: [
@@ -5395,31 +5752,20 @@ const LEARN_LESSONS = [
       q: 'Khách hàng đòi giảm 25% mới ký ngay hôm nay, bạn chưa kịp xin sếp nhưng trước khi đi gặp đã tính sẵn Điểm giới hạn (RP) của công ty chỉ cho phép tối đa 10% (hoặc đổi sang tặng thêm dịch vụ triển khai). Bạn làm gì ngay lúc này?',
       best: 'B',
       opts: [
-        { k: 'A', t: 'Đồng ý giảm 20% để chốt nhanh cho kịp chỉ tiêu tháng, rồi về báo cáo sếp sau.', fb: 'Chưa tối ưu — Cẩn thận bẫy Thiên kiến đồng thuận! Nhượng bộ vượt quá giới hạn chỉ vì "lỡ ngồi lâu" hoặc sợ mất deal sẽ khiến bạn ký một hợp đồng tệ hơn cả Phương án B của mình.' },
-        { k: 'B', t: 'Giữ vững giới hạn đã định, tuyệt đối không nhận kèo dưới 10% ở điều kiện hiện tại; thay vào đó, khéo léo thăm dò các yếu tố khác (như thời hạn hợp đồng, lịch thanh toán) hoặc sẵn sàng giữ phương án dự phòng.', fb: 'Chính xác! Bạn đã tránh được bẫy Thiên kiến đồng thuận và giữ vững Điểm giới hạn trên tổng thể gói thỏa thuận. Không vội phá rào vì áp lực tại chỗ giúp bạn giữ biên độ an toàn để đàm phán điều kiện đi kèm.' },
-        { k: 'C', t: 'Nói thẳng với khách rằng: "Mức tối đa công ty em cho giảm chỉ là 10% thôi anh, không hơn được đâu" để khách khỏi mặc cả thêm.', fb: 'Rủi ro — Dù giữ được giới hạn, nhưng tự động "ngửa bài" mức trần 10% quá sớm sẽ khiến khách lập tức đòi đúng mức 10% đó mà không cần nhượng bộ thêm điều kiện nào cho bạn.' }
+        { k: 'A', t: 'Đồng ý giảm 20% để chốt nhanh cho kịp chỉ tiêu tháng, rồi về báo cáo sếp sau.', fb: 'Chưa tối ưu — Cẩn thận bẫy Thiên kiến đồng thuận. Nhượng bộ vượt quá giới hạn chỉ vì "lỡ ngồi lâu" hoặc sợ mất deal sẽ khiến bạn ký một hợp đồng tệ hơn cả Phương án B của mình.' },
+        { k: 'B', t: 'Giữ vững giới hạn đã định, không nhận kèo vượt 10% ở điều kiện hiện tại; thay vào đó, khéo léo thăm dò các yếu tố khác (thời hạn hợp đồng, lịch thanh toán) hoặc giữ phương án dự phòng.', fb: 'Chính xác. Bạn đã tránh được bẫy Thiên kiến đồng thuận và giữ vững Điểm giới hạn trên tổng thể gói thỏa thuận, giữ biên độ an toàn để trao đổi điều kiện đi kèm.' },
+        { k: 'C', t: 'Nói thẳng với khách rằng: "Mức tối đa công ty em cho giảm chỉ là 10% thôi anh, không hơn được đâu" để khách khỏi mặc cả thêm.', fb: 'Rủi ro — Dù giữ được giới hạn, nhưng tự động "ngửa bài" mức trần 10% quá sớm sẽ khiến khách lập tức đòi đúng mức 10% đó mà không cần nhượng bộ thêm điều kiện nào.' }
       ]
     },
     reward: {
       points: 20,
-      badge: 'Bản lĩnh giữ biên độ',
-      scriptTitle: '1 mẫu câu chuyển hướng giữ giá (dùng ngay tại quán cafe)',
+      scriptTitle: 'Mẫu câu chuyển hướng giữ giá (dùng tại quán cafe)',
       script: 'Em hiểu bài toán ngân sách bên anh. Với mức đầu tư này, để giữ nguyên chất lượng triển khai, em không thể giảm sâu phần mềm, nhưng nếu anh chốt gói năm thì em có thể cân đối thêm phần hỗ trợ...',
-      tribe: '78% Sales đạt doanh số cao cũng chọn phương án B trong tình huống này.'
+      benchmark: 'Tham khảo: 78% sales đạt doanh số cao cũng chọn hướng B trong tình huống này.'
     },
     investType: 'rp_deal',
-    investPrompt: 'Chốt nhanh Điểm giới hạn cho cuộc hẹn sắp tới của bạn để app nhắc bạn giữ vững phong độ:',
+    investPrompt: 'Gắn điểm giới hạn cho một cuộc gặp sắp tới để popMinutes nhắc lại trong phần Thông tin cuộc gặp:',
     planBOptions: ['Đẩy mạnh 2 deal khác đang nóng', 'Đề xuất gói cơ bản nhỏ hơn'],
-    repeatQuiz: {
-      q: 'Biến thể ôn lại sau 3 ngày (Zalo cuối tháng): Khách nhắn "Cuối tháng rồi, bên em bớt 18% thì anh ký ngay chiều nay, không thì anh qua bên kia." Trong khi RP tối đa của bạn là 10%. Bạn làm gì?',
-      best: 'B',
-      opts: [
-        { k: 'A', t: 'Xin sếp giảm 15% vì cuối tháng đang thiếu chỉ tiêu.' },
-        { k: 'B', t: 'Không hạ dưới RP qua tin nhắn; giữ bình tĩnh gọi điện/hẹn nhanh để trao đổi lại điều kiện tổng gói (thời hạn, onboarding).' },
-        { k: 'C', t: 'Nhắn trả lời thẳng mức trần 10% để khách khỏi ép.' }
-      ],
-      note: 'Cùng nguyên tắc Thiên kiến đồng thuận & Điểm giới hạn (RP), chuyển sang bối cảnh nhắn tin Zalo.'
-    },
     en: {
       title: 'Set Your Walk-Away Point & Plan B Before Entering the Room',
       pain: 'You just wrapped up a great 45-minute SaaS demo at a cafe. The prospect is nodding along and loves the product—until they see the pricing sheet. Then they hit you with:\n\n"The features look solid, but your competitor is cheaper. Give me a 25% discount right now, and I\'ll sign the annual contract today."\n\nYou already spent time commuting and pitching. Afraid of losing the deal, you feel tempted to call your manager for an exception—even though a 25% cut leaves almost no margin.',
@@ -5434,64 +5780,56 @@ const LEARN_LESSONS = [
         best: 'B',
         opts: [
           { k: 'A', t: 'Agree to 20% off to hit your monthly quota, and tell your manager later.', fb: 'Suboptimal — Option A hurts your margin due to Agreement Bias.' },
-          { k: 'B', t: 'Hold your line—don\'t accept anything past 10% under the current terms. Instead, explore other levers (contract length, payment schedule) or be ready to fall back on Plan B.', fb: 'Best Answer! By holding your Walk-Away Point on the total package, you avoid Agreement Bias and keep room to trade other terms.' },
+          { k: 'B', t: 'Hold your line—don\'t accept anything past 10% under the current terms. Instead, explore other levers (contract length, payment schedule) or be ready to fall back on Plan B.', fb: 'Best Answer. By holding your Walk-Away Point on the total package, you avoid Agreement Bias and keep room to trade other terms.' },
           { k: 'C', t: 'Immediately tell the prospect, "Our hard ceiling is 10% off," so they stop negotiating.', fb: 'Risky — Option C reveals your ceiling too early, letting the buyer take 10% without giving anything back.' }
         ]
       }
     }
   },
   {
-    id: 'M1.2', module: 'M1', role: 'rep', hasVideo: false, isFullDoc: false,
-    formatLabel: 'Audio TTS + Micro-Quiz', duration: '~2 phút',
-    triggerLabel: 'Trước lịch họp / Lịch họp dày',
-    sourceRef: 'Giáo trình Negotiation (Lewicki - Planning Guide)',
+    id: 'M1.2', module: 'M1', role: 'rep', hasVideo: false, minutes: 3,
+    formatLabel: 'Bài đọc · Audio · Bài tập', sourceRef: 'Negotiation (Lewicki - Planning Guide)',
     title: 'Xếp hạng ưu tiên các điều khoản',
-    pain: 'Coi mọi điều khoản (giá, triển khai, thanh toán) đều quan trọng như nhau dẫn đến cãi tay đôi từng món một.',
-    audioScript: '(Bản demo) Trước khi gặp khách, hãy liệt kê toàn bộ vấn đề có thể thương lượng và phân loại rõ: điểm nào phải giữ cứng, điểm nào có thể nhượng bộ để trao đổi chéo. Khi biết rõ thứ tự ưu tiên, bạn sẽ tránh được việc tranh luận ngang hàng về từng con số lẻ.',
-    recap: ['Liệt kê mọi điều khoản có thể thương lượng.', 'Tách nhóm Giữ cứng và nhóm Có thể đổi chéo.'],
+    pain: 'Coi mọi điều khoản (giá, triển khai, thanh toán) đều quan trọng như nhau dẫn đến cãi tay đôi từng món một và mất nhiều vòng thương lượng không cần thiết.',
+    audioScript: 'Trước khi gặp khách, hãy liệt kê toàn bộ vấn đề có thể thương lượng và phân loại rõ: điểm nào phải giữ cứng, điểm nào có thể nhượng bộ để trao đổi chéo. Khi biết rõ thứ tự ưu tiên, bạn sẽ tránh được việc tranh luận ngang hàng về từng con số lẻ.',
+    recap: ['Liệt kê mọi điều khoản có thể thương lượng.', 'Tách rõ nhóm Giữ cứng và nhóm Có thể đổi chéo.'],
     quiz: {
       q: 'Trong 4 yếu tố: Đơn giá, Thời hạn hợp đồng, Phí onboarding, Thời hạn thanh toán — bạn nên xếp hạng thế nào trước khi gặp khách?',
       best: 'B',
       opts: [
         { k: 'A', t: 'Giữ cứng cả 4 điều khoản ở mức cao nhất.', fb: 'Cứng nhắc toàn bộ dễ làm cuộc đàm phán rơi vào bế tắc.' },
-        { k: 'B', t: 'Xác định rõ mục bắt buộc giữ cứng (ví dụ Đơn giá) và chọn sẵn 1–2 mục linh hoạt (ví dụ Phí onboarding, Lịch thanh toán) để trao đổi chéo.', fb: 'Chính xác! Phân hạng giúp bạn chủ động đổi cái chi phí thấp lấy điều kiện quan trọng hơn.' },
+        { k: 'B', t: 'Xác định rõ mục bắt buộc giữ cứng (ví dụ Đơn giá) và chọn sẵn 1–2 mục linh hoạt (ví dụ Phí onboarding, Lịch thanh toán) để trao đổi chéo.', fb: 'Chính xác. Phân hạng giúp bạn chủ động đổi cái chi phí thấp lấy điều kiện quan trọng hơn.' },
         { k: 'C', t: 'Chờ khách nói muốn gì trước rồi tính tại bàn.', fb: 'Dễ bị cuốn theo khung của khách và nhượng bộ sai thứ tự.' }
       ]
     },
-    reward: { points: 15, badge: 'Kiến trúc điều khoản', scriptTitle: 'Checklist phân loại nhanh (demo)', script: 'Giữ cứng: Đơn giá gói cốt lõi | Linh hoạt đổi chéo: Hỗ trợ onboarding, chia đợt thanh toán theo quý.', tribe: 'Demo: 74% Sales ưu tiên lập bảng phân hạng trước buổi gặp.' },
-    investType: 'note',
-    investPrompt: 'Chọn 2 điều khoản có thể linh hoạt cho cuộc hẹn sắp tới trên app.'
+    reward: { points: 15, scriptTitle: 'Checklist phân loại điều khoản', script: 'Giữ cứng: Đơn giá gói cốt lõi\nLinh hoạt đổi chéo: Hỗ trợ onboarding, chia đợt thanh toán theo quý.', benchmark: 'Tham khảo: 74% sales lập bảng phân hạng trước buổi gặp.' },
+    investType: 'note', investPrompt: 'Ghi nhanh 2 điều khoản bạn có thể linh hoạt đổi chéo cho cuộc hẹn sắp tới:'
   },
   {
-    id: 'M1.3', module: 'M1', role: 'rep', hasVideo: true, isFullDoc: false,
-    formatLabel: 'Video AI phễu + Audio TTS + Micro-Quiz', duration: '~2.5 phút',
-    triggerLabel: 'Trước lịch họp / Lịch họp dày',
-    sourceRef: 'Giáo trình Negotiation (Lewicki); Getting to Yes',
+    id: 'M1.3', module: 'M1', role: 'rep', hasVideo: true, minutes: 4,
+    formatLabel: 'Bài đọc · Video AI · Bài tập', sourceRef: 'Negotiation (Lewicki); Getting to Yes',
     title: 'Thái độ cốt lõi: Vừa đồng cảm, vừa quyết đoán',
-    pain: 'Sales nghĩ phải chọn giữa "mềm mỏng chiều khách" (dễ mất giá) hoặc "cứng rắn bảo vệ giá" (dễ mất khách).',
-    audioScript: '(Bản demo) Thái độ hiệu quả nhất khi thương lượng không nằm ở việc chọn mềm hay cứng. Hãy kết hợp cả hai: thấu hiểu sâu sắc nhu cầu và giới hạn của khách hàng (đồng cảm) nhưng vẫn nêu rõ lợi ích và yêu cầu của mình (quyết đoán).',
+    pain: 'Nhiều sales nghĩ phải chọn giữa "mềm mỏng chiều khách" (dễ mất giá) hoặc "cứng rắn bảo vệ giá" (dễ mất khách). Cách nhìn nhị nguyên này làm giảm hiệu quả ngay ở câu mở đầu.',
+    audioScript: 'Thái độ hiệu quả nhất khi thương lượng không nằm ở việc chọn mềm hay cứng. Hãy kết hợp cả hai: thấu hiểu sâu sắc nhu cầu và giới hạn của khách hàng (đồng cảm) nhưng vẫn nêu rõ lợi ích và yêu cầu của mình (quyết đoán).',
     recap: ['Đồng cảm: Thấu hiểu giới hạn & nhu cầu thật của khách.', 'Quyết đoán: Nêu rõ giá trị và yêu cầu của mình.'],
     quiz: {
       q: 'Chọn câu mở đầu vừa thể hiện sự thấu hiểu bài toán ngân sách của khách, vừa giữ vững lập trường về giá trị phần mềm.',
       best: 'A',
       opts: [
-        { k: 'A', t: '"Em hiểu quý này bên anh đang tối ưu chi phí vận hành. Đồng thời để đội triển khai hỗ trợ đạt kết quả như cam kết, mức đầu tư gói chuẩn cần giữ ở khung..."', fb: 'Chính xác! Câu này ghi nhận góc nhìn khách trước rồi giữ vững giá trị của mình.' },
+        { k: 'A', t: '"Em hiểu quý này bên anh đang tối ưu chi phí vận hành. Đồng thời để đội triển khai hỗ trợ đạt kết quả như cam kết, mức đầu tư gói chuẩn cần giữ ở khung..."', fb: 'Chính xác. Câu này ghi nhận góc nhìn khách trước rồi giữ vững giá trị của mình.' },
         { k: 'B', t: '"Nếu bên anh thấy đắt thì để em xin giảm giá thêm cho vừa túi tiền ạ."', fb: 'Quá mềm mỏng — dễ mất biên độ giá và làm giảm cảm nhận giá trị.' },
         { k: 'C', t: '"Giá bên em niêm yết rồi, anh không mua mức này thì không làm được đâu ạ."', fb: 'Quá cứng — thiếu đồng cảm khiến khách đóng lại.' }
       ]
     },
-    reward: { points: 15, badge: 'Cân bằng lập trường', scriptTitle: 'Mẫu câu mở đầu Đồng cảm + Quyết đoán (demo)', script: 'Em rất hiểu bài toán [ưu tiên của khách] bên anh. Về phía triển khai bên em, để đảm bảo [kết quả cụ thể], em đề xuất giữ nguyên [giá trị cốt lõi] và cùng anh tối ưu ở [hạng mục linh hoạt].', tribe: 'Demo: 81% chọn cách mở đầu kết hợp cả đồng cảm và quyết đoán.' },
-    investType: 'save',
-    investPrompt: 'Lưu mẫu câu mở đầu "Đồng cảm + Quyết đoán" vào thư viện cá nhân.'
+    reward: { points: 15, scriptTitle: 'Mẫu câu mở đầu Đồng cảm + Quyết đoán', script: 'Em rất hiểu bài toán [ưu tiên của khách] bên anh. Về phía triển khai bên em, để đảm bảo [kết quả cụ thể], em đề xuất giữ nguyên [giá trị cốt lõi] và cùng anh tối ưu ở [hạng mục linh hoạt].', benchmark: 'Tham khảo: 81% chọn cách mở đầu kết hợp cả đồng cảm và quyết đoán.' },
+    investType: 'save', investPrompt: 'Lưu mẫu câu mở đầu này vào Sổ tay & Tài liệu để dùng nhanh trước buổi gặp.'
   },
   {
-    id: 'M2.1', module: 'M2', role: 'rep', hasVideo: true, isFullDoc: false,
-    formatLabel: 'Video AI phễu + Audio TTS + Micro-Quiz', duration: '~2.5 phút',
-    triggerLabel: 'Kịch bản 1: Tra cứu nhiều nhưng thiếu ghi chép',
-    sourceRef: 'Giáo trình Negotiation (Lewicki); MIT Class 3 & 8',
+    id: 'M2.1', module: 'M2', role: 'rep', hasVideo: true, minutes: 4,
+    formatLabel: 'Bài đọc · Video AI · Bài tập', sourceRef: 'Negotiation (Lewicki); MIT Class 3 & 8',
     title: '4 tín hiệu đọc vị điều khách thực sự quan tâm',
-    pain: 'Nghe khách nói bề mặt rồi vội mở laptop giới thiệu tính năng, bỏ lỡ lý do thật khiến khách chần chừ.',
-    audioScript: '(Bản demo) Khi ngồi cafe với khách, hãy chú ý 4 tín hiệu: vấn đề khách nhắc đi nhắc lại, chỗ khiến họ căng thẳng, chỗ họ muốn kiểm soát và điểm khăng khăng không nhượng bộ. Đó mới là chìa khóa thật của quyết định mua.',
+    pain: 'Nghe khách nói bề mặt rồi vội mở laptop giới thiệu tính năng, bỏ lỡ lý do thật khiến khách chần chừ suốt nhiều tuần sau buổi gặp.',
+    audioScript: 'Khi ngồi cafe với khách, hãy chú ý 4 tín hiệu: vấn đề khách nhắc đi nhắc lại, chỗ khiến họ căng thẳng, chỗ họ muốn kiểm soát và điểm khăng khăng không nhượng bộ. Đó mới là chìa khóa thật của quyết định mua.',
     recap: ['Nhắc đi nhắc lại · Gây căng thẳng.', 'Muốn kiểm soát · Khăng khăng không lùi.'],
     quiz: {
       q: 'Khách liên tục hỏi về quy trình chuyển dữ liệu cũ và tỏ ra lo lắng dù bạn đang nói về tính năng báo cáo. Tín hiệu thật là gì?',
@@ -5499,232 +5837,213 @@ const LEARN_LESSONS = [
       opts: [
         { k: 'A', t: 'Khách không thích giao diện báo cáo mới.', fb: 'Chưa đúng — họ chưa thực sự tập trung vào báo cáo.' },
         { k: 'B', t: 'Khách đang câu giờ để mặc cả giá.', fb: 'Đoán vội — lặp lại câu hỏi cho thấy nỗi lo thật sự.' },
-        { k: 'C', t: 'Rủi ro mất dữ liệu hoặc tốn công khi chuyển đổi mới là mối quan tâm số 1 của họ.', fb: 'Chính xác! Tín hiệu lặp lại + căng thẳng chỉ đúng rào cản cần giải quyết trước.' }
+        { k: 'C', t: 'Rủi ro mất dữ liệu hoặc tốn công khi chuyển đổi mới là mối quan tâm số 1 của họ.', fb: 'Chính xác. Tín hiệu lặp lại kết hợp căng thẳng chỉ đúng rào cản cần giải quyết trước.' }
       ]
     },
-    reward: { points: 15, badge: 'Đọc vị nhu cầu', scriptTitle: 'Checklist 4 tín hiệu khi ngồi cafe (demo)', script: '1. Vấn đề nhắc lặp lại\n2. Chỗ khách tỏ ra căng thẳng\n3. Chỗ khách muốn kiểm soát\n4. Điểm khách khăng khăng không nhượng bộ', tribe: 'Demo: 79% sales senior chú ý tín hiệu chuyển đổi trước khi báo giá.' },
-    investType: 'save',
-    investPrompt: 'Lưu checklist 4 tín hiệu vào app để tự động nhắc trước buổi gặp tiếp theo.'
+    reward: { points: 15, scriptTitle: 'Checklist 4 tín hiệu khi ngồi cafe', script: '1. Vấn đề nhắc lặp lại\n2. Chỗ khách tỏ ra căng thẳng\n3. Chỗ khách muốn kiểm soát\n4. Điểm khách khăng khăng không nhượng bộ', benchmark: 'Tham khảo: 79% sales nhiều kinh nghiệm xử lý rủi ro chuyển đổi trước khi báo giá.' },
+    investType: 'save', investPrompt: 'Lưu checklist 4 tín hiệu vào Sổ tay & Tài liệu cá nhân.'
   },
   {
-    id: 'M2.2', module: 'M2', role: 'rep', hasVideo: false, isFullDoc: false,
-    formatLabel: 'Audio TTS + Micro-Quiz', duration: '~2 phút',
-    triggerLabel: 'Kịch bản 1: Tra cứu nhiều nhưng thiếu ghi chép',
-    sourceRef: 'Getting to Yes; Giáo trình Negotiation (Lewicki)',
+    id: 'M2.2', module: 'M2', role: 'rep', hasVideo: false, minutes: 3,
+    formatLabel: 'Bài đọc · Audio · Bài tập', sourceRef: 'Getting to Yes; Negotiation (Lewicki)',
     title: 'Tạo khung thỏa thuận & Tóm tắt nhanh sau cuộc gặp',
-    pain: 'Rời quán cafe mà không ghi biên bản, dẫn đến quên mất mình đã hứa ưu đãi gì hoặc bỏ sót điều khoản quan trọng.',
-    audioScript: '(Bản demo) Ngay trong và sau buổi gặp, hãy ghi chú liên tục các điểm đã thống nhất và nhượng bộ của hai bên để tạo khung thỏa thuận (Framework Agreement) rõ ràng trước khi vào vòng chốt.',
+    pain: 'Rời quán cafe mà không ghi biên bản, dẫn đến quên mất mình đã hứa ưu đãi gì hoặc bỏ sót điều khoản quan trọng khi gửi báo giá.',
+    audioScript: 'Ngay trong và sau buổi gặp, hãy ghi chú liên tục các điểm đã thống nhất và nhượng bộ của hai bên để tạo khung thỏa thuận (Framework Agreement) rõ ràng trước khi vào vòng chốt.',
     recap: ['Ghi điểm đã thống nhất & nhượng bộ hai bên.', 'Chốt khung thỏa thuận trong 60 giây sau gặp.'],
     quiz: {
       q: 'Ngay sau khi kết thúc buổi cafe, thao tác 60 giây nào giúp bạn giữ thế chủ động cho vòng chốt tiếp theo?',
       best: 'A',
       opts: [
-        { k: 'A', t: 'Xuất nhanh biên bản tóm tắt điểm đã thống nhất + điều kiện đi kèm + bước tiếp theo và gửi xác nhận.', fb: 'Chính xác! Văn bản tóm tắt sớm ngăn hiểu nhầm và giữ neo thỏa thuận rõ ràng.' },
-        { k: 'B', t: 'Để cuối tuần rảnh mới nhớ lại rồi viết báo cáo tổng hợp.', fb: 'Rủi ro quên tới 70% chi tiết và làm mất đà deal.' },
+        { k: 'A', t: 'Xuất nhanh biên bản tóm tắt điểm đã thống nhất + điều kiện đi kèm + bước tiếp theo và gửi xác nhận.', fb: 'Chính xác. Văn bản tóm tắt sớm ngăn hiểu nhầm và giữ neo thỏa thuận rõ ràng.' },
+        { k: 'B', t: 'Để cuối tuần rảnh mới nhớ lại rồi viết báo cáo tổng hợp.', fb: 'Rủi ro quên nhiều chi tiết và làm chậm nhịp deal.' },
         { k: 'C', t: 'Gửi ngay bảng giá mới giảm thêm để khách khỏi đổi ý.', fb: 'Tự làm mất vị thế khi khách chưa yêu cầu.' }
       ]
     },
-    reward: { points: 15, badge: 'Giữ khung thỏa thuận', scriptTitle: 'Khung tóm tắt 60 giây sau cafe (demo)', script: '• Đã thống nhất: [...]\n• Điều kiện hai bên trao đổi: [...]\n• Bước tiếp theo & mốc ngày: [...]', tribe: 'Demo: 83% deal chốt nhanh hơn khi có biên bản gửi ngay sau gặp.' },
-    investType: 'note',
-    investPrompt: 'Bấm tạo ghi chú nhanh / biên bản tóm tắt ngay trên app sau buổi gặp.'
+    reward: { points: 15, scriptTitle: 'Khung tóm tắt 60 giây sau cafe', script: '• Đã thống nhất: [...]\n• Điều kiện hai bên trao đổi: [...]\n• Bước tiếp theo & mốc ngày: [...]', benchmark: 'Tham khảo: 83% ghi nhận deal tiến nhanh hơn khi gửi xác nhận trong ngày.' },
+    investType: 'note', investPrompt: 'Ghi chú lại 1 điểm quan trọng nhất bạn muốn luôn xác nhận sau mỗi buổi gặp:'
   },
   {
-    id: 'M3.1', module: 'M3', role: 'rep', hasVideo: true, isFullDoc: false,
-    formatLabel: 'Video AI phễu + Audio TTS + Micro-Quiz', duration: '~2.5 phút',
-    triggerLabel: 'Kịch bản 2: Tập trung 1 phân khúc khách hàng',
-    sourceRef: 'Giáo trình Negotiation (Lewicki); MIT Class 3',
+    id: 'M3.1', module: 'M3', role: 'rep', hasVideo: true, minutes: 4,
+    formatLabel: 'Bài đọc · Video AI · Bài tập', sourceRef: 'Negotiation (Lewicki); MIT Class 3',
     title: 'Đàm phán nhiều vấn đề cùng lúc (tránh "cưa đôi" giảm giá)',
-    pain: 'Khách nhìn bảng giá SaaS rồi xin giảm 15%, sales chỉ biết mặc cả qua lại đúng con số % hoặc vội "cưa đôi".',
-    audioScript: '(Bản demo) Thay vì mặc cả qua lại một con số %, hãy đưa tất cả điều khoản lên bàn cùng lúc và trao đổi chéo những hạng mục giá trị cao với khách nhưng chi phí thấp với mình như hỗ trợ onboarding hay tài khoản dùng thử mở rộng.',
+    pain: 'Khách nhìn bảng giá SaaS rồi xin giảm 15%, sales chỉ biết mặc cả qua lại đúng con số phần trăm hoặc vội "cưa đôi" mà không nhận lại điều kiện gì.',
+    audioScript: 'Thay vì mặc cả qua lại một con số phần trăm, hãy đưa tất cả điều khoản lên bàn cùng lúc và trao đổi chéo những hạng mục giá trị cao với khách nhưng chi phí thấp với mình như hỗ trợ onboarding hay tài khoản dùng thử mở rộng.',
     recap: ['Tránh "cưa đôi" trực tiếp trên đơn giá.', 'Đổi hạng mục chi phí thấp lấy điều kiện tốt.'],
     quiz: {
       q: 'Khách nói bên đối thủ rẻ hơn 15%. Thay vì giảm trực tiếp đơn giá, bạn chọn gói trao đổi chéo nào?',
       best: 'B',
       opts: [
         { k: 'A', t: 'Đề xuất chia đôi: giảm 7,5% không kèm điều kiện.', fb: 'Vẫn là bẫy cưa đôi trên một trục giá duy nhất.' },
-        { k: 'B', t: 'Giữ nguyên đơn giá, đổi sang tặng buổi onboarding 1-1 & tài khoản phụ nếu khách ký hợp đồng năm.', fb: 'Chính xác! Bạn bảo vệ đơn giá phần mềm mà vẫn tăng giá trị cảm nhận.' },
+        { k: 'B', t: 'Giữ nguyên đơn giá, đổi sang tặng buổi onboarding 1-1 & tài khoản phụ nếu khách ký hợp đồng năm.', fb: 'Chính xác. Bạn bảo vệ đơn giá phần mềm mà vẫn tăng giá trị cảm nhận.' },
         { k: 'C', t: 'Chê sản phẩm đối thủ kém chất lượng hơn.', fb: 'Dễ tạo phản kháng phòng thủ từ khách hàng.' }
       ]
     },
-    reward: { points: 15, badge: 'Bậc thầy trao đổi chéo', scriptTitle: 'Mẫu gói trao đổi chéo SaaS (demo)', script: 'Giữ nguyên đơn giá tháng → tặng gói setup dữ liệu ban đầu + 2 buổi đào tạo đội nhóm khi xác nhận gói năm.', tribe: 'Demo: 76% tránh được cắt đơn giá nhờ trao đổi chéo.' },
-    investType: 'save',
-    investPrompt: 'Đánh dấu 1 kịch bản trao đổi chéo hiệu quả nhất cho phân khúc khách đang theo.'
+    reward: { points: 15, scriptTitle: 'Gói trao đổi chéo gợi ý cho SaaS', script: 'Giữ nguyên đơn giá tháng → tặng gói setup dữ liệu ban đầu + 2 buổi đào tạo đội nhóm khi xác nhận gói năm.', benchmark: 'Tham khảo: 76% bảo vệ được đơn giá gốc nhờ trao đổi chéo.' },
+    investType: 'save', investPrompt: 'Lưu kịch bản trao đổi chéo vào Sổ tay & Tài liệu cá nhân.'
   },
   {
-    id: 'M3.2', module: 'M3', role: 'rep', hasVideo: false, isFullDoc: false,
-    formatLabel: 'Audio TTS + Micro-Quiz', duration: '~2 phút',
-    triggerLabel: 'Kịch bản 2: Tập trung 1 phân khúc khách hàng',
-    sourceRef: 'Giáo trình Negotiation (Lewicki); MIT Class 3',
+    id: 'M3.2', module: 'M3', role: 'rep', hasVideo: false, minutes: 3,
+    formatLabel: 'Bài đọc · Audio · Bài tập', sourceRef: 'Negotiation (Lewicki); MIT Class 3',
     title: 'Chia nhỏ nhượng bộ thay vì "cho hết một lần"',
-    pain: 'Tung hết mức chiết khấu tối đa ngay lần đầu khiến khách nghĩ bạn vẫn còn giấu bài và tiếp tục ép thêm.',
-    audioScript: '(Bản demo) Hãy chia ưu đãi thành từng bước nhỏ với biên độ giảm dần — ví dụ 5% rồi mới thêm 2% — đồng thời gọi tên rõ cái giá mình bỏ ra để kích hoạt quy tắc có đi có lại.',
+    pain: 'Tung hết mức chiết khấu tối đa ngay lần đầu khiến khách nghĩ bạn vẫn còn giấu bài và tiếp tục ép thêm ở vòng sau.',
+    audioScript: 'Hãy chia ưu đãi thành từng bước nhỏ với biên độ giảm dần — ví dụ 5% rồi mới thêm 2% — đồng thời gọi tên rõ cái giá mình bỏ ra để kích hoạt quy tắc có đi có lại.',
     recap: ['Biên độ giảm dần: 5% → 2%.', 'Gọi tên rõ giá trị nhượng bộ.'],
     quiz: {
       q: 'Bạn có tối đa 10% ngân sách ưu đãi để chốt deal. Cách chia bước nhượng bộ nào tạo cảm nhận giá trị tốt nhất cho khách?',
       best: 'A',
       opts: [
-        { k: 'A', t: 'Bước 1 đề xuất 5% (kèm điều kiện ký sớm), nếu thực sự cần mới nhượng tiếp 3% rồi 2% ở bước cuối.', fb: 'Chính xác! Biên độ nhỏ dần báo hiệu bạn đã tới sát giới hạn thật.' },
-        { k: 'B', t: 'Giảm thẳng 10% ngay từ báo giá đầu tiên để thể hiện thiện chí.', fb: 'Dễ khiến khách nghĩ bạn vẫn còn biên độ ẩn để đòi thêm 5–10%.' },
+        { k: 'A', t: 'Bước 1 đề xuất 5% (kèm điều kiện ký sớm), nếu thực sự cần mới nhượng tiếp 3% rồi 2% ở bước cuối.', fb: 'Chính xác. Biên độ nhỏ dần báo hiệu bạn đã tới sát giới hạn thật.' },
+        { k: 'B', t: 'Giảm thẳng 10% ngay từ báo giá đầu tiên để thể hiện thiện chí.', fb: 'Dễ khiến khách nghĩ bạn vẫn còn biên độ ẩn để đòi thêm.' },
         { k: 'C', t: 'Nói trước 2%, rồi tăng vọt lên 10% khi khách tỏ ra khó chịu.', fb: 'Bước sau lớn hơn bước trước làm mất tín hiệu giới hạn.' }
       ]
     },
-    reward: { points: 15, badge: 'Nhịp nhượng bộ chuẩn', scriptTitle: 'Mẫu câu gọi tên giá trị nhượng bộ (demo)', script: 'Để hỗ trợ thêm 3% lần này, em đã phải xin duyệt riêng ngân sách quý cho bên anh — anh xác nhận lịch ký trong tuần để em giữ suất nhé.', tribe: 'Demo: 72% quản lý sales đánh giá chia nhỏ nhượng bộ giúp giữ biên độ tốt hơn.' },
-    investType: 'save',
-    investPrompt: 'Lưu mẫu câu gọi tên giá trị nhượng bộ vào thư viện.'
+    reward: { points: 15, scriptTitle: 'Mẫu câu gọi tên giá trị nhượng bộ', script: 'Để hỗ trợ thêm 3% lần này, em đã phải xin duyệt riêng ngân sách quý cho bên anh — anh xác nhận lịch ký trong tuần để em giữ suất nhé.', benchmark: 'Tham khảo: 72% quản lý sales đánh giá chia nhỏ nhượng bộ giữ biên độ tốt hơn.' },
+    investType: 'save', investPrompt: 'Lưu mẫu câu này vào Sổ tay & Tài liệu.'
   },
   {
-    id: 'M3.3', module: 'M3', role: 'rep', hasVideo: false, isFullDoc: false,
-    formatLabel: 'Audio TTS + Micro-Quiz', duration: '~2 phút',
-    triggerLabel: 'Kịch bản 2: Tập trung 1 phân khúc khách hàng',
-    sourceRef: 'Giáo trình Negotiation (Lewicki - Framing)',
+    id: 'M3.3', module: 'M3', role: 'rep', hasVideo: false, minutes: 3,
+    formatLabel: 'Bài đọc · Audio · Bài tập', sourceRef: 'Negotiation (Lewicki - Framing)',
     title: 'Định khung "Cơ hội chắc thắng" (Positive Framing)',
     pain: 'Trình bày gói phần mềm theo hướng "chi phí phải trả" khiến khách tập trung vào cảm giác mất tiền và ngại rủi ro.',
-    audioScript: '(Bản demo) Cùng một gói dịch vụ, cách định khung quyết định cảm xúc mua. Hãy đặt đề xuất vào phần lợi ích chắc chắn khách nhận được ngay hoặc rủi ro được loại bỏ.',
+    audioScript: 'Cùng một gói dịch vụ, cách định khung quyết định cảm xúc mua. Hãy đặt đề xuất vào phần lợi ích chắc chắn khách nhận được ngay hoặc rủi ro được loại bỏ.',
     recap: ['Tránh nhấn mạnh cảm giác mất tiền.', 'Nêu lợi ích chắc chắn nhận được ngay.'],
     quiz: {
-      q: 'So sánh 2 cách báo giá gói năm: cách diễn đạt nào tạo khung tích cực (Positive Frame) giúp khách dễ gật đầu hơn?',
+      q: 'So sánh 2 cách báo giá gói năm: cách diễn đạt nào tạo khung tích cực giúp khách dễ gật đầu hơn?',
       best: 'B',
       opts: [
         { k: 'A', t: '"Anh trả 3,8 triệu một năm, không thì phải trả đắt hơn từng tháng."', fb: 'Tạo khung tiêu cực và cảm giác bị ép mất tiền.' },
-        { k: 'B', t: '"Gói năm giúp đội anh tiết kiệm chắc chắn 2 tháng phí và giữ nguyên quyền hỗ trợ ưu tiên suốt 12 tháng."', fb: 'Chính xác! Khách nhìn thấy lợi ích chắc chắn và sự an tâm.' },
+        { k: 'B', t: '"Gói năm giúp đội anh tiết kiệm chắc chắn 2 tháng phí và giữ nguyên quyền hỗ trợ ưu tiên suốt 12 tháng."', fb: 'Chính xác. Khách nhìn thấy lợi ích chắc chắn và sự an tâm.' },
         { k: 'C', t: '"Chi phí này tương đương vài ly cafe thôi ạ."', fb: 'Dễ nghe sáo rỗng với người mua B2B.' }
       ]
     },
-    reward: { points: 15, badge: 'Bậc thầy định khung', scriptTitle: 'Mẫu câu định khung lợi ích (demo)', script: 'Chọn gói năm giúp đội anh khóa sẵn ngân sách cố định và tiết kiệm ngay [X giờ/tuần hoặc X tháng phí] ngay từ tháng đầu.', tribe: 'Demo: 77% chọn Positive Frame khi trình bày gói năm.' },
-    investType: 'note',
-    investPrompt: 'Ghi chú lại 1 câu định khung lợi ích cho sản phẩm SaaS của bạn.'
+    reward: { points: 15, scriptTitle: 'Mẫu câu định khung lợi ích gói năm', script: 'Chọn gói năm giúp đội anh khóa sẵn ngân sách cố định và tiết kiệm ngay [X giờ/tuần hoặc X tháng phí] ngay từ tháng đầu.', benchmark: 'Tham khảo: 77% chọn định khung lợi ích khi báo giá gói năm.' },
+    investType: 'note', investPrompt: 'Viết thử 1 câu định khung lợi ích cho gói sản phẩm bạn đang bán:'
   },
   {
-    id: 'M3.4', module: 'M3', role: 'rep', hasVideo: true, isFullDoc: false,
-    formatLabel: 'Video AI phễu + Audio TTS + Micro-Quiz', duration: '~2.5 phút',
-    triggerLabel: 'Kịch bản 2: Tập trung 1 phân khúc khách hàng',
-    sourceRef: 'Giáo trình Negotiation (Lewicki - Email); MIT Class 8',
+    id: 'M3.4', module: 'M3', role: 'rep', hasVideo: true, minutes: 4,
+    formatLabel: 'Bài đọc · Video AI · Bài tập', sourceRef: 'Negotiation (Lewicki - Email); MIT Class 8',
     title: 'Quy tắc chuyển kênh khi khách ép giá qua Chat/Email',
     pain: 'Khách nhắn tin Zalo/Email ép giá gay gắt, sales nhắn tin đôi co lại làm tình hình căng thẳng và bế tắc.',
-    audioScript: '(Bản demo) Kênh chữ thiếu ngữ điệu và ánh mắt nên rất dễ gây đối đầu. Khi bị ép giá qua Zalo hoặc Email, không mặc cả sâu bằng chữ — hãy chuyển kênh sang cuộc gọi 5 phút hoặc hẹn gặp cafe.',
+    audioScript: 'Kênh chữ thiếu ngữ điệu và ánh mắt nên rất dễ gây đối đầu. Khi bị ép giá qua Zalo hoặc Email, không mặc cả sâu bằng chữ — hãy chuyển kênh sang cuộc gọi 5 phút hoặc hẹn gặp cafe.',
     recap: ['Không mặc cả sâu qua tin nhắn chữ.', 'Chuyển ngay sang gọi điện / gặp mặt.'],
     quiz: {
-      q: 'Khách nhắn Zalo: "Giảm 20% thì gửi hợp đồng, không thì thôi". Phản hồi đầu tiên của bạn qua tin nhắn nên là gì?',
+      q: 'Khách nhắn Zalo: "Giảm 20% thì gửi hợp đồng, không thì thôi". Phản hồi đầu tiên qua tin nhắn nên là gì?',
       best: 'C',
       opts: [
         { k: 'A', t: 'Nhắn giải thích dài 3 đoạn về giá trị phần mềm và lý do không giảm.', fb: 'Càng đôi co bằng chữ càng dễ khiến câu chuyện căng thẳng.' },
         { k: 'B', t: 'Nhắn "Ok anh để em xin 15% xem sao".', fb: 'Mất thế chủ động ngay từ tin nhắn đầu tiên.' },
-        { k: 'C', t: 'Nhắn ngắn gọn ghi nhận đề xuất và xin cuộc gọi 5 phút để trao đổi phương án gói phù hợp hơn.', fb: 'Chính xác! Đưa đàm phán về kênh có giọng nói giúp hạ nhiệt và mở thêm phương án.' }
+        { k: 'C', t: 'Nhắn ngắn gọn ghi nhận đề xuất và xin cuộc gọi 5 phút để trao đổi phương án gói phù hợp hơn.', fb: 'Chính xác. Đưa đàm phán về kênh có giọng nói giúp hạ nhiệt và mở thêm phương án.' }
       ]
     },
-    reward: { points: 20, badge: 'Điều hướng kênh chuẩn', scriptTitle: 'Mẫu tin nhắn kéo từ Chat sang Cuộc gọi (demo)', script: 'Em nhận được đề xuất của anh rồi ạ. Để em tìm cách tối ưu gói hợp lý nhất mà không cắt mất phần hỗ trợ đội anh cần, mình trao đổi nhanh qua điện thoại 5 phút lúc 3h chiều nay nhé?', tribe: 'Demo: 85% tránh được bế tắc khi kéo đàm phán khỏi Zalo/Email.' },
-    investType: 'save',
-    investPrompt: 'Lưu mẫu tin nhắn "Kéo khách từ Chat sang Cuộc gọi" vào thư viện.'
+    reward: { points: 20, scriptTitle: 'Mẫu tin nhắn kéo từ Chat sang Cuộc gọi', script: 'Em nhận được đề xuất của anh rồi ạ. Để em tìm cách tối ưu gói hợp lý nhất mà không cắt mất phần hỗ trợ đội anh cần, mình trao đổi nhanh qua điện thoại 5 phút lúc 3h chiều nay nhé?', benchmark: 'Tham khảo: 85% tránh được bế tắc khi kéo đàm phán khỏi tin nhắn.' },
+    investType: 'save', investPrompt: 'Lưu mẫu tin nhắn chuyển kênh vào Sổ tay & Tài liệu để sao chép nhanh khi cần.'
   },
   {
-    id: 'M4.1', module: 'M4', role: 'rep', hasVideo: false, isFullDoc: false,
-    formatLabel: 'Audio TTS + Micro-Quiz', duration: '~2 phút',
-    triggerLabel: 'Kịch bản 3: Lịch họp dày & task quá hạn',
-    sourceRef: 'Giáo trình Negotiation (Lewicki - Closing)',
+    id: 'M4.1', module: 'M4', role: 'rep', hasVideo: false, minutes: 3,
+    formatLabel: 'Bài đọc · Audio · Bài tập', sourceRef: 'Negotiation (Lewicki - Closing)',
     title: 'Chốt Lựa chọn (Either-Or / Alternative Close)',
     pain: 'Khách lưỡng lự không chịu chốt sau nhiều buổi tư vấn, làm chu kỳ bán hàng kéo dài và trễ hạn công việc.',
-    audioScript: '(Bản demo) Thay vì hỏi "anh quyết định chưa", hãy đưa đề nghị cuối dưới dạng 2 phương án có điều kiện đi kèm — chỉ giảm phí hoặc tặng thêm dịch vụ nếu khách thanh toán sớm hoặc ký hợp đồng năm.',
+    audioScript: 'Thay vì hỏi "anh quyết định chưa", hãy đưa đề nghị cuối dưới dạng 2 phương án có điều kiện đi kèm — chỉ giảm phí hoặc tặng thêm dịch vụ nếu khách thanh toán sớm hoặc ký hợp đồng năm.',
     recap: ['Đưa 2 phương án đều có lợi cho cả hai.', 'Ưu đãi luôn gắn điều kiện đi kèm.'],
     quiz: {
       q: 'Chọn câu chốt "Either-Or" hợp lý nhất khi khách muốn giảm giá gói 6 tháng.',
       best: 'A',
       opts: [
-        { k: 'A', t: '"Anh muốn giữ gói 6 tháng theo đơn giá chuẩn, hay chuyển sang gói năm để nhận hỗ trợ setup miễn phí và tiết kiệm 2 tháng?"', fb: 'Chính xác! Cả hai lựa chọn đều đẩy deal đi tới quyết định rõ ràng.' },
+        { k: 'A', t: '"Anh muốn giữ gói 6 tháng theo đơn giá chuẩn, hay chuyển sang gói năm để nhận hỗ trợ setup miễn phí và tiết kiệm 2 tháng?"', fb: 'Chính xác. Cả hai lựa chọn đều đẩy deal đi tới quyết định rõ ràng.' },
         { k: 'B', t: '"Anh cân nhắc thêm xem cuối tháng có chốt được không nhé."', fb: 'Câu mở rộng khiến deal bị trôi thêm.' },
         { k: 'C', t: '"Nếu anh không chốt hôm nay thì giá sẽ tăng."', fb: 'Tạo cảm giác ép buộc giả.' }
       ]
     },
-    reward: { points: 15, badge: 'Chốt gọn Either-Or', scriptTitle: 'Mẫu câu Either-Or (demo)', script: 'Để đội anh bắt đầu kịp tuần sau, bên em có 2 hướng: (1) Gói chuẩn 6 tháng linh hoạt, hoặc (2) Gói năm kèm miễn phí onboarding. Anh thấy hướng nào tiện cho đội mình hơn ạ?', tribe: 'Demo: 79% rút ngắn vòng chốt khi chuyển từ câu hỏi mở sang Either-Or.' },
-    investType: 'note',
-    investPrompt: 'Chọn kỹ thuật Chốt Lựa chọn để áp dụng cho cuộc họp sắp tới.'
+    reward: { points: 15, scriptTitle: 'Mẫu câu Either-Or chốt nhẹ nhàng', script: 'Để đội anh bắt đầu kịp tuần sau, bên em có 2 hướng: (1) Gói chuẩn 6 tháng linh hoạt, hoặc (2) Gói năm kèm miễn phí onboarding. Anh thấy hướng nào tiện cho đội mình hơn ạ?', benchmark: 'Tham khảo: 79% rút ngắn vòng chốt khi đổi từ câu hỏi mở sang Either-Or.' },
+    investType: 'note', investPrompt: 'Ghi nhanh 2 lựa chọn bạn sẽ đưa ra cho deal sắp tới:'
   },
   {
-    id: 'M4.2', module: 'M4', role: 'rep', hasVideo: false, isFullDoc: false,
-    formatLabel: 'Audio TTS + Micro-Quiz', duration: '~2 phút',
-    triggerLabel: 'Kịch bản 3: Lịch họp dày & task quá hạn',
-    sourceRef: 'Giáo trình Negotiation (Lewicki - Closing)',
+    id: 'M4.2', module: 'M4', role: 'rep', hasVideo: false, minutes: 3,
+    formatLabel: 'Bài đọc · Audio · Bài tập', sourceRef: 'Negotiation (Lewicki - Closing)',
     title: 'Chốt Giả định (Assumption Close)',
     pain: 'Khách đã ưng giải pháp nhưng sales vẫn hỏi câu đóng mở rộng ("Anh chị về cân nhắc thêm nhé") khiến deal bị trôi.',
-    audioScript: '(Bản demo) Khi khách đã có đủ lựa chọn phù hợp và thể hiện tín hiệu tích cực, hãy giả định họ đã sẵn sàng đồng ý để chuyển thẳng sang thống nhất ngày triển khai và lịch thanh toán.',
+    audioScript: 'Khi khách đã có đủ lựa chọn phù hợp và thể hiện tín hiệu tích cực, hãy giả định họ đã sẵn sàng đồng ý để chuyển thẳng sang thống nhất ngày triển khai và lịch thanh toán.',
     recap: ['Chỉ dùng khi đã có tín hiệu tích cực.', 'Chuyển thẳng sang ngày kickoff / lịch thanh toán.'],
     quiz: {
       q: 'Khách gật đầu hài lòng với gói Pro sau khi giải quyết xong thắc mắc kỹ thuật. Câu chuyển tiếp nào là Chốt Giả định chuẩn?',
       best: 'B',
       opts: [
         { k: 'A', t: '"Vậy anh cứ bàn lại với công ty rồi nhắn em sau nhé."', fb: 'Tự tạo độ trễ khi khách đã sẵn sàng.' },
-        { k: 'B', t: '"Tuyệt quá, vậy để em gửi bản xác nhận gói Pro — bên anh tiện kickoff triển khai vào sáng thứ Ba hay sáng thứ Tư tuần sau ạ?"', fb: 'Chính xác! Bạn dẫn tự nhiên sang bước thực thi mà không tạo áp lực.' },
+        { k: 'B', t: '"Tuyệt quá, vậy để em gửi bản xác nhận gói Pro — bên anh tiện kickoff triển khai vào sáng thứ Ba hay sáng thứ Tư tuần sau ạ?"', fb: 'Chính xác. Bạn dẫn tự nhiên sang bước thực thi mà không tạo áp lực.' },
         { k: 'C', t: '"Anh thấy phần mềm bên em có được 8/10 điểm không?"', fb: 'Kéo khách quay lại đánh giá thay vì hành động.' }
       ]
     },
-    reward: { points: 15, badge: 'Dẫn nhịp kickoff', scriptTitle: 'Mẫu câu Chốt Giả định (demo)', script: 'Nếu phần kỹ thuật đã khớp hết rồi, em tạo tài khoản pilot trước để đội anh dùng thử thứ Hai tới nhé — em gửi hợp đồng qua email cũ hay email mới ạ?', tribe: 'Demo: 75% áp dụng hiệu quả sau khi khách xác nhận hết rào cản kỹ thuật.' },
-    investType: 'note',
-    investPrompt: 'Chọn 1 deal đang ở giai đoạn cuối trên app để áp dụng câu Chốt Giả định.'
+    reward: { points: 15, scriptTitle: 'Mẫu câu Chốt Giả định', script: 'Nếu phần kỹ thuật đã khớp hết rồi, em tạo tài khoản pilot trước để đội anh dùng thử thứ Hai tới nhé — em gửi hợp đồng qua email cũ hay email mới ạ?', benchmark: 'Tham khảo: 75% áp dụng hiệu quả sau khi khách hết rào cản kỹ thuật.' },
+    investType: 'note', investPrompt: 'Ghi lại deal đang sẵn sàng để bạn áp dụng câu Chốt Giả định tuần này:'
   },
   {
-    id: 'M4.3', module: 'M4', role: 'rep', hasVideo: false, isFullDoc: false,
-    formatLabel: 'Audio TTS + Micro-Quiz', duration: '~2 phút',
-    triggerLabel: 'Kịch bản 3: Lịch họp dày & task quá hạn',
-    sourceRef: 'Giáo trình Negotiation (Lewicki - Closing & Exploding Offers)',
-    title: 'Đối phó đòi hỏi phút chót & Đề nghị có hạn chót (Exploding Offer)',
+    id: 'M4.3', module: 'M4', role: 'rep', hasVideo: false, minutes: 3,
+    formatLabel: 'Bài đọc · Audio · Bài tập', sourceRef: 'Negotiation (Lewicki - Exploding Offers)',
+    title: 'Đối phó đòi hỏi phút chót & Đề nghị có hạn chót',
     pain: 'Sắp ký thì khách bất ngờ đòi thêm ưu đãi phút chót hoặc ra tối hậu thư "chỉ chốt đến trưa mai" khiến sales hoảng loạn nhượng bộ.',
-    audioScript: '(Bản demo) Trước khi ra đề nghị cuối, luôn kiểm tra thẩm quyền quyết định. Nếu gặp yêu cầu phát sinh phút chót hoặc hạn chót gấp, giữ bình tĩnh tách cảm xúc khỏi đề nghị và kiểm tra xem đó là hạn thật hay chiến thuật gây áp lực.',
-    recap: ['Xác nhận thẩm quyền trước đề nghị cuối.', 'Bình tĩnh soi rõ hạn chót thật hay chiến thuật.'],
+    audioScript: 'Trước khi ra đề nghị cuối, luôn kiểm tra thẩm quyền quyết định. Nếu gặp yêu cầu phát sinh phút chót hoặc hạn chót gấp, giữ bình tĩnh tách cảm xúc khỏi đề nghị và kiểm tra xem đó là hạn thật hay chiến thuật gây áp lực.',
+    recap: ['Xác nhận thẩm quyền trước đề nghị cuối.', 'Bình tĩnh kiểm tra hạn chót thật hay chiến thuật.'],
     quiz: {
       q: 'Ngay trước giờ ký hợp đồng, người phụ trách mua hàng nhắn thêm yêu cầu miễn phí 3 tháng sử dụng. Bạn xử lý thế nào?',
       best: 'C',
       opts: [
         { k: 'A', t: 'Đồng ý ngay cho xong vì ngại kéo dài thêm.', fb: 'Tạo tiền lệ xấu và mất sạch biên lợi nhuận.' },
         { k: 'B', t: 'Bực mình từ chối ngay lập tức và dọa hủy thỏa thuận.', fb: 'Dễ phá vỡ công sức cả hai bên trước đó.' },
-        { k: 'C', t: 'Bình tĩnh nhắc lại gói hai bên đã thống nhất, xác nhận xem yêu cầu mới đến từ ai có thẩm quyền và đề xuất điều kiện đổi tương ứng nếu cần.', fb: 'Chính xác! Giữ nhịp điềm tĩnh giúp chặn kỹ thuật "cắn thêm phút chót".' }
+        { k: 'C', t: 'Bình tĩnh nhắc lại gói hai bên đã thống nhất, xác nhận xem yêu cầu mới đến từ ai có thẩm quyền và đề xuất điều kiện đổi tương ứng nếu cần.', fb: 'Chính xác. Giữ nhịp điềm tĩnh giúp chặn yêu cầu phát sinh phút chót.' }
       ]
     },
-    reward: { points: 15, badge: 'Vững vàng phút chót', scriptTitle: 'Checklist trước giờ ký (demo)', script: '1. Ai có thẩm quyền ký cuối?\n2. Điều khoản đã chốt có thay đổi phút chót không?\n3. Nếu có yêu cầu mới → đổi điều kiện gì tương xứng?', tribe: 'Demo: 80% giữ được điều khoản gốc nhờ hỏi rõ thẩm quyền trước.' },
-    investType: 'save',
-    investPrompt: 'Lưu checklist kiểm tra thẩm quyền & rà soát điều khoản trước khi ký.'
+    reward: { points: 15, scriptTitle: 'Checklist trước giờ ký hợp đồng', script: '1. Ai có thẩm quyền ký cuối?\n2. Điều khoản đã chốt có thay đổi phút chót không?\n3. Nếu có yêu cầu mới → đổi điều kiện gì tương xứng?', benchmark: 'Tham khảo: 80% giữ được điều khoản gốc nhờ hỏi rõ thẩm quyền trước.' },
+    investType: 'save', investPrompt: 'Lưu checklist kiểm tra thẩm quyền vào Sổ tay & Tài liệu.'
   },
   {
-    id: 'M4.4', module: 'M4', role: 'manager', hasVideo: false, isFullDoc: false,
-    formatLabel: 'Audio TTS + Micro-Quiz', duration: '~2 phút',
-    triggerLabel: 'Sau cuộc họp lớn / Review đội ngũ',
-    sourceRef: 'Giáo trình Negotiation (Lewicki - Reflection)',
+    id: 'M4.4', module: 'M4', role: 'manager', hasVideo: false, minutes: 3,
+    formatLabel: 'Bài đọc · Audio · Bài tập', sourceRef: 'Negotiation (Lewicki - Reflection)',
     title: 'Rà soát nhanh 3 câu hỏi sau mỗi ca lớn',
     pain: 'Quản lý muốn huấn luyện đội ngũ nhưng không có thời gian họp dài, hoặc chỉ trích cảm tính khi nhân viên mất deal.',
-    audioScript: '(Bản demo) Thay vì mổ xẻ cảm tính hay họp dài dòng, quản lý chỉ cần dành 5 phút cùng nhân viên đi qua đúng 3 câu hỏi phản tư: Chuyện gì đã xảy ra? Tại sao lại như vậy? Và rút ra bài học gì cho lần tới?',
+    audioScript: 'Thay vì mổ xẻ cảm tính hay họp dài dòng, quản lý chỉ cần dành 5 phút cùng nhân viên đi qua đúng 3 câu hỏi phản tư: Chuyện gì đã xảy ra? Tại sao lại như vậy? Và rút ra bài học gì cho lần tới?',
     recap: ['1. Chuyện gì đã xảy ra?', '2. Tại sao lại như vậy?', '3. Rút ra gì cho lần tới?'],
     quiz: {
       q: 'Khi nhân viên vừa trượt một deal SaaS lớn vì bị ép giá qua Zalo, quản lý nên bắt đầu buổi coaching 5 phút bằng câu hỏi nào?',
       best: 'A',
       opts: [
-        { k: 'A', t: '"Mình nhìn lại theo sự kiện nhé: ngay trước lúc khách ép giá qua Zalo, điều gì đã diễn ra?"', fb: 'Chính xác! Bắt đầu bằng dữ kiện khách quan giúp nhân viên không phòng thủ.' },
+        { k: 'A', t: '"Mình nhìn lại theo sự kiện nhé: ngay trước lúc khách ép giá qua Zalo, điều gì đã diễn ra?"', fb: 'Chính xác. Bắt đầu bằng dữ kiện khách quan giúp nhân viên không phòng thủ.' },
         { k: 'B', t: '"Sao em lại nhắn đôi co trên Zalo thiếu kinh nghiệm thế?"', fb: 'Chỉ trích cảm tính khiến nhân viên đóng lại.' },
         { k: 'C', t: '"Thôi bỏ qua đi, tập trung kiếm deal mới."', fb: 'Mất cơ hội chuyển hóa thất bại thành phản xạ.' }
       ]
     },
-    reward: { points: 20, badge: 'Huấn luyện viên sắc bén', scriptTitle: 'Mẫu 3 câu hỏi phản tư 5 phút (demo)', script: '1. Sự kiện: Chuyện gì đã xảy ra?\n2. Nguyên nhân: Tại sao lại như vậy?\n3. Cải thiện: Lần tới mình đổi đúng 1 điều gì?', tribe: 'Demo: 82% quản lý dùng khung 3 câu hỏi thấy buổi review ngắn gọn hơn hẳn.' },
-    investType: 'note',
-    investPrompt: 'Tạo ghi chú phản tư 3 câu hỏi cho 1 deal quan trọng tuần này.'
+    reward: { points: 20, scriptTitle: 'Mẫu 3 câu hỏi phản tư 5 phút', script: '1. Sự kiện: Chuyện gì đã xảy ra?\n2. Nguyên nhân: Tại sao lại như vậy?\n3. Cải thiện: Lần tới mình đổi đúng 1 điều gì?', benchmark: 'Tham khảo: 82% quản lý thấy buổi review ngắn gọn hơn với khung 3 câu hỏi.' },
+    investType: 'note', investPrompt: 'Ghi chú lại 1 tình huống bạn muốn cùng đội xem lại tuần này:'
   }
 ];
 
 let learnState = {
   points: 0,
-  badges: [],
-  completed: {},      // { M1.1: { completedAt, reviewDue, rpPct, planB, dealId, note } }
-  awardedQuiz: {},    // { M1.1: true }
-  savedScripts: []    // [{ lessonId, title, text, savedAt }]
+  completed: {},       // { M1.1: { completedAt, reviewDue, reviewDueISO, rpPct, planB, dealId, note } }
+  itemDone: {},        // { 'M1.1:read': true, 'M1.1:media': true, 'M1.1:quiz': true }
+  savedScripts: [],    // [{ lessonId, title, text, savedAt }]
+  notes: {},           // { M1.1: '...' }
+  draftPick: {},       // { M1.1: 'B' }
+  quizResults: {},     // { M1.1: { pick: 'B', ok: true, at: '...' } }
+  activeDates: [],     // ['2026-12-31']
+  minutesLearned: 0,
+  todayGoalOpen: true,
+  hideGoalBanner: false
 };
 
 const learnUI = {
-  role: 'all',
-  module: 'all',
+  hubTab: 'explore',      // explore | learning | completed | library
+  goal: 'all',
+  modFilter: 'all',
   query: '',
-  triggerId: 'pre_meeting',
+  calOffset: 0,
+  step: 'read',           // read | media | quiz_cover | quiz_attempt
+  rightTab: '',           // '' | transcript | notes | files
+  mobSylOpen: false,
+  openModules: { M1: true, M2: false, M3: false, M4: false },
   lang: 'vi',
-  picks: {},          // { M1.1: 'B' }
-  repeatPick: '',
-  showTranscript: false,
-  showRepeatDemo: false,
-  planBPick: {},      // { M1.1: '...' }
+  planBPick: {},
+  commitChecked: true,
+  liked: {},
   ttsPlaying: false,
   ttsRate: 1,
   ttsSec: 0,
@@ -5732,19 +6051,37 @@ const learnUI = {
   ttsTimer: null
 };
 
+function isoDate(d) {
+  const dt = d || new Date();
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, '0');
+  const day = String(dt.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + day;
+}
+
+function addDaysISO(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return isoDate(d);
+}
+
 function loadLearnState() {
   try {
     const raw = localStorage.getItem(LEARN_KEY);
     if (!raw) return;
-    const saved = JSON.parse(raw);
-    if (saved && typeof saved === 'object') {
-      learnState = {
-        points: Number(saved.points) || 0,
-        badges: Array.isArray(saved.badges) ? saved.badges : [],
-        completed: saved.completed && typeof saved.completed === 'object' ? saved.completed : {},
-        awardedQuiz: saved.awardedQuiz && typeof saved.awardedQuiz === 'object' ? saved.awardedQuiz : {},
-        savedScripts: Array.isArray(saved.savedScripts) ? saved.savedScripts : []
-      };
+    const s = JSON.parse(raw);
+    if (s && typeof s === 'object') {
+      learnState.points = Number(s.points) || 0;
+      learnState.completed = s.completed && typeof s.completed === 'object' ? s.completed : {};
+      learnState.itemDone = s.itemDone && typeof s.itemDone === 'object' ? s.itemDone : {};
+      learnState.savedScripts = Array.isArray(s.savedScripts) ? s.savedScripts : [];
+      learnState.notes = s.notes && typeof s.notes === 'object' ? s.notes : {};
+      learnState.draftPick = s.draftPick && typeof s.draftPick === 'object' ? s.draftPick : {};
+      learnState.quizResults = s.quizResults && typeof s.quizResults === 'object' ? s.quizResults : {};
+      learnState.activeDates = Array.isArray(s.activeDates) ? s.activeDates : [];
+      learnState.minutesLearned = Number(s.minutesLearned) || 0;
+      learnState.todayGoalOpen = s.todayGoalOpen !== false;
+      learnState.hideGoalBanner = !!s.hideGoalBanner;
     }
   } catch (e) {}
 }
@@ -5753,46 +6090,118 @@ function saveLearnState() {
   try { localStorage.setItem(LEARN_KEY, JSON.stringify(learnState)); } catch (e) {}
 }
 
-function resetLearnDemo() {
-  stopLearnTTS();
-  learnState = { points: 0, badges: [], completed: {}, awardedQuiz: {}, savedScripts: [] };
-  learnUI.picks = {};
-  learnUI.planBPick = {};
-  learnUI.repeatPick = '';
-  saveLearnState();
-  const modal = document.getElementById('learnLibBackdrop');
-  if (modal) modal.remove();
-  render();
-  showToast('Đã đặt lại dữ liệu demo học tập');
+function markActiveToday(mins) {
+  const today = isoDate();
+  if (!learnState.activeDates.includes(today)) learnState.activeDates.push(today);
+  if (mins) learnState.minutesLearned += mins;
 }
 
-function getLessonTextView(ls) {
-  if (ls.id === 'M1.1' && learnUI.lang === 'en' && ls.en) {
-    return {
-      title: ls.en.title,
-      pain: ls.en.pain,
-      audioScript: ls.en.audioScript,
-      recap: ls.en.recap,
-      quiz: ls.en.quiz
-    };
+function markItemDone(lessonId, itemKey, mins) {
+  const key = lessonId + ':' + itemKey;
+  if (!learnState.itemDone[key]) {
+    learnState.itemDone[key] = true;
+    markActiveToday(mins || 1);
+    saveLearnState();
   }
+}
+
+function lessonItemsDoneCount(lessonId) {
+  let c = 0;
+  if (learnState.itemDone[lessonId + ':read']) c++;
+  if (learnState.itemDone[lessonId + ':media']) c++;
+  if (learnState.itemDone[lessonId + ':quiz']) c++;
+  return c;
+}
+
+function moduleProgress(modId) {
+  const items = LEARN_LESSONS.filter(x => x.module === modId);
+  const totalParts = items.length * 3;
+  let doneParts = 0;
+  let doneLessons = 0;
+  items.forEach(ls => {
+    doneParts += lessonItemsDoneCount(ls.id);
+    if (learnState.completed[ls.id]) doneLessons++;
+  });
   return {
-    title: ls.title,
-    pain: ls.pain,
-    audioScript: ls.audioScript,
-    recap: ls.recap,
-    quiz: ls.quiz
+    totalLessons: items.length,
+    doneLessons,
+    pct: totalParts ? Math.round((doneParts / totalParts) * 100) : 0
   };
 }
 
-function openLesson(id) {
+function nextPendingForLesson(ls) {
+  if (!learnState.itemDone[ls.id + ':read']) return { step: 'read', label: 'Bài đọc · 1 phút', title: 'Tình huống thực tế', icon: LRN_IC.read };
+  if (!learnState.itemDone[ls.id + ':media']) return { step: 'media', label: (ls.hasVideo ? 'Video AI' : 'Audio') + ' · 2 phút', title: 'Nguyên tắc cốt lõi', icon: LRN_IC.playCircle };
+  if (!learnState.itemDone[ls.id + ':quiz']) return { step: 'quiz_cover', label: 'Bài tập · 1 phút', title: 'Bài kiểm tra nhanh', icon: LRN_IC.quiz };
+  return { step: 'read', label: 'Đã hoàn thành', title: 'Ôn lại toàn bộ bài', icon: LRN_IC.check };
+}
+
+function todayItemsCompleted() {
+  return Object.keys(learnState.itemDone).length;
+}
+
+function lrnCoverArtHTML(art, kicker, label, badge) {
+  const themes = {
+    M1: '<rect width="320" height="180" fill="#13294B"/><circle cx="275" cy="40" r="88" fill="#1E4B8F" opacity=".55"/><path d="M0 148 L120 92 L220 132 L320 74 L320 180 L0 180 Z" fill="#0F203D" opacity=".8"/><rect x="232" y="34" width="54" height="6" rx="3" fill="#60A5FA" opacity=".6"/><rect x="232" y="48" width="38" height="6" rx="3" fill="#93C5FD" opacity=".35"/>',
+    M2: '<rect width="320" height="180" fill="#0F3D3E"/><circle cx="268" cy="70" r="76" fill="none" stroke="#2DD4BF" stroke-width="1.5" opacity=".28"/><circle cx="268" cy="70" r="48" fill="none" stroke="#2DD4BF" stroke-width="1.5" opacity=".45"/><circle cx="268" cy="70" r="20" fill="#14B8A6" opacity=".5"/><path d="M0 180 Q110 110 220 155 T320 120 L320 180 Z" fill="#0A2B2C" opacity=".85"/>',
+    M3: '<rect width="320" height="180" fill="#163268"/><rect x="200" y="96" width="32" height="84" rx="4" fill="#3B82F6" opacity=".35"/><rect x="240" y="64" width="32" height="116" rx="4" fill="#60A5FA" opacity=".45"/><rect x="280" y="34" width="28" height="146" rx="4" fill="#93C5FD" opacity=".35"/><circle cx="48" cy="36" r="64" fill="#2563EB" opacity=".22"/>',
+    M4: '<rect width="320" height="180" fill="#1F2937"/><circle cx="266" cy="84" r="68" fill="#374151" opacity=".55"/><circle cx="266" cy="84" r="42" fill="none" stroke="#F59E0B" stroke-width="2" opacity=".6"/><path d="M250 84 L262 96 L284 72" fill="none" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
+  return '<div class="cr-cover">' +
+    '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + (themes[art] || themes.M1) + '</svg>' +
+    (badge ? '<span class="cr-cover-badge">' + esc(badge) + '</span>' : '') +
+    '<div class="cr-cover-text">' +
+      '<span class="cr-cover-kicker">' + esc(kicker) + '</span>' +
+      '<div class="cr-cover-label">' + esc(label) + '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function getLessonTextView(ls) {
+  if (ls.id === 'M1.1' && learnUI.lang === 'en' && ls.en) return ls.en;
+  return ls;
+}
+
+/* Navigation handlers */
+function setLearnHubTab(tab) {
+  learnUI.hubTab = tab;
+  render(false);
+  window.scrollTo(0, 0);
+}
+
+function setLearnGoal(g) {
+  learnUI.goal = g;
+  learnUI.modFilter = g;
+  render(false);
+}
+
+function dismissLearnGoalBanner() {
+  learnState.hideGoalBanner = true;
+  saveLearnState();
+  render(false);
+}
+
+function setLearnModFilter(m) {
+  learnUI.modFilter = m;
+  render(false);
+}
+
+function onLearnSearch(val) {
+  learnUI.query = val;
+  const wrap = document.getElementById('crLessonsGrid');
+  if (wrap) wrap.innerHTML = renderExploreLessonsGridHTML();
+}
+
+function openLesson(id, startStep) {
   const ls = LEARN_LESSONS.find(x => x.id === id);
   if (!ls) return;
   stopLearnTTS();
   learnUI.lang = 'vi';
-  learnUI.showTranscript = false;
-  learnUI.showRepeatDemo = false;
-  learnUI.repeatPick = '';
+  learnUI.step = startStep || 'read';
+  learnUI.rightTab = '';
+  learnUI.mobSylOpen = false;
+  learnUI.openModules = { M1: false, M2: false, M3: false, M4: false };
+  learnUI.openModules[ls.module] = true;
   state.tab = 'learn';
   state.screen = 'lesson';
   state.learnLessonId = id;
@@ -5809,418 +6218,697 @@ function backFromLesson() {
   window.scrollTo(0, 0);
 }
 
-function setLearnTrigger(id) {
-  learnUI.triggerId = id;
-  const y = window.scrollY;
+function selectPlayerItem(lessonId, step) {
+  stopLearnTTS();
+  const ls = LEARN_LESSONS.find(x => x.id === lessonId);
+  if (!ls) return;
+  state.learnLessonId = lessonId;
+  learnUI.step = step;
+  learnUI.mobSylOpen = false;
+  learnUI.openModules[ls.module] = true;
+  if (step === 'quiz_attempt') learnUI.rightTab = '';
   render(false);
-  requestAnimationFrame(() => window.scrollTo(0, y));
+  window.scrollTo(0, 0);
 }
 
-function setLearnRole(role) {
-  learnUI.role = role;
-  const y = window.scrollY;
+function togglePlayerModule(modId) {
+  learnUI.openModules[modId] = !learnUI.openModules[modId];
   render(false);
-  requestAnimationFrame(() => window.scrollTo(0, y));
 }
 
-function setLearnModule(mod) {
-  learnUI.module = mod;
-  const y = window.scrollY;
+function toggleTodayGoal() {
+  learnState.todayGoalOpen = !learnState.todayGoalOpen;
+  saveLearnState();
   render(false);
-  requestAnimationFrame(() => window.scrollTo(0, y));
 }
 
-function onLearnSearch(val) {
-  learnUI.query = val;
-  const wrap = document.getElementById('lrnListWrap');
-  if (wrap) wrap.innerHTML = renderLearnListHTML();
+function toggleRightTab(tab) {
+  learnUI.rightTab = learnUI.rightTab === tab ? '' : tab;
+  render(false);
 }
 
-function filteredLearnLessons() {
-  const q = (learnUI.query || '').trim().toLowerCase();
-  return LEARN_LESSONS.filter(ls => {
-    if (learnUI.role !== 'all' && ls.role !== learnUI.role) return false;
-    if (learnUI.module !== 'all' && ls.module !== learnUI.module) return false;
-    if (q) {
-      const hay = (ls.id + ' ' + ls.title + ' ' + ls.pain + ' ' + ls.triggerLabel + ' ' + ls.sourceRef).toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-}
-
-function renderLearnListHTML() {
-  const list = filteredLearnLessons();
-  if (!list.length) {
-    return '<div class="card empty">Không tìm thấy bài học phù hợp. Thử xóa từ khóa hoặc chọn lại bộ lọc.</div>';
-  }
-  const mods = LEARN_MODULES.filter(m => list.some(ls => ls.module === m.id));
-  return mods.map(m => {
-    const items = list.filter(ls => ls.module === m.id);
-    const doneCnt = items.filter(ls => !!learnState.completed[ls.id]).length;
-    return '<div class="lrn-mod-block">' +
-      '<div class="lrn-mod-head">' +
-        '<span class="lrn-mod-title">' + esc(m.name) + '</span>' +
-        '<span class="lrn-mod-count">' + doneCnt + '/' + items.length + ' hoàn tất</span>' +
-      '</div>' +
-      '<div class="lrn-grid">' +
-        items.map(ls => {
-          const isDone = !!learnState.completed[ls.id];
-          const roleTxt = ls.role === 'manager' ? 'Quản lý' : 'Sales';
-          return '<button type="button" class="lrn-card' + (isDone ? ' done' : '') + '" onclick="openLesson(\'' + ls.id + '\')">' +
-            '<div class="lrn-card-top">' +
-              '<span class="lrn-code">' + esc(ls.id) + '</span>' +
-              '<span class="lrn-tag">' + roleTxt + '</span>' +
-              (ls.hasVideo ? '<span class="lrn-tag accent">' + IC.video + ' Video AI</span>' : '') +
-              (isDone ? '<span class="lrn-tag good">' + IC.check + ' Hoàn tất</span>' : (ls.isFullDoc ? '<span class="lrn-tag accent">Full VI/EN</span>' : '<span class="lrn-tag warn">Demo tóm tắt</span>')) +
-            '</div>' +
-            '<div class="lrn-card-title">' + esc(ls.title) + '</div>' +
-            '<div class="lrn-card-pain">' + esc(ls.pain.replace(/\n+/g, ' ')) + '</div>' +
-            '<div class="lrn-card-foot">' +
-              '<span>' + esc(ls.duration) + ' · ' + esc(ls.hasVideo ? 'Video + Audio + Quiz' : 'Audio + Quiz') + '</span>' +
-              '<span class="lrn-card-cta">' + (isDone ? 'Xem lại' : 'Bắt đầu') + ' ' + IC.chev + '</span>' +
-            '</div>' +
-          '</button>';
-        }).join('') +
-      '</div>' +
-    '</div>';
-  }).join('');
-}
-
-function renderLearnHub() {
-  const total = LEARN_LESSONS.length;
-  const doneIds = Object.keys(learnState.completed);
-  const doneCount = doneIds.length;
-  const repCount = LEARN_LESSONS.filter(x => x.role === 'rep').length;
-  const mgrCount = LEARN_LESSONS.filter(x => x.role === 'manager').length;
-
-  const upcomingDeal = deals.find(d => d.label === 'scheduled' || d.label === 'meeting');
-  const trig = LEARN_TRIGGERS.find(t => t.id === learnUI.triggerId) || LEARN_TRIGGERS[0];
-  const trigLesson = LEARN_LESSONS.find(x => x.id === trig.lessonId) || LEARN_LESSONS[0];
-  const trigReason = trig.reasonFn(upcomingDeal ? upcomingDeal.name : '');
-
-  const srNotice = doneCount > 0
-    ? '<div class="lrn-sr-bar">' +
-        '<div class="lrn-sr-txt"><b>Ôn lại chống quên (Spaced Repetition):</b> Bạn có ' + doneCount + ' bài đã lên lịch nhắc lại sau 3 ngày bằng câu hỏi tình huống biến thể.</div>' +
-        '<button type="button" class="btn btn-sm btn-secondary" onclick="openLesson(\'M1.1\')">Mở xem thử M1.1</button>' +
-      '</div>'
-    : '';
-
-  const modChips = [{ id: 'all', label: 'Tất cả (' + total + ')' }]
-    .concat(LEARN_MODULES.map(m => ({ id: m.id, label: m.id + ': ' + m.name.replace(/^Module\s+\d+:\s*/, '') })))
-    .map(c => '<button type="button" class="chip ' + (learnUI.module === c.id ? 'sel' : '') + '" onclick="setLearnModule(\'' + c.id + '\')">' + esc(c.label) + '</button>')
-    .join('');
-
-  return '<div class="page-head">' +
-      '<div><h1 class="page-title">Học nhanh</h1><p class="page-sub">Micro E-learning đàm phán B2B SaaS · 2 phút trước giờ gặp khách</p></div>' +
-      '<div class="lrn-head-acts">' +
-        '<button type="button" class="btn btn-secondary" onclick="openLearnLibraryModal()">' + IC.bookmark + ' Thư viện đã lưu (' + learnState.savedScripts.length + ')</button>' +
-      '</div>' +
-    '</div>' +
-
-    '<section class="lrn-trigger">' +
-      '<div class="lrn-trig-top">' +
-        '<span class="lrn-trig-badge">' + IC.clock + ' Gợi ý trong luồng công việc</span>' +
-        '<div class="lrn-trig-pills">' +
-          LEARN_TRIGGERS.map(t => '<button type="button" class="lrn-trig-pill ' + (t.id === trig.id ? 'active' : '') + '" onclick="setLearnTrigger(\'' + t.id + '\')">' + esc(t.label) + '</button>').join('') +
-        '</div>' +
-      '</div>' +
-      '<div class="lrn-trig-body">' +
-        '<div class="lrn-trig-main">' +
-          '<div class="lrn-trig-msg">' + esc(trig.push) + '</div>' +
-          '<div class="lrn-trig-sub">' + esc(trigReason) + ' · Đề xuất: <b>' + esc(trigLesson.id) + ' — ' + esc(trigLesson.title) + '</b></div>' +
-        '</div>' +
-        '<button type="button" class="btn btn-primary" onclick="openLesson(\'' + trigLesson.id + '\')">Mở bài ngay (' + esc(trigLesson.duration) + ') ' + IC.chev + '</button>' +
-      '</div>' +
-    '</section>' +
-
-    '<div class="lrn-stats">' +
-      '<div class="lrn-stat"><div class="lrn-stat-k">Tiến độ</div><div class="lrn-stat-v">' + doneCount + '/' + total + '</div><div class="lrn-stat-s">Bài đã hoàn tất</div></div>' +
-      '<div class="lrn-stat"><div class="lrn-stat-k">Điểm phản xạ</div><div class="lrn-stat-v">' + learnState.points + '</div><div class="lrn-stat-s">Thưởng Self (Quiz)</div></div>' +
-      '<div class="lrn-stat"><div class="lrn-stat-k">Huy hiệu</div><div class="lrn-stat-v">' + learnState.badges.length + '</div><div class="lrn-stat-s">Kỹ năng đã mở khóa</div></div>' +
-      '<div class="lrn-stat"><div class="lrn-stat-k">Đã lưu</div><div class="lrn-stat-v">' + learnState.savedScripts.length + '</div><div class="lrn-stat-s">Mẫu câu & checklist</div></div>' +
-    '</div>' +
-
-    srNotice +
-
-    '<div class="toolbar">' +
-      '<div class="search-box">' + IC.search + '<input class="search-input" value="' + esc(learnUI.query) + '" placeholder="Tìm mã bài, tình huống, kỹ năng…" oninput="onLearnSearch(this.value)"></div>' +
-      '<div class="seg" role="tablist" aria-label="Lọc vai trò">' +
-        '<button type="button" class="seg-btn ' + (learnUI.role === 'all' ? 'active' : '') + '" onclick="setLearnRole(\'all\')">Tất cả ' + total + '</button>' +
-        '<button type="button" class="seg-btn ' + (learnUI.role === 'rep' ? 'active' : '') + '" onclick="setLearnRole(\'rep\')">Sales ' + repCount + '</button>' +
-        '<button type="button" class="seg-btn ' + (learnUI.role === 'manager' ? 'active' : '') + '" onclick="setLearnRole(\'manager\')">Quản lý ' + mgrCount + '</button>' +
-      '</div>' +
-    '</div>' +
-    '<div class="lrn-mod-chips">' + modChips + '</div>' +
-    '<div id="lrnListWrap">' + renderLearnListHTML() + '</div>';
-}
-
-/* Lesson Player */
-function renderLessonPlayer() {
-  const ls = LEARN_LESSONS.find(x => x.id === state.learnLessonId);
-  if (!ls) { state.screen = 'root'; return renderLearnHub(); }
-
-  const v = getLessonTextView(ls);
-  const picked = learnUI.picks[ls.id] || '';
-  const hasPicked = !!picked;
-  const pickedOpt = hasPicked ? v.quiz.opts.find(o => o.k === picked) : null;
-  const isCorrect = picked === v.quiz.best;
-  const comp = learnState.completed[ls.id] || null;
-  const scriptSaved = learnState.savedScripts.some(s => s.lessonId === ls.id);
-
-  const curIdx = LEARN_LESSONS.findIndex(x => x.id === ls.id);
-  const prevLs = curIdx > 0 ? LEARN_LESSONS[curIdx - 1] : null;
-  const nextLs = curIdx < LEARN_LESSONS.length - 1 ? LEARN_LESSONS[curIdx + 1] : null;
-
-  const langToggle = ls.en
-    ? '<div class="seg">' +
-        '<button type="button" class="seg-btn ' + (learnUI.lang === 'vi' ? 'active' : '') + '" onclick="setLearnLang(\'vi\')">VI</button>' +
-        '<button type="button" class="seg-btn ' + (learnUI.lang === 'en' ? 'active' : '') + '" onclick="setLearnLang(\'en\')">EN</button>' +
-      '</div>'
-    : '';
-
-  const videoBlock = ls.hasVideo
-    ? '<div class="lrn-video-mock">' +
-        '<div class="lrn-video-thumb">' + IC.video + '<span>9:16 DEMO</span></div>' +
-        '<div class="lrn-video-info"><b>Video AI phễu minh họa (~45s)</b><span>Khung xem trước cho định dạng Video ngắn tạo bằng AI (chưa gắn file video thật trong bản prototype).</span></div>' +
-      '</div>'
-    : '';
-
-  const ttsPct = learnUI.ttsDur > 0 ? Math.min(100, Math.round((learnUI.ttsSec / learnUI.ttsDur) * 100)) : 0;
-
-  const rewardBlock = hasPicked
-    ? '<div class="ai-card lrn-reward">' + CORNERS +
-        '<div class="ai-head">' +
-          '<span class="ai-badge">' + IC.award + ' Phần thưởng biến thiên</span>' +
-          '<span class="ai-title-txt">Pha 3 · Hook Model</span>' +
-        '</div>' +
-        '<div class="lrn-reward-grid">' +
-          '<div class="lrn-rw-box"><div class="lrn-rw-lbl">Self · Năng lực</div>' +
-            (isCorrect || learnState.awardedQuiz[ls.id]
-              ? '<b>+' + ls.reward.points + ' điểm phản xạ</b> · Huy hiệu <i>"' + esc(ls.reward.badge) + '"</i>'
-              : 'Chọn đúng phương án tối ưu để mở khóa <b>+' + ls.reward.points + ' điểm</b> & huy hiệu <i>"' + esc(ls.reward.badge) + '"</i>.') +
-          '</div>' +
-          '<div class="lrn-rw-box"><div class="lrn-rw-lbl">Tribe · So sánh nhanh</div>' + esc(ls.reward.tribe) + '</div>' +
-        '</div>' +
-        '<div class="lrn-script-box">' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px">' +
-            '<span class="lrn-rw-lbl" style="margin:0">Hunt · Mở khóa ' + esc(ls.reward.scriptTitle) + '</span>' +
-            '<div style="display:flex;gap:6px">' +
-              '<button type="button" class="btn btn-sm btn-secondary" onclick="copyLearnScript(\'' + ls.id + '\', this)">' + IC.copy + ' Copy</button>' +
-              '<button type="button" class="btn btn-sm ' + (scriptSaved ? 'btn-secondary' : 'btn-ai') + '" onclick="toggleSaveLearnScript(\'' + ls.id + '\')">' + (scriptSaved ? IC.check + ' Đã lưu' : IC.bookmark + ' Lưu') + '</button>' +
-            '</div>' +
-          '</div>' +
-          '<div>' + esc(ls.reward.script) + '</div>' +
-        '</div>' +
-      '</div>'
-    : '';
-
-  let investBlock = '';
-  if (!hasPicked) {
-    investBlock = '<div class="lrn-locked">' + IC.lock + '<span><b>Phần 4 · Investment đang khóa:</b> Hoàn thành bài tập phản xạ phía trên và nhận phần thưởng trước để mở khóa bước áp dụng thực tế.</span></div>';
-  } else if (ls.investType === 'rp_deal') {
-    const pickedPlanB = learnUI.planBPick[ls.id] || (comp && comp.planB) || ls.planBOptions[0];
-    const rpVal = (comp && comp.rpPct) ? comp.rpPct : '';
-    const dealOpts = deals.slice(0, 6).map(d =>
-      '<option value="' + esc(d.id) + '" ' + ((comp && comp.dealId === d.id) ? 'selected' : '') + '>' + esc(d.name) + ' · ' + esc(LABELS[d.label] ? LABELS[d.label].name : d.label) + '</option>'
-    ).join('');
-
-    investBlock = '<section class="lrn-sec">' +
-      '<div class="lrn-sec-h"><span class="lrn-sec-k">Phần 4 · Bước đầu tư nhỏ (Investment)</span><span class="lrn-sec-time">10 giây</span></div>' +
-      '<p class="p" style="color:var(--ink);font-weight:500">' + esc(ls.investPrompt) + '</p>' +
-      '<div class="form-grid">' +
-        '<div class="field"><label class="lbl" for="lrnRpInput">Mức chiết khấu tối đa (%)</label><input id="lrnRpInput" type="number" min="0" max="100" class="input" placeholder="VD: 10" value="' + esc(rpVal) + '"></div>' +
-        '<div class="field"><label class="lbl" for="lrnDealSelect">Gắn vào cuộc gặp</label><select id="lrnDealSelect" class="input">' + dealOpts + '</select></div>' +
-        '<div class="field span-2"><label class="lbl">Phương án B nếu ca này không chốt</label>' +
-          '<div class="chips">' +
-            ls.planBOptions.map(opt => '<button type="button" class="chip ' + (pickedPlanB === opt ? 'sel' : '') + '" onclick="pickLearnPlanB(\'' + ls.id + '\', \'' + esc(opt) + '\')">' + esc(opt) + '</button>').join('') +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="row-actions" style="margin-top:6px">' +
-        '<button type="button" class="btn btn-primary" onclick="saveLearnInvestment(\'' + ls.id + '\')">Lưu vào ghi chú cuộc gặp & Hoàn tất</button>' +
-        (comp && comp.dealId ? '<button type="button" class="btn btn-secondary" onclick="openDeal(\'' + esc(comp.dealId) + '\')">Mở cuộc gặp đã gắn ' + IC.chev + '</button>' : '') +
-      '</div>' +
-    '</section>';
-  } else {
-    const savedNote = (comp && comp.note) ? comp.note : '';
-    investBlock = '<section class="lrn-sec">' +
-      '<div class="lrn-sec-h"><span class="lrn-sec-k">Phần 4 · Bước đầu tư nhỏ (Investment)</span><span class="lrn-sec-time">10 giây</span></div>' +
-      '<p class="p" style="color:var(--ink);font-weight:500">' + esc(ls.investPrompt) + '</p>' +
-      (ls.investType === 'note'
-        ? '<div class="field" style="margin-bottom:10px"><textarea id="lrnNoteInput" class="input ta" style="min-height:74px" placeholder="Ghi nhanh 1 câu áp dụng thực tế cho cuộc hẹn tiếp theo…">' + esc(savedNote) + '</textarea></div>'
-        : '') +
-      '<div class="row-actions" style="margin-top:4px">' +
-        '<button type="button" class="btn btn-primary" onclick="saveLearnInvestment(\'' + ls.id + '\')">' + (ls.investType === 'save' ? 'Lưu vào thư viện & Hoàn tất' : 'Lưu ghi chú & Hoàn tất') + '</button>' +
-      '</div>' +
-    '</section>';
-  }
-
-  const doneStrip = comp
-    ? '<div class="done-card" style="margin-top:0"><span class="done-ic">' + IC.check + '</span><div>' +
-        '<div class="done-title">Đã hoàn thành bài ' + esc(ls.id) + ' (' + esc(comp.completedAt) + ')</div>' +
-        '<div class="done-sub">Đã lên lịch lặp lại chống quên vào <b>' + esc(comp.reviewDue) + '</b> bằng câu hỏi biến thể.' +
-        (ls.repeatQuiz ? ' <button type="button" class="link" onclick="toggleLearnRepeatDemo()">' + (learnUI.showRepeatDemo ? 'Ẩn câu hỏi ôn tập' : 'Xem thử câu hỏi ôn tập') + '</button>' : '') +
-        '</div>' +
-      '</div></div>'
-    : '';
-
-  const repeatDemoBlock = (comp && ls.repeatQuiz && learnUI.showRepeatDemo)
-    ? '<section class="lrn-sec">' +
-        '<div class="lrn-sec-h"><span class="lrn-sec-k">Spaced Repetition · Demo biến thể sau 3 ngày</span></div>' +
-        '<p class="lrn-quiz-q">' + esc(ls.repeatQuiz.q) + '</p>' +
-        '<div class="lrn-opts">' +
-          ls.repeatQuiz.opts.map(o => {
-            const cls = learnUI.repeatPick === o.k ? (o.k === ls.repeatQuiz.best ? 'picked-good' : 'picked-bad') : '';
-            return '<button type="button" class="lrn-opt ' + cls + '" onclick="pickLearnRepeat(\'' + o.k + '\')"><span class="lrn-opt-key">' + o.k + '</span><span>' + esc(o.t) + '</span></button>';
-          }).join('') +
-        '</div>' +
-        (learnUI.repeatPick
-          ? '<div class="lrn-fb ' + (learnUI.repeatPick === ls.repeatQuiz.best ? 'good' : 'bad') + '">' +
-              (learnUI.repeatPick === ls.repeatQuiz.best ? 'Chính xác! ' : 'Chưa tối ưu — thử lại phương án B nhé. ') + esc(ls.repeatQuiz.note) +
-            '</div>'
-          : '') +
-      '</section>'
-    : '';
-
-  return '<div class="lrn-player">' +
-    '<div class="lrn-p-head">' +
-      '<div>' +
-        '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
-          '<span class="lrn-code">' + esc(ls.id) + '</span>' +
-          '<span class="lrn-tag">' + (ls.role === 'manager' ? 'Quản lý Sales' : 'Nhân viên Sales') + '</span>' +
-          '<span class="lrn-tag">' + esc(ls.formatLabel) + '</span>' +
-          (ls.isFullDoc ? '' : '<span class="lrn-tag warn">Quiz/Thoại demo</span>') +
-        '</div>' +
-        '<h1 class="lrn-p-title">' + esc(v.title) + '</h1>' +
-        '<p class="lrn-p-sub">Trigger: ' + esc(ls.triggerLabel) + ' · Tham chiếu: ' + esc(ls.sourceRef) + '</p>' +
-      '</div>' +
-      langToggle +
-    '</div>' +
-
-    '<div class="lrn-hook-strip">' +
-      '<div class="lrn-hook-step done"><span class="num">1</span><span>Trigger</span></div>' +
-      '<div class="lrn-hook-step ' + (hasPicked ? 'done' : 'active') + '"><span class="num">2</span><span>Action</span></div>' +
-      '<div class="lrn-hook-step ' + (hasPicked ? (comp ? 'done' : 'active') : '') + '"><span class="num">3</span><span>Reward</span></div>' +
-      '<div class="lrn-hook-step ' + (comp ? 'done' : (hasPicked ? 'active' : '')) + '"><span class="num">4</span><span>Investment</span></div>' +
-    '</div>' +
-
-    (ls.push ? '<div class="lrn-push"><span class="lrn-push-k">Mẫu thông báo đẩy (Push Trigger)</span>' + esc(ls.push) + '</div>' : '') +
-
-    '<section class="lrn-sec">' +
-      '<div class="lrn-sec-h"><span class="lrn-sec-k">Phần 1 · Tình huống thực tế</span><span class="lrn-sec-time">15 giây</span></div>' +
-      '<p class="lrn-quote">' + esc(v.pain) + '</p>' +
-    '</section>' +
-
-    '<section class="lrn-sec">' +
-      '<div class="lrn-sec-h"><span class="lrn-sec-k">Phần 2 · Nguyên tắc cốt lõi</span><span class="lrn-sec-time">60–90 giây</span></div>' +
-      videoBlock +
-      '<div class="audio-card" style="margin-top:0">' +
-        '<div class="audio-top">' +
-          '<span class="audio-badge">Audio TTS · Demo trình duyệt</span>' +
-          '<span class="audio-name">' + esc(ls.id) + (learnUI.lang === 'en' ? ' (EN)' : ' (VI)') + '</span>' +
-          '<button type="button" class="lrn-tts-speed" onclick="cycleLearnTTSRate()">' + learnUI.ttsRate + '×</button>' +
-        '</div>' +
-        '<div class="audio-controls">' +
-          '<button type="button" class="audio-play-btn" id="lrnPlayBtn" onclick="toggleLearnTTS(\'' + ls.id + '\')" aria-label="Nghe / Tạm dừng">' + (learnUI.ttsPlaying ? IC.pause : IC.play) + '</button>' +
-          '<input type="range" class="audio-seek" id="lrnSeek" min="0" max="100" value="' + ttsPct + '" oninput="scrubLearnTTS(this.value)">' +
-          '<span class="audio-time" id="lrnAudioTime">' + fmtSec(learnUI.ttsSec) + ' / ' + fmtSec(learnUI.ttsDur) + '</span>' +
-        '</div>' +
-      '</div>' +
-      '<div class="lrn-recap">' +
-        '<div class="lrn-recap-h">Thẻ tóm tắt nhanh (&lt; 40 chữ)</div>' +
-        '<ul>' + v.recap.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
-      '</div>' +
-      '<div style="margin-top:10px">' +
-        '<button type="button" class="link-btn" onclick="toggleLearnTranscript()">' + (learnUI.showTranscript ? 'Thu gọn lời thoại ' + IC.chevUp : 'Xem lời thoại đầy đủ ' + IC.chevDown) + '</button>' +
-        (learnUI.showTranscript ? '<div class="lrn-transcript">' + esc(v.audioScript) + '</div>' : '') +
-      '</div>' +
-    '</section>' +
-
-    '<section class="lrn-sec">' +
-      '<div class="lrn-sec-h"><span class="lrn-sec-k">Phần 3 · Bài tập phản xạ nhanh (Micro-Quiz)</span><span class="lrn-sec-time">30–45 giây</span></div>' +
-      '<p class="lrn-quiz-q">' + esc(v.quiz.q) + '</p>' +
-      '<div class="lrn-opts">' +
-        v.quiz.opts.map(o => {
-          const isPicked = picked === o.k;
-          const cls = isPicked ? (o.k === v.quiz.best ? 'picked-good' : 'picked-bad') : '';
-          return '<button type="button" class="lrn-opt ' + cls + '" onclick="pickLearnQuiz(\'' + ls.id + '\', \'' + o.k + '\')">' +
-            '<span class="lrn-opt-key">' + o.k + '</span>' +
-            '<span>' + esc(o.t) + '</span>' +
-          '</button>';
-        }).join('') +
-      '</div>' +
-      (pickedOpt ? '<div class="lrn-fb ' + (isCorrect ? 'good' : 'bad') + '"><b>' + (isCorrect ? 'Chính xác' : 'Cần cân nhắc lại') + ':</b> ' + esc(pickedOpt.fb) + '</div>' : '') +
-      rewardBlock +
-    '</section>' +
-
-    investBlock +
-    doneStrip +
-    repeatDemoBlock +
-
-    '<div class="lrn-p-foot">' +
-      (prevLs ? '<button type="button" class="btn btn-ghost" onclick="openLesson(\'' + prevLs.id + '\')">' + IC.back + ' ' + esc(prevLs.id) + '</button>' : '<button type="button" class="btn btn-ghost" onclick="backFromLesson()">' + IC.back + ' Danh sách bài</button>') +
-      (nextLs ? '<button type="button" class="btn btn-secondary" onclick="openLesson(\'' + nextLs.id + '\')">Bài tiếp: ' + esc(nextLs.id) + ' ' + IC.chev + '</button>' : '<button type="button" class="btn btn-secondary" onclick="backFromLesson()">Về danh sách bài</button>') +
-    '</div>' +
-  '</div>';
+function toggleMobSyllabus() {
+  learnUI.mobSylOpen = !learnUI.mobSylOpen;
+  render(false);
 }
 
 function setLearnLang(lang) {
   stopLearnTTS();
   learnUI.lang = lang === 'en' ? 'en' : 'vi';
-  const y = window.scrollY;
   render(false);
-  requestAnimationFrame(() => window.scrollTo(0, y));
 }
 
-function toggleLearnTranscript() {
-  learnUI.showTranscript = !learnUI.showTranscript;
-  const y = window.scrollY;
-  render(false);
-  requestAnimationFrame(() => window.scrollTo(0, y));
+/* Hub Renderer */
+function renderLearnHub() {
+  const doneCnt = Object.keys(learnState.completed).length;
+  const libCnt = learnState.savedScripts.length + Object.keys(learnState.notes).filter(k => String(learnState.notes[k] || '').trim()).length;
+
+  let body = '';
+  if (learnUI.hubTab === 'explore') body = renderLearnExploreHTML();
+  else if (learnUI.hubTab === 'learning') body = renderLearnMyLearningHTML();
+  else if (learnUI.hubTab === 'completed') body = renderLearnCompletedHTML();
+  else body = renderLearnLibraryHTML();
+
+  return '<div class="lrn-shell">' +
+    '<div class="cr-subnav">' +
+      '<div class="cr-tabs" role="tablist">' +
+        '<button type="button" class="cr-tab ' + (learnUI.hubTab === 'explore' ? 'active' : '') + '" onclick="setLearnHubTab(\'explore\')">Khám phá</button>' +
+        '<button type="button" class="cr-tab ' + (learnUI.hubTab === 'learning' ? 'active' : '') + '" onclick="setLearnHubTab(\'learning\')">Đang học</button>' +
+        '<button type="button" class="cr-tab ' + (learnUI.hubTab === 'completed' ? 'active' : '') + '" onclick="setLearnHubTab(\'completed\')">Hoàn thành' + (doneCnt ? '<span class="cr-tab-cnt">' + doneCnt + '</span>' : '') + '</button>' +
+        '<button type="button" class="cr-tab ' + (learnUI.hubTab === 'library' ? 'active' : '') + '" onclick="setLearnHubTab(\'library\')">Sổ tay &amp; Tài liệu' + (libCnt ? '<span class="cr-tab-cnt">' + libCnt + '</span>' : '') + '</button>' +
+      '</div>' +
+      (learnUI.hubTab === 'explore'
+        ? '<div class="cr-search">' + LRN_IC.search + '<input value="' + esc(learnUI.query) + '" placeholder="Bạn muốn học kỹ năng gì?" oninput="onLearnSearch(this.value)"></div>'
+        : '') +
+    '</div>' +
+    body +
+  '</div>';
 }
 
-function toggleLearnRepeatDemo() {
-  learnUI.showRepeatDemo = !learnUI.showRepeatDemo;
-  const y = window.scrollY;
-  render(false);
-  requestAnimationFrame(() => window.scrollTo(0, y));
+function renderLearnExploreHTML() {
+  const goalBanner = !learnState.hideGoalBanner
+    ? '<div class="cr-goal-banner">' +
+        '<button type="button" class="cr-goal-close" onclick="dismissLearnGoalBanner()" aria-label="Ẩn">' + LRN_IC.x + '</button>' +
+        '<div class="cr-goal-title">Chọn trọng tâm hiện tại để lọc bài học phù hợp với bạn</div>' +
+        '<div class="cr-goal-pills">' +
+          LEARN_GOALS.map(g => '<button type="button" class="cr-goal-pill ' + (learnUI.goal === g.id ? 'active' : '') + '" onclick="setLearnGoal(\'' + g.id + '\')">' + LRN_IC.target + ' ' + esc(g.label) + '</button>').join('') +
+        '</div>' +
+      '</div>'
+    : '';
+
+  const moduleCards = LEARN_MODULES.map(m => {
+    const p = moduleProgress(m.id);
+    const firstLs = LEARN_LESSONS.find(x => x.module === m.id);
+    const totalMin = LEARN_LESSONS.filter(x => x.module === m.id).reduce((acc, x) => acc + x.minutes, 0);
+    return '<div class="cr-course-card" onclick="openLesson(\'' + firstLs.id + '\', \'read\')">' +
+      lrnCoverArtHTML(m.coverArt, m.id, m.coverLabel, m.badge) +
+      '<div class="cr-card-body">' +
+        '<div class="cr-provider"><span class="cr-provider-dot">PM</span>PopMinutes Academy</div>' +
+        '<div class="cr-card-title">' + esc(m.name.replace(/^Module\s+\d+:\s*/, '')) + '</div>' +
+        '<div class="cr-card-desc">' + esc(m.desc) + '</div>' +
+        '<div class="cr-card-meta">' + p.totalLessons + ' bài học · ~' + totalMin + ' phút · ' + (p.pct ? p.pct + '% hoàn thành' : 'Chưa bắt đầu') + '</div>' +
+        '<div class="cr-card-cta"><span class="cr-btn ' + (p.pct ? 'cr-btn-outline' : 'cr-btn-primary') + '">' + (p.pct ? 'Tiếp tục học' : 'Vào học ngay') + '</span></div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  const filterChips = [{ id: 'all', label: 'Tất cả (' + LEARN_LESSONS.length + ')' }]
+    .concat(LEARN_MODULES.map(m => ({ id: m.id, label: m.id + ' · ' + m.short })))
+    .concat([{ id: 'manager', label: 'Quản lý Sales' }])
+    .map(c => '<button type="button" class="cr-pill ' + (learnUI.modFilter === c.id ? 'active' : '') + '" onclick="setLearnModFilter(\'' + c.id + '\')">' + esc(c.label) + '</button>')
+    .join('');
+
+  return '<div class="cr-welcome"><h1>Chào mừng đến với Học nhanh</h1><p>Chương trình đàm phán thực chiến B2B SaaS — ngắn gọn, nghe hoặc đọc trong vài phút trước buổi gặp khách.</p></div>' +
+    goalBanner +
+    '<div class="cr-sec-head"><h2 class="cr-sec-title">Lộ trình Nghệ thuật Đàm phán B2B</h2><span class="cr-sec-sub">4 chuyên đề · 13 bài ngắn</span></div>' +
+    '<div class="cr-grid-4">' + moduleCards + '</div>' +
+    '<div class="cr-sec-head"><h2 class="cr-sec-title">Chọn bài học lẻ</h2><span class="cr-sec-sub">Mỗi bài gồm Bài đọc, Audio/Video và Bài kiểm tra nhanh</span></div>' +
+    '<div class="cr-filter-row">' + filterChips + '</div>' +
+    '<div class="cr-grid-4" id="crLessonsGrid">' + renderExploreLessonsGridHTML() + '</div>';
 }
 
-function pickLearnQuiz(lessonId, key) {
-  const ls = LEARN_LESSONS.find(x => x.id === lessonId);
-  if (!ls) return;
-  learnUI.picks[lessonId] = key;
-  if (key === ls.quiz.best && !learnState.awardedQuiz[lessonId]) {
-    learnState.awardedQuiz[lessonId] = true;
-    learnState.points += ls.reward.points;
-    if (!learnState.badges.includes(ls.reward.badge)) learnState.badges.push(ls.reward.badge);
-    saveLearnState();
-    showToast('+' + ls.reward.points + ' điểm · Mở khóa "' + ls.reward.badge + '"');
+function renderExploreLessonsGridHTML() {
+  const q = (learnUI.query || '').trim().toLowerCase();
+  const list = LEARN_LESSONS.filter(ls => {
+    if (learnUI.modFilter === 'manager') { if (ls.role !== 'manager') return false; }
+    else if (learnUI.modFilter !== 'all' && ls.module !== learnUI.modFilter) return false;
+    if (q && !(ls.id + ' ' + ls.title + ' ' + ls.pain).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  if (!list.length) return '<div class="card empty" style="grid-column:1/-1">Không tìm thấy bài học phù hợp.</div>';
+
+  return list.map(ls => {
+    const isDone = !!learnState.completed[ls.id];
+    const doneSteps = lessonItemsDoneCount(ls.id);
+    const nx = nextPendingForLesson(ls);
+    return '<div class="cr-course-card" onclick="openLesson(\'' + ls.id + '\', \'' + nx.step + '\')">' +
+      lrnCoverArtHTML(ls.module, ls.id, ls.role === 'manager' ? 'Dành cho Quản lý' : (ls.hasVideo ? 'Video AI + Bài tập' : 'Audio + Bài tập'), ls.minutes + ' phút') +
+      '<div class="cr-card-body">' +
+        '<div class="cr-provider"><span class="cr-provider-dot">PM</span>' + esc(ls.formatLabel) + '</div>' +
+        '<div class="cr-card-title">' + esc(ls.title) + '</div>' +
+        '<div class="cr-badges">' +
+          (isDone ? '<span class="cr-badge good">Đã hoàn thành</span>' : (doneSteps ? '<span class="cr-badge blue">Đang học (' + doneSteps + '/3)</span>' : '<span class="cr-badge">Chưa học</span>')) +
+          (ls.id === 'M1.1' ? '<span class="cr-badge blue">Song ngữ VI/EN</span>' : '') +
+        '</div>' +
+        '<div class="cr-card-cta"><span class="cr-btn cr-btn-outline">' + (isDone ? 'Xem lại' : (doneSteps ? 'Học tiếp' : 'Bắt đầu')) + '</span></div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function renderLearnMyLearningHTML() {
+  const upcomingDeal = (typeof deals !== 'undefined' && Array.isArray(deals))
+    ? deals.find(d => d.label === 'scheduled' || d.label === 'meeting')
+    : null;
+
+  const cards = LEARN_MODULES.map((m, idx) => {
+    const p = moduleProgress(m.id);
+    const modLessons = LEARN_LESSONS.filter(x => x.module === m.id);
+    const nextLs = modLessons.find(x => !learnState.completed[x.id]) || modLessons[0];
+    const nx = nextPendingForLesson(nextLs);
+    const showDealHint = idx === 0 && upcomingDeal && !learnState.completed['M1.1'];
+    return '<div class="cr-ml-card' + (showDealHint ? ' highlight' : '') + '">' +
+      '<div>' +
+        (showDealHint ? '<div class="cr-ml-hint">Gợi ý trước lịch gặp ' + esc(upcomingDeal.name) + '</div>' : '') +
+        '<div class="cr-provider"><span class="cr-provider-dot">PM</span>PopMinutes Academy</div>' +
+        '<div class="cr-ml-title">' + esc(m.name) + '</div>' +
+        '<div class="cr-ml-meta">Chuyên đề · ' + p.pct + '% hoàn thành · ' + p.doneLessons + '/' + p.totalLessons + ' bài</div>' +
+        '<div class="cr-prog-track"><div class="cr-prog-fill" style="width:' + p.pct + '%"></div></div>' +
+      '</div>' +
+      '<div>' +
+        '<div class="cr-ml-next-t">' + esc(nextLs.id + ' · ' + nx.title) + '</div>' +
+        '<div class="cr-ml-next-m">' + nx.icon + '<span>' + esc(nx.label) + '</span></div>' +
+      '</div>' +
+      '<div class="cr-ml-actions">' +
+        '<button type="button" class="cr-btn cr-btn-primary" onclick="openLesson(\'' + nextLs.id + '\', \'' + nx.step + '\')">' + (p.pct > 0 ? 'Tiếp tục học' : 'Bắt đầu') + '</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  return '<div class="cr-ml-layout">' +
+    '<div class="cr-ml-list">' + cards + '</div>' +
+    '<div>' + renderLearnCalendarCard() + renderLearnStatsCard() + '</div>' +
+  '</div>';
+}
+
+function shiftLearnCal(delta) {
+  learnUI.calOffset += delta;
+  render(false);
+}
+
+function renderLearnCalendarCard() {
+  const now = new Date();
+  const view = new Date(now.getFullYear(), now.getMonth() + learnUI.calOffset, 1);
+  const year = view.getFullYear();
+  const month = view.getMonth();
+  const firstDow = (view.getDay() + 6) % 7; // Mon=0
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const todayISO = isoDate(now);
+  const reviewSet = new Set(Object.values(learnState.completed).map(c => c.reviewDueISO).filter(Boolean));
+  const doneSet = new Set(learnState.activeDates);
+
+  let cells = '';
+  for (let i = 0; i < firstDow; i++) cells += '<span class="cr-cal-day empty">0</span>';
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dtISO = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    const cls = ['cr-cal-day'];
+    if (dtISO === todayISO) cls.push('today');
+    if (doneSet.has(dtISO)) cls.push('done');
+    if (reviewSet.has(dtISO)) cls.push('review');
+    cells += '<span class="' + cls.join(' ') + '">' + d + '</span>';
   }
-  const y = window.scrollY;
-  render(false);
-  requestAnimationFrame(() => window.scrollTo(0, y));
+
+  return '<div class="cr-cal-card">' +
+    '<div class="cr-cal-head">' +
+      '<span class="cr-cal-title">Tháng ' + (month + 1) + ', ' + year + '</span>' +
+      '<div class="cr-cal-nav">' +
+        '<button type="button" onclick="shiftLearnCal(-1)" aria-label="Tháng trước">' + LRN_IC.chevLeft + '</button>' +
+        '<button type="button" onclick="shiftLearnCal(1)" aria-label="Tháng sau">' + LRN_IC.chevRight + '</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="cr-cal-dow"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>' +
+    '<div class="cr-cal-grid">' + cells + '</div>' +
+    '<div class="cr-cal-legend">' +
+      '<span><i class="cr-leg-dot"></i>Có hoạt động học trong ngày</span>' +
+      '<span><i class="cr-leg-line"></i>Lịch gợi ý ôn lại bài</span>' +
+    '</div>' +
+  '</div>';
 }
 
-function pickLearnRepeat(key) {
-  learnUI.repeatPick = key;
-  const y = window.scrollY;
-  render(false);
-  requestAnimationFrame(() => window.scrollTo(0, y));
+function renderLearnStatsCard() {
+  const doneDays = learnState.activeDates.length;
+  const itemsDone = todayItemsCompleted();
+  return '<div class="cr-stats-card">' +
+    '<div class="cr-stats-title">4 tuần gần đây</div>' +
+    '<div class="cr-stats-row">' +
+      '<div><div class="cr-stat-num">' + doneDays + '</div><div class="cr-stat-lbl">Ngày có học</div></div>' +
+      '<div><div class="cr-stat-num">' + itemsDone + '</div><div class="cr-stat-lbl">Mục hoàn thành</div></div>' +
+      '<div><div class="cr-stat-num">' + learnState.minutesLearned + '</div><div class="cr-stat-lbl">Phút đã học</div></div>' +
+    '</div>' +
+  '</div>';
 }
 
-function pickLearnPlanB(lessonId, opt) {
-  learnUI.planBPick[lessonId] = opt;
-  const y = window.scrollY;
-  render(false);
-  requestAnimationFrame(() => window.scrollTo(0, y));
+function renderLearnCompletedHTML() {
+  const doneIds = Object.keys(learnState.completed);
+  if (!doneIds.length) {
+    return '<div class="card empty">Chưa có bài học nào hoàn tất. Hãy vào mục <b>Đang học</b> hoặc <b>Khám phá</b> để bắt đầu bài đầu tiên.</div>';
+  }
+  return doneIds.map(id => {
+    const ls = LEARN_LESSONS.find(x => x.id === id);
+    if (!ls) return '';
+    const c = learnState.completed[id];
+    const qr = learnState.quizResults[id];
+    return '<div class="cr-done-item">' +
+      '<div>' +
+        '<div class="cr-provider"><span class="cr-provider-dot">PM</span>' + esc(ls.id) + ' · Hoàn thành ngày ' + esc(c.completedAt || '') + '</div>' +
+        '<div class="cr-ml-title">' + esc(ls.title) + '</div>' +
+        '<div class="cr-ml-meta">' + (qr ? ('Kết quả bài kiểm tra: ' + (qr.ok ? '1/1 điểm' : 'Cần ôn thêm')) : 'Đã lưu áp dụng') + (c.reviewDue ? ' · Gợi ý ôn lại: ' + esc(c.reviewDue) : '') + '</div>' +
+        (c.rpPct ? '<div class="cr-badge blue" style="display:inline-block">Điểm giới hạn đã lưu: ' + esc(c.rpPct) + '% · ' + esc(c.planB || '') + '</div>' : '') +
+      '</div>' +
+      '<button type="button" class="cr-btn cr-btn-outline" onclick="openLesson(\'' + ls.id + '\', \'quiz_cover\')">Ôn lại bài</button>' +
+    '</div>';
+  }).join('');
 }
 
-function copyLearnScript(lessonId, btn) {
+function renderLearnLibraryHTML() {
+  const scripts = learnState.savedScripts;
+  const noteKeys = Object.keys(learnState.notes).filter(k => String(learnState.notes[k] || '').trim());
+  if (!scripts.length && !noteKeys.length) {
+    return '<div class="card empty">Sổ tay chưa có mục nào. Khi học trong trình bài giảng, hãy dùng mục <b>Ghi chú</b> hoặc <b>Lưu tài liệu</b> để giữ lại các mẫu câu quan trọng.</div>';
+  }
+  let html = '';
+  if (scripts.length) {
+    html += '<div class="cr-sec-head"><h2 class="cr-sec-title">Mẫu câu &amp; Checklist đã lưu</h2><span class="cr-sec-sub">' + scripts.length + ' tài liệu</span></div>' +
+      '<div class="cr-lib-grid" style="margin-bottom:24px">' +
+      scripts.map((s, idx) =>
+        '<div class="cr-lib-card">' +
+          '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">' +
+            '<div><span class="cr-badge blue">' + esc(s.lessonId) + '</span><div style="font-size:14px;font-weight:600;color:var(--ink);margin-top:5px">' + esc(s.title) + '</div></div>' +
+            '<div style="display:flex;gap:4px">' +
+              '<button type="button" class="cr-icon-act" title="Sao chép" onclick="copyText(learnState.savedScripts[' + idx + '].text, this)">' + LRN_IC.copy + '</button>' +
+              '<button type="button" class="cr-icon-act" title="Xóa" onclick="removeSavedScript(' + idx + ')">' + LRN_IC.trash + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="cr-lib-text">' + esc(s.text) + '</div>' +
+          '<div style="font-size:11.5px;color:var(--faint)">Lưu ngày ' + esc(s.savedAt || '') + '</div>' +
+        '</div>'
+      ).join('') +
+      '</div>';
+  }
+  if (noteKeys.length) {
+    html += '<div class="cr-sec-head"><h2 class="cr-sec-title">Ghi chú cá nhân</h2><span class="cr-sec-sub">' + noteKeys.length + ' ghi chú</span></div>' +
+      '<div class="cr-lib-grid">' +
+      noteKeys.map(id => {
+        const ls = LEARN_LESSONS.find(x => x.id === id);
+        return '<div class="cr-lib-card">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+            '<span class="cr-badge">' + esc(id) + '</span>' +
+            '<button type="button" class="cr-link-btn" onclick="openLesson(\'' + id + '\', \'media\')">Mở bài học</button>' +
+          '</div>' +
+          '<div style="font-size:13.5px;font-weight:600;color:var(--ink)">' + esc(ls ? ls.title : id) + '</div>' +
+          '<div class="cr-lib-text">' + esc(learnState.notes[id]) + '</div>' +
+        '</div>';
+      }).join('') +
+      '</div>';
+  }
+  return html;
+}
+
+function removeSavedScript(idx) {
+  learnState.savedScripts.splice(idx, 1);
+  saveLearnState();
+  render(false);
+}
+
+/* ===== COURSERA 3-COLUMN PLAYER ===== */
+function renderLessonPlayer() {
+  const ls = LEARN_LESSONS.find(x => x.id === state.learnLessonId);
+  if (!ls) { state.screen = 'root'; return renderLearnHub(); }
+
+  if (learnUI.step === 'quiz_attempt') return renderQuizAttemptView(ls);
+
+  const v = getLessonTextView(ls);
+  const doneCnt = todayItemsCompleted();
+  const goalPct = Math.min(100, Math.round(((doneCnt % 3) || (doneCnt > 0 ? 3 : 0)) / 3 * 100));
+  const goalDisp = doneCnt === 0 ? 0 : ((doneCnt % 3) || 3);
+
+  const syllabusHTML = '<aside class="cr-syl' + (learnUI.mobSylOpen ? ' mob-open' : '') + '">' +
+    '<div class="cr-syl-head">' +
+      '<span class="cr-syl-title">Nghệ thuật Đàm phán B2B</span>' +
+      '<button type="button" class="cr-icon-act" onclick="backFromLesson()" aria-label="Đóng">' + LRN_IC.x + '</button>' +
+    '</div>' +
+    '<div class="cr-goal-card">' +
+      '<button type="button" class="cr-goal-card-h" onclick="toggleTodayGoal()">' +
+        '<span style="display:flex;align-items:center;gap:8px">' +
+          '<svg class="cr-goal-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="var(--border-2)" stroke-width="2.5"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="var(--cr-blue)" stroke-width="2.5" stroke-dasharray="59.7" stroke-dashoffset="' + (59.7 * (1 - goalPct / 100)) + '" transform="rotate(-90 12 12)"/></svg>' +
+          '<span>Mục tiêu hôm nay · ' + goalDisp + '/3 mục</span>' +
+        '</span>' +
+        (learnState.todayGoalOpen ? LRN_IC.chevUp : LRN_IC.chevDown) +
+      '</button>' +
+      (learnState.todayGoalOpen ? '<div class="cr-goal-card-b">Hoàn thành 3 mục ngắn mỗi ngày để giữ nhịp luyện phản xạ ổn định.</div>' : '') +
+    '</div>' +
+    LEARN_MODULES.map(m => {
+      const open = !!learnUI.openModules[m.id];
+      const modItems = LEARN_LESSONS.filter(x => x.module === m.id);
+      return '<div class="cr-acc-mod">' +
+        '<button type="button" class="cr-acc-btn' + (open ? ' open' : '') + '" onclick="togglePlayerModule(\'' + m.id + '\')">' +
+          '<span><span class="cr-acc-k">' + esc(m.id) + '</span><span class="cr-acc-t">' + esc(m.name.replace(/^Module\s+\d+:\s*/, '')) + '</span></span>' +
+          '<span class="cr-acc-chev">' + (open ? LRN_IC.chevUp : LRN_IC.chevDown) + '</span>' +
+        '</button>' +
+        (open
+          ? '<div class="cr-acc-body">' +
+              modItems.map(it => {
+                const subItems = [
+                  { k: 'read', t: 'Tình huống thực tế', s: 'Bài đọc · 1 phút' },
+                  { k: 'media', t: 'Nguyên tắc cốt lõi', s: (it.hasVideo ? 'Video AI' : 'Audio') + ' · 2 phút' },
+                  { k: 'quiz_cover', t: 'Bài kiểm tra nhanh', s: 'Bài tập · 1 phút', doneKey: 'quiz' }
+                ];
+                return '<div class="cr-syl-lesson-h">' + esc(it.id + ' · ' + it.title) + '</div>' +
+                  subItems.map(si => {
+                    const active = it.id === ls.id && (learnUI.step === si.k);
+                    const isDone = !!learnState.itemDone[it.id + ':' + (si.doneKey || si.k)];
+                    return '<button type="button" class="cr-syl-item' + (active ? ' active' : '') + (isDone ? ' done' : '') + '" onclick="selectPlayerItem(\'' + it.id + '\', \'' + si.k + '\')">' +
+                      '<span class="cr-syl-dot">' + (isDone ? LRN_IC.check : '') + '</span>' +
+                      '<span><span class="cr-syl-name">' + esc(si.t) + '</span><span class="cr-syl-sub">' + esc(si.s) + '</span></span>' +
+                    '</button>';
+                  }).join('');
+              }).join('') +
+            '</div>'
+          : '') +
+      '</div>';
+    }).join('') +
+  '</aside>';
+
+  let stageHTML = '';
+  if (learnUI.step === 'read') stageHTML = renderStageReadHTML(ls, v);
+  else if (learnUI.step === 'media') stageHTML = renderStageMediaHTML(ls, v);
+  else stageHTML = renderStageQuizCoverHTML(ls, v);
+
+  const drawerHTML = learnUI.rightTab ? renderRightDrawerHTML(ls, v) : '';
+
+  const railHTML = '<aside class="cr-rail" aria-label="Công cụ bài học">' +
+    '<button type="button" class="cr-rail-btn' + (learnUI.rightTab === 'transcript' ? ' active' : '') + '" onclick="toggleRightTab(\'transcript\')">' + LRN_IC.transcript + '<span>Lời thoại</span></button>' +
+    '<button type="button" class="cr-rail-btn' + (learnUI.rightTab === 'notes' ? ' active' : '') + '" onclick="toggleRightTab(\'notes\')">' + LRN_IC.notes + '<span>Ghi chú</span></button>' +
+    '<button type="button" class="cr-rail-btn' + (learnUI.rightTab === 'files' ? ' active' : '') + '" onclick="toggleRightTab(\'files\')">' + LRN_IC.files + '<span>Tài liệu</span></button>' +
+  '</aside>';
+
+  return '<div class="lrn-shell lrn-player-shell">' +
+    '<div class="cr-player-top">' +
+      '<div class="cr-player-brand">' +
+        '<button type="button" class="cr-btn cr-btn-ghost cr-btn-sm cr-mob-syl-btn" onclick="toggleMobSyllabus()">' + LRN_IC.list + ' Mục lục</button>' +
+        '<strong>' + esc(ls.id) + ' · ' + esc(v.title) + '</strong>' +
+      '</div>' +
+      '<div style="display:flex;align-items:center;gap:8px">' +
+        (ls.en
+          ? '<div class="seg"><button type="button" class="seg-btn ' + (learnUI.lang === 'vi' ? 'active' : '') + '" onclick="setLearnLang(\'vi\')">VI</button><button type="button" class="seg-btn ' + (learnUI.lang === 'en' ? 'active' : '') + '" onclick="setLearnLang(\'en\')">EN</button></div>'
+          : '') +
+        '<button type="button" class="cr-btn cr-btn-ghost cr-btn-sm" onclick="backFromLesson()">' + LRN_IC.arrowLeft + ' Danh sách</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="cr-player-grid' + (learnUI.rightTab ? ' panel-open' : '') + '">' +
+      syllabusHTML +
+      '<div class="cr-stage"><div class="cr-stage-inner">' + stageHTML + '</div></div>' +
+      drawerHTML +
+      railHTML +
+    '</div>' +
+  '</div>';
+}
+
+function renderStageReadHTML(ls, v) {
+  return '<div class="cr-read-card">' +
+      '<div class="cr-read-kicker">' + LRN_IC.read + ' Bài đọc tình huống · 1 phút</div>' +
+      '<h1 class="cr-read-title">' + esc(v.title) + '</h1>' +
+      '<div class="cr-read-body">' + esc(v.pain) + '</div>' +
+      '<div class="cr-read-callout"><b>Nguồn tham chiếu:</b> ' + esc(ls.sourceRef) + '</div>' +
+    '</div>' +
+    '<div class="cr-stage-foot">' +
+      '<button type="button" class="cr-btn cr-btn-ghost" onclick="backFromLesson()">' + LRN_IC.arrowLeft + ' Về danh sách</button>' +
+      '<button type="button" class="cr-btn cr-btn-primary" onclick="completeReadAndNext(\'' + ls.id + '\')">Đánh dấu đã đọc &amp; Tiếp tục ' + LRN_IC.arrowRight + '</button>' +
+    '</div>';
+}
+
+function completeReadAndNext(lessonId) {
+  markItemDone(lessonId, 'read', 1);
+  selectPlayerItem(lessonId, 'media');
+}
+
+function renderStageMediaHTML(ls, v) {
+  const pct = learnUI.ttsDur > 0 ? Math.min(100, Math.round((learnUI.ttsSec / learnUI.ttsDur) * 100)) : 0;
+  const snippet = String(v.audioScript || '').split('\n').filter(Boolean)[0] || '';
+  const likeKey = learnUI.liked[ls.id] || '';
+  return '<div class="cr-media-frame">' +
+      '<div class="cr-media-center" onclick="toggleLearnTTS(\'' + ls.id + '\')">' +
+        '<span class="cr-media-kicker">' + esc(ls.hasVideo ? 'Video AI minh họa · Audio thuyết minh' : 'Bài giảng Audio · 90 giây') + '</span>' +
+        '<button type="button" class="cr-media-play-big" id="lrnPlayBig" aria-label="Phát / Tạm dừng">' + (learnUI.ttsPlaying ? LRN_IC.pause : LRN_IC.play) + '</button>' +
+        '<div class="cr-media-cap">' + esc(snippet) + '</div>' +
+      '</div>' +
+      '<div class="cr-media-bar">' +
+        '<input type="range" class="cr-media-range" id="lrnSeek" min="0" max="100" value="' + pct + '" oninput="scrubLearnTTS(this.value)">' +
+        '<div class="cr-media-ctrls">' +
+          '<div class="cr-mc-left">' +
+            '<button type="button" class="cr-mc-btn" id="lrnPlaySmall" onclick="toggleLearnTTS(\'' + ls.id + '\')" aria-label="Phát / Tạm dừng">' + (learnUI.ttsPlaying ? LRN_IC.pause : LRN_IC.play) + '</button>' +
+            '<button type="button" class="cr-mc-btn" onclick="skipLearnTTS(-10)" title="Lùi 10 giây">' + LRN_IC.rewind + '10</button>' +
+            '<button type="button" class="cr-mc-btn" onclick="skipLearnTTS(10)" title="Tiến 10 giây">' + LRN_IC.fwd + '10</button>' +
+            '<span class="cr-mc-time" id="lrnAudioTime">' + fmtSec(learnUI.ttsSec) + ' / ' + fmtSec(learnUI.ttsDur) + '</span>' +
+          '</div>' +
+          '<div class="cr-mc-right">' +
+            '<button type="button" class="cr-mc-btn" onclick="cycleLearnTTSRate()">' + learnUI.ttsRate + '×</button>' +
+            '<button type="button" class="cr-mc-btn" onclick="toggleRightTab(\'transcript\')" title="Lời thoại">' + LRN_IC.transcript + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="cr-lecture-head">' +
+      '<div>' +
+        '<h1 class="cr-lecture-title">' + esc(ls.id) + ' · ' + esc(v.title) + '</h1>' +
+        '<div class="cr-lecture-acts">' +
+          '<button type="button" class="cr-icon-act' + (likeKey === 'up' ? ' active' : '') + '" onclick="rateLesson(\'' + ls.id + '\', \'up\')" title="Hữu ích">' + LRN_IC.thumbUp + '</button>' +
+          '<button type="button" class="cr-icon-act' + (likeKey === 'down' ? ' active' : '') + '" onclick="rateLesson(\'' + ls.id + '\', \'down\')" title="Chưa hữu ích">' + LRN_IC.thumbDown + '</button>' +
+          '<button type="button" class="cr-icon-act" onclick="showToast(\'Đã ghi nhận phản hồi của bạn\')" title="Báo lỗi">' + LRN_IC.flag + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="cr-link-btn" onclick="toggleRightTab(\'notes\')">' + LRN_IC.notes + ' Lưu ghi chú</button>' +
+    '</div>' +
+    '<div class="cr-takeaway">' +
+      '<div class="cr-takeaway-h">Điểm chính cần nhớ</div>' +
+      '<ul>' + v.recap.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
+    '</div>' +
+    '<div class="cr-stage-foot">' +
+      '<button type="button" class="cr-btn cr-btn-ghost" onclick="selectPlayerItem(\'' + ls.id + '\', \'read\')">' + LRN_IC.arrowLeft + ' Bài đọc</button>' +
+      '<button type="button" class="cr-btn cr-btn-primary" onclick="completeMediaAndNext(\'' + ls.id + '\')">Tiếp tục bài tập ' + LRN_IC.arrowRight + '</button>' +
+    '</div>';
+}
+
+function completeMediaAndNext(lessonId) {
+  markItemDone(lessonId, 'media', 2);
+  selectPlayerItem(lessonId, 'quiz_cover');
+}
+
+function rateLesson(lessonId, val) {
+  learnUI.liked[lessonId] = val;
+  render(false);
+  showToast(val === 'up' ? 'Cảm ơn đánh giá của bạn' : 'Đã ghi nhận để cải thiện nội dung');
+}
+
+function renderStageQuizCoverHTML(ls) {
+  const prevRes = learnState.quizResults[ls.id];
+  return '<div class="cr-quiz-cover">' +
+      '<div class="cr-qc-hero">' +
+        '<div>' +
+          '<div class="cr-qc-kicker">Bài tập thực hành · ' + esc(ls.id) + '</div>' +
+          '<h1 class="cr-qc-title">Kiểm tra nhanh kiến thức trước khi áp dụng</h1>' +
+          '<button type="button" class="cr-btn cr-btn-primary" onclick="startQuizAttempt(\'' + ls.id + '\')">' + (prevRes ? 'Làm lại bài tập' : 'Bắt đầu làm bài') + '</button>' +
+        '</div>' +
+        '<svg class="cr-qc-art" viewBox="0 0 180 140" aria-hidden="true">' +
+          '<ellipse cx="92" cy="112" rx="64" ry="18" fill="rgba(0,86,210,0.12)"/>' +
+          '<rect x="52" y="26" width="80" height="58" rx="8" fill="#0056d2" opacity="0.9"/>' +
+          '<rect x="64" y="42" width="44" height="6" rx="3" fill="#fff" opacity="0.85"/>' +
+          '<rect x="64" y="56" width="56" height="6" rx="3" fill="#93C5FD"/>' +
+          '<circle cx="136" cy="40" r="16" fill="#10b981"/>' +
+          '<path d="m129 40 5 5 9-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>' +
+      '</div>' +
+      '<div class="cr-qc-foot">' +
+        '<div class="cr-qc-desc">Một tình huống thực tế duy nhất giúp bạn kiểm tra phản xạ đàm phán. Ngay sau khi nộp bài, bạn sẽ nhận phần giải thích chi tiết cùng mẫu câu ứng dụng thực tế.' + (prevRes ? ('<br><br><b>Lần gần nhất:</b> ' + (prevRes.ok ? '1/1 điểm (Đạt)' : 'Chưa đạt — hãy thử lại') + '.') : '') + '</div>' +
+        '<div class="cr-qc-expect">' +
+          '<div class="cr-qc-expect-h">Thông tin bài tập</div>' +
+          '<div class="cr-qc-expect-row">' + LRN_IC.clock + '<span>Thời lượng: ~1 phút</span></div>' +
+          '<div class="cr-qc-expect-row">' + LRN_IC.target + '<span>Số lần làm: Không giới hạn</span></div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="cr-stage-foot">' +
+      '<button type="button" class="cr-btn cr-btn-ghost" onclick="selectPlayerItem(\'' + ls.id + '\', \'media\')">' + LRN_IC.arrowLeft + ' Xem lại bài giảng</button>' +
+      nextLessonBtnHTML(ls.id) +
+    '</div>';
+}
+
+function nextLessonBtnHTML(curId) {
+  const idx = LEARN_LESSONS.findIndex(x => x.id === curId);
+  if (idx >= 0 && idx < LEARN_LESSONS.length - 1) {
+    const nxt = LEARN_LESSONS[idx + 1];
+    return '<button type="button" class="cr-btn cr-btn-ghost" onclick="openLesson(\'' + nxt.id + '\', \'read\')">Bài tiếp: ' + esc(nxt.id) + ' ' + LRN_IC.arrowRight + '</button>';
+  }
+  return '<button type="button" class="cr-btn cr-btn-ghost" onclick="backFromLesson()">Hoàn tất lộ trình</button>';
+}
+
+function renderRightDrawerHTML(ls, v) {
+  let title = 'Lời thoại', content = '';
+  if (learnUI.rightTab === 'transcript') {
+    title = 'Lời thoại đầy đủ';
+    content = '<div style="white-space:pre-line">' + esc(v.audioScript) + '</div>';
+  } else if (learnUI.rightTab === 'notes') {
+    title = 'Ghi chú cá nhân (' + ls.id + ')';
+    const val = learnState.notes[ls.id] || '';
+    content = '<textarea id="crNoteTa" placeholder="Ghi lại ý hay hoặc tình huống khách hàng bạn muốn áp dụng...">' + esc(val) + '</textarea>' +
+      '<button type="button" class="cr-btn cr-btn-primary cr-btn-sm" style="width:100%" onclick="saveLessonNote(\'' + ls.id + '\')">Lưu ghi chú</button>' +
+      '<div style="font-size:11.5px;color:var(--faint);margin-top:8px">Ghi chú được lưu trong mục Sổ tay &amp; Tài liệu.</div>';
+  } else if (learnUI.rightTab === 'files') {
+    title = 'Tài liệu đính kèm';
+    const unlocked = !!learnState.quizResults[ls.id];
+    const saved = learnState.savedScripts.some(s => s.lessonId === ls.id);
+    content = '<div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px">Tóm tắt bài học</div>' +
+      '<div class="cr-lib-text" style="margin-bottom:14px">' + v.recap.map(r => '• ' + esc(r)).join('\n') + '</div>' +
+      (unlocked
+        ? '<div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px">' + esc(ls.reward.scriptTitle) + '</div>' +
+          '<div class="cr-lib-text" style="margin-bottom:10px">' + esc(ls.reward.script) + '</div>' +
+          '<div style="display:flex;gap:6px">' +
+            '<button type="button" class="cr-btn cr-btn-outline cr-btn-sm" style="flex:1" onclick="copyText(LEARN_LESSONS.find(x=>x.id===\'' + ls.id + '\').reward.script, this)">' + LRN_IC.copy + ' Copy</button>' +
+            '<button type="button" class="cr-btn ' + (saved ? 'cr-btn-ghost' : 'cr-btn-primary') + ' cr-btn-sm" style="flex:1" onclick="toggleSaveLearnScript(\'' + ls.id + '\')">' + (saved ? 'Đã lưu' : 'Lưu') + '</button>' +
+          '</div>'
+        : '<div style="padding:12px;border-radius:8px;border:1px dashed var(--border-2);font-size:12.5px;color:var(--muted)">Hoàn thành Bài kiểm tra nhanh để mở khóa mẫu câu / checklist thực hành của bài này.</div>');
+  }
+  return '<div class="cr-drawer">' +
+    '<div class="cr-drawer-h"><span>' + title + '</span><button type="button" class="cr-icon-act" onclick="toggleRightTab(\'\')" aria-label="Đóng">' + LRN_IC.x + '</button></div>' +
+    '<div class="cr-drawer-b">' + content + '</div>' +
+  '</div>';
+}
+
+function saveLessonNote(lessonId) {
+  const ta = document.getElementById('crNoteTa');
+  if (!ta) return;
+  learnState.notes[lessonId] = ta.value.trim();
+  saveLearnState();
+  showToast('Đã lưu ghi chú bài ' + lessonId);
+}
+
+/* ===== COURSERA DISTRACTION-FREE QUIZ ATTEMPT VIEW ===== */
+function startQuizAttempt(lessonId) {
+  learnUI.step = 'quiz_attempt';
+  learnUI.rightTab = '';
+  render(false);
+  window.scrollTo(0, 0);
+}
+
+function renderQuizAttemptView(ls) {
+  const v = getLessonTextView(ls);
+  const res = learnState.quizResults[ls.id] || null;
+  const pick = learnUI.draftPickTmp && learnUI.draftPickTmp[ls.id]
+    ? learnUI.draftPickTmp[ls.id]
+    : (res ? res.pick : (learnState.draftPick[ls.id] || ''));
+  const submitted = !!res && !(learnUI.draftPickTmp && learnUI.draftPickTmp[ls.id] && learnUI.draftPickTmp[ls.id] !== res.pick);
+  const pickedOpt = pick ? v.quiz.opts.find(o => o.k === pick) : null;
+  const isSavedScript = learnState.savedScripts.some(s => s.lessonId === ls.id);
+  const comp = learnState.completed[ls.id] || null;
+
+  const optsHTML = v.quiz.opts.map(o => {
+    const cls = ['cr-radio-row'];
+    if (pick === o.k) {
+      if (submitted) cls.push(o.k === v.quiz.best ? 'is-good' : 'is-bad');
+      else cls.push('selected');
+    }
+    return '<button type="button" class="' + cls.join(' ') + '" onclick="pickQuizDraft(\'' + ls.id + '\', \'' + o.k + '\')">' +
+      '<span class="cr-radio-circle"></span>' +
+      '<span><b>' + o.k + '.</b> ' + esc(o.t) + '</span>' +
+    '</button>';
+  }).join('');
+
+  let afterSubmitHTML = '';
+  if (submitted && pickedOpt) {
+    const rpVal = (comp && comp.rpPct) ? comp.rpPct : '';
+    const pickedPlanBIdx = (typeof learnUI.planBPick[ls.id] === 'number') ? learnUI.planBPick[ls.id] : 0;
+    const dealList = (typeof deals !== 'undefined' && Array.isArray(deals)) ? deals : [];
+    const dealOpts = dealList.length
+      ? dealList.slice(0, 6).map(d => '<option value="' + esc(d.id) + '" ' + (comp && comp.dealId === d.id ? 'selected' : '') + '>' + esc(d.name) + '</option>').join('')
+      : '<option value="">Chưa có cuộc gặp</option>';
+
+    afterSubmitHTML =
+      '<div class="cr-result-box ' + (res.ok ? 'good' : 'bad') + '">' +
+        '<b>' + (res.ok ? '1/1 điểm — Chính xác' : '0/1 điểm — Cân nhắc lại') + ':</b> ' + esc(pickedOpt.fb) +
+      '</div>' +
+      '<div class="cr-unlock-card">' +
+        '<div class="cr-unlock-head">' +
+          '<span class="cr-unlock-title">' + esc(ls.reward.scriptTitle) + '</span>' +
+          '<div style="display:flex;gap:6px">' +
+            '<button type="button" class="cr-btn cr-btn-outline cr-btn-sm" onclick="copyText(LEARN_LESSONS.find(x=>x.id===\'' + ls.id + '\').reward.script, this)">' + LRN_IC.copy + ' Sao chép</button>' +
+            '<button type="button" class="cr-btn ' + (isSavedScript ? 'cr-btn-ghost' : 'cr-btn-primary') + ' cr-btn-sm" onclick="toggleSaveLearnScript(\'' + ls.id + '\')">' + (isSavedScript ? 'Đã lưu' : 'Lưu vào sổ tay') + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cr-unlock-body">' + esc(ls.reward.script) + '</div>' +
+        '<div class="cr-unlock-foot">' + esc(ls.reward.benchmark) + '</div>' +
+      '</div>' +
+      '<div class="cr-apply-card">' +
+        '<h3 class="cr-apply-title">Áp dụng ngay vào công việc</h3>' +
+        '<p class="cr-apply-sub">' + esc(ls.investPrompt) + '</p>' +
+        (ls.investType === 'rp_deal'
+          ? '<div class="form-grid" style="margin-bottom:12px">' +
+              '<div class="field"><label class="lbl" for="lrnRpInput">Mức chiết khấu tối đa (%)</label><input id="lrnRpInput" type="number" min="0" max="100" class="input" placeholder="VD: 10" value="' + esc(rpVal) + '"></div>' +
+              '<div class="field"><label class="lbl" for="lrnDealSelect">Gắn vào cuộc gặp</label><select id="lrnDealSelect" class="input">' + dealOpts + '</select></div>' +
+              '<div class="field span-2"><label class="lbl">Phương án dự phòng</label>' +
+                '<div class="chips">' + ls.planBOptions.map((opt, idx) => '<button type="button" class="chip ' + (pickedPlanBIdx === idx ? 'sel' : '') + '" onclick="pickLearnPlanB(\'' + ls.id + '\', ' + idx + ')">' + esc(opt) + '</button>').join('') + '</div>' +
+              '</div>' +
+            '</div>'
+          : (ls.investType === 'note'
+            ? '<div class="field" style="margin-bottom:12px"><textarea id="lrnNoteInput" class="input ta" style="min-height:76px" placeholder="Viết nhanh 1 câu áp dụng thực tế...">' + esc((comp && comp.note) || learnState.notes[ls.id] || '') + '</textarea></div>'
+            : '')) +
+        '<div class="cr-quiz-actions">' +
+          '<button type="button" class="cr-btn cr-btn-primary" onclick="saveLearnInvestment(\'' + ls.id + '\')">' + (comp ? 'Cập nhật &amp; Hoàn thành' : 'Lưu &amp; Hoàn thành bài học') + '</button>' +
+          (comp && comp.dealId && typeof openDeal === 'function' ? '<button type="button" class="cr-btn cr-btn-outline" onclick="openDeal(\'' + esc(comp.dealId) + '\')">Mở cuộc gặp đã gắn</button>' : '') +
+          nextLessonBtnHTML(ls.id) +
+        '</div>' +
+      '</div>';
+  }
+
+  return '<div class="lrn-shell lrn-player-shell">' +
+    '<div class="cr-quiz-attempt-top">' +
+      '<div style="display:flex;align-items:center;gap:14px">' +
+        '<button type="button" class="cr-link-btn" onclick="selectPlayerItem(\'' + ls.id + '\', \'quiz_cover\')">' + LRN_IC.arrowLeft + ' Quay lại</button>' +
+        '<div><div style="font-size:14.5px;font-weight:600;color:var(--ink)">Kiểm tra nhanh · ' + esc(ls.id) + '</div><div style="font-size:12px;color:var(--muted)">Bài tập thực hành · 1 phút</div></div>' +
+      '</div>' +
+      '<span style="font-size:12.5px;color:var(--muted)">1 câu hỏi · Không giới hạn lần làm</span>' +
+    '</div>' +
+    '<div class="cr-quiz-wrap">' +
+      '<div class="cr-q-head">' +
+        '<p class="cr-q-text"><b>1.</b> ' + esc(v.quiz.q) + '</p>' +
+        '<span class="cr-q-pts">1 điểm</span>' +
+      '</div>' +
+      '<div class="cr-radio-list">' + optsHTML + '</div>' +
+      afterSubmitHTML +
+      (!submitted
+        ? '<label class="cr-commit-line"><input type="checkbox" ' + (learnUI.commitChecked ? 'checked' : '') + ' onchange="learnUI.commitChecked=this.checked"><span>Tôi đã suy nghĩ theo tình huống thực tế của riêng mình trước khi xem giải thích.</span></label>' +
+          '<div class="cr-quiz-actions">' +
+            '<button type="button" class="cr-btn cr-btn-primary" onclick="submitLearnQuiz(\'' + ls.id + '\')">Nộp bài</button>' +
+            '<button type="button" class="cr-btn cr-btn-outline" onclick="saveQuizDraft(\'' + ls.id + '\')">Lưu nháp</button>' +
+          '</div>'
+        : '') +
+      (res ? '<div class="cr-saved-ts">Lần nộp gần nhất: ' + esc(res.at) + '</div>' : '') +
+    '</div>' +
+  '</div>';
+}
+
+function pickQuizDraft(lessonId, key) {
+  if (!learnUI.draftPickTmp) learnUI.draftPickTmp = {};
+  learnUI.draftPickTmp[lessonId] = key;
+  render(false);
+}
+
+function saveQuizDraft(lessonId) {
+  const pick = (learnUI.draftPickTmp && learnUI.draftPickTmp[lessonId]) || learnState.draftPick[lessonId] || '';
+  if (!pick) { showToast('Chọn một phương án trước khi lưu nháp'); return; }
+  learnState.draftPick[lessonId] = pick;
+  saveLearnState();
+  showToast('Đã lưu nháp câu trả lời');
+}
+
+function submitLearnQuiz(lessonId) {
   const ls = LEARN_LESSONS.find(x => x.id === lessonId);
   if (!ls) return;
-  copyText(ls.reward.script, btn);
+  const pick = (learnUI.draftPickTmp && learnUI.draftPickTmp[lessonId]) || learnState.draftPick[lessonId] || '';
+  if (!pick) { showToast('Hãy chọn một phương án trước khi nộp bài'); return; }
+  const ok = pick === ls.quiz.best;
+  learnState.quizResults[lessonId] = { pick, ok, at: localTodayVN(0) };
+  if (learnUI.draftPickTmp) delete learnUI.draftPickTmp[lessonId];
+  delete learnState.draftPick[lessonId];
+  if (ok) learnState.points += ls.reward.points;
+  markItemDone(lessonId, 'quiz', 1);
+  saveLearnState();
+  render(false);
+  showToast(ok ? 'Chính xác · Đã mở khóa mẫu câu áp dụng' : 'Đã nộp bài · Xem giải thích bên dưới');
+}
+
+function pickLearnPlanB(lessonId, idx) {
+  learnUI.planBPick[lessonId] = idx;
+  render(false);
 }
 
 function toggleSaveLearnScript(lessonId) {
@@ -6229,86 +6917,77 @@ function toggleSaveLearnScript(lessonId) {
   const idx = learnState.savedScripts.findIndex(s => s.lessonId === lessonId);
   if (idx >= 0) {
     learnState.savedScripts.splice(idx, 1);
-    showToast('Đã bỏ lưu khỏi thư viện');
+    showToast('Đã bỏ lưu khỏi sổ tay');
   } else {
-    learnState.savedScripts.unshift({
-      lessonId: ls.id,
-      title: ls.reward.scriptTitle,
-      text: ls.reward.script,
-      savedAt: localTodayVN(0)
-    });
-    showToast('Đã lưu vào Thư viện cá nhân');
+    learnState.savedScripts.unshift({ lessonId: ls.id, title: ls.reward.scriptTitle, text: ls.reward.script, savedAt: localTodayVN(0) });
+    showToast('Đã lưu vào Sổ tay & Tài liệu');
   }
   saveLearnState();
-  const y = window.scrollY;
   render(false);
-  requestAnimationFrame(() => window.scrollTo(0, y));
 }
 
 function saveLearnInvestment(lessonId) {
   const ls = LEARN_LESSONS.find(x => x.id === lessonId);
   if (!ls) return;
-
   const entry = {
     completedAt: localTodayVN(0),
-    reviewDue: localTodayVN(3)
+    reviewDue: localTodayVN(3),
+    reviewDueISO: addDaysISO(3)
   };
-
   if (ls.investType === 'rp_deal') {
     const rpEl = document.getElementById('lrnRpInput');
     const dealEl = document.getElementById('lrnDealSelect');
-    const rpPct = rpEl ? String(rpEl.value || '').trim() : '';
-    const dealId = dealEl ? dealEl.value : '';
-    const planB = learnUI.planBPick[lessonId] || ls.planBOptions[0];
-    entry.rpPct = rpPct || '10';
-    entry.planB = planB;
-    entry.dealId = dealId;
-
-    const deal = deals.find(d => d.id === dealId);
+    entry.rpPct = (rpEl && String(rpEl.value || '').trim()) || '10';
+    entry.dealId = dealEl ? dealEl.value : '';
+    const idx = (typeof learnUI.planBPick[lessonId] === 'number') ? learnUI.planBPick[lessonId] : 0;
+    entry.planB = ls.planBOptions[idx] || ls.planBOptions[0];
+    const deal = (typeof deals !== 'undefined' && Array.isArray(deals)) ? deals.find(d => d.id === entry.dealId) : null;
     if (deal) {
-      const noteLine = '[Điểm giới hạn RP: tối đa ' + entry.rpPct + '% · Phương án B: ' + planB + ']';
+      const noteLine = '[Điểm giới hạn RP: tối đa ' + entry.rpPct + '% · Phương án B: ' + entry.planB + ']';
       const cleaned = String(deal.context || '').replace(/(^|\n)\[Điểm giới hạn RP:[^\n]*/g, '').trim();
       deal.context = (cleaned ? cleaned + '\n' : '') + noteLine;
       deal.updatedAt = 'Vừa xong';
-      saveDeals();
-      showToast('Đã lưu điểm giới hạn vào ' + deal.name + ' & lên lịch ôn sau 3 ngày');
+      if (typeof saveDeals === 'function') saveDeals();
+      showToast('Đã lưu vào cuộc gặp ' + deal.name + ' & hoàn thành bài ' + ls.id);
     } else {
-      showToast('Đã hoàn tất bài ' + ls.id + ' & lên lịch ôn sau 3 ngày');
+      showToast('Đã hoàn thành bài ' + ls.id);
     }
   } else {
     const noteEl = document.getElementById('lrnNoteInput');
     entry.note = noteEl ? noteEl.value.trim() : '';
+    if (entry.note) learnState.notes[lessonId] = entry.note;
     if (!learnState.savedScripts.some(s => s.lessonId === lessonId)) {
       learnState.savedScripts.unshift({
         lessonId: ls.id,
         title: ls.reward.scriptTitle,
-        text: entry.note ? (ls.reward.script + '\nGhi chú: ' + entry.note) : ls.reward.script,
+        text: ls.reward.script,
         savedAt: localTodayVN(0)
       });
     }
-    showToast('Đã hoàn tất ' + ls.id + ' & lưu vào thư viện');
+    showToast('Đã hoàn thành bài ' + ls.id + ' & lưu vào sổ tay');
   }
-
   learnState.completed[lessonId] = entry;
+  markActiveToday(0);
   saveLearnState();
-  const y = window.scrollY;
   render(false);
-  requestAnimationFrame(() => window.scrollTo(0, y));
 }
 
-/* Audio TTS Player (Browser speechSynthesis + Timer fallback) */
+/* Audio TTS Player */
 function estimateSpeechSec(text, rate) {
   const words = String(text || '').trim().split(/\s+/).filter(Boolean).length;
   return Math.max(8, Math.round((words / 2.5) / (rate || 1)));
 }
 
 function updateLearnAudioDOM() {
-  const btn = document.getElementById('lrnPlayBtn');
+  const big = document.getElementById('lrnPlayBig');
+  const sm = document.getElementById('lrnPlaySmall');
   const seek = document.getElementById('lrnSeek');
   const tm = document.getElementById('lrnAudioTime');
-  if (btn) btn.innerHTML = learnUI.ttsPlaying ? IC.pause : IC.play;
+  const icon = learnUI.ttsPlaying ? LRN_IC.pause : LRN_IC.play;
+  if (big) big.innerHTML = icon;
+  if (sm) sm.innerHTML = icon;
   if (seek && learnUI.ttsDur > 0) seek.value = String(Math.min(100, (learnUI.ttsSec / learnUI.ttsDur) * 100));
-  if (tm) tm.textContent = fmtSec(learnUI.ttsSec) + ' / ' + fmtSec(learnUI.ttsDur);
+  if (tm) tm.textContent = fmtSec(Math.floor(learnUI.ttsSec)) + ' / ' + fmtSec(Math.floor(learnUI.ttsDur));
 }
 
 function stopLearnTTS(keepSec) {
@@ -6316,17 +6995,12 @@ function stopLearnTTS(keepSec) {
   learnUI.ttsTimer = null;
   learnUI.ttsPlaying = false;
   if (!keepSec) learnUI.ttsSec = 0;
-  try {
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
-  } catch (e) {}
+  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
   updateLearnAudioDOM();
 }
 
 function toggleLearnTTS(lessonId) {
-  if (learnUI.ttsPlaying) {
-    stopLearnTTS(true);
-    return;
-  }
+  if (learnUI.ttsPlaying) { stopLearnTTS(true); return; }
   const ls = LEARN_LESSONS.find(x => x.id === lessonId);
   if (!ls) return;
   const v = getLessonTextView(ls);
@@ -6338,10 +7012,7 @@ function toggleLearnTTS(lessonId) {
   clearInterval(learnUI.ttsTimer);
   learnUI.ttsTimer = setInterval(() => {
     learnUI.ttsSec += 1;
-    if (learnUI.ttsSec >= learnUI.ttsDur) {
-      stopLearnTTS(false);
-      return;
-    }
+    if (learnUI.ttsSec >= learnUI.ttsDur) { stopLearnTTS(false); return; }
     updateLearnAudioDOM();
   }, 1000);
 
@@ -6351,75 +7022,29 @@ function toggleLearnTTS(lessonId) {
       const u = new SpeechSynthesisUtterance(v.audioScript);
       u.lang = learnUI.lang === 'en' ? 'en-US' : 'vi-VN';
       u.rate = learnUI.ttsRate;
-      u.onend = () => { stopLearnTTS(false); };
+      u.onend = () => stopLearnTTS(false);
       u.onerror = () => {};
       window.speechSynthesis.speak(u);
-    } else {
-      showToast('Đang mô phỏng tiến trình Audio (trình duyệt không hỗ trợ TTS)');
     }
   } catch (e) {}
 }
 
-function cycleLearnTTSRate() {
-  const rates = [1, 1.25, 1.5];
-  const idx = rates.indexOf(learnUI.ttsRate);
-  learnUI.ttsRate = rates[(idx + 1) % rates.length];
-  const wasPlaying = learnUI.ttsPlaying;
-  if (wasPlaying) stopLearnTTS(false);
-  const y = window.scrollY;
-  render(false);
-  requestAnimationFrame(() => window.scrollTo(0, y));
-  showToast('Tốc độ đọc: ' + learnUI.ttsRate + '×');
-}
-
-function scrubLearnTTS(val) {
-  const pct = Number(val) || 0;
-  learnUI.ttsSec = Math.round((pct / 100) * learnUI.ttsDur);
+function skipLearnTTS(delta) {
+  learnUI.ttsSec = Math.max(0, Math.min(learnUI.ttsDur, learnUI.ttsSec + delta));
   updateLearnAudioDOM();
 }
 
-/* Modal Thư viện đã lưu */
-function openLearnLibraryModal() {
-  const old = document.getElementById('learnLibBackdrop');
-  if (old) old.remove();
-  const itemsHTML = learnState.savedScripts.length
-    ? learnState.savedScripts.map((s, idx) =>
-        '<div class="lrn-lib-item">' +
-          '<div class="lrn-lib-top">' +
-            '<div><span class="lrn-code" style="margin-right:6px">' + esc(s.lessonId) + '</span><b style="font-size:13px">' + esc(s.title) + '</b></div>' +
-            '<div style="display:flex;gap:4px">' +
-              '<button type="button" class="icon-act-btn subtle" title="Sao chép" onclick="copyText(learnState.savedScripts[' + idx + '].text, this)">' + IC.copy + '</button>' +
-              '<button type="button" class="icon-act-btn subtle" title="Xóa" onclick="removeSavedScript(' + idx + ')">✕</button>' +
-            '</div>' +
-          '</div>' +
-          '<div class="lrn-lib-body">' + esc(s.text) + '</div>' +
-          '<div class="field-hint">Đã lưu ngày ' + esc(s.savedAt) + '</div>' +
-        '</div>'
-      ).join('')
-    : '<div class="muted-sm" style="padding:12px 0">Chưa có mẫu câu hay checklist nào. Hoàn thành phần Quiz & bấm <b>Lưu</b> trong bài học để đưa vào đây.</div>';
-
-  const el = document.createElement('div');
-  el.id = 'learnLibBackdrop';
-  el.className = 'gcal-modal-backdrop';
-  el.onclick = function (e) { if (e.target === el) el.remove(); };
-  el.innerHTML =
-    '<div class="gcal-modal summary-modal">' +
-      '<div class="gcal-modal-head"><b>Thư viện đã lưu (' + learnState.savedScripts.length + ')</b><button type="button" class="icon-act-btn subtle" onclick="document.getElementById(\'learnLibBackdrop\').remove()">✕</button></div>' +
-      '<div class="summary-meta-line">Điểm phản xạ: ' + learnState.points + ' · Huy hiệu: ' + (learnState.badges.length ? esc(learnState.badges.join(', ')) : 'Chưa có') + '</div>' +
-      itemsHTML +
-      '<div class="gcal-modal-actions">' +
-        '<button type="button" class="btn btn-sm btn-ghost" onclick="resetLearnDemo()">Đặt lại demo</button>' +
-        '<button type="button" class="btn btn-sm btn-primary" onclick="document.getElementById(\'learnLibBackdrop\').remove()">Đóng</button>' +
-      '</div>' +
-    '</div>';
-  document.body.appendChild(el);
+function cycleLearnTTSRate() {
+  const rates = [1, 1.25, 1.5, 2];
+  learnUI.ttsRate = rates[(rates.indexOf(learnUI.ttsRate) + 1) % rates.length];
+  if (learnUI.ttsPlaying) stopLearnTTS(false);
+  render(false);
+  showToast('Tốc độ phát: ' + learnUI.ttsRate + '×');
 }
 
-function removeSavedScript(idx) {
-  learnState.savedScripts.splice(idx, 1);
-  saveLearnState();
-  openLearnLibraryModal();
-  if (state.tab === 'learn' && state.screen === 'root') render(false);
+function scrubLearnTTS(val) {
+  learnUI.ttsSec = Math.round(((Number(val) || 0) / 100) * learnUI.ttsDur);
+  updateLearnAudioDOM();
 }
 </script>
 </body>
