@@ -2275,7 +2275,7 @@ function renderWizardView() {
       STEPS.map(s => '<button class="hs-item" data-step="' + s.n + '" onclick="tlClick(' + s.n + ')"><span class="hs-node"><span class="num">' + s.n + '</span>' + CHK_NODE + '</span><span class="hs-label">' + SHORT_STEP[s.n] + '</span></button>').join('') +
     '</div></div>' +
     '<div class="wz-grid">' +
-      '<aside class="wz-side only-desktop"><div class="side-label">Lộ trình 6 bước</div><div class="tl-v" id="tlv"><div class="tl-rail"></div><div class="tl-progress"></div>' +
+      '<aside class="wz-side only-desktop"><div class="side-label">Lộ trình</div><div class="tl-v" id="tlv"><div class="tl-rail"></div><div class="tl-progress"></div>' +
         STEPS.map(s => '<button class="tl-item" data-step="' + s.n + '" onclick="tlClick(' + s.n + ')"><span class="tl-node"><span class="num">' + s.n + '</span>' + CHK_NODE + '</span><span class="tl-text"><span class="tl-title">' + s.title + '</span><span class="tl-sub">' + s.sub + '</span></span></button>').join('') +
       '</div></aside>' +
       '<section class="wz-panel card" id="wzPanel"></section>' +
@@ -2553,7 +2553,7 @@ function buildBattlecard(w, isDeep) {
   const priority = fitScore >= 85 ? 'Ưu tiên cao' : 'Tiềm năng';
   const offerHint = (w.sellerOffer || '').trim() ? 'Khớp gói Đội nhóm theo bảng giá đã lưu.' : 'Dùng gói chuẩn (chưa cấu hình bảng giá riêng).';
   const emailSubject = 'Trao đổi nhanh về quy trình họp & follow-up cho ' + name;
-  const emailBody = 'Chào anh/chị,\n\nEm thấy ' + name + ' đang mở rộng vận hành. PopMinutes giúp tự động hóa biên bản & task sau cuộc gặp.\n\nAnh/chị rảnh 15 phút cà phê tuần này để trao đổi không ạ?';
+  const emailBody = 'Chào anh/chị,\n\nEm thấy ' + name + ' đang mở rộng vận hành. PopMinutes giúp tự động hóa biên bản & nhiệm vụ sau cuộc gặp.\n\nAnh/chị rảnh 15 phút cà phê tuần này để trao đổi không ạ?';
   return {
     fitScore,
     priority,
@@ -2569,7 +2569,7 @@ function buildBattlecard(w, isDeep) {
         : ['Có dấu hiệu cần chuẩn hóa follow-up sau họp'],
       pains: [
         'Ghi chú rời rạc sau buổi gặp khách hàng',
-        'Chậm gửi email xác nhận & đồng bộ task sang CRM/Trello'
+        'Chậm gửi email xác nhận & đồng bộ nhiệm vụ sang CRM/Trello'
       ]
     },
     approach: {
@@ -3160,9 +3160,9 @@ function step3HTML(w) {
   const offlinePlace = w.meetingType === 'gcal' ? (w.gcalAddress || '').trim() : (w.useCustomCafe ? w.customCafe.trim() : w.cafe);
   const md = getMeetingDisplay(w.meetingType, offlinePlace, w.onlineLink, w.meetLink, w.gcalMode);
   if (w.processing) {
-    return '<div class="step-head"><h2 class="step-title">Gặp khách</h2><p class="step-desc">AI đang xử lý bản ghi âm và trích xuất biên bản, task, email.</p></div>' +
+    return '<div class="step-head"><h2 class="step-title">Gặp khách</h2><p class="step-desc">AI đang xử lý bản ghi âm và trích xuất biên bản, nhiệm vụ, email.</p></div>' +
       '<div class="proc-card"><div class="proc-head"><span class="spinner"></span> AI đang xử lý bản ghi âm…</div>' +
-        '<div class="proc-steps"><div class="proc-step"><span class="spinner"></span> Chuyển giọng nói thành văn bản</div><div class="proc-step dim"><span class="dot"></span> Trích xuất biên bản & mốc thời gian</div><div class="proc-step dim"><span class="dot"></span> Tạo task & email follow-up</div></div>' +
+        '<div class="proc-steps"><div class="proc-step"><span class="spinner"></span> Chuyển giọng nói thành văn bản</div><div class="proc-step dim"><span class="dot"></span> Trích xuất biên bản & mốc thời gian</div><div class="proc-step dim"><span class="dot"></span> Tạo nhiệm vụ & email chăm sóc</div></div>' +
         '<div class="progress"><div class="progress-fill" id="procFill"></div></div>' +
         '<p class="note">File ghi âm chỉ lưu tạm trong bộ nhớ phiên trên trình duyệt để bạn nghe lại/tải về, và sẽ tự xóa khỏi bộ nhớ khi đóng hoặc hoàn tất cuộc gặp.</p>' +
       '</div>' + wzFoot(w);
@@ -3183,7 +3183,7 @@ function step3HTML(w) {
       : (w.audioName ? '<div class="note" style="margin-top:12px">Đã khôi phục phiên làm việc sau khi tải lại trang. File audio tạm (' + esc(w.audioName) + ') không được giữ qua phiên reload — bạn có thể ghi âm lại hoặc đổi file nếu cần nghe lại.</div>' : '');
 
     return '<div class="step-head"><h2 class="step-title">Gặp khách</h2><p class="step-desc">Bản ghi âm đã được xử lý. Bạn có thể nghe lại, tải về hoặc tiếp tục duyệt kết quả.</p></div>' +
-      '<div class="done-card"><span class="done-ic">' + IC.check + '</span><div><div class="done-title">Đã ghi âm & xử lý xong</div><div class="done-sub">Biên bản, task và email đã được AI soạn ở bước tiếp theo.</div></div></div>' +
+      '<div class="done-card"><span class="done-ic">' + IC.check + '</span><div><div class="done-title">Đã ghi âm & xử lý xong</div><div class="done-sub">Biên bản, nhiệm vụ và email đã được AI soạn ở bước tiếp theo.</div></div></div>' +
       audioBlock +
       '<div class="row-actions">' +
         '<button class="btn btn-secondary btn-sm" onclick="startAmbient()">' + IC.mic + ' Ghi âm lại</button>' +
@@ -3315,7 +3315,7 @@ function step4HTML(w) {
     '</div>';
   }).join('');
 
-  return '<div class="step-head"><h2 class="step-title">Xen biên bản &amp; task</h2><p class="step-desc">Chỉnh sửa biên bản, thêm/sửa/xóa task và chọn ứng dụng đồng bộ cho từng task.</p></div>' +
+  return '<div class="step-head"><h2 class="step-title">Xen biên bản &amp; task</h2><p class="step-desc">Chỉnh sửa biên bản, nhiệm vụ và chọn ứng dụng đồng bộ.</p></div>' +
     '<div class="secure-note">' + IC.lock + '<div><b>File ghi âm không lưu trên Cloud.</b><span>Lưu tạm trong bộ nhớ phiên để nghe lại ở Bước 3 và tự xóa khi đóng hoặc hoàn tất.</span></div></div>' +
     '<div class="ai-card">' + CORNERS +
       '<div class="ai-head"><span class="ai-badge">' + IC.spark + ' Biên bản</span>' +
@@ -3327,13 +3327,13 @@ function step4HTML(w) {
       '</div>' +
       '<div class="minutes" id="wzMinutes" contenteditable="true" onfocus="wzSnapshotMinutes()" oninput="wzInput(\'minutes\', this.innerText)">' + minutesHTML(w.minutes) + '</div>' +
     '</div>' +
-    '<div class="subcard"><div class="sub-head"><div><div class="sub-title">Task đề xuất</div><div class="sub-desc">Chọn ứng dụng đồng bộ ngay cạnh ngày hoàn thành</div></div>' +
-      '<span class="pill pill-slate" id="taskCountPill"><i></i>' + open + ' task còn mở</span></div>' +
-      '<div class="task-list" id="wzTaskList">' + (taskRows || '<div class="muted-sm" style="padding:10px 8px">Chưa có task nào. Thêm task bên dưới.</div>') + '</div>' +
+    '<div class="subcard"><div class="sub-head"><div><div class="sub-title">Nhiệm vụ</div><div class="sub-desc">Chọn ứng dụng đồng bộ ngay cạnh ngày hoàn thành</div></div>' +
+      '<span class="pill pill-slate" id="taskCountPill"><i></i>' + open + ' nhiệm vụ còn mở</span></div>' +
+      '<div class="task-list" id="wzTaskList">' + (taskRows || '<div class="muted-sm" style="padding:10px 8px">Chưa có nhiệm vụ nào. Thêm nhiệm vụ bên dưới.</div>') + '</div>' +
       '<div class="task-add-row">' +
-        '<input id="wzNewTaskText" class="input" style="flex:1;min-width:200px;height:36px" placeholder="Thêm task mới…" onkeydown="wzAddTaskKeydown(event)">' +
+        '<input id="wzNewTaskText" class="input" style="flex:1;min-width:200px;height:36px" placeholder="Thêm nhiệm vụ mới…" onkeydown="wzAddTaskKeydown(event)">' +
         '<input id="wzNewTaskDue" class="input" style="width:136px;height:36px" placeholder="dd/mm/yyyy" onkeydown="wzAddTaskKeydown(event)">' +
-        '<button type="button" class="btn btn-sm btn-primary" onclick="wzAddTask()">+ Thêm task</button>' +
+        '<button type="button" class="btn btn-sm btn-primary" onclick="wzAddTask()">+ Thêm nhiệm vụ</button>' +
       '</div>' +
     '</div>' + wzFoot(w);
 }
@@ -3366,13 +3366,13 @@ function wzSaveTaskEdit(i) {
   const txtEl = document.getElementById('wzEditTaskText');
   const dueEl = document.getElementById('wzEditTaskDue');
   const text = txtEl ? txtEl.value.trim() : '';
-  if (!text) { showToast('Nội dung task không được để trống'); if (txtEl) txtEl.focus(); return; }
+  if (!text) { showToast('Nội dung nhiệm vụ không được để trống'); if (txtEl) txtEl.focus(); return; }
   w.tasks[i].text = text;
   w.tasks[i].due = formatTaskDueVN(dueEl ? dueEl.value : '');
   w.editingTaskIdx = -1;
   saveWizardDraft();
   renderWizardStep(0, false);
-  showToast('Đã cập nhật task');
+  showToast('Đã cập nhật nhiệm vụ');
 }
 
 function wzCancelTaskEdit() {
@@ -3387,7 +3387,7 @@ function wzDeleteTask(i) {
   if (w.editingTaskIdx === i) w.editingTaskIdx = -1;
   saveWizardDraft();
   renderWizardStep(0, false);
-  showToast('Đã xóa task');
+  showToast('Đã xóa nhiệm vụ');
 }
 
 function wzAddTask() {
@@ -3444,13 +3444,13 @@ function step5HTML(w) {
   const countFor = (app) => tasks.filter(t => wzGetTaskApps(t).includes(app)).length;
 
   const rows = [
-    { id: 'gtasks',  name: 'Google Tasks',            sub: countFor('Google Tasks') + ' task đã chọn từ Bước 4' },
-    { id: 'trello',  name: 'Trello',                  sub: countFor('Trello') + ' task đã chọn từ Bước 4' },
-    { id: 'crm',     name: 'CRM (HubSpot/Pipedrive)', sub: countFor('CRM') + ' task &amp; cập nhật deal stage' },
+    { id: 'gtasks',  name: 'Google Tasks',            sub: countFor('Google Tasks') + ' nhiệm vụ đã chọn từ Bước 4' },
+    { id: 'trello',  name: 'Trello',                  sub: countFor('Trello') + ' nhiệm vụ đã chọn từ Bước 4' },
+    { id: 'crm',     name: 'CRM (HubSpot/Pipedrive)', sub: countFor('CRM') + ' nhiệm vụ &amp; cập nhật deal stage' },
     { id: 'archive', name: 'Lưu trữ bản đầy đủ',      sub: 'Biên bản + transcript gửi về email cá nhân' }
   ];
 
-  return '<div class="step-head"><h2 class="step-title">Đồng bộ kết quả</h2><p class="step-desc">Chọn hoặc bỏ chọn nơi nhận task, CRM và bản lưu trữ trước khi đồng bộ.</p></div>' +
+  return '<div class="step-head"><h2 class="step-title">Đồng bộ kết quả</h2><p class="step-desc">Chọn hoặc bỏ chọn nơi nhận nhiệm vụ, CRM và bản lưu trữ trước khi đồng bộ.</p></div>' +
     '<div class="sync-list">' +
       rows.map(r =>
         '<div class="sync-row" id="sync-' + r.id + '">' +
@@ -3559,7 +3559,7 @@ function step6HTML(w) {
       '<div class="em-row"><span class="em-k">Tiêu đề</span><input id="wzEmailSubject" class="em-input" value="' + esc(w.emailSubject) + '" ' + (locked ? 'disabled' : 'oninput="wzInput(\'emailSubject\', this.value)"') + ' />' + (locked ? '' : '<button class="icon-act-btn subtle" title="Chỉnh sửa tiêu đề" onclick="focusEditable(\'wzEmailSubject\')">' + IC.edit + '</button>') + '</div>' +
       '<div class="em-body-bar"><span>Nội dung email</span><div style="display:flex;gap:4px"><button class="icon-act-btn subtle" title="Sao chép nội dung" onclick="copyText(state.wizard.emailBody, this)">' + IC.copy + '</button>' + (locked ? '' : '<button class="icon-act-btn subtle" title="Chỉnh sửa nội dung" onclick="focusEditable(\'wzEmailBody6\')">' + IC.edit + '</button>') + '</div></div>' +
       '<div class="em-body" id="wzEmailBody6" contenteditable="' + (locked ? 'false' : 'true') + '"' + (locked ? '' : ' oninput="wzInput(\'emailBody\', this.innerText)"') + '>' + esc(w.emailBody) + '</div>' +
-      '<div class="em-attach">Đính kèm: Biên bản đầy đủ · Transcript · ' + w.tasks.length + ' task</div>' +
+      '<div class="em-attach">Đính kèm: Biên bản đầy đủ · Transcript · ' + w.tasks.length + ' nhiệm vụ</div>' +
     '</div>' +
     (w.emailSent
 ? '<div class="done-card"><span class="done-ic">' + IC.check + '</span><div><div class="done-title">Đã gửi email follow-up</div><div class="done-sub">Gửi lúc ' + esc(w.emailSentAt || '') + ' · Bản đầy đủ đã chuyển về email cá nhân của bạn.</div></div></div>'
@@ -4001,7 +4001,7 @@ function dealListHTML() {
   const list = filteredDeals();
   if (!list.length) return '<div class="card empty">Không tìm thấy cuộc gặp phù hợp. Thử xóa bộ lọc hoặc bấm <button class="link" onclick="openNewDeal()">Cuộc gặp mới</button>.</div>';
   const groups = groupDealsByCustomer(list);
-  return '<div class="deal-list card only-desktop"><div class="deal-head-row"><div>Khách hàng</div><div>Trạng thái</div><div>Lịch gần nhất</div><div>Task</div><div style="text-align:right">Hành động</div></div>' + groups.map(dealGroupDesktop).join('') + '</div>' +
+  return '<div class="deal-list card only-desktop"><div class="deal-head-row"><div>Khách hàng</div><div>Trạng thái</div><div>Lịch gần nhất</div><div>Nhiệm vụ</div><div style="text-align:right">Hành động</div></div>' + groups.map(dealGroupDesktop).join('') + '</div>' +
     '<div class="deal-cards only-mobile">' + groups.map(dealGroupMobile).join('') + '</div>';
 }
 
@@ -4070,7 +4070,7 @@ function dealGroupMobile(g) {
     g.items.map((d, idx) => {
       const co = d.tasks.filter(t => !t.done).length, ct = d.tasks.length;
       const cAct = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
-      const taskTxt = ct ? ((ct - co) + '/' + ct + ' task xong' + (co ? ' · ' + co + ' còn mở' : '')) : 'Chưa có task';
+      const taskTxt = ct ? ((ct - co) + '/' + ct + ' nhiệm vụ xong' + (co ? ' · ' + co + ' còn mở' : '')) : 'Chưa có nhiệm vụ';
       return '<div class="cust-child-row mob" onclick="event.stopPropagation();openDeal(\'' + d.id + '\')">' +
         '<div class="cust-child-mob-top"><span class="deal-v">' + esc(formatMeetingDateOnly(d)) + (idx === 0 ? '<span class="cust-latest-tag">Gần nhất</span>' : '') + '</span><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
         '<div class="cust-child-mob-bot"><span style="min-width:0">' + esc(taskTxt) + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
@@ -4095,7 +4095,7 @@ function dealGroupMobile(g) {
       '<button type="button" class="cust-toggle-btn ' + (isOpen ? 'open' : '') + '" aria-label="Xổ xuống / Thu gọn" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();toggleCustomerGroup(this.getAttribute(\'data-gkey\'))">' + IC.chev + '</button>' +
     '</div>' +
     '<div class="dc-meta">' +
-      '<span class="dc-meta-item">' + IC.task + ' <span>' + (total ? (total - open) + '/' + total + ' task xong' + (open ? ' (' + open + ' còn mở)' : '') : 'Chưa có task') + '</span></span>' +
+      '<span class="dc-meta-item">' + IC.task + ' <span>' + (total ? (total - open) + '/' + total + ' nhiệm vụ xong' + (open ? ' (' + open + ' còn mở)' : '') : 'Chưa có nhiệm vụ') + '</span></span>' +
       '<div class="dc-meta-status">' +
         '<span class="cust-count-badge">' + g.items.length + ' lần gặp</span>' +
         '<span class="pill ' + LABELS[latest.label].cls + '"><i></i>' + LABELS[latest.label].name + '</span>' +
@@ -4216,8 +4216,8 @@ function renderDealDetail() {
           ((d.meeting.time || d.meeting.place) ? '<div class="kv"><span>Hình thức</span><b>' + (d.meeting.type === 'zoom' ? 'Online · Zoom' : d.meeting.type === 'gcal' ? (d.meeting.mode === 'offline' ? 'Offline · Google Calendar' : 'Online · Google Meet') : d.meeting.type === 'online' ? 'Online' : 'Offline') + '</b></div><div class="kv"><span>' + ((d.meeting.mode === 'offline' || d.meeting.type === 'offline') ? 'Địa chỉ' : 'Link họp') + '</span><b>' + esc(place) + '</b></div><div class="kv"><span>Thời gian</span><b>' + esc(d.meeting.time || '—') + '</b></div>' : '<p class="muted-sm">Chưa đặt lịch.</p>') +
         '</section>' +
         (d.minutes ? '<section class="card pad"><div class="card-h"><div class="card-t">Biên bản</div><div class="card-h-actions"><button class="icon-act-btn subtle" title="Sao chép biên bản" onclick="copyDealField(\'' + d.id + '\', \'minutes\', this)">' + IC.copy + '</button></div></div><div class="minutes ro">' + minutesHTML(d.minutes) + '</div></section>' : '') +
-        '<section class="card pad"><div class="card-h"><div class="card-t">Task</div><span class="pill pill-slate"><i></i>' + open + ' còn mở</span></div>' +
-          (d.tasks.length ? '<div class="task-list">' + d.tasks.map((t, i) => '<label class="task-row"><input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="toggleDealTask(\'' + d.id + '\', ' + i + ', this.checked)"><div class="task-body"><div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div><div class="task-meta">' + esc(t.dest) + ' · ' + esc(formatTaskDueVN(t.due)) + '</div></div></label>').join('') + '</div>' : '<p class="muted-sm">Chưa có task.</p>') +
+        '<section class="card pad"><div class="card-h"><div class="card-t">Nhiệm vụ</div><span class="pill pill-slate"><i></i>' + open + ' còn mở</span></div>' +
+          (d.tasks.length ? '<div class="task-list">' + d.tasks.map((t, i) => '<label class="task-row"><input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="toggleDealTask(\'' + d.id + '\', ' + i + ', this.checked)"><div class="task-body"><div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div><div class="task-meta">' + esc(t.dest) + ' · ' + esc(formatTaskDueVN(t.due)) + '</div></div></label>').join('') + '</div>' : '<p class="muted-sm">Chưa có nhiệm vụ.</p>') +
         '</section>' +
         '<section class="card pad"><div class="card-h"><div class="card-t">Email follow-up</div>' + (d.email.sent ? '<span class="pill lb-completed"><i></i>Đã gửi</span><div class="card-h-actions"><button class="icon-act-btn subtle" title="Sao chép email" onclick="copyDealField(\'' + d.id + '\', \'email\', this)">' + IC.copy + '</button></div>' : '<span class="pill pill-slate"><i></i>Chưa gửi</span>') + '</div>' +
           (d.email.to ? '<div class="kv"><span>Đến</span><b>' + esc(d.email.to) + '</b></div>' : '') +
@@ -4279,7 +4279,7 @@ function renderTasks() {
         '</div>' +
         '<button type="button" class="btn btn-sm btn-secondary" onclick="openDeal(\'' + t.dealId + '\')">Xem</button>' +
       '</div>'
-    ).join('') : '<div class="empty">Không có task nào.</div>') + '</div>';
+    ).join('') : '<div class="empty">Không có nhiệm vụ nào.</div>') + '</div>';
 }
 function setTaskFilter(f) {
   const y = window.scrollY;
@@ -4505,14 +4505,14 @@ function buildCustomerSummary(items, customerName) {
 
   const overview = 'Tổng cộng ' + items.length + ' cuộc gặp (từ ' + formatMeetingDateOnly(oldest) + ' đến ' + formatMeetingDateOnly(latest) + '). ' +
     'Trạng thái mới nhất: ' + (LABELS[latest.label] ? LABELS[latest.label].name : latest.label) + '. ' +
-    'Tiến độ task toàn chuỗi: ' + doneTaskCount + '/' + totalTaskCount + ' hoàn tất.';
+    'Tiến độ nhiệm vụ toàn chuỗi: ' + doneTaskCount + '/' + totalTaskCount + ' hoàn tất.';
 
   const dealInsight = [
     conclusionLines.length ? 'Điểm chốt qua các buổi:\n' + conclusionLines.map(c => '• ' + c).join('\n') : '',
     allInsights.length ? 'Insight tích lũy:\n' + allInsights.slice(0, 6).map(i => '• ' + i).join('\n') : '',
     'Đề xuất bước chốt deal: ' + (openTasks.length
-      ? 'Ưu tiên xử lý ' + openTasks.length + ' task còn mở và bám sát mốc gần nhất trước khi gửi đề xuất cuối.'
-      : 'Toàn bộ task đã hoàn tất — sẵn sàng gửi hợp đồng / chốt pilot.')
+      ? 'Ưu tiên xử lý ' + openTasks.length + ' nhiệm vụ còn mở và bám sát mốc gần nhất trước khi gửi đề xuất cuối.'
+      : 'Toàn bộ nhiệm vụ đã hoàn tất — sẵn sàng gửi hợp đồng / chốt pilot.')
   ].filter(Boolean).join('\n\n');
 
   const plainText = [
@@ -4522,8 +4522,8 @@ function buildCustomerSummary(items, customerName) {
     '1. DIỄN BIẾN TỪ GẦN ĐẾN XA',
     timelineLines.join('\n'),
     '',
-    '2. TASK CÒN MỞ (' + openTasks.length + ')',
-    openTasks.length ? openTasks.join('\n') : '• Không còn task mở.',
+    '2. NHIỆM VỤ CÒN MỞ (' + openTasks.length + ')',
+    openTasks.length ? openTasks.join('\n') : '• Không còn nhiệm vụ mở.',
     '',
     '3. INSIGHT CHỐT DEAL',
     dealInsight
@@ -4536,7 +4536,7 @@ function buildCustomerSummary(items, customerName) {
     createdAt: nowTimeVN() + ' · ' + localTodayVN(0),
     overview,
     timeline: timelineLines.join('\n'),
-    openTasks: openTasks.length ? openTasks.join('\n') : 'Không còn task mở.',
+    openTasks: openTasks.length ? openTasks.join('\n') : 'Không còn nhiệm vụ mở.',
     dealInsight,
     plainText
   };
@@ -4576,7 +4576,7 @@ function viewCustomerSummary(key) {
       '<div class="summary-meta-line">Cập nhật lúc ' + esc(sum.createdAt) + ' · Gộp từ ' + sum.count + ' cuộc gặp</div>' +
       '<div class="summary-section"><div class="summary-sec-t">Tổng quan chuỗi trao đổi</div><div class="summary-sec-body">' + esc(sum.overview) + '</div></div>' +
       '<div class="summary-section"><div class="summary-sec-t">Diễn biến theo ngày (gần → xa)</div><div class="summary-sec-body">' + esc(sum.timeline) + '</div></div>' +
-      '<div class="summary-section"><div class="summary-sec-t">Task còn mở</div><div class="summary-sec-body">' + esc(sum.openTasks) + '</div></div>' +
+      '<div class="summary-section"><div class="summary-sec-t">Nhiệm vụ còn mở</div><div class="summary-sec-body">' + esc(sum.openTasks) + '</div></div>' +
       '<div class="summary-section"><div class="summary-sec-t">Insight chốt deal</div><div class="summary-sec-body">' + esc(sum.dealInsight) + '</div></div>' +
       '<div class="gcal-modal-actions">' +
         '<button type="button" class="btn btn-sm btn-ai" data-gkey="' + esc(key) + '" onclick="synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'));viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Tổng hợp lại</button>' +
