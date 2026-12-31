@@ -1390,7 +1390,7 @@ function syncIcon(id) {
 }
 
 const LABELS = {
-  research:  { name: 'Research',   cls: 'lb-research' },
+  research:  { name: 'Nghiên cứu',   cls: 'lb-research' },
   scheduled: { name: 'Đặt lịch',   cls: 'lb-scheduled' },
   meeting:   { name: 'Gặp khách',  cls: 'lb-meeting' },
   review:    { name: 'Chờ duyệt',  cls: 'lb-review' },
@@ -1400,14 +1400,14 @@ const LABELS = {
 const LABEL_KEYS = ['research', 'scheduled', 'meeting', 'review', 'synced', 'completed'];
 
 const STEPS = [
-  { n: 1, title: 'Research',   sub: 'Tìm hiểu khách hàng & kịch bản tiếp cận' },
+  { n: 1, title: 'Nghiên cứu',   sub: 'Tìm hiểu khách hàng & kịch bản tiếp cận' },
   { n: 2, title: 'Đặt lịch',   sub: 'Hình thức, thời gian & địa điểm gặp' },
   { n: 3, title: 'Gặp khách',  sub: 'Ghi âm tối giản trong buổi gặp' },
-  { n: 4, title: 'Duyệt task', sub: 'Biên bản, task & email do AI soạn' },
+  { n: 4, title: 'Biên bản', sub: 'Biên bản, task & email do AI soạn' },
   { n: 5, title: 'Đồng bộ',    sub: 'Đẩy task sang Google Tasks / Trello / CRM' },
-  { n: 6, title: 'Gửi email',  sub: 'Gửi biên bản & follow-up cho khách' }
+  { n: 6, title: 'Chăm sóc',  sub: 'Gửi biên bản & follow-up cho khách' }
 ];
-const SHORT_STEP = { 1: 'Research', 2: 'Đặt lịch', 3: 'Gặp khách', 4: 'Duyệt', 5: 'Đồng bộ', 6: 'Email' };
+const SHORT_STEP = { 1: 'Nghiên cứu', 2: 'Đặt lịch', 3: 'Gặp khách', 4: 'Duyệt', 5: 'Đồng bộ', 6: 'Chăm sóc' };
 
 const LABEL_PROGRESS = {
   research:  { done: 0, active: 1 },
@@ -3327,7 +3327,7 @@ function step4HTML(w) {
       '</div>' +
       '<div class="minutes" id="wzMinutes" contenteditable="true" onfocus="wzSnapshotMinutes()" oninput="wzInput(\'minutes\', this.innerText)">' + minutesHTML(w.minutes) + '</div>' +
     '</div>' +
-    '<div class="subcard"><div class="sub-head"><div><div class="sub-title">Task đề xuất</div><div class="sub-desc">Chọn ứng dụng đồng bộ ngay cạnh ngày hoàn thành (dd/mm/yyyy)</div></div>' +
+    '<div class="subcard"><div class="sub-head"><div><div class="sub-title">Task đề xuất</div><div class="sub-desc">Chọn ứng dụng đồng bộ ngay cạnh ngày hoàn thành</div></div>' +
       '<span class="pill pill-slate" id="taskCountPill"><i></i>' + open + ' task còn mở</span></div>' +
       '<div class="task-list" id="wzTaskList">' + (taskRows || '<div class="muted-sm" style="padding:10px 8px">Chưa có task nào. Thêm task bên dưới.</div>') + '</div>' +
       '<div class="task-add-row">' +
