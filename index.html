@@ -3318,7 +3318,7 @@ function step4HTML(w) {
   return '<div class="step-head"><h2 class="step-title">Duyệt biên bản &amp; task</h2><p class="step-desc">Chỉnh sửa biên bản, thêm/sửa/xóa task và chọn ứng dụng đồng bộ cho từng task.</p></div>' +
     '<div class="secure-note">' + IC.lock + '<div><b>File ghi âm không lưu trên Cloud.</b><span>Lưu tạm trong bộ nhớ phiên để nghe lại ở Bước 3 và tự xóa khi đóng hoặc hoàn tất.</span></div></div>' +
     '<div class="ai-card">' + CORNERS +
-      '<div class="ai-head"><span class="ai-badge">' + IC.spark + ' Phân tích AI</span><span class="ai-title-txt">Biên bản tóm tắt</span>' +
+      '<div class="ai-head"><span class="ai-badge">' + IC.spark + ' Biên bản</span>' +
         '<div class="ai-actions">' +
           (w.minutesPrev ? '<button type="button" class="btn btn-sm btn-secondary" onclick="wzUndoMinutes()">Hoàn tác</button>' : '') +
           '<button type="button" class="icon-act-btn" title="Sao chép biên bản" onclick="copyText(state.wizard.minutes, this)">' + IC.copy + '</button>' +
