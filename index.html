@@ -4116,7 +4116,7 @@ function dealGroupMobile(g) {
             const cAct = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
             const taskTxt = ct ? ((ct - co) + '/' + ct + ' task xong' + (co ? ' · ' + co + ' còn mở' : '')) : 'Chưa có task';
             return '<div class="cust-child-row mob" onclick="event.stopPropagation();openDeal(\'' + d.id + '\')">' +
-              '<div class="cust-child-mob-top"><span class="deal-v">' + esc(formatMeetingDateOnly(d)) + '</span>'<span class="pill pill-status ' + LABELS[minLabel].cls + '"><i></i>' + LABELS[minLabel].name + '</span>'</div>' +
+              '<div class="cust-child-mob-top"><span class="deal-v">' + esc(formatMeetingDateOnly(d)) + '</span>' + '<span class="pill pill-status ' + LABELS[minLabel].cls + '"><i></i>' + LABELS[minLabel].name + '</span>' + '</div>' +
               '<div class="cust-child-mob-bot"><span style="min-width:0">' + esc(taskTxt) + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
             '</div>';
           }).join('') +
