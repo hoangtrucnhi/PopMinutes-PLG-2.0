@@ -2727,7 +2727,7 @@ function step1HTML(w) {
       '</div>' +
       (w.detailsOpen
         ? '<div class="field"><label class="lbl" for="wzIndustry">Ngành / lĩnh vực</label><input id="wzIndustry" class="input" value="' + esc(w.industry) + '" placeholder="VD: SaaS Logistics" oninput="wzInput(\'industry\', this.value)"></div>' +
-          '<div class="field"><label class="lbl" for="wzContact">Người liên hệ <span class="opt">tùy chọn</span></label><input id="wzContact" class="input" value="' + esc(w.contact) + '" placeholder="VD: Anh Nam — Head of Sales" oninput="wzInput(\'contact\', this.value)"></div>' +
+          '<div class="field"><label class="lbl" for="wzContact">Người liên hệ</label><input id="wzContact" class="input" value="' + esc(w.contact) + '" placeholder="VD: Anh Nam — Head of Sales" oninput="wzInput(\'contact\', this.value)"></div>' +
           '<div class="field span-2"><label class="lbl" for="wzContext">Bối cảnh bổ sung (website, MST, bài đăng, tuyển dụng)</label><textarea id="wzContext" class="input ta" placeholder="VD: Website, MST, vừa gọi vốn Series A, đang mở rộng đội sales…" oninput="wzInput(\'context\', this.value)">' + esc(w.context) + '</textarea></div>' +
           '<div class="field span-2"><label class="lbl" for="wzOffer"><span>Giải pháp &amp; bảng giá của bạn</span><span class="only-desktop" style="gap:8px">' +
             OFFER_PRESETS.map((p, i) => '<button type="button" class="link-btn" onclick="wzApplyOfferPreset(' + i + ')">' + p.label + '</button>').join('') +
