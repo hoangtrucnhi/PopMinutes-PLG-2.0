@@ -3119,8 +3119,8 @@ function step2HTML(w) {
           '</div>'
         : '<div class="field span-2">' +
             '<label class="lbl" for="wzMeetLink">' +
-              '<span>Link Google Meet' + (w.meetLinkIsDemo ? ' <span class="opt">link mô phỏng · nối API để tạo thật</span>' : '') + '</span>' +
-              '<button type="button" class="link-btn" onclick="wzCreateGoogleMeetLink(true)" ' + (w.meetCreating ? 'disabled' : '') + '>' + (w.meetCreating ? 'Đang tạo link…' : 'Tạo link Google Meet') + '</button>' +
+              '<span>Link Google Meet</span>' +
+              '<button type="button" class="link-btn" onclick="wzCreateGoogleMeetLink(true)" ' + (w.meetCreating ? 'disabled' : '') + '>' + (w.meetCreating ? 'Đang tạo link…' : 'Tạo link') + '</button>' +
             '</label>' +
             '<input id="wzMeetLink" class="input" value="' + esc(w.meetLink) + '" placeholder="Tự động tạo qua API hoặc dán link Google Meet" oninput="wzSetMeetLink(this.value)">' +
           '</div>');
