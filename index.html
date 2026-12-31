@@ -1441,6 +1441,99 @@ select.input { cursor: pointer; padding-right: 30px; }
     padding: 10px 0 0;
     border-top: none;
   }
+  /* ===== Nút tròn xổ full text trên mobile ===== */
+.exp-wrap {
+  position: relative;
+  width: 100%;
+  --exp-fade: var(--surface);
+}
+.exp-wrap > textarea,
+.exp-wrap > .em-body,
+.exp-wrap > .minutes {
+  display: block;
+  width: 100%;
+}
+.exp-wrap-em { --exp-fade: var(--bg-elev); }
+.exp-wrap-min { --exp-fade: var(--ai-inner); }
+
+/* Màn hình ghi âm nền tối cố định */
+.exp-wrap-amb {
+  width: min(540px, 100%);
+  flex: none;
+  --exp-fade: #08080A;
+}
+.exp-wrap-amb > .amb-notes { width: 100%; }
+
+/* Desktop (> 900px): ẩn hoàn toàn nút tròn */
+.exp-btn { display: none; }
+
+@media (max-width: 900px) {
+  /* Chừa 14px phía dưới để nửa dưới nút tròn không đè vào dòng kế tiếp */
+  .exp-wrap.has-overflow { margin-bottom: 14px; }
+  .exp-wrap-em.has-overflow { margin-bottom: 0; }
+  .exp-wrap-em.has-overflow + .em-attach { padding-top: 18px; }
+
+  /* Lớp mờ nhẹ ở đáy khung khi đang thu gọn & còn chữ bị che */
+  .exp-wrap.has-overflow:not(.is-expanded)::after {
+    content: "";
+    position: absolute;
+    left: 1px;
+    right: 1px;
+    bottom: 1px;
+    height: 28px;
+    border-radius: 0 0 8px 8px;
+    background: linear-gradient(to bottom, transparent, var(--exp-fade));
+    pointer-events: none;
+    z-index: 2;
+  }
+  .exp-wrap-em.has-overflow:not(.is-expanded)::after {
+    left: 0; right: 0; bottom: 0; border-radius: 0;
+  }
+
+  /* Chừa khoảng đệm dưới khi đã xổ để dòng chữ cuối không nằm sau nút */
+  .exp-wrap.is-expanded > textarea,
+  .exp-wrap.is-expanded > .em-body,
+  .exp-wrap.is-expanded > .minutes {
+    padding-bottom: 24px;
+  }
+
+  /* Nút tròn mũi tên nằm chính giữa mép cạnh dưới */
+  .exp-wrap.has-overflow > .exp-btn {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, 50%);
+    z-index: 4;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border-2);
+    color: var(--ink-2);
+    box-shadow: var(--shadow-sm);
+    transition: transform .15s ease, background-color .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .exp-wrap.has-overflow > .exp-btn:active {
+    transform: translate(-50%, 50%) scale(.92);
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .exp-wrap > .exp-btn svg {
+    width: 14px;
+    height: 14px;
+    transition: transform .18s ease;
+  }
+  .exp-wrap > .exp-btn.expanded svg {
+    transform: rotate(180deg);
+  }
+  .exp-wrap-amb.has-overflow > .exp-btn {
+    background: #1A1A1D;
+    border-color: rgba(255, 255, 255, .24);
+    color: #FAFAFA;
+  }
+}
 </style>
 </head>
 <body>
@@ -2303,6 +2396,8 @@ function afterRender(resetRail = true) {
   } else if (state.tab === 'deals') {
     requestAnimationFrame(updateChipArrows);
   }
+requestAnimationFrame(syncExpandableBoxes);
+}
 }
 
 function allTasks() {
@@ -2511,6 +2606,7 @@ function renderWizardStep(dir = 0, animate = true) {
   renderHeader(); updateWizardSteppers(false);
   if (w.step === 3 && w.processing) animateProcFill();
   if (w.step === 3 && w.recorded && w.audioUrl) bindAudioPlayer();
+  requestAnimationFrame(syncExpandableBoxes);
 }
 
 function updateWizardSteppers(reset = false) {
@@ -2946,6 +3042,7 @@ function wzRegenCalInvite() {
   saveWizardDraft();
   const ta = document.getElementById('wzCalDesc');
   if (ta) ta.value = w.calDescription;
+  updateExpBox(ta);
   showToast('Đã cập nhật lời mời từ phần Research');
 }
 
@@ -2994,6 +3091,7 @@ function wzSetGcalAddress(val) {
     w.calDescription = buildCalInviteDraft(w);
     const ta = document.getElementById('wzCalDesc');
     if (ta) ta.value = w.calDescription;
+    updateExpBox(ta);
   }
   saveWizardDraft();
 }
@@ -3240,6 +3338,7 @@ function wzSetMeetLink(val) {
     w.calDescription = buildCalInviteDraft(w);
     const ta = document.getElementById('wzCalDesc');
     if (ta) ta.value = w.calDescription;
+    updateExpBox(ta);
   }
   saveWizardDraft();
 }
@@ -3251,6 +3350,7 @@ function wzSetZoomLink(val) {
     w.calDescription = buildCalInviteDraft(w);
     const ta = document.getElementById('wzCalDesc');
     if (ta) ta.value = w.calDescription;
+    updateExpBox(ta);
   }
   saveWizardDraft();
 }
@@ -3281,7 +3381,7 @@ function step2HTML(w) {
     ? '<div class="field span-2"><label class="lbl">Trạng thái đồng bộ</label><div class="input" style="display:flex;align-items:center;color:var(--muted);font-size:12.5px">Đồng bộ phòng Zoom theo lịch đã chọn (GMT+7)</div></div>'
     : (isOffline
         ? '<div class="field span-2">' +
-            '<label class="lbl" for="wzGcalAddress"><span>Địa chỉ</span><span class="opt">hiển thị trên lời mời Google Calendar</span></label>' +
+            '<label class="lbl" for="wzGcalAddress"><span>Địa chỉ</span></label>' +
             '<input id="wzGcalAddress" class="input" value="' + esc(w.gcalAddress) + '" placeholder="VD: The Coffee House — 123 Nguyễn Du, Quận 1, TP.HCM" oninput="wzSetGcalAddress(this.value)">' +
           '</div>'
         : '<div class="field span-2">' +
@@ -4046,6 +4146,7 @@ function startAmbient() {
   document.getElementById('ambCap').textContent = 'Đang chờ cấp quyền micro…';
   document.getElementById('ambCap').style.opacity = '1';
   document.getElementById('ambNotes').value = '';
+  requestAnimationFrame(syncExpandableBoxes);
   setAmbUI(true, 'Chờ quyền micro', 'Vui lòng cho phép micro để ghi âm thật. Bạn có thể bấm kết thúc bất cứ lúc nào để dùng bản mô phỏng.');
 
   const enterFallback = (msg) => {
@@ -4535,6 +4636,7 @@ window.addEventListener('resize', () => {
   updateChipArrows();
   clearTimeout(_resizeTimer);
   _resizeTimer = setTimeout(() => {
+    syncExpandableBoxes();
     if (state.screen === 'wizard' && state.wizard) updateWizardSteppers(false);
     if (state.screen === 'deal' && state.dealId) {
       const d = deals.find(x => x.id === state.dealId);
@@ -4592,7 +4694,7 @@ function wzInput(field, val) {
   }
   saveWizardDraft();
 }
-  function openProfileModal() {
+function openProfileModal() {
  const old = document.getElementById('profileModalBackdrop');
  if (old) old.remove();
  const savedOffer = (state.wizard && state.wizard.sellerOffer) || localStorage.getItem('pm_seller_offer_v1') || OFFER_PRESETS[0].text;
@@ -4609,6 +4711,7 @@ function wzInput(field, val) {
  '<button type="button" class="btn btn-primary btn-sm" onclick="saveProfileOffer()">Lưu cấu hình</button>' +
  '</div></div>';
  document.body.appendChild(el);
+ requestAnimationFrame(syncExpandableBoxes);
 }
 function saveProfileOffer() {
  const ta = document.getElementById('profOffer');
@@ -4806,6 +4909,110 @@ function viewCustomerSummary(key) {
   document.body.appendChild(el);
   const copyBtn = document.getElementById('copySumBtn');
   if (copyBtn) copyBtn.onclick = () => copyText(sum.plainText, copyBtn);
+}
+/* ===== Tự gắn nút tròn xổ full text cho khung dài (mobile) ===== */
+const EXP_SEL = 'textarea.ta, #ambNotes, .em-body, .minutes';
+const EXP_MQ = window.matchMedia('(max-width: 900px)');
+
+function getBorderY(el) {
+  return Math.max(0, el.offsetHeight - el.clientHeight);
+}
+
+function updateExpBox(el) {
+  if (!el || !el.parentElement || !el.parentElement.classList.contains('exp-wrap')) return;
+  const wrap = el.parentElement;
+  const btn = wrap.querySelector('.exp-btn');
+  if (!btn) return;
+
+  if (!EXP_MQ.matches) {
+    wrap.classList.remove('has-overflow', 'is-expanded');
+    el.style.height = '';
+    el.style.maxHeight = '';
+    el.style.overflowY = '';
+    btn.classList.remove('expanded');
+    btn.setAttribute('aria-expanded', 'false');
+    return;
+  }
+
+  // Bỏ qua nếu khung đang bị ẩn (modal chưa mở / màn hình ghi âm đang ẩn)
+  if (el.clientHeight === 0 && el.offsetParent === null) return;
+
+  const isExpanded = wrap.classList.contains('is-expanded');
+  if (isExpanded) {
+    el.style.maxHeight = 'none';
+    el.style.overflowY = 'hidden';
+    if (el.tagName === 'TEXTAREA') {
+      el.style.height = 'auto';
+      el.style.height = (el.scrollHeight + getBorderY(el)) + 'px';
+    } else {
+      el.style.height = 'auto';
+    }
+    wrap.classList.add('has-overflow');
+    btn.classList.add('expanded');
+    btn.setAttribute('aria-expanded', 'true');
+    btn.setAttribute('aria-label', 'Thu gọn nội dung');
+    return;
+  }
+
+  // Trạng thái thu gọn: kiểm tra text có bị tràn không
+  el.style.height = '';
+  el.style.maxHeight = '';
+  el.style.overflowY = '';
+  const hasOverflow = el.scrollHeight > el.clientHeight + 4;
+  wrap.classList.toggle('has-overflow', hasOverflow);
+  btn.classList.remove('expanded');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-label', 'Xem toàn bộ nội dung');
+}
+
+function toggleExpBox(wrap) {
+  const el = wrap.querySelector('[data-exp-bound="1"]');
+  if (!el) return;
+  const willExpand = !wrap.classList.contains('is-expanded');
+  wrap.classList.toggle('is-expanded', willExpand);
+  updateExpBox(el);
+  if (!willExpand) {
+    const r = wrap.getBoundingClientRect();
+    if (r.top < 64) wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+function bindExpBox(el) {
+  if (!el) return;
+  if (el.dataset.expBound === '1') {
+    updateExpBox(el);
+    return;
+  }
+  el.dataset.expBound = '1';
+
+  const wrap = document.createElement('div');
+  wrap.className = 'exp-wrap';
+  if (el.id === 'ambNotes') wrap.classList.add('exp-wrap-amb');
+  if (el.classList.contains('em-body')) wrap.classList.add('exp-wrap-em');
+  if (el.classList.contains('minutes')) wrap.classList.add('exp-wrap-min');
+
+  el.parentNode.insertBefore(wrap, el);
+  wrap.appendChild(el);
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'exp-btn';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-label', 'Xem toàn bộ nội dung');
+  btn.innerHTML = IC.chevDown;
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleExpBox(wrap);
+  });
+  wrap.appendChild(btn);
+
+  el.addEventListener('input', () => updateExpBox(el));
+  updateExpBox(el);
+}
+
+function syncExpandableBoxes() {
+  document.querySelectorAll(EXP_SEL).forEach(bindExpBox);
 }
 </script>
 </body>
