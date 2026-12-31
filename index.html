@@ -4139,7 +4139,8 @@ function dealGroupMobile(g) {
     '<div class="dc-foot"><span class="dc-upd">Cập nhật ' + esc(latest.updatedAt) + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + actionFn + '">' + nextBestActionLabel(latest.label) + ' ' + IC.chev + '</button></div>' +
     childrenHTML +
   '</div>';
-  
+}
+
 function renderDeals() {
   const counts = {
     all: deals.length,
