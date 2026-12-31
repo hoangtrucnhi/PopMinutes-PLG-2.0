@@ -1246,11 +1246,13 @@ select.input { cursor: pointer; padding-right: 30px; }
 }
 .summary-sec-body { font-size: 13px; line-height: 1.55; color: var(--ink-2); white-space: pre-wrap; }
 .summary-meta-line { font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
-@media (max-width: 900px) {
+
 .pill.pill-status {
   width: 104px;
   justify-content: flex-start;
 }
+  
+@media (max-width: 900px) {
 .cust-group-bar {
   display: flex;
   align-items: center;
@@ -4134,7 +4136,7 @@ function dealGroupMobile(g) {
       (stats.total ? stats.done + '/' + stats.total + ' task xong' + (stats.open ? ' (' + stats.open + ' còn mở)' : '') : 'Chưa có task') +
       '<div class="dc-meta-status">' +
         '<span class="cust-count-badge">' + g.items.length + ' lần gặp</span>' +
-        '<span class="pill ' + LABELS[latest.label].cls + '"><i></i>' + LABELS[latest.label].name + '</span>' +
+        '<span class="pill pill-status ' + LABELS[minLabel].cls + '"><i></i>' + LABELS[minLabel].name + '</span>' +
       '</div>' +
     '</div>' +
     '<div class="dc-foot"><span class="dc-upd">Cập nhật ' + esc(latest.updatedAt) + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + actionFn + '">' + nextBestActionLabel(latest.label) + ' ' + IC.chev + '</button></div>' +
@@ -4408,10 +4410,16 @@ function wzInput(field, val) {
   }
   saveWizardDraft();
 }
-  function openProfileModal() {
+function openProfileModal() {
  const old = document.getElementById('profileModalBackdrop');
  if (old) old.remove();
- const savedOffer = (state.wizard && state.wizard.sellerOffer) || localStorage.getItem('pm_seller_offer_v1') || OFFER_PRESETS[0].text;
+ let lsOffer = '';
+ try {
+  lsOffer = localStorage.getItem('pm_seller_offer_v1') || '';
+ } catch (e) {
+  lsOffer = '';
+ }
+ const savedOffer = (state.wizard && state.wizard.sellerOffer) || lsOffer || OFFER_PRESETS[0].text;
  const el = document.createElement('div');
  el.id = 'profileModalBackdrop';
  el.className = 'gcal-modal-backdrop';
@@ -4426,6 +4434,7 @@ function wzInput(field, val) {
  '</div></div>';
  document.body.appendChild(el);
 }
+  
 function saveProfileOffer() {
  const ta = document.getElementById('profOffer');
  const val = ta ? ta.value.trim() : '';
