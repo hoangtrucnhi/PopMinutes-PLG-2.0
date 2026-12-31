@@ -1403,11 +1403,11 @@ const STEPS = [
   { n: 1, title: 'Nghiên cứu',   sub: 'Tìm hiểu khách hàng & kịch bản tiếp cận' },
   { n: 2, title: 'Đặt lịch',   sub: 'Hình thức, thời gian & địa điểm gặp' },
   { n: 3, title: 'Gặp khách',  sub: 'Ghi âm tối giản trong buổi gặp' },
-  { n: 4, title: 'Biên bản', sub: 'Biên bản, task & email do AI soạn' },
-  { n: 5, title: 'Đồng bộ',    sub: 'Đẩy task sang Google Tasks / Trello / CRM' },
+  { n: 4, title: 'Biên bản', sub: 'Biên bản, task được tóm tắt và tạo bởi AI' },
+  { n: 5, title: 'Đồng bộ',    sub: 'Đẩy nội dung họp và task sang CRM...' },
   { n: 6, title: 'Chăm sóc',  sub: 'Gửi biên bản & follow-up cho khách' }
 ];
-const SHORT_STEP = { 1: 'Nghiên cứu', 2: 'Đặt lịch', 3: 'Gặp khách', 4: 'Duyệt', 5: 'Đồng bộ', 6: 'Chăm sóc' };
+const SHORT_STEP = { 1: 'Nghiên cứu', 2: 'Đặt lịch', 3: 'Gặp khách', 4: 'Biên bản', 5: 'Đồng bộ', 6: 'Chăm sóc' };
 
 const LABEL_PROGRESS = {
   research:  { done: 0, active: 1 },
@@ -2452,7 +2452,7 @@ function step1HTML(w) {
   if (!w.sellerOffer) {
     try { w.sellerOffer = localStorage.getItem(offerKey) || ''; } catch (e) {}
   }
-  return '<div class="step-head"><h2 class="step-title">Research khách hàng</h2><p class="step-desc">Dán tên công ty, website hoặc mã số thuế — AI trả về Battlecard chấm điểm &amp; kịch bản 3 tab trong dưới 60 giây.</p></div>' +
+  return '<div class="step-head"><h2 class="step-title">Nghiên cứu khách hàng</h2><p class="step-desc">Dán tên công ty, website hoặc mã số thuế — AI trả về Battlecard chấm điểm &amp; kịch bản 3 tab trong dưới 60 giây.</p></div>' +
     '<div class="form-grid">' +
       '<div class="field span-2">' +
         '<label class="lbl" for="wzName"><span>Công ty, website hoặc mã số thuế</span><button type="button" class="link-btn only-desktop" onclick="wzFillSample()">Mẫu thử: Công ty TNHH Nova Tech</button></label>' +
@@ -3315,7 +3315,7 @@ function step4HTML(w) {
     '</div>';
   }).join('');
 
-  return '<div class="step-head"><h2 class="step-title">Duyệt task &amp; biên bản</h2><p class="step-desc">Chỉnh sửa biên bản, thêm/sửa/xóa task và chọn ứng dụng đồng bộ cho từng task.</p></div>' +
+  return '<div class="step-head"><h2 class="step-title">Duyệt biên bản &amp; task</h2><p class="step-desc">Chỉnh sửa biên bản, thêm/sửa/xóa task và chọn ứng dụng đồng bộ cho từng task.</p></div>' +
     '<div class="secure-note">' + IC.lock + '<div><b>File ghi âm không lưu trên Cloud.</b><span>Lưu tạm trong bộ nhớ phiên để nghe lại ở Bước 3 và tự xóa khi đóng hoặc hoàn tất.</span></div></div>' +
     '<div class="ai-card">' + CORNERS +
       '<div class="ai-head"><span class="ai-badge">' + IC.spark + ' Phân tích AI</span><span class="ai-title-txt">Biên bản tóm tắt</span>' +
