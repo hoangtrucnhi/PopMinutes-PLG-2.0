@@ -1250,7 +1250,7 @@ select.input { cursor: pointer; padding-right: 30px; }
   justify-content: flex-start;
 }
   
-@media (max-width: 900px) {
+@media (min-width: 901px) {
 .cust-group-bar {
   display: flex;
   align-items: center;
@@ -4094,7 +4094,9 @@ function dealGroupMobile(g) {
   const latest = g.items[0];
   const minLabel = getMinLabel(g.items);
   const stats = getGroupTaskStats(g.items);
-  const actionFn = latest.label === 'completed' ? "openDeal('" + latest.id + "')" : "resumeDeal('" + latest.id + "')";
+  const actionFn = latest.label === 'completed'
+    ? "openDeal('" + latest.id + "')"
+    : "resumeDeal('" + latest.id + "')";
   const isOpen = !!state.expandedGroups[g.key];
   const hasSummary = !!customerSummaries[g.key];
   const gkAttr = esc(g.key);
@@ -4108,12 +4110,12 @@ function dealGroupMobile(g) {
           '</div>' +
         '</div>' +
         '<div class="cust-child-list">' +
-          g.items.map((d, idx) => {
+          g.items.map(d => {
             const co = d.tasks.filter(t => !t.done).length, ct = d.tasks.length;
             const cAct = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
             const taskTxt = ct ? ((ct - co) + '/' + ct + ' task xong' + (co ? ' · ' + co + ' còn mở' : '')) : 'Chưa có task';
-            return '<div class="cust-child-row mob" onclick="event.stopPropagation();openDeal(\'' + d.id + '\')">' +
-              '<div class="cust-child-mob-top"><span class="deal-v">' + esc(formatMeetingDateOnly(d)) + '</span><span class="pill pill-status ' + LABELS[minLabel].cls + '"><i></i>' + LABELS[minLabel].name + '</span></div>' +
+            return '<div class="cust-child-row mob" data-deal-id="' + esc(d.id) + '" onclick="event.stopPropagation();openDeal(this.getAttribute(\'data-deal-id\'))">' +
+              '<div class="cust-child-mob-top"><span class="deal-v">' + esc(formatMeetingDateOnly(d)) + '</span><span class="pill pill-status ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
               '<div class="cust-child-mob-bot" style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="min-width:0">' + esc(taskTxt) + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
             '</div>';
           }).join('') +
@@ -4140,7 +4142,7 @@ function dealGroupMobile(g) {
     childrenHTML +
   '</div>';
 }
-
+  
 function renderDeals() {
   const counts = {
     all: deals.length,
