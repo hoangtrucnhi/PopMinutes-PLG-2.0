@@ -1196,16 +1196,16 @@ select.input { cursor: pointer; padding-right: 30px; }
   border-radius: 0 0 14px 14px;
 }
 .cust-group-bar {
- display: flex; align-items: center; justify-content: flex-end;
- gap: 8px; flex-wrap: wrap;
- padding: 10px 18px;
- margin-bottom: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+  padding: 10px 18px;
+  margin-bottom: 0;
+  border-top: 1px solid var(--border);
 }
 .cust-group-bar-lbl { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .cust-group-bar-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .cust-child-list {
   display: flex; flex-direction: column;
-  border-top: 1px solid var(--border);
   background: var(--surface);
   overflow: hidden;
 }
@@ -1269,6 +1269,18 @@ select.input { cursor: pointer; padding-right: 30px; }
     justify-content: center;
   }
 }
+.cust-group-child-wrap.mob > .cust-group-bar-lbl {
+    display: block;
+    margin-bottom: 8px;
+  }
+  .cust-group-child-wrap.mob .cust-child-list {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .cust-group-child-wrap.mob .cust-group-bar {
+    padding: 10px 0 0;
+    border-top: none;
+  }
 </style>
 </head>
 <body>
@@ -4008,37 +4020,28 @@ function dealGroupDesktop(g) {
   const gkAttr = esc(g.key);
 
   const childrenHTML = isOpen
-    ? '<div class="cust-group-child-wrap">' +
-        '<div class="cust-group-bar">' +
-          '<div class="cust-group-bar-acts">' +
-            '<button type="button" class="btn btn-sm btn-ai" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'))">Tổng hợp cuộc gặp</button>' +
-          (hasSummary ? '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Xem tổng hợp</button>' : '') +
-          '</div>' +
-        '</div>' +
-        '<div class="cust-child-list">' +
-      g.items.map((d, idx) => {
-        const co = d.tasks.filter(t => !t.done).length, ct = d.tasks.length;
-        const cAct = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
-        const m = d.meeting || {};
-        let locText = 'Chưa có địa điểm';
-        if (m.mode === 'offline' || (m.type === 'offline' && m.place)) {
-          locText = m.place ? 'Offline · ' + m.place : 'Offline · Chưa có địa chỉ';
-        } else if (m.type === 'zoom' || m.type === 'online' || (m.type === 'gcal' && m.mode === 'online')) {
-          locText = 'Online';
-        } else if (m.place) {
-          locText = /^https?:\/\//i.test(m.place) ? 'Online' : m.place;
-        }
-        return '<div class="cust-child-row" onclick="openDeal(\'' + d.id + '\')">' +
-          '<div class="deal-v" title="' + esc(locText) + '">' + esc(locText) + '</div>' +
-          '<div><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
-          '<div class="deal-v2" style="margin:0">' + esc(formatMeetingDateOnly(d)) + (idx === 0 ? '<span class="cust-latest-tag">Gần nhất</span>' : '') + '</div>' +
-          '<div class="deal-v2" style="margin:0">' + (ct ? (ct - co) + '/' + ct + ' xong' : '—') + '</div>' +
-          '<div style="text-align:right"><button type="button" class="deal-cta" style="margin:0" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
+  ? '<div class="cust-group-child-wrap">' +
+    '<div class="cust-child-list">' +
+    g.items.map((d, idx) => {
+      const co = d.tasks.filter(t => !t.done).length, ct = d.tasks.length;
+      const cAct = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
+      return '<div class="cust-child-row" onclick="openDeal(\'' + d.id + '\')">' +
+        '<div class="deal-v">' + esc(formatMeetingDateOnly(d)) + (idx === 0 ? '<span class="cust-latest-tag">Gần nhất</span>' : '') + '</div>' +
+        '<div><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
+        '<div class="deal-v2" style="margin:0">' + esc((d.meeting.mode === 'offline' || d.meeting.type === 'offline' ? 'Offline · ' : (d.meeting.type === 'zoom' ? 'Zoom · ' : (d.meeting.place || d.meeting.date ? 'Online · ' : ''))) + (d.meeting.place || 'Chưa có địa điểm/link')) + '</div>' +
+        '<div class="deal-v2" style="margin:0">' + (ct ? (ct - co) + '/' + ct + ' xong' : '—') + '</div>' +
+        '<div style="text-align:right"><button type="button" class="deal-cta" style="margin:0" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
         '</div>';
-      }).join('') +
-      '</div>' +
-      '</div>'
-    : '';
+    }).join('') +
+    '</div>' +
+    '<div class="cust-group-bar">' +
+    '<div class="cust-group-bar-acts">' +
+    '<button type="button" class="btn btn-sm btn-ai" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'))">Tổng hợp cuộc gặp</button>' +
+    (hasSummary ? '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Xem tổng hợp</button>' : '') +
+    '</div>' +
+    '</div>' +
+    '</div>'
+  : '';
 
   return '<div class="cust-group">' +
     '<div class="deal-row" data-gkey="' + gkAttr + '" onclick="toggleCustomerGroup(this.getAttribute(\'data-gkey\'))">' +
@@ -4068,27 +4071,27 @@ function dealGroupMobile(g) {
   const gkAttr = esc(g.key);
 
   const childrenHTML = isOpen
-    ? '<div class="cust-group-child-wrap mob">' +
-        '<div class="cust-group-bar">' +
-          '<div class="cust-group-bar-acts">' +
-            '<button type="button" class="btn btn-sm btn-ai" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'))">Tổng hợp cuộc gặp</button>' +
-            (hasSummary ? '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Xem tổng hợp</button>' : '') +
-          '</div>' +
-          '<span class="cust-group-bar-lbl">' + g.items.length + ' cuộc gặp (gần → xa)' + (hasSummary ? ' · Đã có tổng hợp' : '') + '</span>' +
-        '</div>' +
-        '<div class="cust-child-list">' +
-          g.items.map((d, idx) => {
-            const co = d.tasks.filter(t => !t.done).length, ct = d.tasks.length;
-            const cAct = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
-            const taskTxt = ct ? ((ct - co) + '/' + ct + ' task xong' + (co ? ' · ' + co + ' còn mở' : '')) : 'Chưa có task';
-            return '<div class="cust-child-row mob" onclick="event.stopPropagation();openDeal(\'' + d.id + '\')">' +
-              '<div class="cust-child-mob-top"><span class="deal-v">' + esc(formatMeetingDateOnly(d)) + (idx === 0 ? '<span class="cust-latest-tag">Gần nhất</span>' : '') + '</span><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
-              '<div class="cust-child-mob-bot"><span style="min-width:0">' + esc(taskTxt) + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
-            '</div>';
-          }).join('') +
-        '</div>' +
-      '</div>'
-    : '';
+  ? '<div class="cust-group-child-wrap mob">' +
+    '<span class="cust-group-bar-lbl">' + g.items.length + ' cuộc gặp (gần → xa)' + (hasSummary ? ' · Đã có tổng hợp' : '') + '</span>' +
+    '<div class="cust-child-list">' +
+    g.items.map((d, idx) => {
+      const co = d.tasks.filter(t => !t.done).length, ct = d.tasks.length;
+      const cAct = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
+      const taskTxt = ct ? ((ct - co) + '/' + ct + ' task xong' + (co ? ' · ' + co + ' còn mở' : '')) : 'Chưa có task';
+      return '<div class="cust-child-row mob" onclick="event.stopPropagation();openDeal(\'' + d.id + '\')">' +
+        '<div class="cust-child-mob-top"><span class="deal-v">' + esc(formatMeetingDateOnly(d)) + (idx === 0 ? '<span class="cust-latest-tag">Gần nhất</span>' : '') + '</span><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
+        '<div class="cust-child-mob-bot"><span style="min-width:0">' + esc(taskTxt) + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
+        '</div>';
+    }).join('') +
+    '</div>' +
+    '<div class="cust-group-bar">' +
+    '<div class="cust-group-bar-acts">' +
+    '<button type="button" class="btn btn-sm btn-ai" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'))">Tổng hợp cuộc gặp</button>' +
+    (hasSummary ? '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Xem tổng hợp</button>' : '') +
+    '</div>' +
+    '</div>' +
+    '</div>'
+  : '';
 
   return '<div class="deal-card" data-gkey="' + gkAttr + '" onclick="toggleCustomerGroup(this.getAttribute(\'data-gkey\'))">' +
     '<div class="dc-top">' +
