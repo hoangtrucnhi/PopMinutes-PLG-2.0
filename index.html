@@ -1247,21 +1247,36 @@ select.input { cursor: pointer; padding-right: 30px; }
 .summary-sec-body { font-size: 13px; line-height: 1.55; color: var(--ink-2); white-space: pre-wrap; }
 .summary-meta-line { font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
 @media (max-width: 900px) {
-  .cust-group-bar { display: flex; flex-direction: column; align-items: stretch; gap: 8px; overflow: visible; }
-  .cust-group-bar-lbl { white-space: normal; line-height: 1.35; }
-  .cust-group-bar-acts { display: flex; flex-wrap: wrap; gap: 6px; }
-  .cust-group-bar-acts .btn { flex: 1 1 auto; justify-content: center; white-space: nowrap; }
-  .ai-actions {
-    width: 100%;
-    margin-left: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .ai-actions .btn {
-    width: 100%;
-    justify-content: center;
-  }
+.pill.pill-status {
+  width: 104px;
+  justify-content: flex-start;
+}
+.cust-group-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* đẩy cụm nút sang phải trên desktop */
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 18px;
+  margin-bottom: 0;
+}
+.cust-group-bar-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.cust-child-row {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.6fr) 128px minmax(150px, 1.2fr) 110px 146px;
+  gap: 16px;
+  align-items: center;
+  padding: 11px 18px 11px 71px; /* 18 (padding) + 24 (toggle) + 11 (gap) + 30 (avatar) - 12 tinh chỉnh cho thẳng tên khách */
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background-color .15s ease;
+}
 }
 </style>
 </head>
@@ -1404,6 +1419,36 @@ const LABEL_PROGRESS = {
   synced:    { done: 5, active: 6 },
   completed: { done: 6, active: 6 }
 };
+
+const LABEL_RANK = {
+  research: 1,
+  scheduled: 2,
+  meeting: 3,
+  review: 4,
+  synced: 5,
+  completed: 6
+};
+
+function getMinLabel(items) {
+  if (!Array.isArray(items) || !items.length) return 'research';
+  return items.reduce((minKey, d) => {
+    const curRank = LABEL_RANK[d.label] ?? 99;
+    const minRank = LABEL_RANK[minKey] ?? 99;
+    return curRank < minRank ? d.label : minKey;
+  }, items[0].label);
+}
+
+function getGroupTaskStats(items) {
+  let total = 0;
+  let open = 0;
+  (items || []).forEach(d => {
+    (d.tasks || []).forEach(t => {
+      total++;
+      if (!t.done) open++;
+    });
+  });
+  return { total, open, done: total - open };
+}
 
 const CAFES = [
   { name: 'The Coffee House — Q1', addr: 'Nguyễn Du, Quận 1 · Còn bàn 2 · 1.2 km', x: 32, y: 42 },
@@ -3989,13 +4034,14 @@ function dealListHTML() {
   const list = filteredDeals();
   if (!list.length) return '<div class="card empty">Không tìm thấy cuộc gặp phù hợp. Thử xóa bộ lọc hoặc bấm <button class="link" onclick="openNewDeal()">Cuộc gặp mới</button>.</div>';
   const groups = groupDealsByCustomer(list);
-  return '<div class="deal-list card only-desktop"><div class="deal-head-row"><div>Khách hàng</div><div>Trạng thái mới nhất</div><div>Lịch gần nhất</div><div>Task (lần mới)</div><div style="text-align:right">Hành động</div></div>' + groups.map(dealGroupDesktop).join('') + '</div>' +
+  return '<div class="deal-list card only-desktop"><div class="deal-head-row"><div>Khách hàng</div><div>Trạng thái</div><div>Lịch gần nhất</div><div>Task</div><div style="text-align:right">Hành động</div></div>' + groups.map(dealGroupDesktop).join('') + '</div>' +
     '<div class="deal-cards only-mobile">' + groups.map(dealGroupMobile).join('') + '</div>';
 }
 
 function dealGroupDesktop(g) {
   const latest = g.items[0];
-  const open = latest.tasks.filter(t => !t.done).length, total = latest.tasks.length;
+  const minLabel = getMinLabel(g.items);
+  const stats = getGroupTaskStats(g.items);
   const actionFn = latest.label === 'completed' ? "openDeal('" + latest.id + "')" : "resumeDeal('" + latest.id + "')";
   const isOpen = !!state.expandedGroups[g.key];
   const hasSummary = !!customerSummaries[g.key];
@@ -4006,16 +4052,16 @@ function dealGroupDesktop(g) {
         '<div class="cust-group-bar">' +
           '<div class="cust-group-bar-acts">' +
             '<button type="button" class="btn btn-sm btn-ai" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'))">Tổng hợp cuộc gặp</button>' +
-          (hasSummary ? '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Xem tổng hợp</button>' : '') +
+            (hasSummary ? '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Xem tổng hợp</button>' : '') +
           '</div>' +
         '</div>' +
         '<div class="cust-child-list">' +
-          g.items.map((d, idx) => {
+          g.items.map(d => {
             const co = d.tasks.filter(t => !t.done).length, ct = d.tasks.length;
             const cAct = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
             return '<div class="cust-child-row" onclick="openDeal(\'' + d.id + '\')">' +
-              '<div class="deal-v">' + esc(formatMeetingDateOnly(d)) + (idx === 0 ? '<span class="cust-latest-tag">Gần nhất</span>' : '') + '</div>' +
-              '<div><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
+              '<div class="deal-v">' + esc(formatMeetingDateOnly(d)) + '</div>' +
+              '<div><span class="pill pill-status ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
               '<div class="deal-v2" style="margin:0">' + esc((d.meeting.mode === 'offline' || d.meeting.type === 'offline' ? 'Offline · ' : (d.meeting.type === 'zoom' ? 'Zoom · ' : (d.meeting.place || d.meeting.date ? 'Online · ' : ''))) + (d.meeting.place || 'Chưa có địa điểm/link')) + '</div>' +
               '<div class="deal-v2" style="margin:0">' + (ct ? (ct - co) + '/' + ct + ' xong' : '—') + '</div>' +
               '<div style="text-align:right"><button type="button" class="deal-cta" style="margin:0" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
@@ -4035,18 +4081,19 @@ function dealGroupDesktop(g) {
           '<div class="deal-ind">' + esc(g.industry) + '</div>' +
         '</div>' +
       '</div>' +
-      '<span class="pill ' + LABELS[latest.label].cls + '"><i></i>' + LABELS[latest.label].name + '</span>' +
+      '<span class="pill pill-status ' + LABELS[minLabel].cls + '"><i></i>' + LABELS[minLabel].name + '</span>' +
       '<div class="deal-col"><div class="deal-v">' + esc(formatMeetingDateOnly(latest)) + '</div><div class="deal-v2">' + esc(latest.meeting.place || '—') + '</div></div>' +
-      '<div class="deal-col"><div class="deal-v">' + (total ? (total - open) + '/' + total + ' xong' : '—') + '</div><div class="deal-v2">' + (open ? open + ' còn mở' : '') + '</div></div>' +
+      '<div class="deal-col"><div class="deal-v">' + (stats.total ? stats.done + '/' + stats.total + ' xong' : '—') + '</div><div class="deal-v2">' + (stats.open ? stats.open + ' còn mở' : '') + '</div></div>' +
       '<div class="deal-col right"><div class="deal-v">' + esc(latest.updatedAt) + '</div><button type="button" class="deal-cta" onclick="event.stopPropagation();' + actionFn + '">' + nextBestActionLabel(latest.label) + ' ' + IC.chev + '</button></div>' +
     '</div>' +
     childrenHTML +
   '</div>';
 }
-
+  
 function dealGroupMobile(g) {
   const latest = g.items[0];
-  const open = latest.tasks.filter(t => !t.done).length, total = latest.tasks.length;
+  const minLabel = getMinLabel(g.items);
+  const stats = getGroupTaskStats(g.items);
   const actionFn = latest.label === 'completed' ? "openDeal('" + latest.id + "')" : "resumeDeal('" + latest.id + "')";
   const isOpen = !!state.expandedGroups[g.key];
   const hasSummary = !!customerSummaries[g.key];
@@ -4067,7 +4114,7 @@ function dealGroupMobile(g) {
             const cAct = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
             const taskTxt = ct ? ((ct - co) + '/' + ct + ' task xong' + (co ? ' · ' + co + ' còn mở' : '')) : 'Chưa có task';
             return '<div class="cust-child-row mob" onclick="event.stopPropagation();openDeal(\'' + d.id + '\')">' +
-              '<div class="cust-child-mob-top"><span class="deal-v">' + esc(formatMeetingDateOnly(d)) + (idx === 0 ? '<span class="cust-latest-tag">Gần nhất</span>' : '') + '</span><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
+              '<div class="cust-child-mob-top"><span class="deal-v">' + esc(formatMeetingDateOnly(d)) + '</span>'<span class="pill pill-status ' + LABELS[minLabel].cls + '"><i></i>' + LABELS[minLabel].name + '</span>'</div>' +
               '<div class="cust-child-mob-bot"><span style="min-width:0">' + esc(taskTxt) + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
             '</div>';
           }).join('') +
@@ -4084,7 +4131,7 @@ function dealGroupMobile(g) {
       '<button type="button" class="cust-toggle-btn ' + (isOpen ? 'open' : '') + '" aria-label="Xổ xuống / Thu gọn" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();toggleCustomerGroup(this.getAttribute(\'data-gkey\'))">' + IC.chev + '</button>' +
     '</div>' +
     '<div class="dc-meta">' +
-      '<span class="dc-meta-item">' + IC.task + ' <span>' + (total ? (total - open) + '/' + total + ' task xong' + (open ? ' (' + open + ' còn mở)' : '') : 'Chưa có task') + '</span></span>' +
+      (stats.total ? stats.done + '/' + stats.total + ' task xong' + (stats.open ? ' (' + stats.open + ' còn mở)' : '') : 'Chưa có task') +
       '<div class="dc-meta-status">' +
         '<span class="cust-count-badge">' + g.items.length + ' lần gặp</span>' +
         '<span class="pill ' + LABELS[latest.label].cls + '"><i></i>' + LABELS[latest.label].name + '</span>' +
