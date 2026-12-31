@@ -3125,7 +3125,7 @@ function step2HTML(w) {
             '<input id="wzMeetLink" class="input" value="' + esc(w.meetLink) + '" placeholder="Tự động tạo qua API hoặc dán link Google Meet" oninput="wzSetMeetLink(this.value)">' +
           '</div>');
 
-  return '<div class="step-head"><h2 class="step-title">Đặt lịch gặp</h2><p class="step-desc">Đặt lịch trực tiếp qua Google Calendar hoặc Zoom (múi giờ Việt Nam GMT+7), mời nhiều email và tự soạn lời mời từ bước Research.</p></div>' +
+  return '<div class="step-head"><h2 class="step-title">Đặt lịch gặp</h2><p class="step-desc">Đặt lịch trực tiếp qua Google Calendar hoặc Zoom (múi giờ Việt Nam GMT+7)</p></div>' +
     '<div class="field"><label class="lbl">Nền tảng đặt lịch</label><div class="seg">' +
       '<button type="button" class="seg-btn ' + (!isZoom ? 'active' : '') + '" onclick="wzSetMeetType(\'gcal\')">Google Calendar</button>' +
       '<button type="button" class="seg-btn ' + (isZoom ? 'active' : '') + '" onclick="wzSetMeetType(\'zoom\')">Zoom</button>' +
@@ -3133,9 +3133,8 @@ function step2HTML(w) {
     '<div class="form-grid">' +
       '<div class="field span-2"><label class="lbl" for="wzCalTitle">Tiêu đề lịch hẹn</label><input id="wzCalTitle" class="input" value="' + esc(w.calTitle) + '" oninput="wzSetCalTitle(this.value)"></div>' +
       '<div class="field span-2">' +
-        '<label class="lbl" for="wzCalGuestInput"><span>Email mời người tham gia <span class="opt">nhập nhiều email giống Google Calendar</span></span>' + (w.contact ? '<span class="opt">Liên hệ: ' + esc(w.contact) + '</span>' : '') + '</label>' +
+        '<label class="lbl" for="wzCalGuestInput"><span>Người tham gia</span>' + (w.contact ? '<span class="opt">Liên hệ: ' + esc(w.contact) + '</span>' : '') + '</label>' +
         '<div id="wzGuestChipsBox" class="email-chips-box" onclick="var i=document.getElementById(\'wzCalGuestInput\');if(i)i.focus()">' + wzGuestChipsInnerHTML(w) + '</div>' +
-        '<div class="field-hint">Nhấn Enter, dấu phẩy hoặc dán danh sách email cách nhau bằng dấu phẩy.</div>' +
       '</div>' +
       '<div class="field"><label class="lbl" for="wzCalDate"><span>Ngày hẹn</span></label><input id="wzCalDate" type="date" class="input" value="' + esc(w.calDate) + '" onchange="wzSyncCalTime()"></div>' +
       '<div class="field"><label class="lbl" for="wzCalStart"><span>Giờ bắt đầu</span><span class="opt">GMT+7 (VN)</span></label><input id="wzCalStart" type="time" class="input" value="' + esc(w.calStartTime) + '" onchange="wzSyncCalTime()"></div>' +
