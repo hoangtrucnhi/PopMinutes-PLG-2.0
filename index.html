@@ -966,16 +966,18 @@
     .only-desktop { display: none !important; }
     .deal-list.only-desktop { display: none !important; }
     .only-mobile { display: flex !important; }
-    .deal-cards.only-mobile { width: 100%; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .deal-card { padding: 14px 16px; }
+    .deal-cards.only-mobile { display: grid !important; width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .deal-card, .dc-top, .dc-main, .cust-name-line { min-width: 0; max-width: 100%; }
     .deal-card .dc-top { align-items: center; gap: 8px; }
     .deal-card .avatar { display: none; }
     .deal-card .dc-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; }
     .deal-card .dc-ind { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .deal-card .dc-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .deal-card .dc-meta { flex-direction: column; gap: 8px; margin-top: 12px; }
     .deal-card .dc-meta-item { font-size: 12.5px; line-height: 1.4; align-items: flex-start; }
-    .deal-card .dc-meta-status { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .deal-card .dc-meta-status { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+    .cust-group-child-wrap.mob { margin: 12px 0 0; padding: 12px; border-radius: 10px; border: 1px solid var(--border); }
+    .hs.only-mobile { display: block !important; }
+    .detail-road-mobile.only-mobile { display: block !important; }
     .hero-card.only-mobile { display: block !important; }
     .home-pulse { grid-template-columns: 1fr; gap: 10px; }
     .pulse-main { flex-direction: column; gap: 2px; }
@@ -1244,39 +1246,22 @@ select.input { cursor: pointer; padding-right: 30px; }
 }
 .summary-sec-body { font-size: 13px; line-height: 1.55; color: var(--ink-2); white-space: pre-wrap; }
 .summary-meta-line { font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
-
-.pill.pill-status {
-  width: 104px;
-  justify-content: flex-start;
-}
-  
-@media (min-width: 901px) {
-.cust-group-bar {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end; /* đẩy cụm nút sang phải trên desktop */
-  gap: 8px;
-  flex-wrap: wrap;
-  padding: 10px 18px;
-  margin-bottom: 0;
-}
-.cust-group-bar-acts {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-left: auto;
-}
-.cust-child-row {
-  display: grid;
-  grid-template-columns: minmax(200px, 1.6fr) 128px minmax(150px, 1.2fr) 110px 146px;
-  gap: 16px;
-  align-items: center;
-  padding: 11px 18px 11px 71px; /* 18 (padding) + 24 (toggle) + 11 (gap) + 30 (avatar) - 12 tinh chỉnh cho thẳng tên khách */
-  border-bottom: 1px solid var(--border);
-  cursor: pointer;
-  transition: background-color .15s ease;
-}
+@media (max-width: 900px) {
+  .cust-group-bar { display: flex; flex-direction: column; align-items: stretch; gap: 8px; overflow: visible; }
+  .cust-group-bar-lbl { white-space: normal; line-height: 1.35; }
+  .cust-group-bar-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cust-group-bar-acts .btn { flex: 1 1 auto; justify-content: center; white-space: nowrap; }
+  .ai-actions {
+    width: 100%;
+    margin-left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ai-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
 }
 </style>
 </head>
@@ -1419,36 +1404,6 @@ const LABEL_PROGRESS = {
   synced:    { done: 5, active: 6 },
   completed: { done: 6, active: 6 }
 };
-
-const LABEL_RANK = {
-  research: 1,
-  scheduled: 2,
-  meeting: 3,
-  review: 4,
-  synced: 5,
-  completed: 6
-};
-
-function getMinLabel(items) {
-  if (!Array.isArray(items) || !items.length) return 'research';
-  return items.reduce((minKey, d) => {
-    const curRank = LABEL_RANK[d.label] ?? 99;
-    const minRank = LABEL_RANK[minKey] ?? 99;
-    return curRank < minRank ? d.label : minKey;
-  }, items[0].label);
-}
-
-function getGroupTaskStats(items) {
-  let total = 0;
-  let open = 0;
-  (items || []).forEach(d => {
-    (d.tasks || []).forEach(t => {
-      total++;
-      if (!t.done) open++;
-    });
-  });
-  return { total, open, done: total - open };
-}
 
 const CAFES = [
   { name: 'The Coffee House — Q1', addr: 'Nguyễn Du, Quận 1 · Còn bàn 2 · 1.2 km', x: 32, y: 42 },
@@ -4034,14 +3989,13 @@ function dealListHTML() {
   const list = filteredDeals();
   if (!list.length) return '<div class="card empty">Không tìm thấy cuộc gặp phù hợp. Thử xóa bộ lọc hoặc bấm <button class="link" onclick="openNewDeal()">Cuộc gặp mới</button>.</div>';
   const groups = groupDealsByCustomer(list);
-  return '<div class="deal-list card only-desktop"><div class="deal-head-row"><div>Khách hàng</div><div>Trạng thái</div><div>Lịch gần nhất</div><div>Task</div><div style="text-align:right">Hành động</div></div>' + groups.map(dealGroupDesktop).join('') + '</div>' +
+  return '<div class="deal-list card only-desktop"><div class="deal-head-row"><div>Khách hàng</div><div>Trạng thái mới nhất</div><div>Lịch gần nhất</div><div>Task (lần mới)</div><div style="text-align:right">Hành động</div></div>' + groups.map(dealGroupDesktop).join('') + '</div>' +
     '<div class="deal-cards only-mobile">' + groups.map(dealGroupMobile).join('') + '</div>';
 }
 
 function dealGroupDesktop(g) {
   const latest = g.items[0];
-  const minLabel = getMinLabel(g.items);
-  const stats = getGroupTaskStats(g.items);
+  const open = latest.tasks.filter(t => !t.done).length, total = latest.tasks.length;
   const actionFn = latest.label === 'completed' ? "openDeal('" + latest.id + "')" : "resumeDeal('" + latest.id + "')";
   const isOpen = !!state.expandedGroups[g.key];
   const hasSummary = !!customerSummaries[g.key];
@@ -4052,16 +4006,16 @@ function dealGroupDesktop(g) {
         '<div class="cust-group-bar">' +
           '<div class="cust-group-bar-acts">' +
             '<button type="button" class="btn btn-sm btn-ai" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'))">Tổng hợp cuộc gặp</button>' +
-            (hasSummary ? '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Xem tổng hợp</button>' : '') +
+          (hasSummary ? '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Xem tổng hợp</button>' : '') +
           '</div>' +
         '</div>' +
         '<div class="cust-child-list">' +
-          g.items.map(d => {
+          g.items.map((d, idx) => {
             const co = d.tasks.filter(t => !t.done).length, ct = d.tasks.length;
             const cAct = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
             return '<div class="cust-child-row" onclick="openDeal(\'' + d.id + '\')">' +
-              '<div class="deal-v">' + esc(formatMeetingDateOnly(d)) + '</div>' +
-              '<div><span class="pill pill-status ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
+              '<div class="deal-v">' + esc(formatMeetingDateOnly(d)) + (idx === 0 ? '<span class="cust-latest-tag">Gần nhất</span>' : '') + '</div>' +
+              '<div><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
               '<div class="deal-v2" style="margin:0">' + esc((d.meeting.mode === 'offline' || d.meeting.type === 'offline' ? 'Offline · ' : (d.meeting.type === 'zoom' ? 'Zoom · ' : (d.meeting.place || d.meeting.date ? 'Online · ' : ''))) + (d.meeting.place || 'Chưa có địa điểm/link')) + '</div>' +
               '<div class="deal-v2" style="margin:0">' + (ct ? (ct - co) + '/' + ct + ' xong' : '—') + '</div>' +
               '<div style="text-align:right"><button type="button" class="deal-cta" style="margin:0" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
@@ -4081,22 +4035,19 @@ function dealGroupDesktop(g) {
           '<div class="deal-ind">' + esc(g.industry) + '</div>' +
         '</div>' +
       '</div>' +
-      '<span class="pill pill-status ' + LABELS[minLabel].cls + '"><i></i>' + LABELS[minLabel].name + '</span>' +
+      '<span class="pill ' + LABELS[latest.label].cls + '"><i></i>' + LABELS[latest.label].name + '</span>' +
       '<div class="deal-col"><div class="deal-v">' + esc(formatMeetingDateOnly(latest)) + '</div><div class="deal-v2">' + esc(latest.meeting.place || '—') + '</div></div>' +
-      '<div class="deal-col"><div class="deal-v">' + (stats.total ? stats.done + '/' + stats.total + ' xong' : '—') + '</div><div class="deal-v2">' + (stats.open ? stats.open + ' còn mở' : '') + '</div></div>' +
+      '<div class="deal-col"><div class="deal-v">' + (total ? (total - open) + '/' + total + ' xong' : '—') + '</div><div class="deal-v2">' + (open ? open + ' còn mở' : '') + '</div></div>' +
       '<div class="deal-col right"><div class="deal-v">' + esc(latest.updatedAt) + '</div><button type="button" class="deal-cta" onclick="event.stopPropagation();' + actionFn + '">' + nextBestActionLabel(latest.label) + ' ' + IC.chev + '</button></div>' +
     '</div>' +
     childrenHTML +
   '</div>';
 }
-  
+
 function dealGroupMobile(g) {
   const latest = g.items[0];
-  const minLabel = getMinLabel(g.items);
-  const stats = getGroupTaskStats(g.items);
-  const actionFn = latest.label === 'completed'
-    ? "openDeal('" + latest.id + "')"
-    : "resumeDeal('" + latest.id + "')";
+  const open = latest.tasks.filter(t => !t.done).length, total = latest.tasks.length;
+  const actionFn = latest.label === 'completed' ? "openDeal('" + latest.id + "')" : "resumeDeal('" + latest.id + "')";
   const isOpen = !!state.expandedGroups[g.key];
   const hasSummary = !!customerSummaries[g.key];
   const gkAttr = esc(g.key);
@@ -4104,19 +4055,20 @@ function dealGroupMobile(g) {
   const childrenHTML = isOpen
     ? '<div class="cust-group-child-wrap mob">' +
         '<div class="cust-group-bar">' +
-          '<div class="cust-group-bar-acts" style="width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-left:0">' +
+          '<div class="cust-group-bar-acts">' +
             '<button type="button" class="btn btn-sm btn-ai" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();synthesizeCustomerMeetings(this.getAttribute(\'data-gkey\'))">Tổng hợp cuộc gặp</button>' +
             (hasSummary ? '<button type="button" class="btn btn-sm btn-secondary" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();viewCustomerSummary(this.getAttribute(\'data-gkey\'))">Xem tổng hợp</button>' : '') +
           '</div>' +
+          '<span class="cust-group-bar-lbl">' + g.items.length + ' cuộc gặp (gần → xa)' + (hasSummary ? ' · Đã có tổng hợp' : '') + '</span>' +
         '</div>' +
         '<div class="cust-child-list">' +
-          g.items.map(d => {
+          g.items.map((d, idx) => {
             const co = d.tasks.filter(t => !t.done).length, ct = d.tasks.length;
             const cAct = d.label === 'completed' ? "openDeal('" + d.id + "')" : "resumeDeal('" + d.id + "')";
             const taskTxt = ct ? ((ct - co) + '/' + ct + ' task xong' + (co ? ' · ' + co + ' còn mở' : '')) : 'Chưa có task';
-            return '<div class="cust-child-row mob" data-deal-id="' + esc(d.id) + '" onclick="event.stopPropagation();openDeal(this.getAttribute(\'data-deal-id\'))">' +
-              '<div class="cust-child-mob-top"><span class="deal-v">' + esc(formatMeetingDateOnly(d)) + '</span><span class="pill pill-status ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
-              '<div class="cust-child-mob-bot" style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="min-width:0">' + esc(taskTxt) + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
+            return '<div class="cust-child-row mob" onclick="event.stopPropagation();openDeal(\'' + d.id + '\')">' +
+              '<div class="cust-child-mob-top"><span class="deal-v">' + esc(formatMeetingDateOnly(d)) + (idx === 0 ? '<span class="cust-latest-tag">Gần nhất</span>' : '') + '</span><span class="pill ' + LABELS[d.label].cls + '"><i></i>' + LABELS[d.label].name + '</span></div>' +
+              '<div class="cust-child-mob-bot"><span style="min-width:0">' + esc(taskTxt) + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + cAct + '">' + nextBestActionLabel(d.label) + ' ' + IC.chev + '</button></div>' +
             '</div>';
           }).join('') +
         '</div>' +
@@ -4131,11 +4083,11 @@ function dealGroupMobile(g) {
       '</div>' +
       '<button type="button" class="cust-toggle-btn ' + (isOpen ? 'open' : '') + '" aria-label="Xổ xuống / Thu gọn" data-gkey="' + gkAttr + '" onclick="event.stopPropagation();toggleCustomerGroup(this.getAttribute(\'data-gkey\'))">' + IC.chev + '</button>' +
     '</div>' +
-    '<div class="dc-meta" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px">' +
-      '<span>' + (stats.total ? stats.done + '/' + stats.total + ' task xong' + (stats.open ? ' (' + stats.open + ' còn mở)' : '') : 'Chưa có task') + '</span>' +
+    '<div class="dc-meta">' +
+      '<span class="dc-meta-item">' + IC.task + ' <span>' + (total ? (total - open) + '/' + total + ' task xong' + (open ? ' (' + open + ' còn mở)' : '') : 'Chưa có task') + '</span></span>' +
       '<div class="dc-meta-status">' +
         '<span class="cust-count-badge">' + g.items.length + ' lần gặp</span>' +
-        '<span class="pill pill-status ' + LABELS[minLabel].cls + '"><i></i>' + LABELS[minLabel].name + '</span>' +
+        '<span class="pill ' + LABELS[latest.label].cls + '"><i></i>' + LABELS[latest.label].name + '</span>' +
       '</div>' +
     '</div>' +
     '<div class="dc-foot"><span class="dc-upd">Cập nhật ' + esc(latest.updatedAt) + '</span><button type="button" class="dc-cta" onclick="event.stopPropagation();' + actionFn + '">' + nextBestActionLabel(latest.label) + ' ' + IC.chev + '</button></div>' +
@@ -4409,16 +4361,10 @@ function wzInput(field, val) {
   }
   saveWizardDraft();
 }
-function openProfileModal() {
+  function openProfileModal() {
  const old = document.getElementById('profileModalBackdrop');
  if (old) old.remove();
- let lsOffer = '';
- try {
-  lsOffer = localStorage.getItem('pm_seller_offer_v1') || '';
- } catch (e) {
-  lsOffer = '';
- }
- const savedOffer = (state.wizard && state.wizard.sellerOffer) || lsOffer || OFFER_PRESETS[0].text;
+ const savedOffer = (state.wizard && state.wizard.sellerOffer) || localStorage.getItem('pm_seller_offer_v1') || OFFER_PRESETS[0].text;
  const el = document.createElement('div');
  el.id = 'profileModalBackdrop';
  el.className = 'gcal-modal-backdrop';
@@ -4433,7 +4379,6 @@ function openProfileModal() {
  '</div></div>';
  document.body.appendChild(el);
 }
-  
 function saveProfileOffer() {
  const ta = document.getElementById('profOffer');
  const val = ta ? ta.value.trim() : '';
