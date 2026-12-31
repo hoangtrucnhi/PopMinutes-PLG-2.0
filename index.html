@@ -2779,12 +2779,12 @@ function aiBodyHTML(w) {
  '<div class="bc-block"><div class="bc-block-h"><span>Góc mở lời &amp; Call 20s</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.call20s || \'\', this)">' + IC.copy + '</button></div><div class="p" style="margin:0;white-space:pre-line">' + esc(ap.hook || '') + ' — ' + esc(ap.call20s || '') + '</div></div>' +
  '<div class="bc-block"><div class="bc-block-h"><span>Zalo / LinkedIn</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.social || \'\', this)">' + IC.copy + '</button></div><div class="p" data-channel="social" style="margin:0">' + esc(ap.social || '') + '</div>' +
  '<div class="bc-quick-acts">' +
- '<button type="button" class="btn btn-sm btn-secondary" onclick="openSocialAndCopy(\'zalo\', this)">Zalo</button>' +
- '<button type="button" class="btn btn-sm btn-secondary" onclick="openSocialAndCopy(\'linkedin\', this)">LinkedIn</button>' +
+ '<button type="button" class="btn btn-sm btn-secondary" onclick="openSocialAndCopy(\'zalo\', this)">Gửi Zalo</button>' +
+ '<button type="button" class="btn btn-sm btn-secondary" onclick="openSocialAndCopy(\'linkedin\', this)">Gửi LinkedIn</button>' +
  '</div></div>' +
  '<div class="bc-block"><div class="bc-block-h"><span>Email &amp; Follow-up 3 ngày</span><button type="button" class="icon-act-btn" onclick="copyText(state.wizard.battlecard.approach.emailBody || \'\', this)">' + IC.copy + '</button></div><div class="p" style="margin:0;white-space:pre-line"><b>' + esc(ap.emailSubject || '') + '</b>\n' + esc(ap.emailBody || '') + '\n\n<i>Follow-up:</i> ' + esc(ap.followUp3d || '') + '</div>' +
  '<div class="bc-quick-acts">' +
- '<a class="btn btn-sm btn-secondary" href="' + mailto + '">Email</a>' +
+ '<a class="btn btn-sm btn-secondary" href="' + mailto + '">Gửi Email</a>' +
  '</div></div>';
  } else if (tab === 'consult') {
  tabBody =
