@@ -3995,7 +3995,7 @@ function dealListHTML() {
   const list = filteredDeals();
   if (!list.length) return '<div class="card empty">Không tìm thấy cuộc gặp phù hợp. Thử xóa bộ lọc hoặc bấm <button class="link" onclick="openNewDeal()">Cuộc gặp mới</button>.</div>';
   const groups = groupDealsByCustomer(list);
-  return '<div class="deal-list card only-desktop"><div class="deal-head-row"><div>Khách hàng</div><div>Trạng thái mới nhất</div><div>Lịch gần nhất</div><div>Task (lần mới)</div><div style="text-align:right">Hành động</div></div>' + groups.map(dealGroupDesktop).join('') + '</div>' +
+  return '<div class="deal-list card only-desktop"><div class="deal-head-row"><div>Khách hàng</div><div>Trạng thái</div><div>Lịch gần nhất</div><div>Task</div><div style="text-align:right">Hành động</div></div>' + groups.map(dealGroupDesktop).join('') + '</div>' +
     '<div class="deal-cards only-mobile">' + groups.map(dealGroupMobile).join('') + '</div>';
 }
 
