@@ -1203,7 +1203,6 @@ select.input { cursor: pointer; padding-right: 30px; }
   margin-bottom: 0;
   border-top: 1px solid var(--border);
 }
-.cust-group-bar-lbl { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .cust-group-bar-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .cust-child-list {
   display: flex; flex-direction: column;
@@ -1255,7 +1254,6 @@ select.input { cursor: pointer; padding-right: 30px; }
 .summary-meta-line { font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
 @media (max-width: 900px) {
   .cust-group-bar { display: flex; flex-direction: column; align-items: stretch; gap: 8px; overflow: visible; }
-  .cust-group-bar-lbl { white-space: normal; line-height: 1.35; }
   .cust-group-bar-acts { display: flex; flex-wrap: wrap; gap: 6px; }
   .cust-group-bar-acts .btn { flex: 1 1 auto; justify-content: center; white-space: nowrap; }
   .ai-actions {
@@ -1270,10 +1268,6 @@ select.input { cursor: pointer; padding-right: 30px; }
     justify-content: center;
   }
 }
-.cust-group-child-wrap.mob > .cust-group-bar-lbl {
-    display: block;
-    margin-bottom: 8px;
-  }
   .cust-group-child-wrap.mob .cust-child-list {
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -4073,7 +4067,6 @@ function dealGroupMobile(g) {
 
   const childrenHTML = isOpen
   ? '<div class="cust-group-child-wrap mob">' +
-    '<span class="cust-group-bar-lbl">' + g.items.length + ' cuộc gặp (gần → xa)' + (hasSummary ? ' · Đã có tổng hợp' : '') + '</span>' +
     '<div class="cust-child-list">' +
     g.items.map((d, idx) => {
       const co = d.tasks.filter(t => !t.done).length, ct = d.tasks.length;
