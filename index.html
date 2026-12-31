@@ -1403,7 +1403,7 @@ const STEPS = [
   { n: 1, title: 'Nghiên cứu',   sub: 'Tìm hiểu khách hàng & kịch bản tiếp cận' },
   { n: 2, title: 'Đặt lịch',   sub: 'Hình thức, thời gian & địa điểm gặp' },
   { n: 3, title: 'Gặp khách',  sub: 'Ghi âm tối giản trong buổi gặp' },
-  { n: 4, title: 'Biên bản', sub: 'Biên bản, task được tóm tắt và tạo bởi AI' },
+  { n: 4, title: 'Biên bản', sub: 'Biên bản, task được tóm tắt bởi AI' },
   { n: 5, title: 'Đồng bộ',    sub: 'Đẩy nội dung họp và task sang CRM...' },
   { n: 6, title: 'Chăm sóc',  sub: 'Gửi biên bản & follow-up cho khách' }
 ];
@@ -2452,7 +2452,7 @@ function step1HTML(w) {
   if (!w.sellerOffer) {
     try { w.sellerOffer = localStorage.getItem(offerKey) || ''; } catch (e) {}
   }
-  return '<div class="step-head"><h2 class="step-title">Nghiên cứu khách hàng</h2><p class="step-desc">Dán tên công ty, website hoặc mã số thuế — AI trả về Battlecard chấm điểm &amp; kịch bản 3 tab trong dưới 60 giây.</p></div>' +
+  return '<div class="step-head"><h2 class="step-title">Nghiên cứu khách hàng</h2><p class="step-desc">Dán tên công ty, website hoặc mã số thuế — AI trả về kết quả chấm điểm &amp; kịch bản 3 tab trong dưới 60 giây.</p></div>' +
     '<div class="form-grid">' +
       '<div class="field span-2">' +
         '<label class="lbl" for="wzName"><span>Công ty, website hoặc mã số thuế</span><button type="button" class="link-btn only-desktop" onclick="wzFillSample()">Mẫu thử: Công ty TNHH Nova Tech</button></label>' +
@@ -2479,7 +2479,7 @@ function step1HTML(w) {
     '</div>' +
     '<div class="ai-card">' + CORNERS +
       '<div class="ai-head">' +
-        '<span class="ai-badge">' + IC.spark + ' Battlecard AI</span><span class="ai-title-txt">Chấm điểm &amp; Kịch bản</span>' +
+        '<span class="ai-badge">' + IC.spark + ' Phân tích AI</span><span class="ai-title-txt">Chấm điểm &amp; Kịch bản</span>' +
         '<div class="ai-actions">' +
           (w.analyzed ? '<button type="button" class="btn btn-sm btn-secondary" onclick="wzDeepScan()" ' + (w.deepScanning ? 'disabled' : '') + '>' + (w.deepScanning ? '<span class="spinner ai"></span> Đang đào sâu…' : 'Đào sâu thêm dữ liệu') + '</button>' : '') +
           (w.analyzing ? '<span class="ai-working"><span class="spinner ai"></span> Đang phân tích…</span>' : '<button type="button" class="btn btn-sm ' + (w.analyzed ? 'btn-secondary' : 'btn-ai') + '" onclick="wzAnalyze()">' + (w.analyzed ? 'Phân tích lại' : 'Phân tích bằng AI') + '</button>') +
