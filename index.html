@@ -1267,6 +1267,27 @@ select.input { cursor: pointer; padding-right: 30px; }
     width: 100%;
     justify-content: center;
   }
+  .ai-head:has(.icon-act-btn) {
+    flex-wrap: nowrap;
+  }
+  .ai-head:has(.icon-act-btn) .ai-badge {
+    flex: none;
+    white-space: nowrap;
+  }
+  .ai-actions:has(.icon-act-btn) {
+    width: auto;
+    margin-left: auto;
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .ai-actions:has(.icon-act-btn) .btn {
+    width: auto;
+    height: 28px;
+    padding: 0 8px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
 }
   .cust-group-child-wrap.mob .cust-child-list {
     border: 1px solid var(--border);
