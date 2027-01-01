@@ -7880,7 +7880,33 @@ const LEARN_WARMUP_MAP = {
     ]
   }
 };
+const LEARN_WARMUP_TITLES = {
+  'M1.1': {
+    vi: 'Các lỗi sai mà sales thường mắc phải khi bị khách ép giảm giá ngay tại bàn',
+    en: 'Common mistakes sales reps make when pushed for a discount at the table'
+  },
+  'M1.2': 'Các lỗi sai mà sales thường mắc phải khi khách đòi mặc cả nhiều điều khoản cùng lúc',
+  'M1.3': 'Các lỗi sai mà sales thường mắc phải khi mở đầu buổi gặp khách đang siết chi tiêu',
+  'M2.1': 'Các lỗi sai mà sales thường mắc phải khi khách dò hỏi nhiều về rủi ro chuyển đổi',
+  'M2.2': 'Các lỗi sai mà sales thường mắc phải khi khách nói "gửi tài liệu qua email xem sau"',
+  'M3.1': 'Các lỗi sai mà sales thường mắc phải khi khách đem giá đối thủ ra so sánh',
+  'M3.2': 'Các lỗi sai mà sales thường mắc phải khi khách hỏi thẳng mức ưu đãi tốt nhất',
+  'M3.3': 'Các lỗi sai mà sales thường mắc phải khi báo giá gói năm',
+  'M3.4': 'Các lỗi sai mà sales thường mắc phải khi bị khách ép giá qua Zalo hoặc Email',
+  'M4.1': 'Các lỗi sai mà sales thường mắc phải khi khách lưỡng lự chưa chịu chốt lịch',
+  'M4.2': 'Các lỗi sai mà sales thường mắc phải khi khách đã hết thắc mắc nhưng chưa nói lời chốt',
+  'M4.3': 'Các lỗi sai mà sales thường mắc phải khi khách đòi thêm ưu đãi sát giờ ký',
+  'M4.4': 'Các lỗi sai mà quản lý sales thường mắc phải khi góp ý cho nhân viên vừa mất deal'
+};
 
+function getWarmupTitle(ls) {
+  const entry = LEARN_WARMUP_TITLES[ls.id];
+  if (entry && typeof entry === 'object') {
+    return (learnUI.lang === 'en' && entry.en) ? entry.en : entry.vi;
+  }
+  if (typeof entry === 'string' && entry.trim()) return entry;
+  return 'Các lỗi sai mà sales thường mắc phải trong tình huống này';
+}
 function getLessonWarmup(ls) {
   const raw = LEARN_WARMUP_MAP[ls.id];
   if (raw) {
@@ -8847,7 +8873,7 @@ function renderStageWarmupHTML(ls, v) {
 
   return '<div class="cr-warmup-card">' +
       '<div class="cr-read-kicker">2. Bài tập tình huống · Phản xạ ban đầu</div>' +
-      '<h1 class="cr-read-title">' + esc(v.title) + '</h1>' +
+      '<h1 class="cr-read-title">' + esc(getWarmupTitle(ls)) + '</h1>' +
       '<p class="cr-warmup-intro">' + esc(wu.intro) + '</p>' +
       blocks +
       '<div class="cr-read-callout" style="margin-top:14px"><b>Bước tiếp theo:</b> Xem <b>3. Nguyên tắc cốt lõi</b> để đối chiếu phản xạ vừa rồi với cách giữ thế chủ động trên bàn đàm phán.</div>' +
