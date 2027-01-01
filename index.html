@@ -2159,6 +2159,143 @@ main:has(.lrn-player-shell), .wrap:has(.lrn-player-shell), .container:has(.lrn-p
   .cr-quiz-wrap { padding: 20px 16px 32px; }
   .cr-grid-4 { grid-template-columns: 1fr; }
 }
+/* ===== MẪU CỦA TÔI (GIẢI PHÁP & BẢNG GIÁ) ===== */
+.offer-lbl-row { align-items: center; }
+.offer-lbl-row label { cursor: pointer; }
+.offer-presets-bar { align-items: center; gap: 12px; flex-wrap: wrap; }
+.offer-presets-mob { margin-top: 6px; align-items: center; gap: 12px; flex-wrap: wrap; position: relative; }
+
+.offer-my-wrap { position: relative; display: inline-flex; align-items: center; }
+.offer-my-btn { gap: 4px; }
+.offer-my-chev { display: inline-flex; align-items: center; transition: transform .16s ease; }
+.offer-my-chev svg { width: 13px; height: 13px; }
+.offer-my-btn.open .offer-my-chev { transform: rotate(180deg); }
+
+.offer-my-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 296px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  box-shadow: var(--shadow-lg);
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+}
+.offer-my-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.offer-my-empty {
+  padding: 10px 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.offer-my-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 8px;
+  transition: background-color .14s ease;
+}
+.offer-my-row:hover { background: var(--surface-2); }
+.offer-my-pick {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 8px;
+  text-align: left;
+  border-radius: 8px;
+}
+.offer-my-chk {
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  color: var(--accent);
+}
+.offer-my-chk svg { width: 13px; height: 13px; }
+.offer-my-txt { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.offer-my-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.offer-my-pick.sel .offer-my-name { color: var(--accent); }
+.offer-my-preview {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.offer-my-acts { display: flex; align-items: center; gap: 2px; padding-right: 4px; flex: none; }
+.offer-my-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--muted);
+  transition: background-color .14s ease, color .14s ease;
+}
+.offer-my-icon:hover { background: var(--surface-3); color: var(--ink); }
+.offer-my-icon.danger:hover { background: var(--red-soft); color: var(--red); }
+.offer-my-icon svg { width: 13px; height: 13px; }
+
+.offer-my-sep { height: 1px; background: var(--border); margin: 6px 2px; }
+.offer-my-add {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent);
+  text-align: left;
+  transition: background-color .14s ease;
+}
+.offer-my-add:hover { background: var(--accent-soft); }
+.offer-my-add svg { width: 14px; height: 14px; flex: none; }
+
+/* Trang tạo / chỉnh sửa mẫu */
+.offer-editor { max-width: 680px; margin: 0 auto; }
+.offer-editor-card {
+  border-radius: 16px;
+  padding: 24px 26px 0;
+  box-shadow: var(--shadow-md);
+}
+.offer-del-txt {
+  color: var(--red);
+  border-color: rgba(220, 38, 38, .35);
+}
+.offer-del-txt:hover:not(:disabled) {
+  background: var(--red-soft);
+  border-color: var(--red);
+}
+
+@media (max-width: 900px) {
+  .offer-my-wrap { position: static; }
+  .offer-my-menu { left: 0; right: 0; width: 100%; min-width: 0; }
+  .offer-my-icon { width: 30px; height: 30px; }
+  .offer-editor-card { padding: 18px 15px 0; border-radius: 14px; }
+}
 </style>
 </head>
 <body>
@@ -2750,6 +2887,7 @@ const deals = [
 
 const state = {
   tab: 'home', screen: 'root', dealId: null, learnLessonId: null, wizard: null,
+  editingOfferId: null,
   dealsFilter: 'all', dealQuery: '', tasksFilter: 'all', roadExpanded: false,
   expandedGroups: {}
 };
@@ -2898,7 +3036,8 @@ function setTab(tab) {
   cleanupWizard(state.wizard);
   clearWizardDraft();
   if (typeof stopLearnTTS === 'function') stopLearnTTS();
-  state.tab = tab; state.screen = 'root'; state.dealId = null; state.learnLessonId = null; state.wizard = null;
+  if (typeof closeMyOffersMenu === 'function') closeMyOffersMenu();
+  state.tab = tab; state.screen = 'root'; state.dealId = null; state.learnLessonId = null; state.editingOfferId = null; state.wizard = null;
   render(); window.scrollTo(0, 0);
 }
 function openNewDeal(opts) {
@@ -2955,6 +3094,7 @@ function render(animate = true, resetRail = true) {
   const view = document.getElementById('view');
   let html = ''; let extraClass = '';
   if (state.screen === 'wizard' && state.wizard) { html = renderWizardView(); extraClass = 'wizard-view'; }
+  else if (state.screen === 'offer_editor') { html = renderOfferEditorView(); }
   else if (state.tab === 'home') html = renderHome();
   else if (state.tab === 'deals') html = state.screen === 'deal' ? renderDealDetail() : renderDeals();
   else if (state.tab === 'tasks') html = renderTasks();
@@ -2980,10 +3120,12 @@ function renderHeader() {
   } else if (state.screen === 'lesson' && state.learnLessonId) {
   const ls = typeof LEARN_LESSONS !== 'undefined' ? LEARN_LESSONS.find(x => x.id === state.learnLessonId) : null;
   if (ls) contextHTML = '<span class="tb-context"><span class="ctx-sep"></span><span class="ctx-text">' + esc(ls.id) + ' · ' + esc(ls.title) + '</span></span>';
-}
+  } else if (state.screen === 'offer_editor') {
+    contextHTML = '<span class="tb-context"><span class="ctx-sep"></span><span class="ctx-text">' + (state.editingOfferId ? 'Chỉnh sửa mẫu bảng giá' : 'Tạo mẫu bảng giá mới') + '</span></span>';
+  }
 
   el.innerHTML =
-    (isSub ? '<button class="tb-back" onclick="' + (state.screen === 'wizard' ? 'exitWizard()' : (state.screen === 'lesson' ? 'backFromLesson()' : 'backFromDeal()')) + '" aria-label="Quay lại">' + IC.back + '</button>' : '') +
+    (isSub ? '<button class="tb-back" onclick="' + (state.screen === 'wizard' ? 'exitWizard()' : (state.screen === 'lesson' ? 'backFromLesson()' : (state.screen === 'offer_editor' ? 'closeOfferEditor()' : 'backFromDeal()'))) + '" aria-label="Quay lại">' + IC.back + '</button>' : '') +
     '<button class="brand" onclick="setTab(\'home\')" aria-label="PopMinutes — Trang chủ">' +
       '<span class="brand-mark">' + IC.brand + '</span><span class="brand-name">PopMinutes</span>' +
     '</button>' +
@@ -3138,7 +3280,7 @@ function newWizard() {
     mode: 'new', dealId: null, step: 1, maxStep: 1,
     name: '', industry: '', context: '', contact: '', detailsOpen: false,
     insight: [], pitch: '', analyzed: false, analyzing: false, nameError: false, deepScanning: false,
-    sellerOffer: '', offerSaved: false,
+    sellerOffer: '', offerSaved: false, activeOfferId: '',
     battlecard: null, bcTab: 'approach', pinnedConsult: '',
     meetingType: 'gcal', gcalMode: 'online', gcalAddress: '',
     meetLink: '', meetCreating: false, meetLinkIsDemo: false,
@@ -3191,6 +3333,7 @@ function captureCurrentStep() {
     const ind = document.getElementById('wzIndustry'); if (ind) w.industry = ind.value;
     const con = document.getElementById('wzContact'); if (con) w.contact = con.value;
     const ctx = document.getElementById('wzContext'); if (ctx) w.context = ctx.value;
+    const off = document.getElementById('wzOffer'); if (off) w.sellerOffer = off.value;
   }
   if (w.step === 2) {
     const title = document.getElementById('wzCalTitle'); if (title) w.calTitle = title.value;
@@ -3221,6 +3364,7 @@ function captureCurrentStep() {
 
 function goStep(n, dir) {
   const w = state.wizard; if (!w || n < 1 || n > 6) return;
+  if (typeof closeMyOffersMenu === 'function') closeMyOffersMenu();
   if (n >= 4) ensureDraft(w);
   const prev = w.step; w.step = n; w.maxStep = Math.max(w.maxStep, n);
   saveWizardDraft();
@@ -3371,12 +3515,20 @@ function step1HTML(w) {
         ? '<div class="field"><label class="lbl" for="wzIndustry">Ngành / lĩnh vực</label><input id="wzIndustry" class="input" value="' + esc(w.industry) + '" placeholder="VD: SaaS Logistics" oninput="wzInput(\'industry\', this.value)"></div>' +
           '<div class="field"><label class="lbl" for="wzContact">Người liên hệ</label><input id="wzContact" class="input" value="' + esc(w.contact) + '" placeholder="VD: Anh Nam — Head of Sales" oninput="wzInput(\'contact\', this.value)"></div>' +
           '<div class="field span-2"><label class="lbl" for="wzContext">Bối cảnh bổ sung (website, MST, bài đăng, tuyển dụng)</label><textarea id="wzContext" class="input ta" placeholder="VD: Website, MST, vừa gọi vốn Series A, đang mở rộng đội sales…" oninput="wzInput(\'context\', this.value)">' + esc(w.context) + '</textarea></div>' +
-          '<div class="field span-2"><label class="lbl" for="wzOffer"><span>Giải pháp &amp; bảng giá của bạn</span><span class="only-desktop" style="gap:8px">' +
-            OFFER_PRESETS.map((p, i) => '<button type="button" class="link-btn" onclick="wzApplyOfferPreset(' + i + ')">' + p.label + '</button>').join('') +
-          '</span></label><textarea id="wzOffer" class="input ta" placeholder="Nhập gói dịch vụ &amp; mức giá để AI chấm fit_score chính xác hơn…" oninput="wzSaveOffer(this.value)">' + esc(w.sellerOffer) + '</textarea>' +
-          '<div class="only-mobile" style="margin-top:6px;gap:12px;flex-wrap:wrap">' +
-            OFFER_PRESETS.map((p, i) => '<button type="button" class="link-btn" onclick="wzApplyOfferPreset(' + i + ')">' + p.label + '</button>').join('') +
-          '</div></div>'
+          '<div class="field span-2">' +
+            '<div class="lbl offer-lbl-row">' +
+              '<label for="wzOffer">Giải pháp &amp; bảng giá của bạn</label>' +
+              '<div class="only-desktop offer-presets-bar">' +
+                OFFER_PRESETS.map((p, i) => '<button type="button" class="link-btn" onclick="wzApplyOfferPreset(' + i + ')">' + p.label + '</button>').join('') +
+                offerMyTriggerHTML('desk', w) +
+              '</div>' +
+            '</div>' +
+            '<textarea id="wzOffer" class="input ta" placeholder="Nhập gói dịch vụ &amp; mức giá để AI chấm fit_score chính xác hơn…" oninput="wzSaveOffer(this.value)">' + esc(w.sellerOffer) + '</textarea>' +
+            '<div class="only-mobile offer-presets-mob">' +
+              OFFER_PRESETS.map((p, i) => '<button type="button" class="link-btn" onclick="wzApplyOfferPreset(' + i + ')">' + p.label + '</button>').join('') +
+              offerMyTriggerHTML('mob', w) +
+            '</div>' +
+          '</div>'
         : '') +
     '</div>' +
     '<div class="ai-card">' + CORNERS +
@@ -3419,16 +3571,340 @@ function wzToggleDetails() {
 
 function wzApplyOfferPreset(i) {
   const w = state.wizard; if (!w || !OFFER_PRESETS[i]) return;
-  wzSaveOffer(OFFER_PRESETS[i].text);
+  closeMyOffersMenu();
+  wzSaveOffer(OFFER_PRESETS[i].text, '');
   renderWizardStep(0, false);
   showToast('Đã áp dụng ' + OFFER_PRESETS[i].label);
 }
 
-function wzSaveOffer(val) {
+function wzSaveOffer(val, activeId) {
   const w = state.wizard; if (!w) return;
   w.sellerOffer = val;
+  w.activeOfferId = typeof activeId === 'string' ? activeId : '';
   try { localStorage.setItem('pm_seller_offer_v1', val); } catch (e) {}
   saveWizardDraft();
+}
+
+/* ===== MẪU CỦA TÔI (LƯU TRÊN LOCALSTORAGE) ===== */
+const MY_OFFERS_KEY = 'pm_custom_offers_v1';
+const OFFER_TRASH_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
+let myOffers = [];
+let _myOffersMenuScope = ''; // '' | 'desk' | 'mob'
+
+function loadMyOffers() {
+  try {
+    const raw = localStorage.getItem(MY_OFFERS_KEY);
+    if (!raw) { myOffers = []; return; }
+    const arr = JSON.parse(raw);
+    if (!Array.isArray(arr)) { myOffers = []; return; }
+    myOffers = arr
+      .filter(it => it && typeof it === 'object' && String(it.name || '').trim() && String(it.text || '').trim())
+      .map(it => ({
+        id: String(it.id || '').replace(/[^a-zA-Z0-9_-]/g, '') || ('co_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+        name: String(it.name).trim(),
+        text: String(it.text).trim(),
+        updatedAt: String(it.updatedAt || localTodayVN(0))
+      }));
+  } catch (e) {
+    myOffers = [];
+  }
+}
+
+function saveMyOffers() {
+  try { localStorage.setItem(MY_OFFERS_KEY, JSON.stringify(myOffers)); } catch (e) {}
+}
+
+function buildMyOffersMenuInnerHTML(w) {
+  const curText = w ? String(w.sellerOffer || '').trim() : '';
+  const activeId = w ? (w.activeOfferId || '') : '';
+  const itemsHTML = myOffers.length
+    ? '<div class="offer-my-list">' + myOffers.map(t => {
+        const isSel = activeId ? (activeId === t.id) : (!!curText && curText === String(t.text || '').trim());
+        const preview = String(t.text || '').replace(/\s+/g, ' ').trim();
+        return '<div class="offer-my-row">' +
+          '<button type="button" role="menuitem" class="offer-my-pick' + (isSel ? ' sel' : '') + '" onclick="wzApplyMyOffer(\'' + t.id + '\')">' +
+            '<span class="offer-my-chk">' + (isSel ? IC.check : '') + '</span>' +
+            '<span class="offer-my-txt">' +
+              '<span class="offer-my-name">' + esc(t.name) + '</span>' +
+              '<span class="offer-my-preview">' + esc(preview) + '</span>' +
+            '</span>' +
+          '</button>' +
+          '<div class="offer-my-acts">' +
+            '<button type="button" class="offer-my-icon" title="Sửa mẫu" aria-label="Sửa mẫu" onclick="wzEditMyOffer(event, \'' + t.id + '\')">' + IC.edit + '</button>' +
+            '<button type="button" class="offer-my-icon danger" title="Xóa mẫu" aria-label="Xóa mẫu" onclick="wzDeleteMyOffer(event, \'' + t.id + '\')">' + OFFER_TRASH_IC + '</button>' +
+          '</div>' +
+        '</div>';
+      }).join('') + '</div>'
+    : '<div class="offer-my-empty">Chưa có mẫu nào. Bấm nút + bên dưới để tạo mẫu đầu tiên.</div>';
+
+  return itemsHTML +
+    '<div class="offer-my-sep"></div>' +
+    '<button type="button" role="menuitem" class="offer-my-add" onclick="openOfferEditor()">' +
+      IC.plus + '<span>Tạo mẫu mới</span>' +
+    '</button>';
+}
+
+function offerMyTriggerHTML(scope, w) {
+  const isOpen = _myOffersMenuScope === scope;
+  const count = myOffers.length;
+  return '<div class="offer-my-wrap" data-offer-scope="' + scope + '">' +
+    '<button type="button" class="link-btn offer-my-btn' + (isOpen ? ' open' : '') + '" aria-expanded="' + isOpen + '" aria-haspopup="menu" onclick="toggleMyOffersMenu(event, \'' + scope + '\')">' +
+      '<span>Mẫu của tôi' + (count ? ' (' + count + ')' : '') + '</span>' +
+      '<span class="offer-my-chev">' + IC.chevDown + '</span>' +
+    '</button>' +
+    '<div class="offer-my-menu' + (isOpen ? '' : ' hidden') + '" role="menu" onclick="event.stopPropagation()">' +
+      buildMyOffersMenuInnerHTML(w) +
+    '</div>' +
+  '</div>';
+}
+
+function refreshMyOffersMenus() {
+  const w = state.wizard;
+  const count = myOffers.length;
+  document.querySelectorAll('.offer-my-wrap').forEach(wrap => {
+    const labelSpan = wrap.querySelector('.offer-my-btn span');
+    if (labelSpan) labelSpan.textContent = 'Mẫu của tôi' + (count ? ' (' + count + ')' : '');
+    const menu = wrap.querySelector('.offer-my-menu');
+    if (menu) menu.innerHTML = buildMyOffersMenuInnerHTML(w);
+  });
+}
+
+function closeMyOffersMenu() {
+  _myOffersMenuScope = '';
+  document.querySelectorAll('.offer-my-menu:not(.hidden)').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.offer-my-btn.open').forEach(el => {
+    el.classList.remove('open');
+    el.setAttribute('aria-expanded', 'false');
+  });
+}
+
+function toggleMyOffersMenu(ev, scope) {
+  if (ev) ev.stopPropagation();
+  const nextScope = (_myOffersMenuScope === scope) ? '' : scope;
+  closeMyOffersMenu();
+  if (!nextScope) return;
+  _myOffersMenuScope = nextScope;
+  refreshMyOffersMenus();
+  const wrap = document.querySelector('.offer-my-wrap[data-offer-scope="' + nextScope + '"]');
+  if (!wrap) return;
+  const btn = wrap.querySelector('.offer-my-btn');
+  const menu = wrap.querySelector('.offer-my-menu');
+  if (btn) {
+    btn.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+  }
+  if (menu) menu.classList.remove('hidden');
+}
+
+document.addEventListener('click', (ev) => {
+  if (!_myOffersMenuScope) return;
+  if (!ev.target.closest || !ev.target.closest('.offer-my-wrap')) {
+    closeMyOffersMenu();
+  }
+});
+
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape' && _myOffersMenuScope) closeMyOffersMenu();
+});
+
+function wzApplyMyOffer(id) {
+  const w = state.wizard; if (!w) return;
+  const tpl = myOffers.find(x => x.id === id);
+  if (!tpl) return;
+  closeMyOffersMenu();
+  wzSaveOffer(tpl.text, tpl.id);
+  renderWizardStep(0, false);
+  showToast('Đã áp dụng mẫu: ' + tpl.name);
+}
+
+function wzEditMyOffer(ev, id) {
+  if (ev) ev.stopPropagation();
+  openOfferEditor(id);
+}
+
+function wzDeleteMyOffer(ev, id) {
+  if (ev) ev.stopPropagation();
+  const idx = myOffers.findIndex(x => x.id === id);
+  if (idx < 0) return;
+  const removed = myOffers[idx];
+  if (!confirm('Xóa mẫu "' + removed.name + '"?')) return;
+  myOffers.splice(idx, 1);
+  saveMyOffers();
+  if (state.wizard && state.wizard.activeOfferId === id) {
+    state.wizard.activeOfferId = '';
+    saveWizardDraft();
+  }
+  refreshMyOffersMenus();
+  showToast('Đã xóa mẫu: ' + removed.name);
+}
+
+function openOfferEditor(editId) {
+  closeMyOffersMenu();
+  if (state.screen === 'wizard' && state.wizard) {
+    captureCurrentStep();
+    saveWizardDraft();
+  }
+  state.editingOfferId = editId || null;
+  state.screen = 'offer_editor';
+  render();
+  window.scrollTo(0, 0);
+  requestAnimationFrame(() => {
+    const el = document.getElementById('oeName');
+    if (el) el.focus();
+  });
+}
+
+function closeOfferEditor() {
+  state.editingOfferId = null;
+  if (state.wizard) {
+    state.tab = 'home';
+    state.screen = 'wizard';
+  } else {
+    state.screen = 'root';
+  }
+  render();
+  window.scrollTo(0, 0);
+}
+
+function clearOfferEditorErr(el, errId) {
+  if (el) el.classList.remove('err');
+  const errEl = document.getElementById(errId);
+  if (errEl) errEl.classList.add('hidden');
+}
+
+function renderOfferEditorView() {
+  const existing = state.editingOfferId
+    ? myOffers.find(x => x.id === state.editingOfferId)
+    : null;
+  const isEdit = !!existing;
+  const hasWizard = !!state.wizard;
+  const nameVal = existing ? existing.name : '';
+  const textVal = existing ? existing.text : '';
+
+  return '<div class="offer-editor">' +
+    '<section class="card offer-editor-card">' +
+      '<div class="step-head">' +
+        '<h2 class="step-title">' + (isEdit ? 'Chỉnh sửa mẫu giải pháp &amp; bảng giá' : 'Tạo mẫu giải pháp &amp; bảng giá mới') + '</h2>' +
+        '<p class="step-desc">Lưu sẵn gói dịch vụ và mức giá để chọn nhanh trong mục "Mẫu của tôi" ở Bước 1.</p>' +
+      '</div>' +
+      '<div class="field">' +
+        '<label class="lbl" for="oeName"><span>Tên mẫu <span class="req">*</span></span></label>' +
+        '<input id="oeName" class="input" maxlength="80" value="' + esc(nameVal) + '" placeholder="VD: Gói Đội nhóm SaaS · Khách SME" autocomplete="off" oninput="clearOfferEditorErr(this, \'oeNameErr\')" onkeydown="if(event.key===\'Enter\'){event.preventDefault();var t=document.getElementById(\'oeText\');if(t)t.focus();}" />' +
+        '<div class="field-err hidden" id="oeNameErr">Vui lòng nhập tên mẫu.</div>' +
+      '</div>' +
+      '<div class="field">' +
+        '<label class="lbl" for="oeText"><span>Nội dung giải pháp &amp; bảng giá <span class="req">*</span></span></label>' +
+        '<textarea id="oeText" class="input ta" style="min-height:152px" placeholder="VD: Gói Tháng: 319k/tháng (tự động biên bản &amp; task) · Gói Đội nhóm: Pilot 14 ngày…" oninput="clearOfferEditorErr(this, \'oeTextErr\')">' + esc(textVal) + '</textarea>' +
+        '<div class="field-err hidden" id="oeTextErr">Vui lòng nhập nội dung giải pháp &amp; bảng giá.</div>' +
+        '<div class="field-hint">Dữ liệu mẫu được lưu cục bộ trên trình duyệt này (localStorage).</div>' +
+      '</div>' +
+      (hasWizard
+        ? '<div class="field" style="margin-bottom:4px">' +
+            '<label class="task-row" style="padding:10px 12px;border:1px solid var(--border);border-radius:10px">' +
+              '<input id="oeApplyNow" type="checkbox" checked />' +
+              '<div class="task-body"><div class="task-text">Áp dụng ngay mẫu này vào cuộc gặp đang soạn</div><div class="task-meta">Tự động điền vào ô Giải pháp &amp; bảng giá khi quay lại Bước 1</div></div>' +
+            '</label>' +
+          '</div>'
+        : '') +
+      '<div class="wz-foot">' +
+        '<div class="foot-left">' +
+          '<button type="button" class="btn btn-ghost" onclick="closeOfferEditor()">' + IC.back + ' Hủy</button>' +
+        '</div>' +
+        '<div class="foot-right">' +
+          (isEdit ? '<button type="button" class="btn btn-secondary offer-del-txt" onclick="deleteOfferFromEditor()">Xóa mẫu</button>' : '') +
+          '<button type="button" class="btn btn-primary" onclick="saveOfferTemplate()">Lưu mẫu</button>' +
+        '</div>' +
+      '</div>' +
+    '</section>' +
+  '</div>';
+}
+
+function saveOfferTemplate() {
+  const nameEl = document.getElementById('oeName');
+  const textEl = document.getElementById('oeText');
+  const nameErr = document.getElementById('oeNameErr');
+  const textErr = document.getElementById('oeTextErr');
+  const applyEl = document.getElementById('oeApplyNow');
+
+  const name = nameEl ? nameEl.value.trim() : '';
+  const text = textEl ? textEl.value.trim() : '';
+  let hasErr = false;
+
+  if (!name) {
+    hasErr = true;
+    if (nameEl) nameEl.classList.add('err');
+    if (nameErr) nameErr.classList.remove('hidden');
+  } else {
+    clearOfferEditorErr(nameEl, 'oeNameErr');
+  }
+
+  if (!text) {
+    hasErr = true;
+    if (textEl) textEl.classList.add('err');
+    if (textErr) textErr.classList.remove('hidden');
+  } else {
+    clearOfferEditorErr(textEl, 'oeTextErr');
+  }
+
+  if (hasErr) {
+    if (!name && nameEl) nameEl.focus();
+    else if (textEl) textEl.focus();
+    return;
+  }
+
+  const editId = state.editingOfferId;
+  const nowLabel = localTodayVN(0);
+  let savedId = '';
+
+  if (editId) {
+    const idx = myOffers.findIndex(x => x.id === editId);
+    if (idx >= 0) {
+      myOffers[idx] = { id: editId, name, text, updatedAt: nowLabel };
+      savedId = editId;
+    }
+  }
+  if (!savedId) {
+    savedId = 'co_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    myOffers.unshift({ id: savedId, name, text, updatedAt: nowLabel });
+  }
+  saveMyOffers();
+
+  const shouldApply = !!(applyEl && applyEl.checked && state.wizard);
+  if (shouldApply) {
+    state.wizard.sellerOffer = text;
+    state.wizard.activeOfferId = savedId;
+    state.wizard.detailsOpen = true;
+    try { localStorage.setItem('pm_seller_offer_v1', text); } catch (e) {}
+    saveWizardDraft();
+  }
+
+  state.editingOfferId = null;
+  if (state.wizard) {
+    state.tab = 'home';
+    state.screen = 'wizard';
+  } else {
+    state.screen = 'root';
+  }
+  render();
+  window.scrollTo(0, 0);
+  showToast(shouldApply ? ('Đã lưu & áp dụng mẫu: ' + name) : ('Đã lưu mẫu: ' + name));
+}
+
+function deleteOfferFromEditor() {
+  const id = state.editingOfferId;
+  if (!id) return;
+  const idx = myOffers.findIndex(x => x.id === id);
+  if (idx < 0) return;
+  const removed = myOffers[idx];
+  if (!confirm('Xóa mẫu "' + removed.name + '"?')) return;
+  myOffers.splice(idx, 1);
+  saveMyOffers();
+  if (state.wizard && state.wizard.activeOfferId === id) {
+    state.wizard.activeOfferId = '';
+    saveWizardDraft();
+  }
+  showToast('Đã xóa mẫu: ' + removed.name);
+  closeOfferEditor();
 }
 
 function wzSetBcTab(tab) {
@@ -5262,6 +5738,7 @@ document.addEventListener('DOMContentLoaded', () => {
   loadDeals();
   loadCustomerSummaries();
   if (typeof loadLearnState === 'function') loadLearnState();
+  if (typeof loadMyOffers === 'function') loadMyOffers();
   const fromSandbox = consumeSandboxHandoff();
   const restored = fromSandbox ? false : restoreWizardDraft();
   render();
