@@ -2745,6 +2745,109 @@ main:has(.lrn-player-shell), .wrap:has(.lrn-player-shell), .container:has(.lrn-p
   .cr-commit-ta { font-size: 16px; }
   .bridge-actions .bridge-btn-main { width: 100%; justify-content: center; }
 }
+/* ===== CẤU TRÚC 4 PHẦN BÀI HỌC (WARMUP + FINAL QUIZ ≥80%) ===== */
+.cr-badge.red { background: var(--red-soft); color: var(--red); }
+
+.cr-syl-item.failed .cr-syl-dot {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+.cr-syl-item.failed .cr-syl-sub { color: var(--red); font-weight: 600; }
+
+.cr-warmup-card {
+  padding: 24px 28px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.cr-warmup-intro {
+  margin: -8px 0 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.cr-warmup-q {
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+.cr-warmup-q:first-of-type { border-top: 0; padding-top: 4px; }
+
+.cr-warmup-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.cr-warmup-opt:hover { background: var(--surface-2); }
+.cr-warmup-opt.selected {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+}
+.cr-warmup-opt.selected .cr-radio-circle { border-color: var(--amber); }
+.cr-warmup-opt.selected .cr-radio-circle::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+.cr-warmup-fb {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--amber-border);
+  background: var(--amber-soft);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.cr-warmup-fb-h {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--amber);
+  margin-bottom: 4px;
+}
+.cr-warmup-note-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.cr-q-block {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+.cr-q-block:last-of-type { border-bottom: 0; margin-bottom: 8px; }
+.cr-q-item-fb {
+  margin: -10px 0 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.cr-q-item-fb.good { background: var(--good-soft); border: 1px solid var(--good-border); }
+.cr-q-item-fb.bad { background: var(--red-soft); border: 1px solid rgba(220, 38, 38, .3); }
+
+@media (max-width: 900px) {
+  .cr-warmup-card { padding: 18px 16px; }
+  .cr-warmup-note-row .cr-btn { width: 100%; }
+}
 </style>
 </head>
 <body>
@@ -6651,7 +6754,8 @@ const LEARN_KEY = 'pm_learn_v1';
 const LEARN_CONFIG = {
   ENABLE_AI_ROLEPLAY_FEEDBACK: false, // Phase 1 = false (0 token) | Phase 2 = true
   AI_ROLEPLAY_ENDPOINT: '/api/roleplay/evaluate',
-  AI_TIMEOUT_MS: 8000
+  AI_TIMEOUT_MS: 8000,
+  PASS_SCORE_PCT: 80
 };
 const BRIDGE_CTX_KEY = 'pm_bridge_ctx_v1';
 const QUIZ_MODE_KEY = 'pm_quiz_mode_pref_v1';
@@ -7127,7 +7231,7 @@ function restoreBridgeSession() {
     learnUI.bridgeContext = ctx;
     learnUI.openModules = { M1: false, M2: false, M3: false, M4: false };
     learnUI.openModules[ls.module] = true;
-    learnUI.step = ctx.entryMode === 'quiz' ? 'quiz_attempt' : 'read';
+    learnUI.step = ctx.entryMode === 'quiz' ? 'warmup' : 'read';
     learnUI.quizMode[ls.id] = ctx.entryMode === 'quiz' ? 'roleplay' : getQuizMode(ls.id);
     state.tab = 'learn';
     state.screen = 'lesson';
@@ -7158,7 +7262,7 @@ function openLessonFromBridge(slotKey, entryMode) {
   learnUI.bridgeContext = ctx;
   saveBridgeContext(ctx);
   learnUI.quizMode[ctx.lessonId] = ctx.entryMode === 'quiz' ? 'roleplay' : getPreferredQuizMode();
-  openLesson(ctx.lessonId, ctx.entryMode === 'quiz' ? 'quiz_attempt' : 'read', true);
+  openLesson(ctx.lessonId, ctx.entryMode === 'quiz' ? 'warmup' : 'read', true);
 }
 
 function openLearnFilteredByTag(tag) {
@@ -7672,15 +7776,255 @@ const LEARN_LESSONS = [
     investType: 'note', investPrompt: 'Ghi chú lại 1 tình huống bạn muốn cùng đội xem lại tuần này:'
   }
 ];
+/* ===== PHẦN 2: BÀI TẬP TÌNH HUỐNG (PHẢN XẠ BẢN NĂNG — KHÔNG CHẤM TRƯỢT) ===== */
+const LEARN_WARMUP_MAP = {
+  'M1.1': {
+    intro: 'Trước khi xem lý thuyết, hãy chọn hoặc gõ nhanh cách bạn thường phản xạ ngoài đời thật. Phần này không chấm điểm hay đánh trượt.',
+    questions: [
+      {
+        q: 'Tình huống 1: Sau 45 phút demo tại quán cafe, khách nói: “Tính năng ổn đấy, nhưng đối thủ rẻ hơn. Em giảm ngay 25% thì anh ký hợp đồng năm hôm nay luôn.” Bạn bật ra câu nào trước tiên?',
+        placeholder: 'Hoặc tự gõ câu bạn sẽ nói ngay lúc đó…',
+        genericCounter: 'Với phản xạ vừa nhập, hãy tự kiểm tra xem khách có thể hỏi vặn: “Vậy em xin duyệt thêm chút nữa được không?”, “Em giảm thêm thì có bớt tính năng nào không?”, hoặc lấy mức bạn vừa nhắc làm giá trần để mặc cả tiếp hay không.',
+        opts: [
+          {
+            k: 'A',
+            t: '“Dạ nếu anh ký hôm nay thì để em ráng bớt cho anh 20% nhé.”',
+            counter: 'Nếu nói vậy, khách dễ phản đòn ở chỗ: thấy bạn hạ giá quá nhanh mà chưa đòi hỏi gì lại, họ sẽ đoán bạn vẫn còn biên độ và ép tiếp xuống 25% hoặc xin tặng kèm thêm hỗ trợ.'
+          },
+          {
+            k: 'B',
+            t: '“Anh đợi em gọi xin sếp duyệt mức giảm 25% xem sao nhé.”',
+            counter: 'Nếu nói vậy, khách dễ phản đòn ở chỗ: chính bạn vừa hợp thức hóa mốc -25% làm chuẩn so sánh. Dù sếp từ chối sau đó, khách vẫn hụt hẫng và khó chấp nhận quay về giá gốc.'
+          },
+          {
+            k: 'C',
+            t: '“Không được đâu anh, bên em tối đa chỉ giảm được 10% thôi.”',
+            counter: 'Nếu nói vậy, khách dễ phản đòn ở chỗ: bạn vừa để lộ mức nhượng bộ tối đa quá sớm. Khách sẽ mặc nhiên lấy 10% đó làm điểm xuất phát rồi tiếp tục đòi thêm điều kiện khác.'
+          }
+        ]
+      },
+      {
+        q: 'Tình huống 2: Khách khép laptop và nói: “Anh thấy ổn đấy, nhưng bên kia báo rẻ hơn, để anh cân nhắc thêm.” Bạn buột miệng đáp thế nào để giữ deal?',
+        placeholder: 'Hoặc tự gõ câu bạn thường trả lời…',
+        genericCounter: 'Khách dễ phản đòn bằng cách kéo bạn vào cuộc đua giảm giá trực tiếp hoặc im lặng dần vì buổi gặp không chốt được mốc bước kế tiếp rõ ràng.',
+        opts: [
+          {
+            k: 'A',
+            t: '“Anh cứ cầm báo giá về xem, nếu bên kia rẻ hơn thì gửi em để em hạ theo.”',
+            counter: 'Nếu nói vậy, khách dễ phản đòn ở chỗ: họ sẽ dùng báo giá đối thủ làm công cụ ép bạn cắt thẳng vào lợi nhuận, xóa sạch giá trị triển khai bạn vừa tư vấn.'
+          },
+          {
+            k: 'B',
+            t: '“Tháng này hết ưu đãi là tăng giá lại đó anh, anh cố gắng chốt sớm nhé.”',
+            counter: 'Nếu nói vậy, khách dễ phản đòn ở chỗ: họ nghi ngờ bạn đang tạo áp lực giả và chuyển sang thái độ phòng thủ, không nói ra lý do thật khiến họ lưỡng lự.'
+          },
+          {
+            k: 'C',
+            t: '“Dạ vâng, em gửi tài liệu qua email rồi khi nào anh sẵn sàng thì nhắn em nhé.”',
+            counter: 'Nếu nói vậy, khách dễ phản đòn bằng sự im lặng kéo dài — vì câu nói vừa rồi không mở ra lý do thật hay mốc thời gian cụ thể nào để quay lại trao đổi.'
+          }
+        ]
+      }
+    ],
+    en: {
+      intro: 'Before seeing any theory, pick or write how you would instinctively react. There is no grade or fail here.',
+      questions: [
+        {
+          q: 'Scenario 1: After a 45-minute cafe demo, the buyer says: “Looks good, but your competitor is cheaper. Give me 25% off right now and I’ll sign today.” What is your gut reaction?',
+          placeholder: 'Or type what you would naturally say…',
+          genericCounter: 'Watch where the buyer can push back: asking for a bit more discount without giving anything in return, or anchoring you at the number you just floated.',
+          opts: [
+            { k: 'A', t: '“If you sign today, I can try stretching to 20% off.”', counter: 'If you say this, the buyer easily pushes back: dropping quickly without asking for anything signals extra margin left, inviting them to squeeze you to 25%.' },
+            { k: 'B', t: '“Let me call my manager to ask about 25% off right now.”', counter: 'If you say this, the buyer easily pushes back: you just validated 25% as the anchor. Even if your manager says no, the buyer feels anchored and resists full price.' },
+            { k: 'C', t: '“Our maximum discount is only 10%, I can’t go lower.”', counter: 'If you say this, the buyer easily pushes back: revealing your ceiling too early lets them take 10% for free and negotiate more perks on top.' }
+          ]
+        },
+        {
+          q: 'Scenario 2: The prospect closes their laptop: “Looks fine, though the other vendor is cheaper. Let me think about it.” What do you instinctively say?',
+          placeholder: 'Or type your natural response…',
+          genericCounter: 'Check whether your reply invites a pure price war or leaves the deal drifting with no concrete next date.',
+          opts: [
+            { k: 'A', t: '“Take our quote, and send me their price so I can match it.”', counter: 'If you say this, the buyer easily pushes back by turning the conversation into a pure race to the bottom on price.' },
+            { k: 'B', t: '“This promo expires soon—price goes up if you wait.”', counter: 'If you say this, the buyer easily pushes back with skepticism and stops sharing their real hesitation.' },
+            { k: 'C', t: '“Sure, I’ll email the deck—reach out whenever you’re ready.”', counter: 'If you say this, the buyer easily disappears into silence because no specific next checkpoint was set.' }
+          ]
+        }
+      ]
+    }
+  },
+  'M2.2': {
+    intro: 'Thử phản xạ tự nhiên trước khi xem nguyên tắc. Phần này không chấm điểm hay đánh trượt.',
+    questions: [
+      {
+        q: 'Vừa nghe bạn giới thiệu xong tại quán cafe, khách mỉm cười: “Nghe ổn đó em, cứ gửi tài liệu qua email cho anh xem sau nhé.” Bạn thường đáp câu nào?',
+        placeholder: 'Hoặc tự gõ câu bạn hay nói…',
+        genericCounter: 'Kiểm tra xem câu của bạn có khiến buổi gặp trôi về trạng thái “gửi mail xong im lặng” hay có lộ được mối quan tâm thật của khách chưa.',
+        opts: [
+          { k: 'A', t: '“Dạ vâng, em gửi ngay chiều nay anh nhé.”', counter: 'Nếu nói vậy, khách dễ phản đòn bằng cách “xem xong để đó” — bạn không biết họ đang vướng giá, quy trình hay chưa có nhu cầu thật.' },
+          { k: 'B', t: '“Khi nào anh xem xong em gọi lại hỏi anh nha.”', counter: 'Nếu nói vậy, khách dễ phản đòn ở chỗ: chữ “khi nào xem xong” không gắn ngày giờ cụ thể, nên lần gọi sau dễ bị khất tiếp “anh chưa kịp mở mail”.' }
+        ]
+      }
+    ]
+  },
+  'M3.1': {
+    intro: 'Thử phản xạ tự nhiên trước khi xem nguyên tắc. Phần này không chấm điểm hay đánh trượt.',
+    questions: [
+      {
+        q: 'Khách nhìn bảng giá SaaS rồi nói: “Bên đối thủ báo rẻ hơn 15%, em giảm bằng họ đi rồi mình bàn tiếp.” Bạn phản xạ ngay thế nào?',
+        placeholder: 'Hoặc tự gõ câu trả lời đầu tiên của bạn…',
+        genericCounter: 'Nếu bạn chỉ bám vào con số % giảm giá hoặc chê đối thủ, khách dễ giữ nguyên thế mặc cả cứng rắn.',
+        opts: [
+          { k: 'A', t: '“Thôi hai bên cưa đôi, em giảm 7,5% cho nhanh anh nhé.”', counter: 'Nếu nói vậy, khách dễ phản đòn ở chỗ: bạn không nhận lại điều kiện nào (thời hạn, thanh toán) và khách tiếp tục coi việc ép giá % là cách hiệu quả để xin thêm.' },
+          { k: 'B', t: '“Bên đó rẻ vì phần mềm họ thiếu hỗ trợ và hay lỗi hơn bên em.”', counter: 'Nếu nói vậy, khách dễ phản đòn bằng tâm lý phòng thủ hoặc yêu cầu bạn chứng minh ngay — làm câu chuyện lệch khỏi bài toán thật của khách.' }
+        ]
+      }
+    ]
+  }
+};
+
+function getLessonWarmup(ls) {
+  const raw = LEARN_WARMUP_MAP[ls.id];
+  if (raw) {
+    if (ls.id === 'M1.1' && learnUI.lang === 'en' && raw.en) return raw.en;
+    return raw;
+  }
+  const pr = getLessonPractice(ls.id);
+  return {
+    intro: 'Trước khi xem lý thuyết, hãy gõ nhanh cách bạn sẽ phản xạ tự nhiên trong tình huống này. Phần này không chấm điểm hay đánh trượt.',
+    questions: [
+      {
+        q: 'Khách hàng nói: “' + (pr.objectionQuote || 'Để bên anh cân nhắc thêm đã.') + '” — Ngay lúc đó, bạn bật ra câu gì đầu tiên?',
+        placeholder: 'Gõ câu bạn thường trả lời theo bản năng…',
+        genericCounter: 'Nếu câu trả lời chưa làm rõ mối lo thật hoặc để lộ biên độ nhượng bộ quá sớm, khách rất dễ giữ thế ép tiếp hoặc khất lịch không hẹn ngày quay lại.',
+        opts: [
+          { k: 'A', t: 'Nhượng bộ hoặc đồng ý theo yêu cầu ngay để giữ thiện cảm.', counter: 'Nếu nói vậy, khách dễ phản đòn ở chỗ: họ sẽ thấy có thể đẩy thêm yêu cầu ở vòng sau mà không phải đổi lại điều kiện nào cho bạn.' },
+          { k: 'B', t: 'Hẹn “để em gửi thông tin rồi anh xem thêm nhé”.', counter: 'Nếu nói vậy, khách dễ phản đòn bằng sự im lặng kéo dài vì chưa có câu hỏi lọc nhu cầu hay mốc thời gian tiếp theo rõ ràng.' }
+        ]
+      }
+    ]
+  };
+}
+
+/* ===== PHẦN 4: BÀI TẬP CUỐI (≥ 80% PASS | < 80% CHƯA HOÀN THÀNH) ===== */
+const LEARN_FINAL_QUIZ_MAP = {
+  'M1.1': {
+    vi: [
+      {
+        q: 'Khách đòi giảm 25% mới ký hôm nay. Bạn chưa kịp xin sếp nhưng đã tính sẵn giới hạn công ty chỉ cho phép tối đa 10% (hoặc đổi sang dịch vụ triển khai). Bạn làm gì?',
+        best: 'B',
+        opts: [
+          { k: 'A', t: 'Đồng ý giảm 20% cho kịp chỉ tiêu tháng rồi báo cáo sếp sau.', fb: 'Bị Thiên kiến đồng thuận kéo đi, ký deal dưới mức sàn.' },
+          { k: 'B', t: 'Giữ vững giới hạn, không nhận kèo vượt 10% ở điều kiện hiện tại; thăm dò thêm thời hạn hợp đồng, lịch thanh toán hoặc giữ phương án dự phòng.', fb: 'Chính xác. Bạn bảo vệ được biên độ trên tổng thể gói.' },
+          { k: 'C', t: 'Nói thẳng: “Tối đa công ty em giảm 10% thôi anh” để khỏi mặc cả thêm.', fb: 'Tự lộ trần sớm khiến khách lấy luôn 10% mà không đổi lại điều gì.' }
+        ]
+      },
+      {
+        q: 'Tình trạng “lỡ ngồi tư vấn 45 phút, ngại mất deal nên tự hạ chuẩn chấp nhận mức giảm quá sâu” gọi là gì?',
+        best: 'A',
+        opts: [
+          { k: 'A', t: 'Thiên kiến đồng thuận (Agreement Bias).', fb: 'Chính xác. Công sức đã bỏ ra dễ khiến sales muốn “cho xong thỏa thuận”.' },
+          { k: 'B', t: 'Chốt giả định (Assumption Close).', fb: 'Chưa đúng — đó là kỹ thuật dẫn sang bước triển khai khi khách đã sẵn sàng.' },
+          { k: 'C', t: 'Định khung tích cực (Positive Framing).', fb: 'Chưa đúng — đó là cách trình bày lợi ích chắc chắn.' }
+        ]
+      },
+      {
+        q: 'Đối với sales B2B SaaS, Phương án B (BATNA) thực chất phải dựa vào điều gì?',
+        best: 'C',
+        opts: [
+          { k: 'A', t: 'Sự lạc quan rằng “cuối tháng chắc khách sẽ quay lại ký”.', fb: 'Đó chỉ là kỳ vọng, không phải phương án dự phòng có dữ liệu.' },
+          { k: 'B', t: 'Mức giá niêm yết của đối thủ cạnh tranh.', fb: 'Giá đối thủ không phải phương án hành động thay thế của bạn.' },
+          { k: 'C', t: 'Dữ liệu thực tế: số khách tiềm năng khác trong phễu và chi phí cơ hội nếu ôm ca lỗ.', fb: 'Chính xác. Dữ liệu thật giúp bạn giữ bình tĩnh khi bị ép.' }
+        ]
+      },
+      {
+        q: 'Khi quy đổi Phương án B thành Điểm giới hạn (RP), bạn nên tính trên phạm vi nào?',
+        best: 'B',
+        opts: [
+          { k: 'A', t: 'Khóa cứng duy nhất một con số % chiết khấu.', fb: 'Quá hẹp — dễ bế tắc khi khách ép thẳng vào đơn giá.' },
+          { k: 'B', t: 'Tổng thể cả gói thỏa thuận (giá, thời hạn hợp đồng, điều kiện thanh toán, dịch vụ đi kèm).', fb: 'Chính xác. Bạn có thêm dư địa trao đổi điều kiện thay vì cắt giá thẳng.' },
+          { k: 'C', t: 'Mức khách hàng đề xuất trong lần gặp đầu tiên.', fb: 'Làm vậy là đi theo khung của khách, mất điểm giới hạn của mình.' }
+        ]
+      },
+      {
+        q: 'Theo quy tắc vàng của bài này, nếu một thỏa thuận tệ hơn Phương án B của bạn thì nên xử lý thế nào?',
+        best: 'A',
+        opts: [
+          { k: 'A', t: 'Lịch sự từ chối và sẵn sàng bước ra khỏi thỏa thuận đó.', fb: 'Chính xác. Người nắm chắc Phương án B mới giữ quyền lực thật trên bàn.' },
+          { k: 'B', t: 'Vẫn ký trước để giữ mối quan hệ rồi tính gỡ lại năm sau.', fb: 'Tạo tiền lệ xấu và bào mòn lợi nhuận ngay từ hợp đồng đầu.' },
+          { k: 'C', t: 'Cắt giảm bớt tính năng nhưng không báo trước cho khách.', fb: 'Dễ gây tranh chấp và mất uy tín khi triển khai.' }
+        ]
+      }
+    ],
+    en: [
+      {
+        q: 'The prospect demands 25% off today. Your pre-set Walk-Away Point (RP) is 10% max (or added onboarding). What should you do?',
+        best: 'B',
+        opts: [
+          { k: 'A', t: 'Agree to 20% off now and tell your manager later.', fb: 'Agreement Bias drives you below your acceptable floor.' },
+          { k: 'B', t: 'Hold your limit; explore other levers (contract length, payment schedule) or fall back to Plan B.', fb: 'Correct. You protect your total package margin.' },
+          { k: 'C', t: 'Immediately reveal: “10% is our hard ceiling.”', fb: 'Revealing your ceiling early lets the buyer claim 10% for free.' }
+        ]
+      },
+      {
+        q: 'Lowering your standards just to close a deal after investing 45 minutes in a demo is called:',
+        best: 'A',
+        opts: [
+          { k: 'A', t: 'Agreement Bias.', fb: 'Correct.' },
+          { k: 'B', t: 'Assumption Close.', fb: 'Incorrect — that moves ready buyers into kickoff.' },
+          { k: 'C', t: 'Positive Framing.', fb: 'Incorrect — that highlights guaranteed benefits.' }
+        ]
+      },
+      {
+        q: 'For B2B SaaS reps, a real Plan B (BATNA) is built on:',
+        best: 'C',
+        opts: [
+          { k: 'A', t: 'Hope that the prospect will probably sign later.', fb: 'Wishful thinking is not a fallback.' },
+          { k: 'B', t: 'Competitor list pricing.', fb: 'That is not your alternative course of action.' },
+          { k: 'C', t: 'Real data: other warm deals in your pipeline and opportunity cost.', fb: 'Correct.' }
+        ]
+      },
+      {
+        q: 'How should you calculate your Walk-Away Point (RP)?',
+        best: 'B',
+        opts: [
+          { k: 'A', t: 'As a single fixed discount percentage only.', fb: 'Too narrow and leaves no room to trade.' },
+          { k: 'B', t: 'On the total package (price, contract length, payment terms, services).', fb: 'Correct.' },
+          { k: 'C', t: 'Based on the buyer’s opening demand.', fb: 'That surrenders control of your floor.' }
+        ]
+      },
+      {
+        q: 'According to the Golden Rule, if a deal is worse than your Plan B, you should:',
+        best: 'A',
+        opts: [
+          { k: 'A', t: 'Politely decline and walk away.', fb: 'Correct.' },
+          { k: 'B', t: 'Sign anyway to maintain the relationship.', fb: 'That erodes margins and sets a bad precedent.' },
+          { k: 'C', t: 'Quietly drop features after signing.', fb: 'That damages trust during onboarding.' }
+        ]
+      }
+    ]
+  }
+};
+
+function getLessonFinalQuiz(ls, v) {
+  const custom = LEARN_FINAL_QUIZ_MAP[ls.id];
+  if (custom) {
+    if (ls.id === 'M1.1' && learnUI.lang === 'en' && Array.isArray(custom.en)) return custom.en;
+    if (Array.isArray(custom.vi)) return custom.vi;
+  }
+  return v && v.quiz ? [v.quiz] : [ls.quiz];
+}
 
 let learnState = {
   points: 0,
-  completed: {},       // { M1.1: { completedAt, reviewDue, reviewDueISO, rpPct, planB, dealId, note } }
-  itemDone: {},        // { 'M1.1:read': true, 'M1.1:media': true, 'M1.1:quiz': true }
+  completed: {},       // { M1.1: { completedAt, reviewDue, reviewDueISO, scorePct, passed, rpPct, planB, dealId, note } }
+  itemDone: {},        // { 'M1.1:read': true, 'M1.1:warmup': true, 'M1.1:media': true, 'M1.1:quiz': true }
   savedScripts: [],    // [{ lessonId, title, text, savedAt }]
   notes: {},           // { M1.1: '...' }
-  draftPick: {},       // { M1.1: 'B' }
-  quizResults: {},     // { M1.1: { pick: 'B', ok: true, at: '...' } }
+  warmupPicks: {},     // { M1.1: { 0: 'A', 1: 'C' } }
+  warmupNotes: {},     // { 'M1.1:0': 'câu phản xạ tự nhập' }
+  draftPick: {},       // giữ tương thích dữ liệu cũ
+  quizDraftMulti: {},  // { M1.1: { 0: 'B', 1: 'A', ... } }
+  quizResults: {},     // { M1.1: { mode, picks, correct, total, scorePct, passed, ok, at } }
   activeDates: [],     // ['2026-12-31']
   minutesLearned: 0,
   todayGoalOpen: true,
@@ -7704,7 +8048,10 @@ const learnUI = {
   modFilter: 'all',
   query: '',
   calOffset: 0,
-  step: 'read',           // read | media | quiz_cover | quiz_attempt
+  step: 'read',           // read | warmup | media | quiz_cover | quiz_attempt
+  warmupTextShown: {},    // { 'M1.1:0': true }
+  quizDraftMultiTmp: {},  // { M1.1: { 0: 'B', ... } }
+  quizRetrying: {},       // { M1.1: true }
   rightTab: '',           // '' | transcript | notes | files
   mobSylOpen: false,
   openModules: { M1: true, M2: false, M3: false, M4: false },
@@ -7744,8 +8091,21 @@ function loadLearnState() {
       learnState.itemDone = s.itemDone && typeof s.itemDone === 'object' ? s.itemDone : {};
       learnState.savedScripts = Array.isArray(s.savedScripts) ? s.savedScripts : [];
       learnState.notes = s.notes && typeof s.notes === 'object' ? s.notes : {};
+      learnState.warmupPicks = s.warmupPicks && typeof s.warmupPicks === 'object' ? s.warmupPicks : {};
+      learnState.warmupNotes = s.warmupNotes && typeof s.warmupNotes === 'object' ? s.warmupNotes : {};
       learnState.draftPick = s.draftPick && typeof s.draftPick === 'object' ? s.draftPick : {};
+      learnState.quizDraftMulti = s.quizDraftMulti && typeof s.quizDraftMulti === 'object' ? s.quizDraftMulti : {};
       learnState.quizResults = s.quizResults && typeof s.quizResults === 'object' ? s.quizResults : {};
+      // Chuẩn hóa kết quả bài tập cũ (1 câu, chưa có scorePct/passed) để không hiện undefined%
+      Object.keys(learnState.quizResults).forEach(k => {
+        const r = learnState.quizResults[k];
+        if (r && typeof r.passed !== 'boolean') {
+          r.passed = !!r.ok;
+          r.scorePct = r.ok ? 100 : 0;
+          r.correct = r.ok ? 1 : 0;
+          r.total = 1;
+        }
+      });
       learnState.activeDates = Array.isArray(s.activeDates) ? s.activeDates : [];
       learnState.minutesLearned = Number(s.minutesLearned) || 0;
       learnState.todayGoalOpen = s.todayGoalOpen !== false;
@@ -7776,6 +8136,7 @@ function markItemDone(lessonId, itemKey, mins) {
 function lessonItemsDoneCount(lessonId) {
   let c = 0;
   if (learnState.itemDone[lessonId + ':read']) c++;
+  if (learnState.itemDone[lessonId + ':warmup']) c++;
   if (learnState.itemDone[lessonId + ':media']) c++;
   if (learnState.itemDone[lessonId + ':quiz']) c++;
   return c;
@@ -7783,7 +8144,7 @@ function lessonItemsDoneCount(lessonId) {
 
 function moduleProgress(modId) {
   const items = LEARN_LESSONS.filter(x => x.module === modId);
-  const totalParts = items.length * 3;
+  const totalParts = items.length * 4;
   let doneParts = 0;
   let doneLessons = 0;
   items.forEach(ls => {
@@ -7798,9 +8159,16 @@ function moduleProgress(modId) {
 }
 
 function nextPendingForLesson(ls) {
-  if (!learnState.itemDone[ls.id + ':read']) return { step: 'read', label: 'Bài đọc · 1 phút', title: 'Tình huống thực tế', icon: LRN_IC.read };
-  if (!learnState.itemDone[ls.id + ':media']) return { step: 'media', label: (ls.hasVideo ? 'Video AI' : 'Audio') + ' · 2 phút', title: 'Nguyên tắc cốt lõi', icon: LRN_IC.playCircle };
-  if (!learnState.itemDone[ls.id + ':quiz']) return { step: 'quiz_cover', label: 'Bài tập · 1 phút', title: 'Bài kiểm tra nhanh', icon: LRN_IC.quiz };
+  const qr = learnState.quizResults[ls.id];
+  if (!learnState.itemDone[ls.id + ':read']) return { step: 'read', label: 'Bối cảnh · 1 phút', title: '1. Tình huống thực tế', icon: LRN_IC.read };
+  if (!learnState.itemDone[ls.id + ':warmup']) return { step: 'warmup', label: 'Phản xạ ban đầu · 1–2 phút', title: '2. Bài tập tình huống', icon: LRN_IC.target };
+  if (!learnState.itemDone[ls.id + ':media']) return { step: 'media', label: (ls.hasVideo ? 'Video AI' : 'Audio') + ' · 2 phút', title: '3. Nguyên tắc cốt lõi', icon: LRN_IC.playCircle };
+  if (!learnState.itemDone[ls.id + ':quiz']) {
+    const lbl = (qr && qr.passed === false)
+      ? ('Chưa đạt (' + qr.scorePct + '%) · Cần ≥' + LEARN_CONFIG.PASS_SCORE_PCT + '%')
+      : ('Cần đạt ≥' + LEARN_CONFIG.PASS_SCORE_PCT + '% để qua bài');
+    return { step: 'quiz_cover', label: lbl, title: '4. Bài tập cuối', icon: LRN_IC.quiz };
+  }
   return { step: 'read', label: 'Đã hoàn thành', title: 'Ôn lại toàn bộ bài', icon: LRN_IC.check };
 }
 
@@ -7893,6 +8261,7 @@ function backFromLesson() {
 
 function selectPlayerItem(lessonId, step) {
   stopLearnTTS();
+  if (typeof stopRoleplayVoice === 'function') stopRoleplayVoice();
   const ls = LEARN_LESSONS.find(x => x.id === lessonId);
   if (!ls) return;
   state.learnLessonId = lessonId;
@@ -7941,7 +8310,7 @@ function openHeroSkill(entryMode) {
   }
   clearBridgeContext();
   learnUI.quizMode[hero.lessonId] = entryMode === 'quiz' ? 'roleplay' : getPreferredQuizMode();
-  openLesson(hero.lessonId, entryMode === 'quiz' ? 'quiz_attempt' : 'read', false);
+  openLesson(hero.lessonId, entryMode === 'quiz' ? 'warmup' : 'read', false);
 }
 
 function renderLearnHeroCardHTML() {
@@ -8024,7 +8393,7 @@ function renderLearnExploreHTML() {
     goalBanner +
     '<div class="cr-sec-head"><h2 class="cr-sec-title">Lộ trình Nghệ thuật Đàm phán B2B</h2><span class="cr-sec-sub">4 chuyên đề · 13 bài ngắn</span></div>' +
     '<div class="cr-grid-4">' + moduleCards + '</div>' +
-    '<div class="cr-sec-head"><h2 class="cr-sec-title">Chọn bài học lẻ</h2><span class="cr-sec-sub">Mỗi bài gồm Bài đọc, Audio/Video và Bài kiểm tra nhanh</span></div>' +
+    '<div class="cr-sec-head"><h2 class="cr-sec-title">Chọn bài học lẻ</h2><span class="cr-sec-sub">Mỗi bài gồm 4 phần: Tình huống thực tế, Bài tập tình huống, Nguyên tắc cốt lõi và Bài tập cuối (đạt ≥80%)</span></div>' +
     '<div class="cr-filter-row">' + filterChips + '</div>' +
     '<div class="cr-grid-4" id="crLessonsGrid">' + renderExploreLessonsGridHTML() + '</div>';
 }
@@ -8040,16 +8409,23 @@ function renderExploreLessonsGridHTML() {
   if (!list.length) return '<div class="card empty" style="grid-column:1/-1">Không tìm thấy bài học phù hợp.</div>';
 
   return list.map(ls => {
-    const isDone = !!learnState.completed[ls.id];
-    const doneSteps = lessonItemsDoneCount(ls.id);
-    const nx = nextPendingForLesson(ls);
-    return '<div class="cr-course-card" onclick="openLesson(\'' + ls.id + '\', \'' + nx.step + '\')">' +
-      lrnCoverArtHTML(ls.module, ls.id, ls.role === 'manager' ? 'Dành cho Quản lý' : (ls.hasVideo ? 'Video AI + Bài tập' : 'Audio + Bài tập'), ls.minutes + ' phút') +
-      '<div class="cr-card-body">' +
-        '<div class="cr-provider"><span class="cr-provider-dot">PM</span>' + esc(ls.formatLabel) + '</div>' +
-        '<div class="cr-card-title">' + esc(ls.title) + '</div>' +
-        '<div class="cr-badges">' +
-          (isDone ? '<span class="cr-badge good">Đã hoàn thành</span>' : (doneSteps ? '<span class="cr-badge blue">Đang học (' + doneSteps + '/3)</span>' : '<span class="cr-badge">Chưa học</span>')) +
+    const qr = learnState.quizResults[ls.id];
+ const isDone = !!learnState.completed[ls.id] && (!qr || qr.passed !== false);
+ const isIncomplete = !isDone && !!(qr && qr.passed === false);
+ const doneSteps = lessonItemsDoneCount(ls.id);
+ const nx = nextPendingForLesson(ls);
+ const statusBadge = isDone
+   ? '<span class="cr-badge good">Hoàn thành</span>'
+   : (isIncomplete
+       ? '<span class="cr-badge red">Chưa hoàn thành (' + qr.scorePct + '%)</span>'
+       : (doneSteps ? '<span class="cr-badge blue">Đang học (' + doneSteps + '/4)</span>' : '<span class="cr-badge">Chưa học</span>'));
+ return '<div class="cr-course-card" onclick="openLesson(\'' + ls.id + '\', \'' + nx.step + '\')">' +
+   lrnCoverArtHTML(ls.module, ls.id, ls.role === 'manager' ? 'Dành cho Quản lý' : (ls.hasVideo ? 'Video AI · 4 phần' : 'Audio · 4 phần'), ls.minutes + ' phút') +
+   '<div class="cr-card-body">' +
+     '<div class="cr-provider"><span class="cr-provider-dot">PM</span>4 phần · Có chấm ≥80%</div>' +
+     '<div class="cr-card-title">' + esc(ls.title) + '</div>' +
+     '<div class="cr-badges">' +
+       statusBadge +
           (ls.id === 'M1.1' ? '<span class="cr-badge blue">Song ngữ VI/EN</span>' : '') +
         '</div>' +
         '<div class="cr-card-cta"><span class="cr-btn cr-btn-outline">' + (isDone ? 'Xem lại' : (doneSteps ? 'Học tiếp' : 'Bắt đầu')) + '</span></div>' +
@@ -8173,21 +8549,27 @@ function renderLearnStatsCard() {
   '</div>';
 }
 
-function renderLearnCompletedHTML() {
-  const doneIds = Object.keys(learnState.completed);
+function function renderLearnCompletedHTML() {
+  const doneIds = Object.keys(learnState.completed).filter(id => {
+    const qr = learnState.quizResults[id];
+    return !qr || qr.passed !== false;
+  });
   if (!doneIds.length) {
-    return '<div class="card empty">Chưa có bài học nào hoàn tất. Hãy vào mục <b>Đang học</b> hoặc <b>Khám phá</b> để bắt đầu bài đầu tiên.</div>';
+    return '<div class="card empty">Chưa có bài học nào đạt ≥' + LEARN_CONFIG.PASS_SCORE_PCT + '%. Hãy vào mục <b>Đang học</b> hoặc <b>Khám phá</b> để hoàn thành bài đầu tiên.</div>';
   }
   return doneIds.map(id => {
     const ls = LEARN_LESSONS.find(x => x.id === id);
     if (!ls) return '';
     const c = learnState.completed[id];
     const qr = learnState.quizResults[id];
+    const scoreTxt = qr
+      ? ('Bài tập cuối: ' + qr.scorePct + '% (' + qr.correct + '/' + qr.total + ' — Đạt)')
+      : 'Đã hoàn thành';
     return '<div class="cr-done-item">' +
       '<div>' +
         '<div class="cr-provider"><span class="cr-provider-dot">PM</span>' + esc(ls.id) + ' · Hoàn thành ngày ' + esc(c.completedAt || '') + '</div>' +
         '<div class="cr-ml-title">' + esc(ls.title) + '</div>' +
-        '<div class="cr-ml-meta">' + (qr ? ('Kết quả bài kiểm tra: ' + (qr.ok ? '1/1 điểm' : 'Cần ôn thêm')) : 'Đã lưu áp dụng') + (c.reviewDue ? ' · Gợi ý ôn lại: ' + esc(c.reviewDue) : '') + '</div>' +
+        '<div class="cr-ml-meta">' + scoreTxt + (c.reviewDue ? ' · Gợi ý ôn lại: ' + esc(c.reviewDue) : '') + '</div>' +
         (c.rpPct ? '<div class="cr-badge blue" style="display:inline-block">Điểm giới hạn đã lưu: ' + esc(c.rpPct) + '% · ' + esc(c.planB || '') + '</div>' : '') +
       '</div>' +
       '<button type="button" class="cr-btn cr-btn-outline" onclick="openLesson(\'' + ls.id + '\', \'quiz_cover\')">Ôn lại bài</button>' +
@@ -8280,8 +8662,8 @@ function renderLessonPlayer() {
 
   const v = getLessonTextView(ls);
   const doneCnt = todayItemsCompleted();
-  const goalPct = Math.min(100, Math.round(((doneCnt % 3) || (doneCnt > 0 ? 3 : 0)) / 3 * 100));
-  const goalDisp = doneCnt === 0 ? 0 : ((doneCnt % 3) || 3);
+  const goalPct = Math.min(100, Math.round(((doneCnt % 4) || (doneCnt > 0 ? 4 : 0)) / 4 * 100));
+  const goalDisp = doneCnt === 0 ? 0 : ((doneCnt % 4) || 4);
 
   const syllabusHTML = '<aside class="cr-syl' + (learnUI.mobSylOpen ? ' mob-open' : '') + '">' +
     '<div class="cr-syl-head">' +
@@ -8292,11 +8674,11 @@ function renderLessonPlayer() {
       '<button type="button" class="cr-goal-card-h" onclick="toggleTodayGoal()">' +
         '<span style="display:flex;align-items:center;gap:8px">' +
           '<svg class="cr-goal-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="var(--border-2)" stroke-width="2.5"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="var(--cr-blue)" stroke-width="2.5" stroke-dasharray="59.7" stroke-dashoffset="' + (59.7 * (1 - goalPct / 100)) + '" transform="rotate(-90 12 12)"/></svg>' +
-          '<span>Mục tiêu hôm nay · ' + goalDisp + '/3 mục</span>' +
+          '<span>Mục tiêu hôm nay · ' + goalDisp + '/5 mục</span>' +
         '</span>' +
         (learnState.todayGoalOpen ? LRN_IC.chevUp : LRN_IC.chevDown) +
       '</button>' +
-      (learnState.todayGoalOpen ? '<div class="cr-goal-card-b">Hoàn thành 3 mục ngắn mỗi ngày để giữ nhịp luyện phản xạ ổn định.</div>' : '') +
+      (learnState.todayGoalOpen ? '<div class="cr-goal-card-b">Hoàn thành 4 mục ngắn mỗi ngày để giữ nhịp luyện phản xạ ổn định.</div>' : '') +
     '</div>' +
     LEARN_MODULES.map(m => {
       const open = !!learnUI.openModules[m.id];
@@ -8309,20 +8691,26 @@ function renderLessonPlayer() {
         (open
           ? '<div class="cr-acc-body">' +
               modItems.map(it => {
-                const subItems = [
-                  { k: 'read', t: 'Tình huống thực tế', s: 'Bài đọc · 1 phút' },
-                  { k: 'media', t: 'Nguyên tắc cốt lõi', s: (it.hasVideo ? 'Video AI' : 'Audio') + ' · 2 phút' },
-                  { k: 'quiz_cover', t: 'Bài kiểm tra nhanh', s: 'Bài tập · 1 phút', doneKey: 'quiz' }
-                ];
-                return '<div class="cr-syl-lesson-h">' + esc(it.id + ' · ' + it.title) + '</div>' +
-                  subItems.map(si => {
-                    const active = it.id === ls.id && (learnUI.step === si.k);
-                    const isDone = !!learnState.itemDone[it.id + ':' + (si.doneKey || si.k)];
-                    return '<button type="button" class="cr-syl-item' + (active ? ' active' : '') + (isDone ? ' done' : '') + '" onclick="selectPlayerItem(\'' + it.id + '\', \'' + si.k + '\')">' +
-                      '<span class="cr-syl-dot">' + (isDone ? LRN_IC.check : '') + '</span>' +
-                      '<span><span class="cr-syl-name">' + esc(si.t) + '</span><span class="cr-syl-sub">' + esc(si.s) + '</span></span>' +
-                    '</button>';
-                  }).join('');
+                const itQr = learnState.quizResults[it.id];
+                const quizSub = itQr
+               ? (itQr.passed ? ('Đạt ' + itQr.scorePct + '%') : ('Chưa hoàn thành · ' + itQr.scorePct + '%'))
+               : ('Đạt ≥' + LEARN_CONFIG.PASS_SCORE_PCT + '% ở Bài tập cuối để mở khóa mẫu câu / checklist thực hành của bài này.');
+             const subItems = [
+               { k: 'read', t: '1. Tình huống thực tế', s: 'Bối cảnh mở đầu · 1 phút' },
+               { k: 'warmup', t: '2. Bài tập tình huống', s: 'Phản xạ ban đầu · 1–2 phút' },
+               { k: 'media', t: '3. Nguyên tắc cốt lõi', s: (it.hasVideo ? 'Video AI' : 'Audio') + ' · 2 phút' },
+               { k: 'quiz_cover', t: '4. Bài tập cuối', s: quizSub, doneKey: 'quiz', failed: !!(itQr && itQr.passed === false) }
+             ];
+             return '<div class="cr-syl-lesson-h">' + esc(it.id + ' · ' + it.title) + '</div>' +
+               subItems.map(si => {
+                 const active = it.id === ls.id && (learnUI.step === si.k || (si.k === 'quiz_cover' && learnUI.step === 'quiz_attempt'));
+                 const isDone = !!learnState.itemDone[it.id + ':' + (si.doneKey || si.k)];
+                 const isFailed = !!si.failed && !isDone;
+                 return '<button type="button" class="cr-syl-item' + (active ? ' active' : '') + (isDone ? ' done' : '') + (isFailed ? ' failed' : '') + '" onclick="selectPlayerItem(\'' + it.id + '\', \'' + si.k + '\')">' +
+                   '<span class="cr-syl-dot">' + (isDone ? LRN_IC.check : (isFailed ? LRN_IC.x : '')) + '</span>' +
+                   '<span><span class="cr-syl-name">' + esc(si.t) + '</span><span class="cr-syl-sub">' + esc(si.s) + '</span></span>' +
+                 '</button>';
+               }).join('');
               }).join('') +
             '</div>'
           : '') +
@@ -8332,6 +8720,7 @@ function renderLessonPlayer() {
 
   let stageHTML = '';
   if (learnUI.step === 'read') stageHTML = renderStageReadHTML(ls, v);
+  else if (learnUI.step === 'warmup') stageHTML = renderStageWarmupHTML(ls, v);
   else if (learnUI.step === 'media') stageHTML = renderStageMediaHTML(ls, v);
   else stageHTML = renderStageQuizCoverHTML(ls, v);
 
@@ -8344,40 +8733,120 @@ function renderLessonPlayer() {
   '</aside>';
 
   return '<div class="lrn-shell lrn-player-shell">' +
-    '<div class="cr-player-top' + (ls.en ? '' : ' no-lang') + '">' +
-      '<button type="button" class="cr-btn cr-btn-ghost cr-btn-sm cr-mob-syl-btn" onclick="toggleMobSyllabus()">' + LRN_IC.list + ' Mục lục</button>' +
-      (ls.en
-        ? '<div class="seg cr-lang-seg"><button type="button" class="seg-btn ' + (learnUI.lang === 'vi' ? 'active' : '') + '" onclick="setLearnLang(\'vi\')">VI</button><button type="button" class="seg-btn ' + (learnUI.lang === 'en' ? 'active' : '') + '" onclick="setLearnLang(\'en\')">EN</button></div>'
-        : '') +
+    '<div class="cr-quiz-attempt-top">' +
+      '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">' +
+        '<button type="button" class="cr-link-btn" onclick="smartBackFromLesson()">' + LRN_IC.arrowLeft + ' ' + esc(getBridgeBackLabel()) + '</button>' +
+        '<div><div style="font-size:14.5px;font-weight:600;color:var(--ink)">4. Bài tập cuối · ' + esc(ls.id) + '</div><div style="font-size:12px;color:var(--muted)">Bài tập thực hành · 1–2 phút</div></div>' +
+      '</div>' +
+      '<span style="font-size:12.5px;color:var(--muted)">' + finalQs.length + ' câu · Cần đạt ≥' + LEARN_CONFIG.PASS_SCORE_PCT + '% · Không giới hạn lần làm</span>' +
     '</div>' +
-    '<div class="cr-player-grid' + (learnUI.rightTab ? ' panel-open' : '') + '">' +
-      syllabusHTML +
-      '<div class="cr-stage"><div class="cr-stage-inner">' + renderDealContextBannerHTML(ls) + stageHTML + '</div></div>' +
-      drawerHTML +
-      railHTML +
+    '<div class="cr-quiz-wrap">' +
+      renderDealContextBannerHTML(ls) +
+      bodyHTML +
     '</div>' +
   '</div>';
 }
 
 function renderStageReadHTML(ls, v) {
   return '<div class="cr-read-card">' +
-      '<div class="cr-read-kicker">Bài đọc tình huống · 1 phút</div>' +
+      '<div class="cr-read-kicker">1. Tình huống thực tế · 1 phút</div>' +
       '<h1 class="cr-read-title">' + esc(v.title) + '</h1>' +
       '<div class="cr-read-body">' + esc(v.pain) + '</div>' +
-      '<div class="cr-read-callout"><b>Nguồn tham chiếu:</b> ' + esc(ls.sourceRef) + '</div>' +
+      '<div class="cr-read-callout"><b>Vì sao cần học bài này:</b> Tình huống trên xảy ra lặp lại trong các buổi gặp B2B. Bước kế tiếp sẽ kiểm tra phản xạ tự nhiên của bạn trước khi mở lý thuyết.</div>' +
     '</div>' +
     '<div class="cr-stage-foot">' +
-   '<button type="button" class="cr-btn cr-btn-ghost" onclick="smartBackFromLesson()">' + LRN_IC.arrowLeft + ' ' + esc(getBridgeBackLabel()) + '</button>' +
-   '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-     '<button type="button" class="cr-btn cr-btn-outline" onclick="startQuizAttempt(\'' + ls.id + '\', \'roleplay\')">Chuyển sang xử lý tình huống (2 phút) →</button>' +
-     '<button type="button" class="cr-btn cr-btn-primary" onclick="completeReadAndNext(\'' + ls.id + '\')">Đánh dấu đã đọc &amp; Tiếp tục ' + LRN_IC.arrowRight + '</button>' +
-   '</div>' +
- '</div>';
+      '<button type="button" class="cr-btn cr-btn-ghost" onclick="smartBackFromLesson()">' + LRN_IC.arrowLeft + ' ' + esc(getBridgeBackLabel()) + '</button>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+        '<button type="button" class="cr-btn cr-btn-outline" onclick="startQuizAttempt(\'' + ls.id + '\', \'mcq\')">Nhảy thẳng bài tập cuối (≥' + LEARN_CONFIG.PASS_SCORE_PCT + '%)</button>' +
+        '<button type="button" class="cr-btn cr-btn-primary" onclick="completeReadAndNext(\'' + ls.id + '\')">Sang 2. Bài tập tình huống ' + LRN_IC.arrowRight + '</button>' +
+      '</div>' +
+    '</div>';
 }
 
 function completeReadAndNext(lessonId) {
   markItemDone(lessonId, 'read', 1);
+  selectPlayerItem(lessonId, 'warmup');
+}
+
+/* ===== PHẦN 2: BÀI TẬP TÌNH HUỐNG (KHÔNG CHẤM TRƯỢT) ===== */
+function pickWarmupOpt(lessonId, qIdx, optKey) {
+  if (!learnState.warmupPicks[lessonId]) learnState.warmupPicks[lessonId] = {};
+  learnState.warmupPicks[lessonId][qIdx] = optKey;
+  saveLearnState();
+  render(false);
+}
+
+function onWarmupTextInput(lessonId, qIdx, val) {
+  learnState.warmupNotes[lessonId + ':' + qIdx] = val;
+  saveLearnState();
+  const btn = document.getElementById('wuBtn_' + qIdx);
+  if (btn) btn.disabled = String(val || '').trim().length < 10;
+}
+
+function revealWarmupTextCounter(lessonId, qIdx) {
+  const txt = String(learnState.warmupNotes[lessonId + ':' + qIdx] || '').trim();
+  if (txt.length < 10) {
+    showToast('Gõ thử ít nhất 10 ký tự để xem góc khách dễ phản đòn');
+    return;
+  }
+  learnUI.warmupTextShown[lessonId + ':' + qIdx] = true;
+  render(false);
+}
+
+function completeWarmupAndNext(lessonId) {
+  markItemDone(lessonId, 'warmup', 1);
   selectPlayerItem(lessonId, 'media');
+}
+
+function renderStageWarmupHTML(ls, v) {
+  const wu = getLessonWarmup(ls);
+  const picks = learnState.warmupPicks[ls.id] || {};
+  const blocks = (wu.questions || []).map((qItem, qIdx) => {
+    const pickedKey = picks[qIdx] || '';
+    const pickedOpt = pickedKey ? qItem.opts.find(o => o.k === pickedKey) : null;
+    const noteVal = learnState.warmupNotes[ls.id + ':' + qIdx] || '';
+    const showTextFb = !!learnUI.warmupTextShown[ls.id + ':' + qIdx] && noteVal.trim().length >= 10;
+
+    return '<div class="cr-warmup-q">' +
+      '<p class="cr-q-text" style="margin-bottom:12px"><b>' + (qIdx + 1) + '.</b> ' + esc(qItem.q) + '</p>' +
+      '<div class="cr-radio-list" style="margin-bottom:12px">' +
+        qItem.opts.map(o =>
+          '<button type="button" class="cr-warmup-opt' + (pickedKey === o.k ? ' selected' : '') + '" onclick="pickWarmupOpt(\'' + ls.id + '\', ' + qIdx + ', \'' + o.k + '\')">' +
+            '<span class="cr-radio-circle"></span>' +
+            '<span><b>' + o.k + '.</b> ' + esc(o.t) + '</span>' +
+          '</button>'
+        ).join('') +
+      '</div>' +
+      (pickedOpt
+        ? '<div class="cr-warmup-fb">' +
+            '<div class="cr-warmup-fb-h">Góc nhìn phản biện (chưa chấm điểm)</div>' +
+            '<div>' + esc(pickedOpt.counter) + '</div>' +
+          '</div>'
+        : '') +
+      '<div class="cr-warmup-note-row">' +
+        '<textarea class="cr-rp-ta" style="min-height:66px;padding-right:12px" placeholder="' + esc(qItem.placeholder || 'Hoặc tự gõ câu bạn thường nói…') + '" oninput="onWarmupTextInput(\'' + ls.id + '\', ' + qIdx + ', this.value)">' + esc(noteVal) + '</textarea>' +
+        '<button type="button" id="wuBtn_' + qIdx + '" class="cr-btn cr-btn-outline cr-btn-sm" ' + (noteVal.trim().length < 10 ? 'disabled' : '') + ' onclick="revealWarmupTextCounter(\'' + ls.id + '\', ' + qIdx + ')">Xem khách dễ phản đòn ở đâu</button>' +
+      '</div>' +
+      (showTextFb
+        ? '<div class="cr-warmup-fb" style="margin-top:10px">' +
+            '<div class="cr-warmup-fb-h">Điều cần soi ở câu phản xạ của bạn</div>' +
+            '<div>' + esc(qItem.genericCounter) + '</div>' +
+          '</div>'
+        : '') +
+    '</div>';
+  }).join('');
+
+  return '<div class="cr-warmup-card">' +
+      '<div class="cr-read-kicker">2. Bài tập tình huống · Phản xạ ban đầu</div>' +
+      '<h1 class="cr-read-title">' + esc(v.title) + '</h1>' +
+      '<p class="cr-warmup-intro">' + esc(wu.intro) + '</p>' +
+      blocks +
+      '<div class="cr-read-callout" style="margin-top:14px"><b>Bước tiếp theo:</b> Xem <b>3. Nguyên tắc cốt lõi</b> để đối chiếu phản xạ vừa rồi với cách giữ thế chủ động trên bàn đàm phán.</div>' +
+    '</div>' +
+    '<div class="cr-stage-foot">' +
+      '<button type="button" class="cr-btn cr-btn-ghost" onclick="selectPlayerItem(\'' + ls.id + '\', \'read\')">' + LRN_IC.arrowLeft + ' 1. Tình huống thực tế</button>' +
+      '<button type="button" class="cr-btn cr-btn-primary" onclick="completeWarmupAndNext(\'' + ls.id + '\')">Xem 3. Nguyên tắc cốt lõi ' + LRN_IC.arrowRight + '</button>' +
+    '</div>';
 }
 
 function renderStageMediaHTML(ls, v) {
@@ -8422,8 +8891,8 @@ function renderStageMediaHTML(ls, v) {
       '<ul>' + v.recap.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
     '</div>' +
     '<div class="cr-stage-foot">' +
-      '<button type="button" class="cr-btn cr-btn-ghost" onclick="selectPlayerItem(\'' + ls.id + '\', \'read\')">' + LRN_IC.arrowLeft + ' Bài đọc</button>' +
-      '<button type="button" class="cr-btn cr-btn-primary" onclick="markItemDone(\'' + ls.id + '\', \'media\', 2);startQuizAttempt(\'' + ls.id + '\', \'roleplay\')">Chuyển sang xử lý tình huống (2 phút) →</button>' +
+      '<button type="button" class="cr-btn cr-btn-ghost" onclick="selectPlayerItem(\'' + ls.id + '\', \'warmup\')">' + LRN_IC.arrowLeft + ' 2. Bài tập tình huống</button>' +
+      '<button type="button" class="cr-btn cr-btn-primary" onclick="completeMediaAndNext(\'' + ls.id + '\')">Sang 4. Bài tập cuối (≥' + LEARN_CONFIG.PASS_SCORE_PCT + '%) ' + LRN_IC.arrowRight + '</button>' +
     '</div>';
 }
 
@@ -8438,14 +8907,20 @@ function rateLesson(lessonId, val) {
   showToast(val === 'up' ? 'Cảm ơn đánh giá của bạn' : 'Đã ghi nhận để cải thiện nội dung');
 }
 
-function renderStageQuizCoverHTML(ls) {
+function renderStageQuizCoverHTML(ls, v) {
   const prevRes = learnState.quizResults[ls.id];
+  const qs = getLessonFinalQuiz(ls, v || getLessonTextView(ls));
+  const passPct = LEARN_CONFIG.PASS_SCORE_PCT;
+  const lastStatus = prevRes
+    ? ('<br><br><b>Lần gần nhất:</b> ' + prevRes.scorePct + '% (' + prevRes.correct + '/' + prevRes.total + ' câu) — ' +
+       (prevRes.passed ? '<span style="color:var(--good);font-weight:700">Đạt (Hoàn thành)</span>' : '<span style="color:var(--red);font-weight:700">Chưa hoàn thành</span>') + '.')
+    : '';
   return '<div class="cr-quiz-cover">' +
       '<div class="cr-qc-hero">' +
         '<div>' +
-          '<div class="cr-qc-kicker">Bài tập thực hành · ' + esc(ls.id) + '</div>' +
-          '<h1 class="cr-qc-title">Kiểm tra nhanh kiến thức trước khi áp dụng</h1>' +
-          '<button type="button" class="cr-btn cr-btn-primary" onclick="startQuizAttempt(\'' + ls.id + '\')">' + (prevRes ? 'Làm lại bài tập' : 'Bắt đầu làm bài') + '</button>' +
+          '<div class="cr-qc-kicker">4. Bài tập cuối · ' + esc(ls.id) + '</div>' +
+          '<h1 class="cr-qc-title">Kiểm tra cuối bài (cần đạt ≥' + passPct + '%)</h1>' +
+          '<button type="button" class="cr-btn cr-btn-primary" onclick="startQuizAttempt(\'' + ls.id + '\', \'mcq\')">' + (prevRes ? 'Làm lại bài tập cuối' : 'Bắt đầu làm bài') + '</button>' +
         '</div>' +
         '<svg class="cr-qc-art" viewBox="0 0 180 140" aria-hidden="true">' +
           '<ellipse cx="92" cy="112" rx="64" ry="18" fill="rgba(0,86,210,0.12)"/>' +
@@ -8457,16 +8932,16 @@ function renderStageQuizCoverHTML(ls) {
         '</svg>' +
       '</div>' +
       '<div class="cr-qc-foot">' +
-        '<div class="cr-qc-desc">Một tình huống thực tế duy nhất giúp bạn kiểm tra phản xạ đàm phán. Ngay sau khi nộp bài, bạn sẽ nhận phần giải thích chi tiết cùng mẫu câu ứng dụng thực tế.' + (prevRes ? ('<br><br><b>Lần gần nhất:</b> ' + (prevRes.ok ? '1/1 điểm (Đạt)' : 'Chưa đạt — hãy thử lại') + '.') : '') + '</div>' +
+        '<div class="cr-qc-desc">Đạt từ <b>' + passPct + '%</b> trở lên để đánh dấu bài học hoàn thành và mở khóa mẫu câu áp dụng. Nếu dưới ' + passPct + '%, bài sẽ đánh dấu <b>Chưa hoàn thành</b> để bạn xem lại nguyên tắc cốt lõi hoặc làm lại.' + lastStatus + '</div>' +
         '<div class="cr-qc-expect">' +
-          '<div class="cr-qc-expect-h">Thông tin bài tập</div>' +
-          '<div class="cr-qc-expect-row">' + LRN_IC.clock + '<span>Thời lượng: ~1 phút</span></div>' +
+          '<div class="cr-qc-expect-h">Thông tin bài tập cuối</div>' +
+          '<div class="cr-qc-expect-row">' + LRN_IC.clock + '<span>Số câu: ' + qs.length + ' câu · Cần ≥' + passPct + '%</span></div>' +
           '<div class="cr-qc-expect-row">' + LRN_IC.target + '<span>Số lần làm: Không giới hạn</span></div>' +
         '</div>' +
       '</div>' +
     '</div>' +
     '<div class="cr-stage-foot">' +
-      '<button type="button" class="cr-btn cr-btn-ghost" onclick="selectPlayerItem(\'' + ls.id + '\', \'media\')">' + LRN_IC.arrowLeft + ' Xem lại bài giảng</button>' +
+      '<button type="button" class="cr-btn cr-btn-ghost" onclick="selectPlayerItem(\'' + ls.id + '\', \'media\')">' + LRN_IC.arrowLeft + ' 3. Nguyên tắc cốt lõi</button>' +
       nextLessonBtnHTML(ls.id) +
     '</div>';
 }
@@ -8493,7 +8968,7 @@ function renderRightDrawerHTML(ls, v) {
       '<div style="font-size:11.5px;color:var(--faint);margin-top:8px">Ghi chú được lưu trong mục Sổ tay &amp; Tài liệu.</div>';
   } else if (learnUI.rightTab === 'files') {
     title = 'Tài liệu đính kèm';
-    const unlocked = !!learnState.quizResults[ls.id];
+    const unlocked = !!(learnState.quizResults[ls.id] && learnState.quizResults[ls.id].passed);
     const saved = learnState.savedScripts.some(s => s.lessonId === ls.id);
     content = '<div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px">Tóm tắt bài học</div>' +
       '<div class="cr-lib-text" style="margin-bottom:14px">' + v.recap.map(r => '• ' + esc(r)).join('\n') + '</div>' +
@@ -8643,9 +9118,7 @@ async function submitRoleplayAnswer(lessonId) {
       selfCheckChecklist: pr.selfCheckChecklist || [],
       fallbackNote: note || ''
     };
-    learnState.points += ls.reward.points;
-    markItemDone(lessonId, 'quiz', 1);
-    saveLearnState();
+    // Phase 1 không tự chấm Pass — chờ người học chấm checklist ở nút xác nhận bên dưới
     render(false);
   };
 
@@ -8692,14 +9165,70 @@ async function submitRoleplayAnswer(lessonId) {
       betterReply: data.betterReply,
       fallbackNote: ''
     };
-    learnState.points += ls.reward.points;
-    markItemDone(lessonId, 'quiz', 1);
-    saveLearnState();
+    if (typeof data.scorePct === 'number') {
+      applyFinalQuizOutcome(ls, 'roleplay', data.scorePct, Math.round(data.scorePct), 100, null);
+    }
     render(false);
   } catch (err) {
     clearTimeout(timer);
     applyPhase1Fallback('Tạm thời chưa gọi được phản hồi AI — đã chuyển sang đáp án mẫu từ tài liệu gốc.');
   }
+}
+
+function applyFinalQuizOutcome(ls, mode, scorePct, correct, total, picks) {
+  const passed = scorePct >= LEARN_CONFIG.PASS_SCORE_PCT;
+  const prev = learnState.quizResults[ls.id];
+  const prevPassed = !!(prev && prev.passed);
+
+  learnState.quizResults[ls.id] = {
+    mode,
+    picks: picks || null,
+    correct,
+    total,
+    scorePct,
+    passed,
+    ok: passed,
+    at: localTodayVN(0)
+  };
+  learnUI.quizRetrying[ls.id] = false;
+
+  if (passed) {
+    if (!prevPassed) learnState.points += ls.reward.points;
+    markItemDone(ls.id, 'quiz', 1);
+    learnState.completed[ls.id] = Object.assign({}, learnState.completed[ls.id] || {}, {
+      completedAt: localTodayVN(0),
+      reviewDue: localTodayVN(3),
+      reviewDueISO: addDaysISO(3),
+      scorePct,
+      passed: true
+    });
+  } else {
+    delete learnState.itemDone[ls.id + ':quiz'];
+    delete learnState.completed[ls.id];
+  }
+
+  trackLearnEvent('final_quiz_submitted', { lessonId: ls.id, mode, scorePct, passed, correct, total });
+  markActiveToday(0);
+  saveLearnState();
+  return passed;
+}
+
+function gradeRoleplaySelfCheck(lessonId) {
+  const ls = LEARN_LESSONS.find(x => x.id === lessonId);
+  const fb = learnUI.roleplayFeedback[lessonId];
+  if (!ls || !fb) return;
+  const list = fb.selfCheckChecklist || [];
+  const total = list.length || 1;
+  let checked = 0;
+  for (let i = 0; i < total; i++) {
+    if (learnUI.selfCheckState[lessonId + ':' + i]) checked++;
+  }
+  const scorePct = Math.round((checked / total) * 100);
+  const passed = applyFinalQuizOutcome(ls, 'roleplay', scorePct, checked, total, null);
+  render(false);
+  showToast(passed
+    ? ('Đạt ' + scorePct + '% (' + checked + '/' + total + ' tiêu chí) — Hoàn thành')
+    : ('Chưa hoàn thành (' + scorePct + '%) — cần ≥' + LEARN_CONFIG.PASS_SCORE_PCT + '% tiêu chí'));
 }
 
 function toggleSelfCheck(lessonId, idx, checked) {
@@ -8834,6 +9363,7 @@ function renderCommitApplyCardHTML(ls, ctx) {
 
 function renderQuizAttemptView(ls) {
   const v = getLessonTextView(ls);
+  const finalQs = getLessonFinalQuiz(ls, v);
   const pr = getLessonPractice(ls.id);
   const ctx = learnUI.bridgeContext && learnUI.bridgeContext.lessonId === ls.id ? learnUI.bridgeContext : null;
   const mode = getQuizMode(ls.id);
@@ -8888,6 +9418,9 @@ function renderQuizAttemptView(ls) {
               ).join('') +
             '</div>') +
         '<div class="cr-fb-acts">' +
+          (rpFb.phase === 1
+            ? '<button type="button" class="cr-btn cr-btn-primary cr-btn-sm" onclick="gradeRoleplaySelfCheck(\'' + ls.id + '\')">Chấm tự đối chiếu (cần ≥' + LEARN_CONFIG.PASS_SCORE_PCT + '%)</button>'
+            : '') +
           '<button type="button" class="cr-btn cr-btn-outline cr-btn-sm" onclick="copyText(window._rpSuggestedTmp || \'\', this)">' + LRN_IC.copy + ' Sao chép câu này</button>' +
           '<button type="button" class="cr-btn cr-btn-primary cr-btn-sm" onclick="useFeedbackForCommit(\'' + ls.id + '\')">Dùng cho cam kết bên dưới</button>' +
         '</div>' +
@@ -8913,80 +9446,134 @@ function renderQuizAttemptView(ls) {
         '<button type="button" id="rpSubmitBtn" class="cr-btn cr-btn-primary" ' + (rpDraft.trim().length < 15 || rpLoading ? 'disabled' : '') + ' onclick="submitRoleplayAnswer(\'' + ls.id + '\')">' + submitLabel + '</button>' +
       '</div>' +
       feedbackHTML +
-      (rpFb ? renderCommitApplyCardHTML(ls, ctx) : '');
+      (res && res.mode === 'roleplay'
+  ? '<div class="cr-result-box ' + (res.passed ? 'good' : 'bad') + '"><b>' +
+      (res.passed
+        ? ('Đạt ' + res.scorePct + '% (' + res.correct + '/' + res.total + ' tiêu chí) — Hoàn thành bài học')
+        : ('Chưa hoàn thành — ' + res.scorePct + '% (' + res.correct + '/' + res.total + ' tiêu chí, cần ≥' + LEARN_CONFIG.PASS_SCORE_PCT + '%)')) +
+    '</b></div>' +
+    (res.passed
+      ? renderCommitApplyCardHTML(ls, ctx)
+      : '<div class="cr-quiz-actions"><button type="button" class="cr-btn cr-btn-outline" onclick="selectPlayerItem(\'' + ls.id + '\', \'media\')">Quay lại 3. Nguyên tắc cốt lõi</button></div>')
+  : '');
   } else {
-    const optsHTML = v.quiz.opts.map(o => {
+  const submittedMCQ = !!(res && res.mode !== 'roleplay' && !learnUI.quizRetrying[ls.id]);
+  const picks = submittedMCQ
+    ? (res.picks || {})
+    : (learnUI.quizDraftMultiTmp[ls.id] || learnState.quizDraftMulti[ls.id] || {});
+  const passPct = LEARN_CONFIG.PASS_SCORE_PCT;
+
+  const qListHTML = finalQs.map((qItem, qIdx) => {
+    const pick = picks[qIdx] || '';
+    const optsHTML = qItem.opts.map(o => {
       const cls = ['cr-radio-row'];
-      if (pick === o.k) {
-        if (submittedMCQ) cls.push(o.k === v.quiz.best ? 'is-good' : 'is-bad');
-        else cls.push('selected');
+      if (submittedMCQ) {
+        if (o.k === qItem.best) cls.push('is-good');
+        else if (pick === o.k) cls.push('is-bad');
+      } else if (pick === o.k) {
+        cls.push('selected');
       }
-      return '<button type="button" class="' + cls.join(' ') + '" onclick="pickQuizDraft(\'' + ls.id + '\', \'' + o.k + '\')">' +
+      return '<button type="button" class="' + cls.join(' ') + '"' +
+        (submittedMCQ ? ' disabled' : (' onclick="pickQuizDraft(\'' + ls.id + '\', ' + qIdx + ', \'' + o.k + '\')"')) + '>' +
         '<span class="cr-radio-circle"></span>' +
         '<span><b>' + o.k + '.</b> ' + esc(o.t) + '</span>' +
       '</button>';
     }).join('');
 
-    bodyHTML = modeToggleHTML +
+    const pickedOpt = pick ? qItem.opts.find(o => o.k === pick) : null;
+    const itemFb = submittedMCQ && pickedOpt
+      ? '<div class="cr-q-item-fb ' + (pick === qItem.best ? 'good' : 'bad') + '">' +
+          '<b>' + (pick === qItem.best ? 'Đúng:' : 'Chưa đúng (đáp án đúng: ' + qItem.best + '):') + '</b> ' + esc(pickedOpt.fb) +
+        '</div>'
+      : '';
+
+    return '<div class="cr-q-block">' +
       '<div class="cr-q-head">' +
-        '<p class="cr-q-text"><b>1.</b> ' + esc(v.quiz.q) + '</p>' +
+        '<p class="cr-q-text"><b>' + (qIdx + 1) + '.</b> ' + esc(qItem.q) + '</p>' +
         '<span class="cr-q-pts">1 điểm</span>' +
       '</div>' +
       '<div class="cr-radio-list">' + optsHTML + '</div>' +
-      (submittedMCQ && pickedOpt
-        ? '<div class="cr-result-box ' + (res.ok ? 'good' : 'bad') + '">' +
-            '<b>' + (res.ok ? '1/1 điểm — Chính xác' : '0/1 điểm — Cân nhắc lại') + ':</b> ' + esc(pickedOpt.fb) +
-          '</div>' + renderCommitApplyCardHTML(ls, ctx)
-        : '<div class="cr-quiz-actions">' +
-            '<button type="button" class="cr-btn cr-btn-primary" onclick="submitLearnQuiz(\'' + ls.id + '\')">Nộp bài</button>' +
-            '<button type="button" class="cr-btn cr-btn-outline" onclick="saveQuizDraft(\'' + ls.id + '\')">Lưu nháp</button>' +
-          '</div>') +
-      (res ? '<div class="cr-saved-ts">Lần nộp gần nhất: ' + esc(res.at) + '</div>' : '');
-  }
+      itemFb +
+    '</div>';
+  }).join('');
 
-  return '<div class="lrn-shell lrn-player-shell">' +
-    '<div class="cr-quiz-attempt-top">' +
-      '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">' +
-        '<button type="button" class="cr-link-btn" onclick="smartBackFromLesson()">' + LRN_IC.arrowLeft + ' ' + esc(getBridgeBackLabel()) + '</button>' +
-        '<div><div style="font-size:14.5px;font-weight:600;color:var(--ink)">Kiểm tra nhanh · ' + esc(ls.id) + '</div><div style="font-size:12px;color:var(--muted)">Bài tập thực hành · 1–2 phút</div></div>' +
-      '</div>' +
-      '<span style="font-size:12.5px;color:var(--muted)">1 tình huống · Không giới hạn lần làm</span>' +
-    '</div>' +
-    '<div class="cr-quiz-wrap">' +
-      renderDealContextBannerHTML(ls) +
-      bodyHTML +
-    '</div>' +
-  '</div>';
+  const resultBanner = submittedMCQ
+    ? '<div class="cr-result-box ' + (res.passed ? 'good' : 'bad') + '">' +
+        '<b>' + (res.passed ? 'ĐẠT — HOÀN THÀNH: ' : 'CHƯA HOÀN THÀNH: ') +
+          res.scorePct + '% (' + res.correct + '/' + res.total + ' câu đúng)</b><br>' +
+        (res.passed
+          ? 'Bạn đã vượt ngưỡng ' + passPct + '%. Mẫu câu áp dụng và phần cam kết bên dưới đã được mở khóa.'
+          : 'Bạn cần đạt tối thiểu ' + passPct + '% để hoàn thành bài. Hãy xem lại phần Nguyên tắc cốt lõi hoặc làm lại.') +
+      '</div>'
+    : '';
+
+  const actionBar = submittedMCQ
+    ? (res.passed
+        ? renderCommitApplyCardHTML(ls, ctx) +
+          '<div class="cr-quiz-actions" style="margin-top:10px"><button type="button" class="cr-btn cr-btn-ghost" onclick="retryFinalQuiz(\'' + ls.id + '\')">Làm lại bài tập cuối</button></div>'
+        : '<div class="cr-quiz-actions">' +
+            '<button type="button" class="cr-btn cr-btn-primary" onclick="retryFinalQuiz(\'' + ls.id + '\')">Làm lại bài tập cuối</button>' +
+            '<button type="button" class="cr-btn cr-btn-outline" onclick="selectPlayerItem(\'' + ls.id + '\', \'media\')">Quay lại 3. Nguyên tắc cốt lõi</button>' +
+          '</div>')
+    : '<div class="cr-quiz-actions">' +
+        '<button type="button" class="cr-btn cr-btn-primary" onclick="submitLearnQuiz(\'' + ls.id + '\')">Nộp bài (' + Object.keys(picks).length + '/' + finalQs.length + ')</button>' +
+        '<button type="button" class="cr-btn cr-btn-outline" onclick="saveQuizDraft(\'' + ls.id + '\')">Lưu nháp</button>' +
+      '</div>';
+
+  bodyHTML = modeToggleHTML + resultBanner + qListHTML + actionBar +
+    (res ? '<div class="cr-saved-ts">Lần nộp gần nhất: ' + esc(res.at) + ' · ' + res.scorePct + '%</div>' : '');
 }
   
-function pickQuizDraft(lessonId, key) {
-  if (!learnUI.draftPickTmp) learnUI.draftPickTmp = {};
-  learnUI.draftPickTmp[lessonId] = key;
+function pickQuizDraft(lessonId, qIdx, key) {
+  if (!learnUI.quizDraftMultiTmp[lessonId]) {
+    const base = learnState.quizDraftMulti[lessonId] || {};
+    learnUI.quizDraftMultiTmp[lessonId] = Object.assign({}, base);
+  }
+  learnUI.quizDraftMultiTmp[lessonId][qIdx] = key;
   render(false);
 }
 
 function saveQuizDraft(lessonId) {
-  const pick = (learnUI.draftPickTmp && learnUI.draftPickTmp[lessonId]) || learnState.draftPick[lessonId] || '';
-  if (!pick) { showToast('Chọn một phương án trước khi lưu nháp'); return; }
-  learnState.draftPick[lessonId] = pick;
+  const picks = learnUI.quizDraftMultiTmp[lessonId] || learnState.quizDraftMulti[lessonId] || {};
+  if (!Object.keys(picks).length) { showToast('Chọn ít nhất 1 đáp án trước khi lưu nháp'); return; }
+  learnState.quizDraftMulti[lessonId] = Object.assign({}, picks);
   saveLearnState();
-  showToast('Đã lưu nháp câu trả lời');
+  showToast('Đã lưu nháp bài tập cuối');
+}
+
+function retryFinalQuiz(lessonId) {
+  delete learnUI.quizDraftMultiTmp[lessonId];
+  delete learnState.quizDraftMulti[lessonId];
+  learnUI.quizRetrying[lessonId] = true;
+  render(false);
+  window.scrollTo(0, 0);
 }
 
 function submitLearnQuiz(lessonId) {
   const ls = LEARN_LESSONS.find(x => x.id === lessonId);
   if (!ls) return;
-  const pick = (learnUI.draftPickTmp && learnUI.draftPickTmp[lessonId]) || learnState.draftPick[lessonId] || '';
-  if (!pick) { showToast('Hãy chọn một phương án trước khi nộp bài'); return; }
-  const ok = pick === ls.quiz.best;
-  learnState.quizResults[lessonId] = { pick, ok, at: localTodayVN(0) };
-  if (learnUI.draftPickTmp) delete learnUI.draftPickTmp[lessonId];
-  delete learnState.draftPick[lessonId];
-  if (ok) learnState.points += ls.reward.points;
-  markItemDone(lessonId, 'quiz', 1);
-  saveLearnState();
+  const v = getLessonTextView(ls);
+  const qs = getLessonFinalQuiz(ls, v);
+  const picks = learnUI.quizDraftMultiTmp[lessonId] || learnState.quizDraftMulti[lessonId] || {};
+
+  const missingIdx = qs.findIndex((_, idx) => !picks[idx]);
+  if (missingIdx >= 0) {
+    showToast('Bạn còn câu ' + (missingIdx + 1) + ' chưa chọn đáp án');
+    return;
+  }
+
+  let correct = 0;
+  qs.forEach((qItem, idx) => {
+    if (picks[idx] === qItem.best) correct++;
+  });
+  const scorePct = Math.round((correct / qs.length) * 100);
+  const passed = applyFinalQuizOutcome(ls, 'mcq', scorePct, correct, qs.length, Object.assign({}, picks));
+  delete learnUI.quizDraftMultiTmp[lessonId];
+  delete learnState.quizDraftMulti[lessonId];
   render(false);
-  showToast(ok ? 'Chính xác · Đã mở khóa mẫu câu áp dụng' : 'Đã nộp bài · Xem giải thích bên dưới');
+  showToast(passed
+    ? ('Đạt ' + scorePct + '% (' + correct + '/' + qs.length + ') — Hoàn thành bài học')
+    : ('Chưa hoàn thành (' + scorePct + '%) — cần đạt ≥' + LEARN_CONFIG.PASS_SCORE_PCT + '%'));
 }
 
 function pickLearnPlanB(lessonId, idx) {
