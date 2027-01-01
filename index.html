@@ -4019,7 +4019,6 @@ function wzSkip(step) {
   if (step === 1) { w.nameError = false; goStep(2, 1); return; }
   if (step === 2) { goStep(3, 1); return; }
   if (step === 3) { captureCurrentStep(); goStep(4, 1); return; }
-  if (step === 3) { goStep(4, 1); return; }
   if (step === 4) {
     if (typeof closeTaskSyncMenu === 'function') closeTaskSyncMenu();
     goStep(5, 1);
@@ -8674,7 +8673,7 @@ function renderLessonPlayer() {
       '<button type="button" class="cr-goal-card-h" onclick="toggleTodayGoal()">' +
         '<span style="display:flex;align-items:center;gap:8px">' +
           '<svg class="cr-goal-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="var(--border-2)" stroke-width="2.5"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="var(--cr-blue)" stroke-width="2.5" stroke-dasharray="59.7" stroke-dashoffset="' + (59.7 * (1 - goalPct / 100)) + '" transform="rotate(-90 12 12)"/></svg>' +
-          '<span>Mục tiêu hôm nay · ' + goalDisp + '/5 mục</span>' +
+          '<span>Mục tiêu hôm nay · ' + goalDisp + '/4 mục</span>' +
         '</span>' +
         (learnState.todayGoalOpen ? LRN_IC.chevUp : LRN_IC.chevDown) +
       '</button>' +
@@ -8732,17 +8731,27 @@ function renderLessonPlayer() {
     '<button type="button" class="cr-rail-btn' + (learnUI.rightTab === 'files' ? ' active' : '') + '" onclick="toggleRightTab(\'files\')">' + LRN_IC.files + '<span>Tài liệu</span></button>' +
   '</aside>';
 
+  const hasLang = ls.id === 'M1.1' && !!ls.en;
+  const gridCls = 'cr-player-grid' + (learnUI.rightTab ? ' panel-open' : '');
+
   return '<div class="lrn-shell lrn-player-shell">' +
-    '<div class="cr-quiz-attempt-top">' +
-      '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">' +
-        '<button type="button" class="cr-link-btn" onclick="smartBackFromLesson()">' + LRN_IC.arrowLeft + ' ' + esc(getBridgeBackLabel()) + '</button>' +
-        '<div><div style="font-size:14.5px;font-weight:600;color:var(--ink)">4. Bài tập cuối · ' + esc(ls.id) + '</div><div style="font-size:12px;color:var(--muted)">Bài tập thực hành · 1–2 phút</div></div>' +
-      '</div>' +
-      '<span style="font-size:12.5px;color:var(--muted)">' + finalQs.length + ' câu · Cần đạt ≥' + LEARN_CONFIG.PASS_SCORE_PCT + '% · Không giới hạn lần làm</span>' +
+    '<div class="cr-player-top' + (hasLang ? '' : ' no-lang') + '">' +
+      '<button type="button" class="cr-btn cr-btn-ghost cr-btn-sm cr-mob-syl-btn" onclick="toggleMobSyllabus()">' + LRN_IC.list + ' Mục lục</button>' +
+      (hasLang
+        ? '<div class="seg cr-lang-seg">' +
+            '<button type="button" class="seg-btn' + (learnUI.lang === 'vi' ? ' active' : '') + '" onclick="setLearnLang(\'vi\')">VI</button>' +
+            '<button type="button" class="seg-btn' + (learnUI.lang === 'en' ? ' active' : '') + '" onclick="setLearnLang(\'en\')">EN</button>' +
+          '</div>'
+        : '') +
     '</div>' +
-    '<div class="cr-quiz-wrap">' +
-      renderDealContextBannerHTML(ls) +
-      bodyHTML +
+    '<div class="' + gridCls + '">' +
+      syllabusHTML +
+      '<div class="cr-stage"><div class="cr-stage-inner">' +
+        renderDealContextBannerHTML(ls) +
+        stageHTML +
+      '</div></div>' +
+      drawerHTML +
+      railHTML +
     '</div>' +
   '</div>';
 }
@@ -9373,12 +9382,6 @@ function renderQuizAttemptView(ls) {
   const rpDraft = learnUI.roleplayDrafts[ls.id] || '';
   const hasVoice = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
 
-  const pick = learnUI.draftPickTmp && learnUI.draftPickTmp[ls.id]
-    ? learnUI.draftPickTmp[ls.id]
-    : (res ? res.pick : (learnState.draftPick[ls.id] || ''));
-  const submittedMCQ = !!res && !(learnUI.draftPickTmp && learnUI.draftPickTmp[ls.id] && learnUI.draftPickTmp[ls.id] !== res.pick);
-  const pickedOpt = pick ? v.quiz.opts.find(o => o.k === pick) : null;
-
   const modeToggleHTML = '<div class="cr-mode-seg" role="tablist" aria-label="Chế độ làm bài">' +
     '<button type="button" class="cr-mode-btn' + (mode === 'mcq' ? ' active' : '') + '" onclick="setQuizMode(\'' + ls.id + '\', \'mcq\')">Chọn đáp án</button>' +
     '<button type="button" class="cr-mode-btn' + (mode === 'roleplay' ? ' active' : '') + '" onclick="setQuizMode(\'' + ls.id + '\', \'roleplay\')">Tự trả lời (Thực chiến)</button>' +
@@ -9521,9 +9524,24 @@ function renderQuizAttemptView(ls) {
       '</div>';
 
   bodyHTML = modeToggleHTML + resultBanner + qListHTML + actionBar +
-    (res ? '<div class="cr-saved-ts">Lần nộp gần nhất: ' + esc(res.at) + ' · ' + res.scorePct + '%</div>' : '');
+      (res ? '<div class="cr-saved-ts">Lần nộp gần nhất: ' + esc(res.at) + ' · ' + res.scorePct + '%</div>' : '');
+  }
+
+  return '<div class="lrn-shell lrn-player-shell">' +
+    '<div class="cr-quiz-attempt-top">' +
+      '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">' +
+        '<button type="button" class="cr-link-btn" onclick="smartBackFromLesson()">' + LRN_IC.arrowLeft + ' ' + esc(getBridgeBackLabel()) + '</button>' +
+        '<div><div style="font-size:14.5px;font-weight:600;color:var(--ink)">4. Bài tập cuối · ' + esc(ls.id) + '</div><div style="font-size:12px;color:var(--muted)">Bài tập thực hành · 1–2 phút</div></div>' +
+      '</div>' +
+      '<span style="font-size:12.5px;color:var(--muted)">' + finalQs.length + ' câu · Cần đạt ≥' + LEARN_CONFIG.PASS_SCORE_PCT + '% · Không giới hạn lần làm</span>' +
+    '</div>' +
+    '<div class="cr-quiz-wrap">' +
+      renderDealContextBannerHTML(ls) +
+      bodyHTML +
+    '</div>' +
+  '</div>';
 }
-  
+
 function pickQuizDraft(lessonId, qIdx, key) {
   if (!learnUI.quizDraftMultiTmp[lessonId]) {
     const base = learnState.quizDraftMulti[lessonId] || {};
