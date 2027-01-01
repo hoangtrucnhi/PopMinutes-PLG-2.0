@@ -2071,6 +2071,9 @@ main:has(.lrn-player-shell), .wrap:has(.lrn-player-shell), .container:has(.lrn-p
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border);
 }
+.cr-stage-foot-right {
+  display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+}
 
 /* Right Drawer + Vertical Utility Rail */
 .cr-drawer {
@@ -2203,6 +2206,36 @@ main:has(.lrn-player-shell), .wrap:has(.lrn-player-shell), .container:has(.lrn-p
   .cr-qc-foot { padding: 18px 22px; }
   .cr-quiz-wrap { padding: 20px 16px 32px; }
   .cr-grid-4 { grid-template-columns: 1fr; }
+  .cr-stage-foot-3 {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .cr-stage-foot-3 .cr-stage-foot-right {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .cr-stage-foot-3 .cr-btn {
+    height: 36px;
+    padding: 0 10px;
+    font-size: 12px;
+    gap: 4px;
+    flex: none;
+  }
+  .cr-stage-foot-3 .cr-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .cr-stage-foot-3 .cr-btn {
+    padding: 0 7px;
+    font-size: 11.5px;
+    gap: 3px;
+  }
+  .cr-stage-foot-3 .cr-btn svg {
+    width: 13px;
+    height: 13px;
+  }
 }
 /* ===== MẪU CỦA TÔI (GIẢI PHÁP & BẢNG GIÁ) ===== */
 .offer-lbl-row { align-items: center; }
@@ -8789,9 +8822,9 @@ function renderStageReadHTML(ls, v) {
       '<div class="cr-read-body">' + esc(v.pain) + '</div>' +
       '<div class="cr-read-callout"><b>Vì sao cần học bài này:</b> Tình huống trên xảy ra lặp lại trong các buổi gặp B2B. Bước kế tiếp sẽ kiểm tra phản xạ tự nhiên của bạn trước khi mở lý thuyết.</div>' +
     '</div>' +
-    '<div class="cr-stage-foot">' +
+    '<div class="cr-stage-foot cr-stage-foot-3">' +
       '<button type="button" class="cr-btn cr-btn-ghost" onclick="smartBackFromLesson()">' + LRN_IC.arrowLeft + ' ' + esc(getBridgeBackLabel()) + '</button>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      '<div class="cr-stage-foot-right">' +
         '<button type="button" class="cr-btn cr-btn-outline" onclick="startQuizAttempt(\'' + ls.id + '\', \'mcq\')">Làm bài tập</button>' +
         '<button type="button" class="cr-btn cr-btn-primary" onclick="completeReadAndNext(\'' + ls.id + '\')">Tiếp tục ' + LRN_IC.arrowRight + '</button>' +
       '</div>' +
