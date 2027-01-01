@@ -4083,7 +4083,7 @@ function step1HTML(w) {
       '</div>' +
       '<div class="field span-2" style="margin-bottom:10px">' +
         '<button type="button" class="link-btn" onclick="wzToggleDetails()">' +
-          (w.detailsOpen ? 'Thu gọn tinh chỉnh sâu hơn ' + IC.chevUp : '+ Tinh chỉnh sâu hơn ' + IC.chevDown) +
+          (w.detailsOpen ? 'Thu gọn ' + IC.chevUp : 'Tùy chọn nâng cao ' + IC.chevDown) +
         '</button>' +
       '</div>' +
       (w.detailsOpen
@@ -4110,8 +4110,8 @@ function step1HTML(w) {
       '<div class="ai-head">' +
         '<span class="ai-badge">' + IC.spark + ' Phân tích AI</span><span class="ai-title-txt">Chấm điểm &amp; Kịch bản</span>' +
         '<div class="ai-actions">' +
-          (w.analyzed ? '<button type="button" class="btn btn-sm btn-secondary" onclick="wzDeepScan()" ' + (w.deepScanning ? 'disabled' : '') + '>' + (w.deepScanning ? '<span class="spinner ai"></span> Đang đào sâu…' : 'Đào sâu thêm dữ liệu') + '</button>' : '') +
-          (w.analyzing ? '<span class="ai-working"><span class="spinner ai"></span> Đang phân tích…</span>' : '<button type="button" class="btn btn-sm ' + (w.analyzed ? 'btn-secondary' : 'btn-ai') + '" onclick="wzAnalyze()">' + (w.analyzed ? 'Phân tích lại' : 'Phân tích bằng AI') + '</button>') +
+          (w.analyzed ? '<button type="button" class="btn btn-sm btn-secondary" onclick="wzDeepScan()" ' + (w.deepScanning ? 'disabled' : '') + '>' + (w.deepScanning ? '<span class="spinner ai"></span> Đang xử lý…' : 'Phân tích sâu') + '</button>' : '') +
+          (w.analyzing ? '<span class="ai-working"><span class="spinner ai"></span> Đang phân tích…</span>' : '<button type="button" class="btn btn-sm ' + (w.analyzed ? 'btn-secondary' : 'btn-ai') + '" onclick="wzAnalyze()">' + (w.analyzed ? 'Phân tích lại' : 'Phân tích AI') + '</button>') +
         '</div>' +
       '</div>' + aiBodyHTML(w) +
     '</div>' + wzFoot(w);
@@ -5190,7 +5190,7 @@ function step3HTML(w) {
     '<div class="meet-card"><div class="mic-orb"><span class="mic-ring"></span><span class="mic-ring r2"></span>' + IC.mic + '</div>' +
       '<div class="meet-title">Sẵn sàng ghi âm buổi gặp</div>' +
       '<p class="meet-sub">File ghi âm chỉ lưu tạm trong bộ nhớ phiên trên trình duyệt để bạn nghe lại/tải về, và sẽ tự xóa khỏi bộ nhớ khi đóng hoặc hoàn tất cuộc gặp.</p>' +
-      '<div class="meet-actions"><button class="btn btn-primary" onclick="startAmbient()">' + IC.mic + ' Bắt đầu ghi âm</button><button class="btn btn-secondary" onclick="uploadAudio()">Tải file audio có sẵn</button></div>' +
+      '<div class="meet-actions"><button class="btn btn-primary" onclick="startAmbient()">' + IC.mic + ' Bắt đầu ghi âm</button><button class="btn btn-secondary" onclick="uploadAudio()">Tải file audio</button></div>' +
       step3QuickNoteHTML(w, false) +
       '<div class="meet-meta">' + esc(md.label) + ' · ' + esc(md.place || '—') + ' · ' + esc(w.time || '—') + '</div>' +
     '</div>' + wzFoot(w);
@@ -6251,7 +6251,7 @@ function renderDealDetail() {
         '<section class="card pad">' +
         '<div class="card-h"><div class="card-t">Thông tin &amp; Insight</div>' +
         '<div class="card-h-actions">' +
-        '<button type="button" class="btn btn-sm btn-ai" onclick="summarizeDealMeetings(\'' + d.id + '\')">Tổng hợp các cuộc gặp</button>' +
+        '<button type="button" class="btn btn-sm btn-ai" onclick="summarizeDealMeetings(\'' + d.id + '\')">Tổng hợp cuộc gặp</button>' +
         (d.insight.length ? '<button class="icon-act-btn subtle" title="Sao chép insight" onclick="copyDealField(\'' + d.id + '\', \'insight\', this)">' + IC.copy + '</button>' : '') +
         '</div></div>' +
           (d.contact ? '<div class="kv" style="margin-bottom:8px"><span>Liên hệ</span><b>' + esc(d.contact) + '</b></div>' : '') +
@@ -7142,8 +7142,8 @@ function renderLessonBridgeCardHTML(slotKey, match, meta, isInlineBanner) {
 
   if (isInlineBanner) {
     return '<div class="bridge-inline-banner">' +
-      '<span>Lưu ý: Khách có thể hỏi về <b>' + esc(match.lessonTitle) + '</b></span>' +
-      '<button type="button" onclick="openLessonFromBridge(\'' + slotKey + '\', \'quiz\')">Xử lý tình huống ' + esc(match.durationLabel) + ' →</button>' +
+      '<span>Lưu ý: Khách có thể hỏi về <b>' + esc(match.lessonTitle) + '</b> · ' + esc(match.durationLabel) + '</span>' +
+      '<button type="button" onclick="openLessonFromBridge(\'' + slotKey + '\', \'quiz\')">Luyện ngay →</button>' +
     '</div>';
   }
 
@@ -7151,14 +7151,14 @@ function renderLessonBridgeCardHTML(slotKey, match, meta, isInlineBanner) {
     '<div class="bridge-eyebrow">' +
       '<span>Gợi ý thực chiến · ' + esc(match.durationLabel) + '</span>' +
       (match.hasMore
-        ? '<button type="button" class="bridge-more-link" onclick="openLearnFilteredByTag(\'' + esc(match.matchedTag) + '\')">Xem thêm bài liên quan</button>'
+        ? '<button type="button" class="bridge-more-link" onclick="openLearnFilteredByTag(\'' + esc(match.matchedTag) + '\')">Xem thêm</button>'
         : '') +
     '</div>' +
     '<div class="bridge-title">' + esc(match.lessonTitle) + '</div>' +
     '<div class="bridge-reason">' + esc(match.reason) + '</div>' +
-    '<div class="bridge-actions">' +
-      '<button type="button" class="bridge-btn-main" onclick="openLessonFromBridge(\'' + slotKey + '\', \'quiz\')">Xử lý tình huống (' + esc(match.durationLabel) + ') →</button>' +
-      '<button type="button" class="bridge-link-sub" onclick="openLessonFromBridge(\'' + slotKey + '\', \'theory\')">Học lý thuyết từ đầu</button>' +
+   '<div class="bridge-actions">' +
+      '<button type="button" class="bridge-btn-main" onclick="openLessonFromBridge(\'' + slotKey + '\', \'quiz\')">Luyện ngay →</button>' +
+      '<button type="button" class="bridge-link-sub" onclick="openLessonFromBridge(\'' + slotKey + '\', \'theory\')">Xem lý thuyết</button>' +
     '</div>' +
   '</div>';
 }
@@ -8323,7 +8323,7 @@ function renderLearnHeroCardHTML() {
     '</div>' +
     '<div class="cr-hero-acts">' +
       '<button type="button" class="cr-btn cr-btn-primary" onclick="openHeroSkill(\'quiz\')">Luyện ngay</button>' +
-      '<button type="button" class="cr-link-btn" onclick="openHeroSkill(\'theory\')">Học lý thuyết từ đầu</button>' +
+      '<button type="button" class="cr-link-btn" onclick="openHeroSkill(\'theory\')">Xem lý thuyết</button>' +
     '</div>' +
   '</div>';
 }
@@ -8377,7 +8377,7 @@ function renderLearnExploreHTML() {
         '<div class="cr-card-title">' + esc(m.name.replace(/^Module\s+\d+:\s*/, '')) + '</div>' +
         '<div class="cr-card-desc">' + esc(m.desc) + '</div>' +
         '<div class="cr-card-meta">' + p.totalLessons + ' bài học · ~' + totalMin + ' phút · ' + (p.pct ? p.pct + '% hoàn thành' : 'Chưa bắt đầu') + '</div>' +
-        '<div class="cr-card-cta"><span class="cr-btn ' + (p.pct ? 'cr-btn-outline' : 'cr-btn-primary') + '">' + (p.pct ? 'Tiếp tục học' : 'Vào học ngay') + '</span></div>' +
+        '<div class="cr-card-cta"><span class="cr-btn ' + (p.pct ? 'cr-btn-outline' : 'cr-btn-primary') + '">' + (p.pct ? 'Tiếp tục' : 'Bắt đầu') + '</span></div>' +
       '</div>' +
     '</div>';
   }).join('');
@@ -8427,7 +8427,7 @@ function renderExploreLessonsGridHTML() {
        statusBadge +
           (ls.id === 'M1.1' ? '<span class="cr-badge blue">Song ngữ VI/EN</span>' : '') +
         '</div>' +
-        '<div class="cr-card-cta"><span class="cr-btn cr-btn-outline">' + (isDone ? 'Xem lại' : (doneSteps ? 'Học tiếp' : 'Bắt đầu')) + '</span></div>' +
+        '<div class="cr-card-cta"><span class="cr-btn cr-btn-outline">' + (isDone ? 'Xem lại' : (doneSteps ? 'Tiếp tục' : 'Bắt đầu')) + '</span></div>' +
       '</div>' +
     '</div>';
   }).join('');
@@ -8470,7 +8470,7 @@ function renderLearnMyLearningHTML() {
         '<div class="cr-ml-next-m">' + nx.icon + '<span>' + esc(nx.label) + '</span></div>' +
       '</div>' +
       '<div class="cr-ml-actions">' +
-        '<button type="button" class="cr-btn cr-btn-primary" onclick="openLesson(\'' + nextLs.id + '\', \'' + nx.step + '\')">' + (p.pct > 0 ? 'Tiếp tục học' : 'Bắt đầu') + '</button>' +
+        '<button type="button" class="cr-btn cr-btn-primary" onclick="openLesson(\'' + nextLs.id + '\', \'' + nx.step + '\')">' + (p.pct > 0 ? 'Tiếp tục' : 'Bắt đầu') + '</button>' +
       '</div>' +
     '</div>';
   }).join('');
@@ -8482,7 +8482,7 @@ function renderLearnMyLearningHTML() {
     '<div class="cr-ml-list">' + cards + '</div>' +
     '<div class="cr-admin-acc">' +
       '<button type="button" class="cr-admin-acc-btn" aria-expanded="' + accOpen + '" onclick="toggleLearnStatsAcc()">' +
-        '<span>Xem lịch học &amp; thống kê 4 tuần</span>' +
+        '<span>Lịch học &amp; thống kê</span>' +
         (accOpen ? LRN_IC.chevUp : LRN_IC.chevDown) +
       '</button>' +
       (accOpen
@@ -8571,7 +8571,7 @@ function renderLearnCompletedHTML() {
         '<div class="cr-ml-meta">' + scoreTxt + (c.reviewDue ? ' · Gợi ý ôn lại: ' + esc(c.reviewDue) : '') + '</div>' +
         (c.rpPct ? '<div class="cr-badge blue" style="display:inline-block">Điểm giới hạn đã lưu: ' + esc(c.rpPct) + '% · ' + esc(c.planB || '') + '</div>' : '') +
       '</div>' +
-      '<button type="button" class="cr-btn cr-btn-outline" onclick="openLesson(\'' + ls.id + '\', \'quiz_cover\')">Ôn lại bài</button>' +
+      '<button type="button" class="cr-btn cr-btn-outline" onclick="openLesson(\'' + ls.id + '\', \'quiz_cover\')">Ôn lại</button>' +
     '</div>';
   }).join('');
 }
@@ -8609,7 +8609,7 @@ function renderLearnLibraryHTML() {
         return '<div class="cr-lib-card">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
             '<span class="cr-badge">' + esc(id) + '</span>' +
-            '<button type="button" class="cr-link-btn" onclick="openLesson(\'' + id + '\', \'media\')">Mở bài học</button>' +
+            '<button type="button" class="cr-link-btn" onclick="openLesson(\'' + id + '\', \'media\')">Mở bài</button>' +
           '</div>' +
           '<div style="font-size:13.5px;font-weight:600;color:var(--ink)">' + esc(ls ? ls.title : id) + '</div>' +
           '<div class="cr-lib-text">' + esc(learnState.notes[id]) + '</div>' +
@@ -8627,11 +8627,11 @@ function removeSavedScript(idx) {
 }
 function getBridgeBackLabel() {
   const ctx = learnUI.bridgeContext;
-  if (!ctx || !ctx.dealId) return 'Quay lại khóa học';
+  if (!ctx || !ctx.dealId) return 'Quay lại';
   const stepName = STEP_LABELS_JIT[ctx.sourceStep] || 'Cuộc gặp';
-  return 'Quay lại ' + stepName + (ctx.companyName ? ' · ' + ctx.companyName : '');
+  return 'Quay lại';
 }
-
+  
 function toggleDealContextExpand() {
   learnUI.ctxExpanded = !learnUI.ctxExpanded;
   render(false);
@@ -8766,8 +8766,8 @@ function renderStageReadHTML(ls, v) {
     '<div class="cr-stage-foot">' +
       '<button type="button" class="cr-btn cr-btn-ghost" onclick="smartBackFromLesson()">' + LRN_IC.arrowLeft + ' ' + esc(getBridgeBackLabel()) + '</button>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-        '<button type="button" class="cr-btn cr-btn-outline" onclick="startQuizAttempt(\'' + ls.id + '\', \'mcq\')">Nhảy thẳng bài tập cuối (≥' + LEARN_CONFIG.PASS_SCORE_PCT + '%)</button>' +
-        '<button type="button" class="cr-btn cr-btn-primary" onclick="completeReadAndNext(\'' + ls.id + '\')">Sang 2. Bài tập tình huống ' + LRN_IC.arrowRight + '</button>' +
+        '<button type="button" class="cr-btn cr-btn-outline" onclick="startQuizAttempt(\'' + ls.id + '\', \'mcq\')">Làm bài tập</button>' +
+        '<button type="button" class="cr-btn cr-btn-primary" onclick="completeReadAndNext(\'' + ls.id + '\')">Tiếp tục ' + LRN_IC.arrowRight + '</button>' +
       '</div>' +
     '</div>';
 }
@@ -8834,7 +8834,7 @@ function renderStageWarmupHTML(ls, v) {
         : '') +
       '<div class="cr-warmup-note-row">' +
         '<textarea class="cr-rp-ta" style="min-height:66px;padding-right:12px" placeholder="' + esc(qItem.placeholder || 'Hoặc tự gõ câu bạn thường nói…') + '" oninput="onWarmupTextInput(\'' + ls.id + '\', ' + qIdx + ', this.value)">' + esc(noteVal) + '</textarea>' +
-        '<button type="button" id="wuBtn_' + qIdx + '" class="cr-btn cr-btn-outline cr-btn-sm" ' + (noteVal.trim().length < 10 ? 'disabled' : '') + ' onclick="revealWarmupTextCounter(\'' + ls.id + '\', ' + qIdx + ')">Xem khách dễ phản đòn ở đâu</button>' +
+        '<button type="button" id="wuBtn_' + qIdx + '" class="cr-btn cr-btn-outline cr-btn-sm" ' + (noteVal.trim().length < 10 ? 'disabled' : '') + ' onclick="revealWarmupTextCounter(\'' + ls.id + '\', ' + qIdx + ')">Xem phản biện</button>' +
       '</div>' +
       (showTextFb
         ? '<div class="cr-warmup-fb" style="margin-top:10px">' +
@@ -8853,8 +8853,8 @@ function renderStageWarmupHTML(ls, v) {
       '<div class="cr-read-callout" style="margin-top:14px"><b>Bước tiếp theo:</b> Xem <b>3. Nguyên tắc cốt lõi</b> để đối chiếu phản xạ vừa rồi với cách giữ thế chủ động trên bàn đàm phán.</div>' +
     '</div>' +
     '<div class="cr-stage-foot">' +
-      '<button type="button" class="cr-btn cr-btn-ghost" onclick="selectPlayerItem(\'' + ls.id + '\', \'read\')">' + LRN_IC.arrowLeft + ' 1. Tình huống thực tế</button>' +
-      '<button type="button" class="cr-btn cr-btn-primary" onclick="completeWarmupAndNext(\'' + ls.id + '\')">Xem 3. Nguyên tắc cốt lõi ' + LRN_IC.arrowRight + '</button>' +
+      '<button type="button" class="cr-btn cr-btn-ghost" onclick="selectPlayerItem(\'' + ls.id + '\', \'read\')">' + LRN_IC.arrowLeft + ' Quay lại</button>' +
+      '<button type="button" class="cr-btn cr-btn-primary" onclick="completeWarmupAndNext(\'' + ls.id + '\')">Tiếp tục ' + LRN_IC.arrowRight + '</button>' +
     '</div>';
 }
 
@@ -8893,15 +8893,15 @@ function renderStageMediaHTML(ls, v) {
           '<button type="button" class="cr-icon-act" onclick="showToast(\'Đã ghi nhận phản hồi của bạn\')" title="Báo lỗi">' + LRN_IC.flag + '</button>' +
         '</div>' +
       '</div>' +
-      '<button type="button" class="cr-link-btn" onclick="toggleRightTab(\'notes\')">' + LRN_IC.notes + ' Lưu ghi chú</button>' +
+      '<button type="button" class="cr-link-btn" onclick="toggleRightTab(\'notes\')">' + LRN_IC.notes + ' Ghi chú</button>' +
     '</div>' +
     '<div class="cr-takeaway">' +
       '<div class="cr-takeaway-h">Điểm chính cần nhớ</div>' +
       '<ul>' + v.recap.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
     '</div>' +
     '<div class="cr-stage-foot">' +
-      '<button type="button" class="cr-btn cr-btn-ghost" onclick="selectPlayerItem(\'' + ls.id + '\', \'warmup\')">' + LRN_IC.arrowLeft + ' 2. Bài tập tình huống</button>' +
-      '<button type="button" class="cr-btn cr-btn-primary" onclick="completeMediaAndNext(\'' + ls.id + '\')">Sang 4. Bài tập cuối (≥' + LEARN_CONFIG.PASS_SCORE_PCT + '%) ' + LRN_IC.arrowRight + '</button>' +
+      '<button type="button" class="cr-btn cr-btn-ghost" onclick="selectPlayerItem(\'' + ls.id + '\', \'warmup\')">' + LRN_IC.arrowLeft + ' Quay lại</button>' +
+      '<button type="button" class="cr-btn cr-btn-primary" onclick="completeMediaAndNext(\'' + ls.id + '\')">Làm bài tập ' + LRN_IC.arrowRight + '</button>' +
     '</div>';
 }
 
@@ -8929,7 +8929,7 @@ function renderStageQuizCoverHTML(ls, v) {
         '<div>' +
           '<div class="cr-qc-kicker">4. Bài tập cuối · ' + esc(ls.id) + '</div>' +
           '<h1 class="cr-qc-title">Kiểm tra cuối bài (cần đạt ≥' + passPct + '%)</h1>' +
-          '<button type="button" class="cr-btn cr-btn-primary" onclick="startQuizAttempt(\'' + ls.id + '\', \'mcq\')">' + (prevRes ? 'Làm lại bài tập cuối' : 'Bắt đầu làm bài') + '</button>' +
+          '<button type="button" class="cr-btn cr-btn-primary" onclick="startQuizAttempt(\'' + ls.id + '\', \'mcq\')">' + (prevRes ? 'Làm lại' : 'Bắt đầu') + '</button>' +
         '</div>' +
         '<svg class="cr-qc-art" viewBox="0 0 180 140" aria-hidden="true">' +
           '<ellipse cx="92" cy="112" rx="64" ry="18" fill="rgba(0,86,210,0.12)"/>' +
@@ -8950,7 +8950,7 @@ function renderStageQuizCoverHTML(ls, v) {
       '</div>' +
     '</div>' +
     '<div class="cr-stage-foot">' +
-      '<button type="button" class="cr-btn cr-btn-ghost" onclick="selectPlayerItem(\'' + ls.id + '\', \'media\')">' + LRN_IC.arrowLeft + ' 3. Nguyên tắc cốt lõi</button>' +
+      '<button type="button" class="cr-btn cr-btn-ghost" onclick="selectPlayerItem(\'' + ls.id + '\', \'media\')">' + LRN_IC.arrowLeft + ' Quay lại</button>' +
       nextLessonBtnHTML(ls.id) +
     '</div>';
 }
@@ -8959,9 +8959,9 @@ function nextLessonBtnHTML(curId) {
   const idx = LEARN_LESSONS.findIndex(x => x.id === curId);
   if (idx >= 0 && idx < LEARN_LESSONS.length - 1) {
     const nxt = LEARN_LESSONS[idx + 1];
-    return '<button type="button" class="cr-btn cr-btn-ghost" onclick="openLesson(\'' + nxt.id + '\', \'read\')">Bài tiếp: ' + esc(nxt.id) + ' ' + LRN_IC.arrowRight + '</button>';
+    return '<button type="button" class="cr-btn cr-btn-ghost" onclick="openLesson(\'' + nxt.id + '\', \'read\')">Bài tiếp theo ' + LRN_IC.arrowRight + '</button>';
   }
-  return '<button type="button" class="cr-btn cr-btn-ghost" onclick="backFromLesson()">Hoàn tất lộ trình</button>';
+  return '<button type="button" class="cr-btn cr-btn-ghost" onclick="backFromLesson()">Hoàn tất</button>';
 }
 
 function renderRightDrawerHTML(ls, v) {
@@ -8973,7 +8973,7 @@ function renderRightDrawerHTML(ls, v) {
     title = 'Ghi chú cá nhân (' + ls.id + ')';
     const val = learnState.notes[ls.id] || '';
     content = '<textarea id="crNoteTa" placeholder="Ghi lại ý hay hoặc tình huống khách hàng bạn muốn áp dụng...">' + esc(val) + '</textarea>' +
-      '<button type="button" class="cr-btn cr-btn-primary cr-btn-sm" style="width:100%" onclick="saveLessonNote(\'' + ls.id + '\')">Lưu ghi chú</button>' +
+      '<button type="button" class="cr-btn cr-btn-primary cr-btn-sm" style="width:100%" onclick="saveLessonNote(\'' + ls.id + '\')">Lưu</button>' +
       '<div style="font-size:11.5px;color:var(--faint);margin-top:8px">Ghi chú được lưu trong mục Sổ tay &amp; Tài liệu.</div>';
   } else if (learnUI.rightTab === 'files') {
     title = 'Tài liệu đính kèm';
@@ -8985,7 +8985,7 @@ function renderRightDrawerHTML(ls, v) {
         ? '<div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px">' + esc(ls.reward.scriptTitle) + '</div>' +
           '<div class="cr-lib-text" style="margin-bottom:10px">' + esc(ls.reward.script) + '</div>' +
           '<div style="display:flex;gap:6px">' +
-            '<button type="button" class="cr-btn cr-btn-outline cr-btn-sm" style="flex:1" onclick="copyText(LEARN_LESSONS.find(x=>x.id===\'' + ls.id + '\').reward.script, this)">' + LRN_IC.copy + ' Copy</button>' +
+            '<button type="button" class="cr-btn cr-btn-outline cr-btn-sm" style="flex:1" onclick="copyText(LEARN_LESSONS.find(x=>x.id===\'' + ls.id + '\').reward.script, this)">' + LRN_IC.copy + ' Sao chép</button>' +
             '<button type="button" class="cr-btn ' + (saved ? 'cr-btn-ghost' : 'cr-btn-primary') + ' cr-btn-sm" style="flex:1" onclick="toggleSaveLearnScript(\'' + ls.id + '\')">' + (saved ? 'Đã lưu' : 'Lưu') + '</button>' +
           '</div>'
         : '<div style="padding:12px;border-radius:8px;border:1px dashed var(--border-2);font-size:12.5px;color:var(--muted)">Hoàn thành Bài kiểm tra nhanh để mở khóa mẫu câu / checklist thực hành của bài này.</div>');
@@ -9345,7 +9345,7 @@ function renderCommitApplyCardHTML(ls, ctx) {
         '<span class="cr-unlock-title">' + esc(ls.reward.scriptTitle) + '</span>' +
         '<div style="display:flex;gap:6px">' +
           '<button type="button" class="cr-btn cr-btn-outline cr-btn-sm" onclick="copyText(LEARN_LESSONS.find(x=>x.id===\'' + ls.id + '\').reward.script, this)">' + LRN_IC.copy + ' Sao chép</button>' +
-          '<button type="button" class="cr-btn ' + (isSavedScript ? 'cr-btn-ghost' : 'cr-btn-primary') + ' cr-btn-sm" onclick="toggleSaveLearnScript(\'' + ls.id + '\')">' + (isSavedScript ? 'Đã lưu' : 'Lưu vào sổ tay') + '</button>' +
+          '<button type="button" class="cr-btn ' + (isSavedScript ? 'cr-btn-ghost' : 'cr-btn-primary') + ' cr-btn-sm" onclick="toggleSaveLearnScript(\'' + ls.id + '\')">' + (isSavedScript ? 'Đã lưu' : 'Lưu sổ tay') + '</button>' +
         '</div>' +
       '</div>' +
       '<div class="cr-unlock-body">' + esc(ls.reward.script) + '</div>' +
@@ -9359,7 +9359,7 @@ function renderCommitApplyCardHTML(ls, ctx) {
           '<input type="checkbox" ' + (learnUI.commitChecked ? 'checked' : '') + ' onchange="learnUI.commitChecked=this.checked">' +
           '<span>' + (hasDeal ? ('Áp dụng câu này cho deal: <b>' + esc(ctx.companyName) + '</b>') : 'Lưu câu chốt này vào Sổ tay cá nhân') + '</span>' +
         '</label>' +
-        '<textarea id="crCommitInput" class="cr-commit-ta" placeholder="Bấm &quot;Dùng cho cam kết bên dưới&quot; hoặc tự sửa câu bạn sẽ nói với khách..." oninput="learnUI.commitDrafts[\'' + ls.id + '\']=this.value">' + esc(draftCommit) + '</textarea>' +
+        '<textarea id="crCommitInput" class="cr-commit-ta" placeholder="Bấm &quot;Áp dụng mẫu&quot; hoặc tự nhập câu bạn sẽ nói với khách..." oninput="learnUI.commitDrafts[\'' + ls.id + '\']=this.value">' + esc(draftCommit) + '</textarea>' +
       '</div>' +
       '<div class="cr-quiz-actions">' +
         '<button type="button" class="cr-btn cr-btn-primary" onclick="saveCommitToDeal(\'' + ls.id + '\')">Lưu</button>' +
@@ -9383,8 +9383,8 @@ function renderQuizAttemptView(ls) {
   const hasVoice = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
 
   const modeToggleHTML = '<div class="cr-mode-seg" role="tablist" aria-label="Chế độ làm bài">' +
-    '<button type="button" class="cr-mode-btn' + (mode === 'mcq' ? ' active' : '') + '" onclick="setQuizMode(\'' + ls.id + '\', \'mcq\')">Chọn đáp án</button>' +
-    '<button type="button" class="cr-mode-btn' + (mode === 'roleplay' ? ' active' : '') + '" onclick="setQuizMode(\'' + ls.id + '\', \'roleplay\')">Tự trả lời (Thực chiến)</button>' +
+    '<button type="button" class="cr-mode-btn' + (mode === 'mcq' ? ' active' : '') + '" onclick="setQuizMode(\'' + ls.id + '\', \'mcq\')">Trắc nghiệm</button>' +
+    '<button type="button" class="cr-mode-btn' + (mode === 'roleplay' ? ' active' : '') + '" onclick="setQuizMode(\'' + ls.id + '\', \'roleplay\')">Tự trả lời</button>' +
   '</div>';
 
   let bodyHTML = '';
@@ -9395,7 +9395,7 @@ function renderQuizAttemptView(ls) {
       : esc(pr.defaultContext);
     const submitLabel = rpLoading
       ? 'Đang phân tích…'
-      : (LEARN_CONFIG.ENABLE_AI_ROLEPLAY_FEEDBACK ? 'Nhận phản hồi AI' : 'Xem đáp án & tự đối chiếu');
+      : (LEARN_CONFIG.ENABLE_AI_ROLEPLAY_FEEDBACK ? 'Phân tích AI' : 'Xem đáp án');
     const suggestedTxt = rpFb ? (rpFb.phase === 2 ? rpFb.betterReply : rpFb.modelAnswer) : '';
 
     let feedbackHTML = '';
@@ -9422,10 +9422,10 @@ function renderQuizAttemptView(ls) {
             '</div>') +
         '<div class="cr-fb-acts">' +
           (rpFb.phase === 1
-            ? '<button type="button" class="cr-btn cr-btn-primary cr-btn-sm" onclick="gradeRoleplaySelfCheck(\'' + ls.id + '\')">Chấm tự đối chiếu (cần ≥' + LEARN_CONFIG.PASS_SCORE_PCT + '%)</button>'
+            ? '<button type="button" class="cr-btn cr-btn-primary cr-btn-sm" onclick="gradeRoleplaySelfCheck(\'' + ls.id + '\')">Xác nhận kết quả</button>'
             : '') +
-          '<button type="button" class="cr-btn cr-btn-outline cr-btn-sm" onclick="copyText(window._rpSuggestedTmp || \'\', this)">' + LRN_IC.copy + ' Sao chép câu này</button>' +
-          '<button type="button" class="cr-btn cr-btn-primary cr-btn-sm" onclick="useFeedbackForCommit(\'' + ls.id + '\')">Dùng cho cam kết bên dưới</button>' +
+          '<button type="button" class="cr-btn cr-btn-outline cr-btn-sm" onclick="copyText(window._rpSuggestedTmp || \'\', this)">' + LRN_IC.copy + ' Sao chép</button>' +
+          '<button type="button" class="cr-btn cr-btn-primary cr-btn-sm" onclick="useFeedbackForCommit(\'' + ls.id + '\')">Áp dụng mẫu</button>' +
         '</div>' +
       '</div>';
     }
@@ -9457,7 +9457,7 @@ function renderQuizAttemptView(ls) {
     '</b></div>' +
     (res.passed
       ? renderCommitApplyCardHTML(ls, ctx)
-      : '<div class="cr-quiz-actions"><button type="button" class="cr-btn cr-btn-outline" onclick="selectPlayerItem(\'' + ls.id + '\', \'media\')">Quay lại 3. Nguyên tắc cốt lõi</button></div>')
+      : '<div class="cr-quiz-actions"><button type="button" class="cr-btn cr-btn-outline" onclick="selectPlayerItem(\'' + ls.id + '\', \'media\')">Xem lại bài</button></div>')
   : '');
   } else {
   const submittedMCQ = !!(res && res.mode !== 'roleplay' && !learnUI.quizRetrying[ls.id]);
@@ -9513,14 +9513,15 @@ function renderQuizAttemptView(ls) {
   const actionBar = submittedMCQ
     ? (res.passed
         ? renderCommitApplyCardHTML(ls, ctx) +
-          '<div class="cr-quiz-actions" style="margin-top:10px"><button type="button" class="cr-btn cr-btn-ghost" onclick="retryFinalQuiz(\'' + ls.id + '\')">Làm lại bài tập cuối</button></div>'
+          '<div class="cr-quiz-actions" style="margin-top:10px"><button type="button" class="cr-btn cr-btn-ghost" onclick="retryFinalQuiz(\'' + ls.id + '\')">Làm lại</button></div>'
         : '<div class="cr-quiz-actions">' +
-            '<button type="button" class="cr-btn cr-btn-primary" onclick="retryFinalQuiz(\'' + ls.id + '\')">Làm lại bài tập cuối</button>' +
-            '<button type="button" class="cr-btn cr-btn-outline" onclick="selectPlayerItem(\'' + ls.id + '\', \'media\')">Quay lại 3. Nguyên tắc cốt lõi</button>' +
+            '<button type="button" class="cr-btn cr-btn-primary" onclick="retryFinalQuiz(\'' + ls.id + '\')">Làm lại</button>' +
+            '<button type="button" class="cr-btn cr-btn-outline" onclick="selectPlayerItem(\'' + ls.id + '\', \'media\')">Xem lại bài</button>' +
           '</div>')
     : '<div class="cr-quiz-actions">' +
-        '<button type="button" class="cr-btn cr-btn-primary" onclick="submitLearnQuiz(\'' + ls.id + '\')">Nộp bài (' + Object.keys(picks).length + '/' + finalQs.length + ')</button>' +
+        '<button type="button" class="cr-btn cr-btn-primary" onclick="submitLearnQuiz(\'' + ls.id + '\')">Nộp bài</button>' +
         '<button type="button" class="cr-btn cr-btn-outline" onclick="saveQuizDraft(\'' + ls.id + '\')">Lưu nháp</button>' +
+        '<span style="font-size:12.5px;color:var(--muted)">Đã chọn ' + Object.keys(picks).length + '/' + finalQs.length + '</span>' +
       '</div>';
 
   bodyHTML = modeToggleHTML + resultBanner + qListHTML + actionBar +
