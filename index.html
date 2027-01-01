@@ -1863,9 +1863,17 @@ main:has(.lrn-player-shell), .wrap:has(.lrn-player-shell), .container:has(.lrn-p
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--surface);
 }
-.cr-player-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.cr-player-brand strong { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cr-mob-syl-btn { display: none; }
+.cr-mob-syl-btn { display: none; flex: none; white-space: nowrap; }
+.cr-lang-seg {
+  display: inline-flex; width: auto; flex: none; margin-left: auto;
+  padding: 3px; border-radius: 8px;
+}
+.cr-lang-seg .seg-btn {
+  flex: none; height: 24px; padding: 0 10px; border-radius: 5px; font-size: 12px;
+}
+@media (min-width: 901px) {
+  .cr-player-top.no-lang { display: none; }
+}
 
 .cr-player-grid {
   display: grid;
@@ -2177,6 +2185,7 @@ main:has(.lrn-player-shell), .wrap:has(.lrn-player-shell), .container:has(.lrn-p
   .cr-ml-card { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
   .cr-ml-actions .cr-btn { flex: 1; }
   .cr-lib-grid { grid-template-columns: 1fr; }
+  .cr-player-top { padding: 8px 12px; gap: 8px; }
   .cr-mob-syl-btn { display: inline-flex; }
   .cr-player-grid, .cr-player-grid.panel-open { grid-template-columns: 1fr; min-height: auto; }
   .cr-syl { display: none; max-height: none; border-right: 0; border-bottom: 1px solid var(--border); }
@@ -8335,17 +8344,11 @@ function renderLessonPlayer() {
   '</aside>';
 
   return '<div class="lrn-shell lrn-player-shell">' +
-    '<div class="cr-player-top">' +
-      '<div class="cr-player-brand">' +
-        '<button type="button" class="cr-link-btn" onclick="smartBackFromLesson()">' + LRN_IC.arrowLeft + ' ' + esc(getBridgeBackLabel()) + '</button>' +
-        '<button type="button" class="cr-btn cr-btn-ghost cr-btn-sm cr-mob-syl-btn" onclick="toggleMobSyllabus()">' + LRN_IC.list + ' Mục lục</button>' +
-        '<strong>' + esc(ls.id) + ' · ' + esc(v.title) + '</strong>' +
-      '</div>' +
-      '<div style="display:flex;align-items:center;gap:8px">' +
-        (ls.en
-          ? '<div class="seg"><button type="button" class="seg-btn ' + (learnUI.lang === 'vi' ? 'active' : '') + '" onclick="setLearnLang(\'vi\')">VI</button><button type="button" class="seg-btn ' + (learnUI.lang === 'en' ? 'active' : '') + '" onclick="setLearnLang(\'en\')">EN</button></div>'
-          : '') +
-      '</div>' +
+    '<div class="cr-player-top' + (ls.en ? '' : ' no-lang') + '">' +
+      '<button type="button" class="cr-btn cr-btn-ghost cr-btn-sm cr-mob-syl-btn" onclick="toggleMobSyllabus()">' + LRN_IC.list + ' Mục lục</button>' +
+      (ls.en
+        ? '<div class="seg cr-lang-seg"><button type="button" class="seg-btn ' + (learnUI.lang === 'vi' ? 'active' : '') + '" onclick="setLearnLang(\'vi\')">VI</button><button type="button" class="seg-btn ' + (learnUI.lang === 'en' ? 'active' : '') + '" onclick="setLearnLang(\'en\')">EN</button></div>'
+        : '') +
     '</div>' +
     '<div class="cr-player-grid' + (learnUI.rightTab ? ' panel-open' : '') + '">' +
       syllabusHTML +
