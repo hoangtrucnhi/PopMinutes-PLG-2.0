@@ -8549,7 +8549,7 @@ function renderLearnStatsCard() {
   '</div>';
 }
 
-function function renderLearnCompletedHTML() {
+function renderLearnCompletedHTML() {
   const doneIds = Object.keys(learnState.completed).filter(id => {
     const qr = learnState.quizResults[id];
     return !qr || qr.passed !== false;
