@@ -753,6 +753,40 @@
   .meet-sub { font-size: 13px; color: var(--muted); line-height: 1.55; max-width: 440px; margin: 0 auto 16px; }
   .meet-actions { display: flex; gap: 9px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
   .meet-meta { font-size: 12px; color: var(--faint); }
+  .step3-note {
+  width: 100%;
+  max-width: 520px;
+  margin: 18px auto 14px;
+  text-align: left;
+}
+.step3-note.is-recorded {
+  max-width: none;
+  margin: 16px 0 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.step3-note-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.step3-note-lbl {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.step3-note-meta {
+  font-size: 11px;
+  color: var(--faint);
+  white-space: nowrap;
+}
+.step3-note .step3-note-ta {
+  min-height: 92px;
+}
 
   .proc-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; background: var(--surface); }
   .proc-head { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 600; color: var(--ink); margin-bottom: 12px; }
@@ -2765,6 +2799,7 @@ function mkDeal(o) {
     pinnedConsult: o.pinnedConsult || '',
     meeting: m,
     minutes: o.minutes || '',
+    quickNotes: o.quickNotes || '',
     tasks: (o.tasks || []).map(t => Object.assign({}, t, { due: formatTaskDueVN(t.due) })),
     email: Object.assign({ to: '', subject: 'Biên bản buổi trao đổi & bước tiếp theo', body: '', sent: false, sentAt: '' }, o.email || {})
   };
@@ -3290,6 +3325,7 @@ function newWizard() {
     time: '14:30 · ' + localTodayVN(0) + ' (GMT+7)', customTimeOpen: false, customTime: '',
     recorded: false, processing: false,
     audioUrl: '', audioName: '', audioDuration: 0, audioSource: '',
+    quickNotes: '',
     minutes: '', minutesPrev: '', tasks: [], tasksPrev: null,
     emailTo: '', emailToManual: false, emailSubject: 'Biên bản buổi trao đổi & bước tiếp theo', emailBody: '',
     emailSent: false, emailSending: false, emailSentAt: '',
@@ -3351,6 +3387,10 @@ function captureCurrentStep() {
     const l = document.getElementById('wzLink'); if (l) w.onlineLink = l.value.trim();
     const desc = document.getElementById('wzCalDesc'); if (desc) w.calDescription = desc.value;
     if (w.calDate && w.calStartTime) w.time = formatMeetingTimeLabel(w.calDate, w.calStartTime);
+  }
+  if (w.step === 3) {
+  const qn = document.getElementById('wzQuickNotes');
+  if (qn) w.quickNotes = qn.value;
   }
   if (w.step === 4) {
     const m = document.getElementById('wzMinutes'); if (m) w.minutes = m.innerText.trim();
@@ -3458,6 +3498,7 @@ function wzSkip(step) {
   if (!w || w.analyzing || w.processing || w.syncRunning || w.emailSending) return;
   if (step === 1) { w.nameError = false; goStep(2, 1); return; }
   if (step === 2) { goStep(3, 1); return; }
+  if (step === 3) { captureCurrentStep(); goStep(4, 1); return; }
   if (step === 3) { goStep(4, 1); return; }
   if (step === 4) {
     if (typeof closeTaskSyncMenu === 'function') closeTaskSyncMenu();
@@ -4555,6 +4596,31 @@ function step2HTML(w) {
     wzFoot(w);
 }
 /* Step 3 */
+function wzSetQuickNotes(val) {
+  const w = state.wizard;
+  if (!w) return;
+  w.quickNotes = val;
+  const meta = document.getElementById('wzQuickNoteMeta');
+  if (meta) {
+    const len = String(val || '').trim().length;
+    meta.textContent = len ? (len + ' ký tự · Đã lưu nháp') : 'Tự lưu nháp';
+  }
+  saveWizardDraft();
+}
+
+function step3QuickNoteHTML(w, isRecorded) {
+  const val = w && typeof w.quickNotes === 'string' ? w.quickNotes : '';
+  const len = val.trim().length;
+  const metaTxt = len ? (len + ' ký tự · Đã lưu nháp') : 'Tự lưu nháp';
+  return '<div class="step3-note' + (isRecorded ? ' is-recorded' : '') + '">' +
+    '<div class="step3-note-head">' +
+      '<label class="step3-note-lbl" for="wzQuickNotes">Ghi chú nhanh ý chính</label>' +
+      '<span class="step3-note-meta" id="wzQuickNoteMeta">' + metaTxt + '</span>' +
+    '</div>' +
+    '<textarea id="wzQuickNotes" class="input ta step3-note-ta" rows="3" placeholder="Ghi nhanh nhu cầu chính, con số, mốc thời gian, cam kết của khách… (không bắt buộc)" oninput="wzSetQuickNotes(this.value)">' + esc(val) + '</textarea>' +
+  '</div>';
+}
+  
 function step3HTML(w) {
   const offlinePlace = w.meetingType === 'gcal' ? (w.gcalAddress || '').trim() : (w.useCustomCafe ? w.customCafe.trim() : w.cafe);
   const md = getMeetingDisplay(w.meetingType, offlinePlace, w.onlineLink, w.meetLink, w.gcalMode);
@@ -4585,9 +4651,11 @@ function step3HTML(w) {
       '<div class="done-card"><span class="done-ic">' + IC.check + '</span><div><div class="done-title">Đã ghi âm & xử lý xong</div><div class="done-sub">Biên bản, nhiệm vụ và email đã được AI soạn ở bước tiếp theo.</div></div></div>' +
       audioBlock +
       '<div class="row-actions">' +
-        '<button class="btn btn-secondary btn-sm" onclick="startAmbient()">' + IC.mic + ' Ghi âm lại</button>' +
-        '<button class="btn btn-secondary btn-sm" onclick="uploadAudio()">Đổi file audio</button>' +
-      '</div>' + wzFoot(w);
+      '<button class="btn btn-secondary btn-sm" onclick="startAmbient()">' + IC.mic + ' Ghi âm lại</button>' +
+      '<button class="btn btn-secondary btn-sm" onclick="uploadAudio()">Đổi file audio</button>' +
+      '</div>' +
+      step3QuickNoteHTML(w, true) +
+      wzFoot(w);
   }
   const cueLines = getStep3CueLines(w);
   const cueLabel = w.pinnedConsult ? 'Ghim từ Research' : (w.battlecard ? 'Gợi ý câu hỏi từ Research' : 'Kịch bản mở đầu');
@@ -4604,6 +4672,7 @@ function step3HTML(w) {
       '<div class="meet-title">Sẵn sàng ghi âm buổi gặp</div>' +
       '<p class="meet-sub">File ghi âm chỉ lưu tạm trong bộ nhớ phiên trên trình duyệt để bạn nghe lại/tải về, và sẽ tự xóa khỏi bộ nhớ khi đóng hoặc hoàn tất cuộc gặp.</p>' +
       '<div class="meet-actions"><button class="btn btn-primary" onclick="startAmbient()">' + IC.mic + ' Bắt đầu ghi âm</button><button class="btn btn-secondary" onclick="uploadAudio()">Tải file audio có sẵn</button></div>' +
+      step3QuickNoteHTML(w, false) +
       '<div class="meet-meta">' + esc(md.label) + ' · ' + esc(md.place || '—') + ' · ' + esc(w.time || '—') + '</div>' +
     '</div>' + wzFoot(w);
 }
@@ -5090,6 +5159,7 @@ function wzFinish(fromSend = false) {
       time: w.time || formatMeetingTimeLabel(meetingDate, w.calStartTime)
     },
     minutes: w.minutes,
+    quickNotes: String(w.quickNotes || '').trim(),
     tasks: w.tasks.map(t => Object.assign({}, t, { due: formatTaskDueVN(t.due) })),
     email: { to: w.emailTo, subject: w.emailSubject, body: w.emailBody, sent: !!w.emailSent, sentAt: w.emailSent ? (w.emailSentAt || nowTimeVN()) : '' }
   };
@@ -5142,7 +5212,8 @@ function resumeDeal(id) {
   w.calDate = dtParsed.date;
   w.calStartTime = dtParsed.time;
   w.time = d.meeting.time || formatMeetingTimeLabel(w.calDate, w.calStartTime);
-  w.minutes = d.minutes || ''; w.tasks = (d.tasks || []).map(t => Object.assign({}, t));
+  w.minutes = d.minutes || '';
+  w.quickNotes = d.quickNotes || ''; w.tasks = (d.tasks || []).map(t => Object.assign({}, t));
   if (d.email && d.email.to) {
     w.emailTo = d.email.to;
     w.emailToManual = d.email.to !== buildDefaultEmailTo(w);
@@ -5261,6 +5332,7 @@ function abortAmbient() {
 
 function startAmbient() {
   const w = state.wizard; if (!w) return;
+  captureCurrentStep();
   pauseAudioElement();
   abortAmbient();
   saveWizardDraft();
@@ -5277,7 +5349,7 @@ function startAmbient() {
   document.getElementById('ambWave').innerHTML = Array.from({ length: 30 }).map((_, i) => '<span class="wb" style="height:' + (18 + Math.round(Math.random() * 68)) + '%;animation-delay:' + (i * 0.05).toFixed(2) + 's"></span>').join('');
   document.getElementById('ambCap').textContent = 'Đang chờ cấp quyền micro…';
   document.getElementById('ambCap').style.opacity = '1';
-  document.getElementById('ambNotes').value = '';
+  document.getElementById('ambNotes').value = w.quickNotes || '';
   requestAnimationFrame(syncExpandableBoxes);
   setAmbUI(true, 'Chờ quyền micro', 'Vui lòng cho phép micro để ghi âm thật. Bạn có thể bấm kết thúc bất cứ lúc nào để dùng bản mô phỏng.');
 
@@ -5358,7 +5430,7 @@ function stopAmbient() {
   }
 
   const notes = document.getElementById('ambNotes').value.trim();
-  if (notes) w.context = (w.context ? w.context + '\n' : '') + '[Ghi chú trong buổi gặp] ' + notes;
+  w.quickNotes = notes;
 
   let finalized = false;
   const finalizeAudio = (blob, name, source, dur) => {
@@ -5416,6 +5488,7 @@ function uploadAudio() {
 function handleAudioFile(inp) {
   const file = inp.files && inp.files[0];
   const w = state.wizard; if (!file || !w) return;
+  captureCurrentStep();
   abortAmbient();
   pauseAudioElement();
   if (w.audioUrl) try { URL.revokeObjectURL(w.audioUrl); } catch (e) {}
@@ -5668,6 +5741,7 @@ function renderDealDetail() {
         '<section class="card pad"><div class="card-h"><div class="card-t">Lịch hẹn</div></div>' +
           ((d.meeting.time || d.meeting.place) ? '<div class="kv"><span>Hình thức</span><b>' + (d.meeting.type === 'zoom' ? 'Online · Zoom' : d.meeting.type === 'gcal' ? (d.meeting.mode === 'offline' ? 'Offline · Google Calendar' : 'Online · Google Meet') : d.meeting.type === 'online' ? 'Online' : 'Offline') + '</b></div><div class="kv"><span>' + ((d.meeting.mode === 'offline' || d.meeting.type === 'offline') ? 'Địa chỉ' : 'Link họp') + '</span><b>' + esc(place) + '</b></div><div class="kv"><span>Thời gian</span><b>' + esc(d.meeting.time || '—') + '</b></div>' : '<p class="muted-sm">Chưa đặt lịch.</p>') +
         '</section>' +
+        (d.quickNotes ? '<section class="card pad"><div class="card-h"><div class="card-t">Ghi chú nhanh buổi gặp</div><div class="card-h-actions"><button class="icon-act-btn subtle" title="Sao chép ghi chú" onclick="copyDealField(\'' + d.id + '\', \'quickNotes\', this)">' + IC.copy + '</button></div></div><p class="p" style="margin:0;white-space:pre-wrap">' + esc(d.quickNotes) + '</p></section>' : '') +
         (d.minutes ? '<section class="card pad"><div class="card-h"><div class="card-t">Biên bản</div><div class="card-h-actions"><button class="icon-act-btn subtle" title="Sao chép biên bản" onclick="copyDealField(\'' + d.id + '\', \'minutes\', this)">' + IC.copy + '</button></div></div><div class="minutes ro">' + minutesHTML(d.minutes) + '</div></section>' : '') +
         '<section class="card pad"><div class="card-h"><div class="card-t">Nhiệm vụ</div><span class="pill pill-slate"><i></i>' + open + ' còn mở</span></div>' +
           (d.tasks.length ? '<div class="task-list">' + d.tasks.map((t, i) => '<label class="task-row"><input type="checkbox" ' + (t.done ? 'checked' : '') + ' onchange="toggleDealTask(\'' + d.id + '\', ' + i + ', this.checked)"><div class="task-body"><div class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.text) + '</div><div class="task-meta">' + esc(t.dest) + ' · ' + esc(formatTaskDueVN(t.due)) + '</div></div></label>').join('') + '</div>' : '<p class="muted-sm">Chưa có nhiệm vụ.</p>') +
@@ -5702,6 +5776,7 @@ function copyDealField(id, field, btn) {
   if (field === 'pitch') txt = d.pitch;
   if (field === 'minutes') txt = d.minutes;
   if (field === 'email') txt = d.email.body;
+  if (field === 'quickNotes') txt = d.quickNotes || '';
   copyText(txt, btn);
 }
 function roadItemHTML(s, p, idx) {
@@ -5949,7 +6024,7 @@ function buildCustomerSummary(items, customerName) {
     const minLines = String(d.minutes || '').split('\n').map(s => s.trim()).filter(Boolean);
     const arrows = minLines.filter(l => l.startsWith('→'));
     arrows.forEach(a => conclusionLines.push('[' + dt + '] ' + a.replace(/^→\s*/, '')));
-    const firstPoint = minLines.find(l => !l.startsWith('→')) || (d.context ? d.context : 'Chưa có biên bản.');
+    const firstPoint = minLines.find(l => !l.startsWith('→')) || d.quickNotes || d.context || 'Chưa có biên bản.';
     timelineLines.push('• ' + dt + ' (' + lbl + '): ' + firstPoint);
     (d.insight || []).forEach(ins => {
       if (ins && !allInsights.includes(ins)) allInsights.push(ins);
