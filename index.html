@@ -3453,12 +3453,27 @@ function stepHTML(n, w) {
   return '';
 }
 
+function wzSkip(step) {
+  const w = state.wizard;
+  if (!w || w.analyzing || w.processing || w.syncRunning || w.emailSending) return;
+  if (step === 1) { w.nameError = false; goStep(2, 1); return; }
+  if (step === 2) { goStep(3, 1); return; }
+  if (step === 3) { goStep(4, 1); return; }
+  if (step === 4) {
+    if (typeof closeTaskSyncMenu === 'function') closeTaskSyncMenu();
+    goStep(5, 1);
+    return;
+  }
+}
+
 function wzFoot(w) {
   let disabled = false, label = 'Tiếp tục', action = 'wzNext()', hint = '', showChev = true;
-  if (w.step === 1) { disabled = !!w.analyzing; hint = 'Có thể bỏ qua phân tích AI'; }
-  if (w.step === 3) { disabled = !!w.processing; hint = w.recorded ? '' : 'Có thể bỏ qua ghi âm để lưu nháp'; }
+  if (w.step === 1) { disabled = !!w.analyzing; }
+  if (w.step === 3) { disabled = !!w.processing; }
   let skipBtn = '';
-  if (w.step === 5) {
+  if ((w.step === 1 && !w.analyzed) || w.step === 2 || (w.step === 3 && !w.recorded) || w.step === 4) {
+    skipBtn = '<button type="button" class="btn btn-secondary" onclick="wzSkip(' + w.step + ')" ' + (disabled ? 'disabled' : '') + '>Bỏ qua</button>';
+  } else if (w.step === 5) {
     if (w.syncRunning) { disabled = true; label = '<span class="spinner on-ink"></span> Đang đồng bộ…'; showChev = false; }
     else if (!w.syncDone) {
       label = 'Đồng bộ & Tiếp tục';
